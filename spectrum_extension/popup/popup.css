@@ -16538,28 +16538,83 @@ body.has-custom-bg .version-tag {
    PRISM LOGO VECTORS: OPTICAL CRYSTAL GLASS MATERIAL WITH SPECULAR REFRACTION
    ========================================================================== */
 
-/* Refractive Glass Badge Container Tile */
+/* Refractive Glass Badge Container Tile (Authentic 3D VisionOS Curved Glass Lens) */
 [data-theme="glass"] .brand-logo-container,
 [data-theme="glass"] .timetable-brand-icon,
 body.has-custom-bg .brand-logo-container,
 body.has-custom-bg .timetable-brand-icon {
-  background: rgba(255, 255, 255, 0.12) !important;
-  backdrop-filter: blur(14px) saturate(160%) !important;
-  -webkit-backdrop-filter: blur(14px) saturate(160%) !important;
-  border: 1px solid rgba(255, 255, 255, 0.36) !important;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25), inset 0 1px 1.5px rgba(255, 255, 255, 0.5) !important;
-  border-radius: 8px !important;
-  transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease !important;
+  position: relative !important;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.38) 0%,
+    rgba(255, 255, 255, 0.14) 28%,
+    rgba(255, 255, 255, 0.04) 62%,
+    rgba(255, 255, 255, 0.22) 100%
+  ) !important;
+  backdrop-filter: blur(12px) saturate(190%) brightness(108%) contrast(104%) !important;
+  -webkit-backdrop-filter: blur(12px) saturate(190%) brightness(108%) contrast(104%) !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.55) !important;
+  border-radius: 10px !important;
+  box-shadow:
+    0 10px 24px -4px rgba(0, 0, 0, 0.45),
+    0 4px 10px rgba(0, 0, 0, 0.25),
+    inset 0 1.5px 2px 0 rgba(255, 255, 255, 0.95),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.30),
+    inset 0 0 14px 2px rgba(255, 255, 255, 0.22),
+    inset 0 -1.5px 3px 0 rgba(255, 255, 255, 0.45),
+    inset 0 3px 6px 0 rgba(0, 0, 0, 0.16) !important;
+  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), background 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease !important;
+  overflow: visible !important;
+}
+
+/* Curved Lens Specular Sheen (Curved lamp/ambient reflection across the top) */
+[data-theme="glass"] .brand-logo-container::before,
+[data-theme="glass"] .timetable-brand-icon::before,
+body.has-custom-bg .brand-logo-container::before,
+body.has-custom-bg .timetable-brand-icon::before {
+  content: '' !important;
+  position: absolute !important;
+  inset: 1px !important;
+  border-radius: inherit !important;
+  background: radial-gradient(
+    130% 90% at 75% 0%,
+    rgba(255, 255, 255, 0.55) 0%,
+    rgba(255, 255, 255, 0.16) 35%,
+    rgba(255, 255, 255, 0.02) 65%,
+    transparent 100%
+  ) !important;
+  pointer-events: none !important;
+  z-index: 1 !important;
+}
+
+[data-theme="glass"] .brand-logo-container svg,
+[data-theme="glass"] .timetable-brand-icon svg,
+body.has-custom-bg .brand-logo-container svg,
+body.has-custom-bg .timetable-brand-icon svg {
+  position: relative !important;
+  z-index: 2 !important;
 }
 
 [data-theme="glass"] .brand-logo-container:hover,
 [data-theme="glass"] .timetable-brand-icon:hover,
 body.has-custom-bg .brand-logo-container:hover,
 body.has-custom-bg .timetable-brand-icon:hover {
-  background: rgba(255, 255, 255, 0.20) !important;
-  border-color: rgba(255, 255, 255, 0.55) !important;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3), 0 0 12px rgba(255, 255, 255, 0.4), inset 0 1px 2px rgba(255, 255, 255, 0.65) !important;
-  transform: scale(1.06) !important;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.48) 0%,
+    rgba(255, 255, 255, 0.22) 28%,
+    rgba(255, 255, 255, 0.08) 62%,
+    rgba(255, 255, 255, 0.32) 100%
+  ) !important;
+  border-color: rgba(255, 255, 255, 0.75) !important;
+  box-shadow:
+    0 16px 36px -4px rgba(0, 0, 0, 0.55),
+    0 0 16px rgba(255, 255, 255, 0.45),
+    inset 0 2px 3px 0 rgba(255, 255, 255, 1.0),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.45),
+    inset 0 0 20px 4px rgba(255, 255, 255, 0.35),
+    inset 0 -2px 4px 0 rgba(255, 255, 255, 0.6) !important;
+  transform: translateY(-1px) scale(1.08) !important;
 }
 
 /* Translucent Optical Crystal Prism Body */
