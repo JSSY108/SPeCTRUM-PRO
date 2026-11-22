@@ -2321,7 +2321,7 @@
     glass: {
       mode: 'glass',
       canvasBg: 'transparent',
-      gridBg: 'rgba(15, 23, 42, 0.16)',
+      gridBg: 'rgba(15, 23, 42, 0.05)',
       gridBorder: 'rgba(255, 255, 255, 0.22)',
       headerBg: 'rgba(15, 23, 42, 0.28)',
       headerBorder: 'rgba(255, 255, 255, 0.18)',
@@ -2336,8 +2336,12 @@
       badgeBorder: 'rgba(255, 255, 255, 0.35)',
       badgeLabel: 'rgba(255, 255, 255, 0.80)',
       badgeVal: '#FFFFFF',
-      cardBg: 'rgba(255, 255, 255, 0.15)',
-      cardBorder: 'rgba(255, 255, 255, 0.40)',
+      cardFrostAlpha: 0.08,
+      blurRadius: 9,
+      saturateBoost: 165,
+      specularSheen: 0.14,
+      cardBg: 'rgba(255, 255, 255, 0.08)',
+      cardBorder: 'rgba(255, 255, 255, 0.14)',
       cardAccent: '#34D399',
       codeText: '#FFFFFF',
       occText: 'rgba(255, 255, 255, 0.90)',
@@ -2635,13 +2639,14 @@
     const headerH = 48;
 
     // Optimal Export Geometry Configured via Tuner Studio
+    const isGlassTheme = (theme && theme.mode === 'glass');
     const exportConfig = {
-      unitRowH: 160,
-      emptyDayRatio: 0.42,
-      emptyHourRatio: 0.45,
-      cardMarginX: 8,
+      unitRowH: isGlassTheme ? 126 : 160,
+      emptyDayRatio: isGlassTheme ? 0.44 : 0.42,
+      emptyHourRatio: isGlassTheme ? 0.46 : 0.45,
+      cardMarginX: isGlassTheme ? 11 : 8,
       cardMarginY: 6,
-      cardRadius: 10,
+      cardRadius: isGlassTheme ? 13 : 10,
       codeFontSize: 18,
       headerYOffset: 22,
       tagFontSize: 15,
@@ -2933,30 +2938,34 @@
 
             // 2. Backdrop blur of wallpaper
             ctx.clip();
+            const blurRad = (theme.blurRadius !== undefined) ? theme.blurRadius : 9;
+            const satBoost = (theme.saturateBoost !== undefined) ? theme.saturateBoost : 165;
             if (bgData && bgData.type === 'image' && bgData.img && bgDrawBounds && 'filter' in ctx) {
-              ctx.filter = 'blur(16px) saturate(180%)';
+              ctx.filter = `blur(${blurRad}px) saturate(${satBoost}%)`;
               ctx.drawImage(bgData.img, bgDrawBounds.x, bgDrawBounds.y, bgDrawBounds.w, bgDrawBounds.h);
               ctx.filter = 'none';
             }
 
             // 3. Frosted white glass translucent body fill
+            const frostAlpha = (theme.cardFrostAlpha !== undefined) ? theme.cardFrostAlpha : 0.08;
             const cardGrad = ctx.createLinearGradient(cardX, cardY, cardX, cardY + cardH);
-            cardGrad.addColorStop(0, 'rgba(255, 255, 255, 0.24)');
-            cardGrad.addColorStop(0.35, 'rgba(255, 255, 255, 0.12)');
-            cardGrad.addColorStop(1, 'rgba(255, 255, 255, 0.05)');
+            cardGrad.addColorStop(0, `rgba(255, 255, 255, ${frostAlpha})`);
+            cardGrad.addColorStop(0.35, `rgba(255, 255, 255, ${frostAlpha * 0.5})`);
+            cardGrad.addColorStop(1, `rgba(255, 255, 255, ${frostAlpha * 0.2})`);
             ctx.fillStyle = cardGrad;
             ctx.fill();
 
             // 4. Crisp semi-translucent glass border
-            ctx.strokeStyle = theme.cardBorder || 'rgba(255, 255, 255, 0.40)';
+            ctx.strokeStyle = theme.cardBorder || 'rgba(255, 255, 255, 0.14)';
             ctx.lineWidth = 1.4;
             ctx.stroke();
 
             // 5. Inset top specular highlight reflection
+            const sheen = (theme.specularSheen !== undefined) ? theme.specularSheen : 0.14;
             ctx.beginPath();
             ctx.moveTo(cardX + exportConfig.cardRadius, cardY + 1.2);
             ctx.lineTo(cardX + cardW - exportConfig.cardRadius, cardY + 1.2);
-            ctx.strokeStyle = 'rgba(255, 255, 255, 0.65)';
+            ctx.strokeStyle = `rgba(255, 255, 255, ${sheen})`;
             ctx.lineWidth = 1.2;
             ctx.stroke();
 
@@ -2975,24 +2984,26 @@
             ctx.stroke();
           }
 
-          // Left Accent Stripe
-          let accentColor = theme.cardAccent;
-          if (theme.mode !== 'light') {
-            if (s.typeLabel === 'LEC') accentColor = '#34D399';
-            else if (s.typeLabel === 'TUT') accentColor = '#FBBF24';
-            else if (s.typeLabel === 'LAB') accentColor = '#C084FC';
-            else accentColor = '#38BDF8';
+          // Left Accent Stripe (Preserved for non-glass themes, removed for glass only)
+          if (theme.mode !== 'glass') {
+            let accentColor = theme.cardAccent;
+            if (theme.mode !== 'light') {
+              if (s.typeLabel === 'LEC') accentColor = '#34D399';
+              else if (s.typeLabel === 'TUT') accentColor = '#FBBF24';
+              else if (s.typeLabel === 'LAB') accentColor = '#C084FC';
+              else accentColor = '#38BDF8';
+            }
+            ctx.save();
+            ctx.beginPath();
+            if (typeof ctx.roundRect === 'function') {
+              ctx.roundRect(cardX, cardY, 6, cardH, [exportConfig.cardRadius, 0, 0, exportConfig.cardRadius]);
+            } else {
+              ctx.rect(cardX, cardY, 6, cardH);
+            }
+            ctx.fillStyle = accentColor;
+            ctx.fill();
+            ctx.restore();
           }
-          ctx.save();
-          ctx.beginPath();
-          if (typeof ctx.roundRect === 'function') {
-            ctx.roundRect(cardX, cardY, 6, cardH, [exportConfig.cardRadius, 0, 0, exportConfig.cardRadius]);
-          } else {
-            ctx.rect(cardX, cardY, 6, cardH);
-          }
-          ctx.fillStyle = accentColor;
-          ctx.fill();
-          ctx.restore();
 
           // 1. Header Line: Code + Acronym + Type Tag
           const sessAcronym = getSessionAcronym(s.courseName, s.courseCode);
@@ -3445,11 +3456,14 @@
           const cardH = Math.max(40, endY - startY - 16);
           const isTall = cardH >= 140;
 
-          let cardX = colX + 10;
-          let cardW = dayColW - 20;
+          const isGlassTheme = (theme && theme.mode === 'glass');
+          const vCardRadius = isGlassTheme ? 13 : 8;
+          const vCardMarginX = isGlassTheme ? 11 : 10;
+          let cardX = colX + vCardMarginX;
+          let cardW = dayColW - vCardMarginX * 2;
           if (s._totalCols > 1) {
-            const singleW = (dayColW - 20) / s._totalCols;
-            cardX = colX + 10 + s._colIndex * singleW;
+            const singleW = (dayColW - vCardMarginX * 2) / s._totalCols;
+            cardX = colX + vCardMarginX + s._colIndex * singleW;
             cardW = singleW - 8;
           }
 
@@ -3458,7 +3472,7 @@
             ctx.save();
             ctx.beginPath();
             if (typeof ctx.roundRect === 'function') {
-              ctx.roundRect(cardX, cardY, cardW, cardH, 8);
+              ctx.roundRect(cardX, cardY, cardW, cardH, vCardRadius);
             } else {
               ctx.rect(cardX, cardY, cardW, cardH);
             }
@@ -3477,30 +3491,34 @@
 
             // 2. Backdrop blur of wallpaper
             ctx.clip();
+            const blurRad = (theme.blurRadius !== undefined) ? theme.blurRadius : 9;
+            const satBoost = (theme.saturateBoost !== undefined) ? theme.saturateBoost : 165;
             if (bgData && bgData.type === 'image' && bgData.img && bgDrawBounds && 'filter' in ctx) {
-              ctx.filter = 'blur(16px) saturate(180%)';
+              ctx.filter = `blur(${blurRad}px) saturate(${satBoost}%)`;
               ctx.drawImage(bgData.img, bgDrawBounds.x, bgDrawBounds.y, bgDrawBounds.w, bgDrawBounds.h);
               ctx.filter = 'none';
             }
 
             // 3. Frosted white glass translucent body fill
+            const frostAlpha = (theme.cardFrostAlpha !== undefined) ? theme.cardFrostAlpha : 0.08;
             const cardGrad = ctx.createLinearGradient(cardX, cardY, cardX, cardY + cardH);
-            cardGrad.addColorStop(0, 'rgba(255, 255, 255, 0.24)');
-            cardGrad.addColorStop(0.35, 'rgba(255, 255, 255, 0.12)');
-            cardGrad.addColorStop(1, 'rgba(255, 255, 255, 0.05)');
+            cardGrad.addColorStop(0, `rgba(255, 255, 255, ${frostAlpha})`);
+            cardGrad.addColorStop(0.35, `rgba(255, 255, 255, ${frostAlpha * 0.5})`);
+            cardGrad.addColorStop(1, `rgba(255, 255, 255, ${frostAlpha * 0.2})`);
             ctx.fillStyle = cardGrad;
             ctx.fill();
 
             // 4. Crisp semi-translucent glass border
-            ctx.strokeStyle = theme.cardBorder || 'rgba(255, 255, 255, 0.40)';
+            ctx.strokeStyle = theme.cardBorder || 'rgba(255, 255, 255, 0.14)';
             ctx.lineWidth = 1.4;
             ctx.stroke();
 
             // 5. Inset top specular highlight reflection
+            const sheen = (theme.specularSheen !== undefined) ? theme.specularSheen : 0.14;
             ctx.beginPath();
-            ctx.moveTo(cardX + 8, cardY + 1.2);
-            ctx.lineTo(cardX + cardW - 8, cardY + 1.2);
-            ctx.strokeStyle = 'rgba(255, 255, 255, 0.65)';
+            ctx.moveTo(cardX + vCardRadius, cardY + 1.2);
+            ctx.lineTo(cardX + cardW - vCardRadius, cardY + 1.2);
+            ctx.strokeStyle = `rgba(255, 255, 255, ${sheen})`;
             ctx.lineWidth = 1.2;
             ctx.stroke();
 
@@ -3513,24 +3531,26 @@
             ctx.strokeRect(cardX, cardY, cardW, cardH);
           }
 
-          // Bold left accent stripe
-          let accentColor = theme.cardAccent;
-          if (theme.mode !== 'light') {
-            if (s.typeLabel === 'LEC') accentColor = '#34D399';
-            else if (s.typeLabel === 'TUT') accentColor = '#FBBF24';
-            else if (s.typeLabel === 'LAB') accentColor = '#C084FC';
-            else accentColor = '#38BDF8';
+          // Bold left accent stripe (Preserved for non-glass themes, removed for glass only)
+          if (theme.mode !== 'glass') {
+            let accentColor = theme.cardAccent;
+            if (theme.mode !== 'light') {
+              if (s.typeLabel === 'LEC') accentColor = '#34D399';
+              else if (s.typeLabel === 'TUT') accentColor = '#FBBF24';
+              else if (s.typeLabel === 'LAB') accentColor = '#C084FC';
+              else accentColor = '#38BDF8';
+            }
+            ctx.save();
+            ctx.beginPath();
+            if (typeof ctx.roundRect === 'function') {
+              ctx.roundRect(cardX, cardY, 6, cardH, [vCardRadius, 0, 0, vCardRadius]);
+            } else {
+              ctx.rect(cardX, cardY, 6, cardH);
+            }
+            ctx.fillStyle = accentColor;
+            ctx.fill();
+            ctx.restore();
           }
-          ctx.save();
-          ctx.beginPath();
-          if (typeof ctx.roundRect === 'function') {
-            ctx.roundRect(cardX, cardY, 6, cardH, [8, 0, 0, 8]);
-          } else {
-            ctx.rect(cardX, cardY, 6, cardH);
-          }
-          ctx.fillStyle = accentColor;
-          ctx.fill();
-          ctx.restore();
 
           const isCompactCard = (s.durHours && s.durHours < 1.5) || cardH < 95;
 
