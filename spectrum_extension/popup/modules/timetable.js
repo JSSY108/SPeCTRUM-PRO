@@ -2321,35 +2321,35 @@
     glass: {
       mode: 'glass',
       canvasBg: 'transparent',
-      gridBg: 'rgba(15, 23, 42, 0.42)',
+      gridBg: 'rgba(15, 23, 42, 0.16)',
       gridBorder: 'rgba(255, 255, 255, 0.22)',
-      headerBg: 'rgba(15, 23, 42, 0.50)',
+      headerBg: 'rgba(15, 23, 42, 0.28)',
       headerBorder: 'rgba(255, 255, 255, 0.18)',
       headerTextPrimary: '#FFFFFF',
-      headerTextSecondary: 'rgba(255, 255, 255, 0.82)',
+      headerTextSecondary: 'rgba(255, 255, 255, 0.85)',
       dayLabelText: '#FFFFFF',
       emptyBannerBg: 'rgba(255, 255, 255, 0.03)',
       gapCellBg: 'rgba(255, 255, 255, 0.03)',
       gapCellBorder: 'rgba(255, 255, 255, 0.12)',
-      gapCellText: 'rgba(255, 255, 255, 0.65)',
-      badgeBg: 'rgba(255, 255, 255, 0.12)',
-      badgeBorder: 'rgba(255, 255, 255, 0.28)',
-      badgeLabel: 'rgba(255, 255, 255, 0.75)',
+      gapCellText: 'rgba(255, 255, 255, 0.70)',
+      badgeBg: 'rgba(255, 255, 255, 0.14)',
+      badgeBorder: 'rgba(255, 255, 255, 0.35)',
+      badgeLabel: 'rgba(255, 255, 255, 0.80)',
       badgeVal: '#FFFFFF',
-      cardBg: 'rgba(15, 23, 42, 0.62)',
-      cardBorder: 'rgba(255, 255, 255, 0.30)',
+      cardBg: 'rgba(255, 255, 255, 0.15)',
+      cardBorder: 'rgba(255, 255, 255, 0.40)',
       cardAccent: '#34D399',
       codeText: '#FFFFFF',
-      occText: 'rgba(255, 255, 255, 0.88)',
+      occText: 'rgba(255, 255, 255, 0.90)',
       titleText: '#FFFFFF',
-      venueText: 'rgba(255, 255, 255, 0.92)',
-      durText: 'rgba(255, 255, 255, 0.78)',
+      venueText: '#FFFFFF',
+      durText: 'rgba(255, 255, 255, 0.82)',
       tagBg: 'rgba(255, 255, 255, 0.22)',
-      tagBorder: 'rgba(255, 255, 255, 0.40)',
+      tagBorder: 'rgba(255, 255, 255, 0.45)',
       tagText: '#FFFFFF',
       watermarkText: 'rgba(255, 255, 255, 0.75)',
-      logoBg: 'rgba(255, 255, 255, 0.14)',
-      logoBorder: 'rgba(255, 255, 255, 0.40)',
+      logoBg: 'rgba(255, 255, 255, 0.16)',
+      logoBorder: 'rgba(255, 255, 255, 0.45)',
       logoStroke: '#FFFFFF'
     }
   };
@@ -2571,6 +2571,36 @@
     ctx.restore();
   }
 
+  /**
+   * Draws a minimalist location pin icon onto Canvas 2D for venue display.
+   */
+  function drawCanvasVenuePin(ctx, x, y, size, color) {
+    ctx.save();
+    ctx.strokeStyle = color || '#FFFFFF';
+    ctx.fillStyle = color || '#FFFFFF';
+    ctx.lineWidth = Math.max(1.2, size * 0.12);
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+
+    const r = size * 0.35;
+    const cx = x + size * 0.5;
+    const cy = y + r + size * 0.05;
+
+    // Pin contour: circle top, pointed bottom
+    ctx.beginPath();
+    ctx.arc(cx, cy, r, Math.PI * 0.85, Math.PI * 0.15, true);
+    ctx.lineTo(cx, y + size);
+    ctx.closePath();
+    ctx.stroke();
+
+    // Center dot
+    ctx.beginPath();
+    ctx.arc(cx, cy, r * 0.38, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.restore();
+  }
+
   function renderHorizontalTimetableToCanvas(theme, bgData) {
     if (!theme) {
       const mode = getActiveTimetableExportTheme();
@@ -2670,6 +2700,7 @@
     ctx.fillStyle = (theme.mode === 'glass') ? '#090D16' : theme.canvasBg;
     ctx.fillRect(0, 0, width, height);
 
+    let bgDrawBounds = null;
     if (theme.mode === 'glass') {
       if (bgData && bgData.type === 'image' && bgData.img) {
         const img = bgData.img;
@@ -2680,9 +2711,10 @@
         const drawH = imgH * scale;
         const drawX = (width - drawW) / 2;
         const drawY = (height - drawH) / 2;
+        bgDrawBounds = { x: drawX, y: drawY, w: drawW, h: drawH };
         ctx.drawImage(img, drawX, drawY, drawW, drawH);
-        // Ambient glass tint overlay
-        ctx.fillStyle = 'rgba(10, 15, 26, 0.42)';
+        // Subtle ambient glass tint overlay (preserves wallpaper clarity)
+        ctx.fillStyle = 'rgba(10, 15, 26, 0.16)';
         ctx.fillRect(0, 0, width, height);
       } else if (bgData && bgData.type === 'gradient') {
         drawCanvasGradient(ctx, width, height, bgData.value);
@@ -2886,17 +2918,48 @@
             } else {
               ctx.rect(cardX, cardY, cardW, cardH);
             }
-            ctx.fillStyle = theme.cardBg;
+
+            // 1. Drop shadow behind floating glass card
+            ctx.shadowColor = 'rgba(0, 0, 0, 0.28)';
+            ctx.shadowBlur = 10;
+            ctx.shadowOffsetY = 4;
+            ctx.fillStyle = 'rgba(15, 23, 42, 0.10)';
             ctx.fill();
+
+            // Clear shadow for clipped interior
+            ctx.shadowColor = 'transparent';
+            ctx.shadowBlur = 0;
+            ctx.shadowOffsetY = 0;
+
+            // 2. Backdrop blur of wallpaper
+            ctx.clip();
+            if (bgData && bgData.type === 'image' && bgData.img && bgDrawBounds && 'filter' in ctx) {
+              ctx.filter = 'blur(16px) saturate(180%)';
+              ctx.drawImage(bgData.img, bgDrawBounds.x, bgDrawBounds.y, bgDrawBounds.w, bgDrawBounds.h);
+              ctx.filter = 'none';
+            }
+
+            // 3. Frosted white glass translucent body fill
             const cardGrad = ctx.createLinearGradient(cardX, cardY, cardX, cardY + cardH);
-            cardGrad.addColorStop(0, 'rgba(255, 255, 255, 0.16)');
-            cardGrad.addColorStop(0.35, 'rgba(255, 255, 255, 0.05)');
-            cardGrad.addColorStop(1, 'rgba(255, 255, 255, 0.02)');
+            cardGrad.addColorStop(0, 'rgba(255, 255, 255, 0.24)');
+            cardGrad.addColorStop(0.35, 'rgba(255, 255, 255, 0.12)');
+            cardGrad.addColorStop(1, 'rgba(255, 255, 255, 0.05)');
             ctx.fillStyle = cardGrad;
             ctx.fill();
-            ctx.strokeStyle = theme.cardBorder;
-            ctx.lineWidth = 1.5;
+
+            // 4. Crisp semi-translucent glass border
+            ctx.strokeStyle = theme.cardBorder || 'rgba(255, 255, 255, 0.40)';
+            ctx.lineWidth = 1.4;
             ctx.stroke();
+
+            // 5. Inset top specular highlight reflection
+            ctx.beginPath();
+            ctx.moveTo(cardX + exportConfig.cardRadius, cardY + 1.2);
+            ctx.lineTo(cardX + cardW - exportConfig.cardRadius, cardY + 1.2);
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.65)';
+            ctx.lineWidth = 1.2;
+            ctx.stroke();
+
             ctx.restore();
           } else {
             ctx.fillStyle = theme.cardBg;
@@ -2920,8 +2983,16 @@
             else if (s.typeLabel === 'LAB') accentColor = '#C084FC';
             else accentColor = '#38BDF8';
           }
+          ctx.save();
+          ctx.beginPath();
+          if (typeof ctx.roundRect === 'function') {
+            ctx.roundRect(cardX, cardY, 6, cardH, [exportConfig.cardRadius, 0, 0, exportConfig.cardRadius]);
+          } else {
+            ctx.rect(cardX, cardY, 6, cardH);
+          }
           ctx.fillStyle = accentColor;
-          ctx.fillRect(cardX, cardY, 5, cardH);
+          ctx.fill();
+          ctx.restore();
 
           // 1. Header Line: Code + Acronym + Type Tag
           const sessAcronym = getSessionAcronym(s.courseName, s.courseCode);
@@ -3010,14 +3081,19 @@
           if (s.venue && s.venue.trim().length > 0) {
             let vText = `${s.venue}`;
             const durW = s.durText ? ctx.measureText(s.durText).width + 16 : 0;
-            const maxVenueW = cardW - durW - 32;
+            const pinSize = 13;
+            const pinGap = 5;
+            const maxVenueW = cardW - durW - pinSize - pinGap - 34;
             if (ctx.measureText(vText).width > maxVenueW) {
               while (vText.length > 4 && ctx.measureText(vText + '…').width > maxVenueW) {
                 vText = vText.slice(0, -1);
               }
               vText += '…';
             }
-            ctx.fillText(vText, cardX + 14, footerY);
+            const pinX = cardX + 14;
+            const pinY = footerY - 11;
+            drawCanvasVenuePin(ctx, pinX, pinY, pinSize, theme.venueText);
+            ctx.fillText(vText, pinX + pinSize + pinGap, footerY);
           }
 
           if (s.durText) {
@@ -3126,6 +3202,7 @@
     ctx.fillStyle = (theme.mode === 'glass') ? '#090D16' : theme.canvasBg;
     ctx.fillRect(0, 0, width, height);
 
+    let bgDrawBounds = null;
     if (theme.mode === 'glass') {
       if (bgData && bgData.type === 'image' && bgData.img) {
         const img = bgData.img;
@@ -3136,9 +3213,10 @@
         const drawH = imgH * scale;
         const drawX = (width - drawW) / 2;
         const drawY = (height - drawH) / 2;
+        bgDrawBounds = { x: drawX, y: drawY, w: drawW, h: drawH };
         ctx.drawImage(img, drawX, drawY, drawW, drawH);
-        // Ambient glass tint overlay
-        ctx.fillStyle = 'rgba(10, 15, 26, 0.42)';
+        // Subtle ambient glass tint overlay (preserves wallpaper clarity)
+        ctx.fillStyle = 'rgba(10, 15, 26, 0.16)';
         ctx.fillRect(0, 0, width, height);
       } else if (bgData && bgData.type === 'gradient') {
         drawCanvasGradient(ctx, width, height, bgData.value);
@@ -3384,17 +3462,48 @@
             } else {
               ctx.rect(cardX, cardY, cardW, cardH);
             }
-            ctx.fillStyle = theme.cardBg;
+
+            // 1. Drop shadow behind floating glass card
+            ctx.shadowColor = 'rgba(0, 0, 0, 0.28)';
+            ctx.shadowBlur = 10;
+            ctx.shadowOffsetY = 4;
+            ctx.fillStyle = 'rgba(15, 23, 42, 0.10)';
             ctx.fill();
+
+            // Clear shadow for clipped interior
+            ctx.shadowColor = 'transparent';
+            ctx.shadowBlur = 0;
+            ctx.shadowOffsetY = 0;
+
+            // 2. Backdrop blur of wallpaper
+            ctx.clip();
+            if (bgData && bgData.type === 'image' && bgData.img && bgDrawBounds && 'filter' in ctx) {
+              ctx.filter = 'blur(16px) saturate(180%)';
+              ctx.drawImage(bgData.img, bgDrawBounds.x, bgDrawBounds.y, bgDrawBounds.w, bgDrawBounds.h);
+              ctx.filter = 'none';
+            }
+
+            // 3. Frosted white glass translucent body fill
             const cardGrad = ctx.createLinearGradient(cardX, cardY, cardX, cardY + cardH);
-            cardGrad.addColorStop(0, 'rgba(255, 255, 255, 0.16)');
-            cardGrad.addColorStop(0.35, 'rgba(255, 255, 255, 0.05)');
-            cardGrad.addColorStop(1, 'rgba(255, 255, 255, 0.02)');
+            cardGrad.addColorStop(0, 'rgba(255, 255, 255, 0.24)');
+            cardGrad.addColorStop(0.35, 'rgba(255, 255, 255, 0.12)');
+            cardGrad.addColorStop(1, 'rgba(255, 255, 255, 0.05)');
             ctx.fillStyle = cardGrad;
             ctx.fill();
-            ctx.strokeStyle = theme.cardBorder;
-            ctx.lineWidth = 1.5;
+
+            // 4. Crisp semi-translucent glass border
+            ctx.strokeStyle = theme.cardBorder || 'rgba(255, 255, 255, 0.40)';
+            ctx.lineWidth = 1.4;
             ctx.stroke();
+
+            // 5. Inset top specular highlight reflection
+            ctx.beginPath();
+            ctx.moveTo(cardX + 8, cardY + 1.2);
+            ctx.lineTo(cardX + cardW - 8, cardY + 1.2);
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.65)';
+            ctx.lineWidth = 1.2;
+            ctx.stroke();
+
             ctx.restore();
           } else {
             ctx.fillStyle = theme.cardBg;
@@ -3412,8 +3521,16 @@
             else if (s.typeLabel === 'LAB') accentColor = '#C084FC';
             else accentColor = '#38BDF8';
           }
+          ctx.save();
+          ctx.beginPath();
+          if (typeof ctx.roundRect === 'function') {
+            ctx.roundRect(cardX, cardY, 6, cardH, [8, 0, 0, 8]);
+          } else {
+            ctx.rect(cardX, cardY, 6, cardH);
+          }
           ctx.fillStyle = accentColor;
-          ctx.fillRect(cardX, cardY, 6, cardH);
+          ctx.fill();
+          ctx.restore();
 
           const isCompactCard = (s.durHours && s.durHours < 1.5) || cardH < 95;
 
@@ -3538,7 +3655,9 @@
               ctx.font = '600 15px "JetBrains Mono", monospace';
               const vText = `${s.venue}`;
               const timeW = ctx.measureText(s.timeStr).width;
-              const maxVenueW = cardW - 32 - timeW - 14;
+              const pinSize = 13;
+              const pinGap = 5;
+              const maxVenueW = cardW - 32 - timeW - pinSize - pinGap - 14;
               let displayVenue = vText;
               if (ctx.measureText(displayVenue).width > maxVenueW) {
                 while (displayVenue.length > 4 && ctx.measureText(displayVenue + '…').width > maxVenueW) {
@@ -3546,7 +3665,10 @@
                 }
                 displayVenue += '…';
               }
-              ctx.fillText(displayVenue, cardX + 16, footerY);
+              const pinX = cardX + 16;
+              const pinY = footerY - 11;
+              drawCanvasVenuePin(ctx, pinX, pinY, pinSize, theme.venueText);
+              ctx.fillText(displayVenue, pinX + pinSize + pinGap, footerY);
             }
 
             ctx.fillStyle = theme.durText;
