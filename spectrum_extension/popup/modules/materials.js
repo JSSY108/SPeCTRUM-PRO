@@ -2192,7 +2192,9 @@
     hostEl.style.cssText = 'width:100%;height:100%;min-height:280px;position:relative;overflow:hidden;display:flex;background:transparent;';
     contentArea.appendChild(hostEl);
 
-    const isDarkTheme = document.documentElement.getAttribute('data-theme') === 'dark';
+    const isDarkTheme = document.documentElement.getAttribute('data-theme') === 'dark' ||
+                        document.documentElement.getAttribute('data-theme') === 'glass' ||
+                        document.body.classList.contains('has-custom-bg');
 
     try {
       const viewer = createViewerFn(hostEl, {

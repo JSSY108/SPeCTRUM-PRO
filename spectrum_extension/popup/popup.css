@@ -19326,31 +19326,331 @@ body.has-custom-bg .mat-subfooter-integrity {
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85) !important;
 }
 
-/* File Inspector Drawer (Right Side) */
+/* ==========================================================================
+   MATERIALS FILE INSPECTOR & PREVIEW MODE (AUTHENTIC LIQUID GLASS)
+   ========================================================================== */
+
+/* File Inspector Drawer (Right Side) & Full Panel Mode: Translucent so background image shows */
 [data-theme="glass"] .file-inspector-pane,
 body.has-custom-bg .file-inspector-pane {
-  background: rgba(15, 23, 42, 0.85) !important;
-  backdrop-filter: blur(20px) saturate(180%) !important;
-  -webkit-backdrop-filter: blur(20px) saturate(180%) !important;
+  background: rgba(15, 23, 42, var(--glass-tint-op, 0.22)) !important;
+  backdrop-filter: blur(var(--glass-blur, 14px)) saturate(160%) !important;
+  -webkit-backdrop-filter: blur(var(--glass-blur, 14px)) saturate(160%) !important;
   border-left: 1px solid rgba(255, 255, 255, 0.18) !important;
   color: #FFFFFF !important;
 }
 
+[data-theme="glass"] .materials-workspace-layout.is-inspector-full .file-inspector-pane,
+body.has-custom-bg .materials-workspace-layout.is-inspector-full .file-inspector-pane {
+  background: rgba(15, 23, 42, var(--glass-tint-op, 0.16)) !important;
+  backdrop-filter: blur(var(--glass-blur, 12px)) saturate(160%) !important;
+  -webkit-backdrop-filter: blur(var(--glass-blur, 12px)) saturate(160%) !important;
+  border-left: none !important;
+}
+
+[data-theme="glass"] .inspector-body,
+body.has-custom-bg .inspector-body {
+  background: transparent !important;
+}
+
+/* Resizer Splitter between Explorer and Inspector */
+[data-theme="glass"] .inspector-resizer,
+body.has-custom-bg .inspector-resizer {
+  background: transparent !important;
+}
+
+[data-theme="glass"] .inspector-resizer::after,
+body.has-custom-bg .inspector-resizer::after {
+  background: rgba(255, 255, 255, 0.16) !important;
+}
+
+/* Top Banner Header: Frosted Glass Capsule Card */
 [data-theme="glass"] .insp-preview-card,
 body.has-custom-bg .insp-preview-card {
-  background: rgba(255, 255, 255, 0.12) !important;
+  background: rgba(255, 255, 255, 0.10) !important;
+  backdrop-filter: blur(var(--glass-blur, 14px)) saturate(160%) !important;
+  -webkit-backdrop-filter: blur(var(--glass-blur, 14px)) saturate(160%) !important;
   border: 1px solid rgba(255, 255, 255, 0.25) !important;
-  border-radius: 10px !important;
+  border-radius: 12px !important;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25), inset 0 1px 1px rgba(255, 255, 255, 0.35) !important;
   color: #FFFFFF !important;
 }
 
 [data-theme="glass"] .insp-slide-subject,
+body.has-custom-bg .insp-slide-subject {
+  color: rgba(255, 255, 255, 0.9) !important;
+  font-weight: 800 !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85) !important;
+}
+
 [data-theme="glass"] .insp-slide-heading,
-body.has-custom-bg .insp-slide-subject,
 body.has-custom-bg .insp-slide-heading {
   color: #FFFFFF !important;
   font-weight: 800 !important;
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85) !important;
+}
+
+[data-theme="glass"] .inspector-filetype-badge,
+body.has-custom-bg .inspector-filetype-badge {
+  background: rgba(255, 255, 255, 0.22) !important;
+  border: 1px solid rgba(255, 255, 255, 0.38) !important;
+  color: #FFFFFF !important;
+  font-weight: 800 !important;
+  border-radius: 4px !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85) !important;
+}
+
+/* Zoom Toolbar in Preview Header */
+[data-theme="glass"] .insp-preview-card .insp-zoom-toolbar,
+body.has-custom-bg .insp-preview-card .insp-zoom-toolbar {
+  background: rgba(255, 255, 255, 0.10) !important;
+  backdrop-filter: blur(8px) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.22) !important;
+  border-radius: 6px !important;
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.2) !important;
+}
+
+[data-theme="glass"] .insp-preview-card .insp-zoom-btn,
+[data-theme="glass"] .insp-preview-card .insp-zoom-reset-btn,
+body.has-custom-bg .insp-preview-card .insp-zoom-btn,
+body.has-custom-bg .insp-preview-card .insp-zoom-reset-btn {
+  color: #FFFFFF !important;
+  background: transparent !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.75) !important;
+}
+
+[data-theme="glass"] .insp-preview-card .insp-zoom-btn:hover,
+[data-theme="glass"] .insp-preview-card .insp-zoom-reset-btn:hover,
+body.has-custom-bg .insp-preview-card .insp-zoom-btn:hover,
+body.has-custom-bg .insp-preview-card .insp-zoom-reset-btn:hover {
+  background: rgba(255, 255, 255, 0.22) !important;
+  color: #FFFFFF !important;
+}
+
+[data-theme="glass"] .insp-preview-card .insp-zoom-sep,
+body.has-custom-bg .insp-preview-card .insp-zoom-sep {
+  background: rgba(255, 255, 255, 0.2) !important;
+}
+
+/* Expand / Collapse Button */
+[data-theme="glass"] .insp-preview-card .insp-expand-collapse-btn,
+body.has-custom-bg .insp-preview-card .insp-expand-collapse-btn {
+  background: rgba(255, 255, 255, 0.12) !important;
+  backdrop-filter: blur(8px) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.28) !important;
+  color: #FFFFFF !important;
+  border-radius: 6px !important;
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.25) !important;
+  transition: all 0.15s ease !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6) !important;
+}
+
+[data-theme="glass"] .insp-preview-card .insp-expand-collapse-btn:hover,
+body.has-custom-bg .insp-preview-card .insp-expand-collapse-btn:hover {
+  background: rgba(255, 255, 255, 0.25) !important;
+  border-color: rgba(255, 255, 255, 0.5) !important;
+  color: #FFFFFF !important;
+}
+
+[data-theme="glass"] .insp-preview-card .insp-expand-collapse-btn.is-expanded,
+body.has-custom-bg .insp-preview-card .insp-expand-collapse-btn.is-expanded {
+  background: rgba(255, 255, 255, 0.20) !important;
+  border-color: rgba(255, 255, 255, 0.45) !important;
+  color: #FFFFFF !important;
+}
+
+/* Close Button (✕) */
+[data-theme="glass"] .insp-close-btn,
+body.has-custom-bg .insp-close-btn {
+  background: rgba(255, 255, 255, 0.10) !important;
+  backdrop-filter: blur(8px) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.25) !important;
+  color: #FFFFFF !important;
+  border-radius: 6px !important;
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.25) !important;
+}
+
+[data-theme="glass"] .insp-close-btn:hover,
+body.has-custom-bg .insp-close-btn:hover {
+  background: rgba(239, 68, 68, 0.45) !important;
+  border-color: rgba(239, 68, 68, 0.7) !important;
+  color: #FFFFFF !important;
+}
+
+/* Main Preview Card Shell (Translucent Liquid Glass Frame) */
+[data-theme="glass"] .insp-preview-tab-card,
+body.has-custom-bg .insp-preview-tab-card {
+  background: rgba(255, 255, 255, 0.04) !important;
+  backdrop-filter: blur(var(--glass-blur, 14px)) saturate(160%) !important;
+  -webkit-backdrop-filter: blur(var(--glass-blur, 14px)) saturate(160%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.20) !important;
+  border-radius: 12px !important;
+  box-shadow: inset 0 1px 1.5px rgba(255, 255, 255, 0.25), 0 8px 32px rgba(0, 0, 0, 0.25) !important;
+  overflow: hidden !important;
+}
+
+/* Internal Frame & Viewport Layers: Completely transparent so the background wallpaper shines through */
+[data-theme="glass"] .insp-mini-preview-frame,
+[data-theme="glass"] .insp-preview-content-area,
+[data-theme="glass"] .insp-canvas-wrap,
+body.has-custom-bg .insp-mini-preview-frame,
+body.has-custom-bg .insp-preview-content-area,
+body.has-custom-bg .insp-canvas-wrap {
+  background: transparent !important;
+}
+
+/* PPTX Presentation Engine Backgrounds & Viewports: Transparent */
+[data-theme="glass"] .insp-pptx-viewer-container,
+body.has-custom-bg .insp-pptx-viewer-container {
+  background: transparent !important;
+  --pptx-background: transparent !important;
+  --pptx-muted: transparent !important;
+  --pptx-border: rgba(255, 255, 255, 0.18) !important;
+  --pptx-card: rgba(15, 23, 42, 0.35) !important;
+  --office-background: transparent !important;
+  --office-surface: transparent !important;
+  --_office-block-surface: transparent !important;
+  --_office-block-background: transparent !important;
+}
+
+[data-theme="glass"] .insp-pptx-viewer-container .pptxv,
+[data-theme="glass"] .insp-pptx-viewer-container .pptxv-body,
+[data-theme="glass"] .insp-pptx-viewer-container .pptxv-viewport,
+body.has-custom-bg .insp-pptx-viewer-container .pptxv,
+body.has-custom-bg .insp-pptx-viewer-container .pptxv-body,
+body.has-custom-bg .insp-pptx-viewer-container .pptxv-viewport {
+  background: transparent !important;
+  background-color: transparent !important;
+}
+
+/* Elevate the slide or document itself with crisp 3D drop shadow over the glass */
+[data-theme="glass"] .insp-pptx-viewer-container .pptxv-stage-wrap,
+body.has-custom-bg .insp-pptx-viewer-container .pptxv-stage-wrap {
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.45), 0 2px 8px rgba(0, 0, 0, 0.25) !important;
+  border-radius: 6px !important;
+}
+
+[data-theme="glass"] .insp-preview-canvas,
+body.has-custom-bg .insp-preview-canvas {
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.45), 0 2px 8px rgba(0, 0, 0, 0.25) !important;
+  border-radius: 6px !important;
+}
+
+/* Text and Code Preview Snippet in Glass */
+[data-theme="glass"] .insp-preview-text,
+body.has-custom-bg .insp-preview-text {
+  background: rgba(15, 23, 42, 0.35) !important;
+  backdrop-filter: blur(10px) !important;
+  color: #F8FAFC !important;
+  border-radius: 8px !important;
+  border: 1px solid rgba(255, 255, 255, 0.15) !important;
+}
+
+/* Placeholder and Loading States in Glass */
+[data-theme="glass"] .insp-preview-placeholder,
+[data-theme="glass"] .insp-preview-loading,
+body.has-custom-bg .insp-preview-placeholder,
+body.has-custom-bg .insp-preview-loading {
+  background: transparent !important;
+  color: #FFFFFF !important;
+}
+
+[data-theme="glass"] .insp-loading-label,
+[data-theme="glass"] #insp-preview-filename,
+[data-theme="glass"] #insp-preview-subtext,
+body.has-custom-bg .insp-loading-label,
+body.has-custom-bg #insp-preview-filename,
+body.has-custom-bg #insp-preview-subtext {
+  color: #FFFFFF !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85) !important;
+}
+
+/* Floating Slide Page Counter Navigation Bar */
+[data-theme="glass"] .insp-page-nav-bar,
+body.has-custom-bg .insp-page-nav-bar {
+  background: rgba(15, 23, 42, 0.45) !important;
+  backdrop-filter: blur(var(--glass-blur, 14px)) saturate(160%) !important;
+  -webkit-backdrop-filter: blur(var(--glass-blur, 14px)) saturate(160%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.25) !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.3) !important;
+  border-radius: 20px !important;
+}
+
+[data-theme="glass"] .insp-page-nav-btn,
+body.has-custom-bg .insp-page-nav-btn {
+  background: rgba(255, 255, 255, 0.14) !important;
+  border: 1px solid rgba(255, 255, 255, 0.28) !important;
+  color: #FFFFFF !important;
+  transition: all 0.15s ease !important;
+}
+
+[data-theme="glass"] .insp-page-nav-btn:hover:not(:disabled),
+body.has-custom-bg .insp-page-nav-btn:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.3) !important;
+  border-color: rgba(255, 255, 255, 0.6) !important;
+  color: #FFFFFF !important;
+  transform: scale(1.1) !important;
+}
+
+[data-theme="glass"] .insp-page-nav-counter,
+body.has-custom-bg .insp-page-nav-counter {
+  color: #FFFFFF !important;
+  font-weight: 700 !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85) !important;
+}
+
+/* Side Hover Chevron Navigation Buttons */
+[data-theme="glass"] .insp-side-nav-btn,
+body.has-custom-bg .insp-side-nav-btn {
+  background: rgba(15, 23, 42, 0.35) !important;
+  backdrop-filter: blur(8px) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  color: #FFFFFF !important;
+}
+
+[data-theme="glass"] .insp-side-nav-btn:hover:not(:disabled),
+body.has-custom-bg .insp-side-nav-btn:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.25) !important;
+  border-color: rgba(255, 255, 255, 0.5) !important;
+  color: #FFFFFF !important;
+}
+
+/* Bottom Action Bar: Liquid Glass Download Button (Replaces solid black) */
+[data-theme="glass"] .insp-actions-group,
+body.has-custom-bg .insp-actions-group {
+  background: transparent !important;
+  padding: 0 !important;
+}
+
+[data-theme="glass"] #insp-download-file-btn,
+[data-theme="glass"] .insp-main-cta,
+body.has-custom-bg #insp-download-file-btn,
+body.has-custom-bg .insp-main-cta {
+  background: rgba(255, 255, 255, 0.12) !important;
+  backdrop-filter: blur(var(--glass-blur, 14px)) saturate(160%) !important;
+  -webkit-backdrop-filter: blur(var(--glass-blur, 14px)) saturate(160%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.28) !important;
+  border-radius: 10px !important;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25), inset 0 1px 1.5px rgba(255, 255, 255, 0.35) !important;
+  color: #FFFFFF !important;
+  font-weight: 700 !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85) !important;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+[data-theme="glass"] #insp-download-file-btn:hover,
+[data-theme="glass"] .insp-main-cta:hover,
+body.has-custom-bg #insp-download-file-btn:hover,
+body.has-custom-bg .insp-main-cta:hover {
+  background: rgba(255, 255, 255, 0.22) !important;
+  border-color: rgba(255, 255, 255, 0.5) !important;
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.35), 0 0 14px rgba(255, 255, 255, 0.3), inset 0 1px 1.5px rgba(255, 255, 255, 0.6) !important;
+  transform: translateY(-1px) !important;
+  color: #FFFFFF !important;
 }
 
 
