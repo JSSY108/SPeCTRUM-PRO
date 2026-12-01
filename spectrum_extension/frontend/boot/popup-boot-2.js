@@ -22,7 +22,8 @@ function popupBoot2() {
   }
 
   // Assignment Filter Pills
-  assignFilterPills = document.querySelectorAll('#sub-assignments .filter-pill');  assignFilterPills.forEach(pill => {
+  assignFilterPills = document.querySelectorAll('#sub-assignments .filter-pill');
+  assignFilterPills.forEach(pill => {
     pill.addEventListener('click', () => {
       assignFilterPills.forEach(p => p.classList.remove('active'));
       pill.classList.add('active');
@@ -47,4 +48,5 @@ function popupBoot2() {
     spineFocalRatio: 0.50,
     customSem1StartDate: '',
     courseFilterLabelStyle: 'code'
-  };}
+  };
+}

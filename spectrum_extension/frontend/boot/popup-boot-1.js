@@ -6,41 +6,174 @@ function popupBoot1() {
   window.onLanguageChange = applyLanguageUiRefresh;
 
   // Elements - Header & Tabs
-  tabButtons = document.querySelectorAll('.tab-btn');  tabContents = document.querySelectorAll('.tab-content');  statusIndicator = document.getElementById('connection-status');  btnOpenTab = document.getElementById('btn-open-tab');  badgeActivitiesCount = document.getElementById('badge-activities-count');
+  tabButtons = document.querySelectorAll('.tab-btn');
+  tabContents = document.querySelectorAll('.tab-content');
+  statusIndicator = document.getElementById('connection-status');
+  btnOpenTab = document.getElementById('btn-open-tab');
+  badgeActivitiesCount = document.getElementById('badge-activities-count');
+
   // Elements - Activities Tab
-  activitiesSearchInput = document.getElementById('activities-search-input');  btnClearActivitiesSearch = document.getElementById('btn-clear-activities-search');  activitiesCacheBadge = document.getElementById('activities-cache-badge');  btnRefreshActivities = document.getElementById('btn-refresh-activities');  btnRefreshActivitiesLabel = document.getElementById('btn-refresh-activities-label');  if (typeof window !== 'undefined') window.dismissSyncOverlay = popupDismissSyncOverlay;
+  activitiesSearchInput = document.getElementById('activities-search-input');
+  btnClearActivitiesSearch = document.getElementById('btn-clear-activities-search');
+  activitiesCacheBadge = document.getElementById('activities-cache-badge');
+  btnRefreshActivities = document.getElementById('btn-refresh-activities');
+  btnRefreshActivitiesLabel = document.getElementById('btn-refresh-activities-label');
+  if (typeof window !== 'undefined') window.dismissSyncOverlay = popupDismissSyncOverlay;
 
   // KPI Metrics Elements
-  kpiAnnouncementsCount = document.getElementById('kpi-announcements-count');  kpiPendingCount = document.getElementById('kpi-pending-count');  kpiOverdueCount = document.getElementById('kpi-overdue-count');  kpiActiveAttCount = document.getElementById('kpi-active-att-count');
+  kpiAnnouncementsCount = document.getElementById('kpi-announcements-count');
+  kpiPendingCount = document.getElementById('kpi-pending-count');
+  kpiOverdueCount = document.getElementById('kpi-overdue-count');
+  kpiActiveAttCount = document.getElementById('kpi-active-att-count');
+
   // Date Range Filter Elements
-  dateRangeStartInput = document.getElementById('date-range-start');  dateRangeEndInput = document.getElementById('date-range-end');  dateAnchorInput = document.getElementById('date-anchor-input');  datePresetBtns = document.querySelectorAll('.preset-pill');  courseScopeSelect = document.getElementById('course-scope-select');
+  dateRangeStartInput = document.getElementById('date-range-start');
+  dateRangeEndInput = document.getElementById('date-range-end');
+  dateAnchorInput = document.getElementById('date-anchor-input');
+  datePresetBtns = document.querySelectorAll('.preset-pill');
+  courseScopeSelect = document.getElementById('course-scope-select');
+
   // Timeline Visualizer Elements
-  timelineVisualizerSection = document.getElementById('timeline-visualizer-section');  timelineScrollWrapper = document.getElementById('timeline-scroll-wrapper');  timelineTrack = document.getElementById('timeline-track');  btnTimelineScrollLeft = document.getElementById('btn-timeline-scroll-left');  btnTimelineScrollToday = document.getElementById('btn-timeline-scroll-today');  btnTimelineScrollRight = document.getElementById('btn-timeline-scroll-right');  btnTimelineEditOcc = document.getElementById('btn-timeline-edit-occ');  btnCalEditOcc = document.getElementById('btn-cal-edit-occ');
+  timelineVisualizerSection = document.getElementById('timeline-visualizer-section');
+  timelineScrollWrapper = document.getElementById('timeline-scroll-wrapper');
+  timelineTrack = document.getElementById('timeline-track');
+  btnTimelineScrollLeft = document.getElementById('btn-timeline-scroll-left');
+  btnTimelineScrollToday = document.getElementById('btn-timeline-scroll-today');
+  btnTimelineScrollRight = document.getElementById('btn-timeline-scroll-right');
+  btnTimelineEditOcc = document.getElementById('btn-timeline-edit-occ');
+  btnCalEditOcc = document.getElementById('btn-cal-edit-occ');
+
   // Activities Subnav & Mode Elements
-  subTabBtns = document.querySelectorAll('.sub-tab-btn');  subSections = document.querySelectorAll('.sub-section');  countSubAnn = document.getElementById('count-sub-ann');  countSubAssign = document.getElementById('count-sub-assign');  countSubAtt = document.getElementById('count-sub-att');  btnModeTimeline = document.getElementById('btn-mode-timeline');  btnModeCalendar = document.getElementById('btn-mode-calendar');  btnModeByCourse = document.getElementById('btn-mode-bycourse');
+  subTabBtns = document.querySelectorAll('.sub-tab-btn');
+  subSections = document.querySelectorAll('.sub-section');
+  countSubAnn = document.getElementById('count-sub-ann');
+  countSubAssign = document.getElementById('count-sub-assign');
+  countSubAtt = document.getElementById('count-sub-att');
+  btnModeTimeline = document.getElementById('btn-mode-timeline');
+  btnModeCalendar = document.getElementById('btn-mode-calendar');
+  btnModeByCourse = document.getElementById('btn-mode-bycourse');
+
   // Interactive Calendar Elements
-  calendarSection = document.getElementById('calendar-section');  btnCalPrev = document.getElementById('btn-cal-prev');  btnCalNext = document.getElementById('btn-cal-next');  btnCalToday = document.getElementById('btn-cal-today');  calMonthTitle = document.getElementById('cal-month-title');  calGrid = document.getElementById('cal-grid');  chkCalTasks = document.getElementById('chk-cal-tasks');  chkCalAtt = document.getElementById('chk-cal-att');  chkCalAnn = document.getElementById('chk-cal-ann');  chkTlTasks = document.getElementById('chk-tl-tasks');  chkTlAtt = document.getElementById('chk-tl-att');  chkTlAnn = document.getElementById('chk-tl-ann');  calDayAgenda = document.getElementById('cal-day-agenda');  calAgendaDate = document.getElementById('cal-agenda-date');  calAgendaCount = document.getElementById('cal-agenda-count');  calAgendaList = document.getElementById('cal-agenda-list');  btnCloseAgenda = document.getElementById('btn-close-agenda');
+  calendarSection = document.getElementById('calendar-section');
+  btnCalPrev = document.getElementById('btn-cal-prev');
+  btnCalNext = document.getElementById('btn-cal-next');
+  btnCalToday = document.getElementById('btn-cal-today');
+  calMonthTitle = document.getElementById('cal-month-title');
+  calGrid = document.getElementById('cal-grid');
+  chkCalTasks = document.getElementById('chk-cal-tasks');
+  chkCalAtt = document.getElementById('chk-cal-att');
+  chkCalAnn = document.getElementById('chk-cal-ann');
+  chkTlTasks = document.getElementById('chk-tl-tasks');
+  chkTlAtt = document.getElementById('chk-tl-att');
+  chkTlAnn = document.getElementById('chk-tl-ann');
+  calDayAgenda = document.getElementById('cal-day-agenda');
+  calAgendaDate = document.getElementById('cal-agenda-date');
+  calAgendaCount = document.getElementById('cal-agenda-count');
+  calAgendaList = document.getElementById('cal-agenda-list');
+  btnCloseAgenda = document.getElementById('btn-close-agenda');
+
   // Announcements Sub-section
-  announcementsListEl = document.getElementById('announcements-list');  announcementsLoadingEl = document.getElementById('announcements-loading');
+  announcementsListEl = document.getElementById('announcements-list');
+  announcementsLoadingEl = document.getElementById('announcements-loading');
+
   // Assignments Sub-section
-  filterPills = document.querySelectorAll('.filter-pill');  assignmentsListEl = document.getElementById('assignments-list');  assignmentsLoadingEl = document.getElementById('assignments-loading');
+  filterPills = document.querySelectorAll('.filter-pill');
+  assignmentsListEl = document.getElementById('assignments-list');
+  assignmentsLoadingEl = document.getElementById('assignments-loading');
+
   // Attendance Sub-section
-  attendanceListEl = document.getElementById('attendance-list');  attendanceLoadingEl = document.getElementById('attendance-loading');  attendanceFilterBarEl = document.getElementById('attendance-filter-bar');  selAttFilterCourse = document.getElementById('att-filter-course');  selAttFilterDate = document.getElementById('att-filter-date');  inputAttFilterDatePicker = document.getElementById('att-filter-date-picker');  selAttFilterStatus = document.getElementById('att-filter-status');  btnSyncFilteredAtt = document.getElementById('btn-sync-filtered-att');  btnSyncFilteredAttText = document.getElementById('btn-sync-filtered-att-text');  btnAutoTakeAttendance = document.getElementById('btn-auto-take-attendance');  occMultiAlert = document.getElementById('occ-multi-alert');
+  attendanceListEl = document.getElementById('attendance-list');
+  attendanceLoadingEl = document.getElementById('attendance-loading');
+  attendanceFilterBarEl = document.getElementById('attendance-filter-bar');
+  selAttFilterCourse = document.getElementById('att-filter-course');
+  selAttFilterDate = document.getElementById('att-filter-date');
+  inputAttFilterDatePicker = document.getElementById('att-filter-date-picker');
+  selAttFilterStatus = document.getElementById('att-filter-status');
+  btnSyncFilteredAtt = document.getElementById('btn-sync-filtered-att');
+  btnSyncFilteredAttText = document.getElementById('btn-sync-filtered-att-text');
+  btnAutoTakeAttendance = document.getElementById('btn-auto-take-attendance');
+  occMultiAlert = document.getElementById('occ-multi-alert');
+
   // Elements - Course Materials Tab (Tab 2)
-  filterSearchInput = document.getElementById('filter-search-input');  btnClearSearch = document.getElementById('btn-clear-search');  courseTreeEl = document.getElementById('course-tree');  courseLoadingEl = document.getElementById('course-list-loading');  courseLoadingText = document.getElementById('course-loading-text');  notOnSpectrumEl = document.getElementById('not-on-spectrum');  selectAllChk = document.getElementById('select-all');  selectedCountEl = document.getElementById('selected-count');  btnToggleExpandAll = document.getElementById('btn-toggle-expand-all');  expandAllLabel = document.getElementById('btn-toggle-expand-label');  btnRescan = document.getElementById('btn-rescan');  btnRescanLabel = document.getElementById('btn-rescan-label');  cacheTimeBadge = document.getElementById('cache-time-badge');  btnDownloadZip = document.getElementById('btn-download-zip');  btnDownloadText = document.getElementById('btn-download-text');
+  filterSearchInput = document.getElementById('filter-search-input');
+  btnClearSearch = document.getElementById('btn-clear-search');
+  courseTreeEl = document.getElementById('course-tree');
+  courseLoadingEl = document.getElementById('course-list-loading');
+  courseLoadingText = document.getElementById('course-loading-text');
+  notOnSpectrumEl = document.getElementById('not-on-spectrum');
+  selectAllChk = document.getElementById('select-all');
+  selectedCountEl = document.getElementById('selected-count');
+  btnToggleExpandAll = document.getElementById('btn-toggle-expand-all');
+  expandAllLabel = document.getElementById('btn-toggle-expand-label');
+  btnRescan = document.getElementById('btn-rescan');
+  btnRescanLabel = document.getElementById('btn-rescan-label');
+  cacheTimeBadge = document.getElementById('cache-time-badge');
+  btnDownloadZip = document.getElementById('btn-download-zip');
+  btnDownloadText = document.getElementById('btn-download-text');
+
   // Progress Elements
-  progressContainer = document.getElementById('progress-container');  progressBarFill = document.getElementById('progress-bar-fill');  progressPercent = document.getElementById('progress-percent');  progressStatusLabel = document.getElementById('progress-status-label');  progressCurrentFile = document.getElementById('progress-current-file');  progressFileCount = document.getElementById('progress-file-count');
+  progressContainer = document.getElementById('progress-container');
+  progressBarFill = document.getElementById('progress-bar-fill');
+  progressPercent = document.getElementById('progress-percent');
+  progressStatusLabel = document.getElementById('progress-status-label');
+  progressCurrentFile = document.getElementById('progress-current-file');
+  progressFileCount = document.getElementById('progress-file-count');
+
   // Elements - Preferences Tab
-  defaultOccInput = document.getElementById('default-occ-input');  occCoursesTable = document.getElementById('occ-courses-table');  chkAutoAttendance = document.getElementById('chk-auto-attendance');  selAttendanceInterval = document.getElementById('sel-attendance-interval');  chkMaterialsOnly = document.getElementById('chk-materials-only');  chkExcludeSystem = document.getElementById('chk-exclude-system');  chkExts = document.querySelectorAll('.chk-ext');  btnClearCache = document.getElementById('btn-clear-cache');  btnSaveSettings = document.getElementById('btn-save-settings');
+  defaultOccInput = document.getElementById('default-occ-input');
+  occCoursesTable = document.getElementById('occ-courses-table');
+  chkAutoAttendance = document.getElementById('chk-auto-attendance');
+  selAttendanceInterval = document.getElementById('sel-attendance-interval');
+  chkMaterialsOnly = document.getElementById('chk-materials-only');
+  chkExcludeSystem = document.getElementById('chk-exclude-system');
+  chkExts = document.querySelectorAll('.chk-ext');
+  btnClearCache = document.getElementById('btn-clear-cache');
+  btnSaveSettings = document.getElementById('btn-save-settings');
+
   // Elements - Modals
-  annModal = document.getElementById('announcement-modal');  modalAnnCourseBadge = document.getElementById('modal-ann-course-badge');  modalAnnDate = document.getElementById('modal-ann-date');  modalAnnTitle = document.getElementById('modal-ann-title');  modalAnnAuthor = document.getElementById('modal-ann-author');  modalAnnContent = document.getElementById('modal-ann-content');  modalAnnLink = document.getElementById('modal-ann-link');  btnCloseAnnModal = document.getElementById('btn-close-ann-modal');  btnDismissAnnModal = document.getElementById('btn-dismiss-ann-modal');
-  pinModal = document.getElementById('pin-modal');  pinModalTitle = document.getElementById('pin-modal-title');  pinModalDesc = document.getElementById('pin-modal-desc');  attPinInput = document.getElementById('att-pin-input');  pinModalError = document.getElementById('pin-modal-error');  btnSubmitPin = document.getElementById('btn-submit-pin');  btnCancelPin = document.getElementById('btn-cancel-pin');  btnClosePinModal = document.getElementById('btn-close-pin-modal');
+  annModal = document.getElementById('announcement-modal');
+  modalAnnCourseBadge = document.getElementById('modal-ann-course-badge');
+  modalAnnDate = document.getElementById('modal-ann-date');
+  modalAnnTitle = document.getElementById('modal-ann-title');
+  modalAnnAuthor = document.getElementById('modal-ann-author');
+  modalAnnContent = document.getElementById('modal-ann-content');
+  modalAnnLink = document.getElementById('modal-ann-link');
+  btnCloseAnnModal = document.getElementById('btn-close-ann-modal');
+  btnDismissAnnModal = document.getElementById('btn-dismiss-ann-modal');
+
+  pinModal = document.getElementById('pin-modal');
+  pinModalTitle = document.getElementById('pin-modal-title');
+  pinModalDesc = document.getElementById('pin-modal-desc');
+  attPinInput = document.getElementById('att-pin-input');
+  pinModalError = document.getElementById('pin-modal-error');
+  btnSubmitPin = document.getElementById('btn-submit-pin');
+  btnCancelPin = document.getElementById('btn-cancel-pin');
+  btnClosePinModal = document.getElementById('btn-close-pin-modal');
+
       // Animated OCC Logo Loading Overlay Controller
   occToastTimeout = null;
+
   // Elements - Mandatory / Fast OCC Setup Modal
-  occSetupModal = document.getElementById('occ-setup-modal');  quickOccInput = document.getElementById('quick-occ-input');  quickOccPills = document.getElementById('quick-occ-pills');  occModalError = document.getElementById('occ-modal-error');  btnSaveOccModal = document.getElementById('btn-save-occ-modal');  btnSkipOccModal = document.getElementById('btn-skip-occ-modal');  btnCloseOccModal = document.getElementById('btn-close-occ-modal');
+  occSetupModal = document.getElementById('occ-setup-modal');
+  quickOccInput = document.getElementById('quick-occ-input');
+  quickOccPills = document.getElementById('quick-occ-pills');
+  occModalError = document.getElementById('occ-modal-error');
+  btnSaveOccModal = document.getElementById('btn-save-occ-modal');
+  btnSkipOccModal = document.getElementById('btn-skip-occ-modal');
+  btnCloseOccModal = document.getElementById('btn-close-occ-modal');
+
   // Diagnostics Elements
-  diagPanel = document.getElementById('diag-panel');  diagHeaderToggle = document.getElementById('diag-header-toggle');  diagBody = document.getElementById('diag-body');  diagLogView = document.getElementById('diag-log-view');  btnHardSync = document.getElementById('btn-hard-sync');  btnCopyDiagLog = document.getElementById('btn-copy-diag-log');  btnClearDiagLog = document.getElementById('btn-clear-diag-log');  diagBadgeSession = document.getElementById('diag-badge-session');  diagBadgeCourses = document.getElementById('diag-badge-courses');  diagBadgeAtt = document.getElementById('diag-badge-att');
+  diagPanel = document.getElementById('diag-panel');
+  diagHeaderToggle = document.getElementById('diag-header-toggle');
+  diagBody = document.getElementById('diag-body');
+  diagLogView = document.getElementById('diag-log-view');
+  btnHardSync = document.getElementById('btn-hard-sync');
+  btnCopyDiagLog = document.getElementById('btn-copy-diag-log');
+  btnClearDiagLog = document.getElementById('btn-clear-diag-log');
+  diagBadgeSession = document.getElementById('diag-badge-session');
+  diagBadgeCourses = document.getElementById('diag-badge-courses');
+  diagBadgeAtt = document.getElementById('diag-badge-att');
+
   // Expose controller handlers onto window for cross-module invocations
   window.populateAttendanceCourseFilterOptions = popupPopulateAttendanceCourseFilterOptions;
 
@@ -117,8 +250,15 @@ function popupBoot1() {
         }
         return String(text).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
       });
+
   // Safe window-delegated module bridge resolvers
-  popupRenderCourseTreeShells = (...args) => (typeof window !== 'undefined' && typeof window.renderCourseTreeShells === 'function') ? window.renderCourseTreeShells(...args) : null;  popupUpdateAllCounts = (...args) => (typeof window !== 'undefined' && typeof window.updateAllCounts === 'function') ? window.updateAllCounts(...args) : null;  popupUpdateExpandAllButtonState = (...args) => (typeof window !== 'undefined' && typeof window.updateExpandAllButtonState === 'function') ? window.updateExpandAllButtonState(...args) : null;  popupDetectFileBadge = (...args) => (typeof window !== 'undefined' && typeof window.detectFileBadge === 'function') ? window.detectFileBadge(...args) : { label: 'FILE', bg: '#4B5563', color: '#F3F4F6', border: '#6B7280' };  popupPopulateCourseChildren = (...args) => (typeof window !== 'undefined' && typeof window.populateCourseChildren === 'function') ? window.populateCourseChildren(...args) : null;  popupExtractWeeklyTimetableSessions = (...args) => (typeof window !== 'undefined' && typeof window.extractWeeklyTimetableSessions === 'function') ? window.extractWeeklyTimetableSessions(...args) : [];
+  popupRenderCourseTreeShells = (...args) => (typeof window !== 'undefined' && typeof window.renderCourseTreeShells === 'function') ? window.renderCourseTreeShells(...args) : null;
+  popupUpdateAllCounts = (...args) => (typeof window !== 'undefined' && typeof window.updateAllCounts === 'function') ? window.updateAllCounts(...args) : null;
+  popupUpdateExpandAllButtonState = (...args) => (typeof window !== 'undefined' && typeof window.updateExpandAllButtonState === 'function') ? window.updateExpandAllButtonState(...args) : null;
+  popupDetectFileBadge = (...args) => (typeof window !== 'undefined' && typeof window.detectFileBadge === 'function') ? window.detectFileBadge(...args) : { label: 'FILE', bg: '#4B5563', color: '#F3F4F6', border: '#6B7280' };
+  popupPopulateCourseChildren = (...args) => (typeof window !== 'undefined' && typeof window.populateCourseChildren === 'function') ? window.populateCourseChildren(...args) : null;
+  popupExtractWeeklyTimetableSessions = (...args) => (typeof window !== 'undefined' && typeof window.extractWeeklyTimetableSessions === 'function') ? window.extractWeeklyTimetableSessions(...args) : [];
+
   // State (using outer scope variables)
   coursesData = []; // Hierarchical tree model
   allCoursesDiscovered = []; // Unfiltered courses discovered
@@ -130,7 +270,12 @@ function popupBoot1() {
   forceShowOccBanner = false;
   isSyncingActivities = false;
   saveCacheTimeout = null;
-  activeTabSession = null;  currentActivitiesSub = 'sub-announcements';  currentActivitiesMode = 'timeline';  currentSortOrder = 'newest';  fullListGroupingMode = 'date';  currentFullTabMode = (() => {
+  activeTabSession = null;
+  currentActivitiesSub = 'sub-announcements'; // 'sub-announcements' | 'sub-assignments' | 'sub-attendance'
+  currentActivitiesMode = 'timeline'; // 'timeline' | 'calendar' | 'bycourse'
+  currentSortOrder = 'newest'; // 'newest' | 'oldest'
+  fullListGroupingMode = 'date'; // 'date' | 'course'
+  currentFullTabMode = (() => {
     try {
       const urlParams = new URLSearchParams(window.location.search);
       const viewParam = urlParams.get('view');
@@ -140,7 +285,33 @@ function popupBoot1() {
       if (validModes.includes(s)) return s;
     } catch (e) {}
     return 'calendar';
-  })();  timelineHeaderRaf = null;  selectedCourseFilterId = null;  selectedCourseFilterCode = null;  popupSidebarMode = 'calendar';  miniCalYear = new Date().getFullYear();  miniCalMonth = new Date().getMonth();  miniCalSelectedDateKey = '';  miniCalIndicatorMode = 'dots';  isCalendarExpanded = false;  activeDateFilter = null;  activeDateFilterObj = null;  spineFocalRatio = 0.50;  currentAssignFilter = 'all';  currentExtFilter = 'ALL';  currentAttCourseFilter = 'all';  currentAttDateFilter = 'all';  currentAttCustomDate = '';  currentAttStatusFilter = 'all';  currentInspectedFile = null;  currentInspectedSlidePage = 1;  hiddenAttendanceIds = [];  hiddenAttendanceDetails = {};  hiddenAssignmentIds = [];  hiddenAssignmentDetails = {};  activePinSession = null;
+  })(); // 'timeline' | 'calendar' | 'list' | 'materials' | 'preferences' | 'timetable'
+  timelineHeaderRaf = null;
+  selectedCourseFilterId = null;
+  selectedCourseFilterCode = null;
+  popupSidebarMode = 'calendar';
+  miniCalYear = new Date().getFullYear();
+  miniCalMonth = new Date().getMonth();
+  miniCalSelectedDateKey = '';
+  miniCalIndicatorMode = 'dots';
+  isCalendarExpanded = false;
+  activeDateFilter = null;
+  activeDateFilterObj = null;
+  spineFocalRatio = 0.50;
+  currentAssignFilter = 'all'; // 'all' | 'pending' | 'due-soon' | 'submitted' | 'overdue'
+  currentExtFilter = 'ALL'; // 'ALL' | 'PDF' | 'PPTX' | 'ZIP' | 'DOCX' | 'IPYNB'
+  currentAttCourseFilter = 'all'; // 'all' | courseId
+  currentAttDateFilter = 'all'; // 'all' | 'today' | 'custom'
+  currentAttCustomDate = ''; // 'YYYY-MM-DD'
+  currentAttStatusFilter = 'all'; // 'all' | 'active-now' | 'upcoming' | 'present'
+  currentInspectedFile = null;
+  currentInspectedSlidePage = 1;
+  hiddenAttendanceIds = []; // Array of dismissed/duplicate attendance activity IDs
+  hiddenAttendanceDetails = {}; // id -> { courseCode, title, dateHidden }
+  hiddenAssignmentIds = []; // Array of dismissed/deleted assignment IDs
+  hiddenAssignmentDetails = {}; // id -> { id, courseCode, courseName, title, dueDateStr, dateHidden }
+  activePinSession = null;
+
   // Centralized Minimalist SVG Icons (Razor-sharp, vector stroke, semantic colors)
   MINI_ICONS = {
     notice: `<svg class="icon-svg icon-notice" viewBox="0 0 24 24"><path d="M3 11l16-5v12L3 13v-2z"/><path d="M10 15v5"/></svg>`,
@@ -153,17 +324,31 @@ function popupBoot1() {
     class: `<svg class="icon-svg icon-attendance" viewBox="0 0 24 24" fill="currentColor" stroke="none" xmlns="http://www.w3.org/2000/svg"><circle cx="10.5" cy="6.7" r="4.7"/><path d="M 3.38 14.28 C 3.0 14.8 2.9 15.5 3.0 16.9 C 3.2 18.2 4.0 19.0 5.7 19.9 C 7.3 20.6 9.4 21.0 11.2 21.0 C 10.5 20.1 9.8 18.8 9.6 17.5 C 9.5 15.8 10.1 14.5 10.5 13.5 L 4.8 13.5 C 4.0 13.5 3.6 13.8 3.38 14.28 Z"/><path fill-rule="evenodd" clip-rule="evenodd" d="M 15.8 11.5 A 5.3 5.3 0 0 1 15.8 22.1 A 5.3 5.3 0 0 1 15.8 11.5 Z M 19.19 14.84 L 19.14 15.04 L 18.73 15.50 L 15.04 19.14 L 14.74 19.19 L 14.53 19.08 L 12.43 16.94 L 12.49 16.48 L 12.74 16.27 L 13.10 16.27 L 14.79 17.91 L 14.89 17.91 L 18.27 14.48 L 18.57 14.33 L 18.88 14.38 L 19.08 14.58 Z"/></svg>`,
     user: `<svg class="icon-svg" viewBox="0 0 24 24" style="width:12px;height:12px;"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>`
   };
+
   // Date Filter State (Capped at 1 Month Max Span)
-  MAX_SPAN_DAYS = 31;  currentDatePreset = 'past-30';  dateRangeStart = '';  dateRangeEnd = '';  courseScope = 'active'; // 'active' | 'all'
+  MAX_SPAN_DAYS = 31;
+  currentDatePreset = 'past-30';
+  dateRangeStart = '';
+  dateRangeEnd = '';
+  courseScope = 'active'; // 'active' | 'all'
 
   // Calendar State
-  calCurrentYear = (new Date()).getFullYear();  calCurrentMonth = (new Date()).getMonth();  calSelectedDateKey = formatDateKey(new Date());
-  isFullTab = checkIsFullTab();  document.body.classList.toggle('is-full-tab', isFullTab);
+  calCurrentYear = (new Date()).getFullYear();
+  calCurrentMonth = (new Date()).getMonth();
+  calSelectedDateKey = formatDateKey(new Date());
+
+  isFullTab = checkIsFullTab();
+  document.body.classList.toggle('is-full-tab', isFullTab);
   document.documentElement.classList.toggle('is-full-tab', isFullTab);
   if (isFullTab) window.scrollTo(0, 0);
 
   // Pinned Mode detection (Side Panel, In-Page Drawer, or Detached Window)
-  isSidePanel = window.location.search.includes('mode=sidepanel');  isDrawer = window.location.search.includes('mode=drawer');  isDetached = window.location.search.includes('mode=detached');  isFloating = window.location.search.includes('mode=floating');  isPinned = isSidePanel || isDrawer || isDetached || isFloating;
+  isSidePanel = window.location.search.includes('mode=sidepanel');
+  isDrawer = window.location.search.includes('mode=drawer');
+  isDetached = window.location.search.includes('mode=detached');
+  isFloating = window.location.search.includes('mode=floating');
+  isPinned = isSidePanel || isDrawer || isDetached || isFloating;
+
   if (isPinned) {
     document.body.classList.add('is-pinned-mode');
     document.documentElement.classList.add('is-pinned-mode');
@@ -245,7 +430,8 @@ function popupBoot1() {
 
   initThemeControls();
 
-  btnDetachPopup = document.getElementById('btn-detach-popup');  if (btnDetachPopup) {
+  btnDetachPopup = document.getElementById('btn-detach-popup');
+  if (btnDetachPopup) {
     btnDetachPopup.addEventListener('click', async (e) => {
       e.preventDefault();
 
@@ -330,7 +516,8 @@ function popupBoot1() {
     });
   }
 
-  btnClosePopup = document.getElementById('btn-close-popup');  if (btnClosePopup) {
+  btnClosePopup = document.getElementById('btn-close-popup');
+  if (btnClosePopup) {
     btnClosePopup.addEventListener('click', () => {
       if (window.location.search.includes('mode=floating')) {
         window.parent.postMessage({ type: 'CLOSE_SPECTRUM_FLOATING' }, '*');
@@ -341,7 +528,10 @@ function popupBoot1() {
   }
 
   // Full-Tab Header Actions (Sync & Diagnostics)
-  btnFulltabSync = document.getElementById('btn-fulltab-sync');  btnFulltabDiag = document.getElementById('btn-fulltab-diag');  btnCloseDiagPanel = document.getElementById('btn-close-diag-panel');  if (btnFulltabSync) {
+  btnFulltabSync = document.getElementById('btn-fulltab-sync');
+  btnFulltabDiag = document.getElementById('btn-fulltab-diag');
+  btnCloseDiagPanel = document.getElementById('btn-close-diag-panel');
+  if (btnFulltabSync) {
     btnFulltabSync.addEventListener('click', () => {
       const isSyncing = isSyncingActivities || (typeof isScanningMaterials !== 'undefined' && isScanningMaterials) || (typeof window !== 'undefined' && window.isScanningMaterials);
       const isDismissed = isSyncOverlayDismissed || (typeof window !== 'undefined' && window.isSyncOverlayDismissed);
@@ -386,14 +576,25 @@ function popupBoot1() {
   }
 
   // Left Rail Checklist Toggles (Assignment, Test, Attendance, Notice)
-  railToggleAssign = document.getElementById('rail-toggle-assign');  railToggleTest = document.getElementById('rail-toggle-test');  railToggleAtt = document.getElementById('rail-toggle-att');  railToggleNotice = document.getElementById('rail-toggle-notice');  bindRailToggle(railToggleAssign, chkCalTasks, chkTlTasks);
+  railToggleAssign = document.getElementById('rail-toggle-assign');
+  railToggleTest = document.getElementById('rail-toggle-test');
+  railToggleAtt = document.getElementById('rail-toggle-att');
+  railToggleNotice = document.getElementById('rail-toggle-notice');
+  bindRailToggle(railToggleAssign, chkCalTasks, chkTlTasks);
   bindRailToggle(railToggleTest, null, null);
   bindRailToggle(railToggleAtt, chkCalAtt, chkTlAtt);
   bindRailToggle(railToggleNotice, chkCalAnn, chkTlAnn);
 
   // Left Rail View Switcher (Timeline, Calendar, List, Timetable)
-  railModeTimeline = document.getElementById('rail-mode-timeline');  railModeCalendar = document.getElementById('rail-mode-calendar');  railModeList = document.getElementById('rail-mode-list');  railModeTimetable = document.getElementById('rail-mode-timetable');  railBtnPref = document.getElementById('rail-btn-pref');  railBtnMat = document.getElementById('rail-btn-mat');
+  railModeTimeline = document.getElementById('rail-mode-timeline');
+  railModeCalendar = document.getElementById('rail-mode-calendar');
+  railModeList = document.getElementById('rail-mode-list');
+  railModeTimetable = document.getElementById('rail-mode-timetable');
+  railBtnPref = document.getElementById('rail-btn-pref');
+  railBtnMat = document.getElementById('rail-btn-mat');
+
   hasUnsavedPreferences = false;
+
   if (railModeTimeline) railModeTimeline.addEventListener('click', () => setFullTabMode('timeline'));
   if (railModeCalendar) railModeCalendar.addEventListener('click', () => setFullTabMode('calendar'));
   if (railModeList) railModeList.addEventListener('click', () => setFullTabMode('list'));
@@ -425,7 +626,8 @@ function popupBoot1() {
   }
 
   // Calendar Sidebar Close Button
-  btnCloseCalSidebar = document.getElementById('btn-close-cal-sidebar');  if (btnCloseCalSidebar) {
+  btnCloseCalSidebar = document.getElementById('btn-close-cal-sidebar');
+  if (btnCloseCalSidebar) {
     btnCloseCalSidebar.addEventListener('click', () => {
       const sidebar = document.getElementById('cal-detail-sidebar');
       const calSection = document.getElementById('calendar-section');
@@ -542,8 +744,10 @@ function popupBoot1() {
   }
 
   guidelineTimeout = null;
+
   // Popup Radio Pills (Notice | Tutorial | Attendance)
-  popupRadioPills = document.querySelectorAll('.radio-pill-btn');  popupRadioPills.forEach(pill => {
+  popupRadioPills = document.querySelectorAll('.radio-pill-btn');
+  popupRadioPills.forEach(pill => {
     pill.addEventListener('click', () => {
       popupRadioPills.forEach(p => p.classList.remove('active'));
       pill.classList.add('active');
@@ -554,22 +758,33 @@ function popupBoot1() {
   });
 
   // Popup Grouping Toggle
-  btnGroupDate = document.getElementById('btn-group-date');  btnGroupCourse = document.getElementById('btn-group-course');  if (btnGroupDate) btnGroupDate.addEventListener('click', () => setGroupingMode('timeline'));
+  btnGroupDate = document.getElementById('btn-group-date');
+  btnGroupCourse = document.getElementById('btn-group-course');
+  if (btnGroupDate) btnGroupDate.addEventListener('click', () => setGroupingMode('timeline'));
   if (btnGroupCourse) btnGroupCourse.addEventListener('click', () => setGroupingMode('bycourse'));
 
   // Full-Tab List Mode Grouping Toggle
-  btnFulllistGroupDate = document.getElementById('btn-fulllist-group-date');  btnFulllistGroupCourse = document.getElementById('btn-fulllist-group-course');  if (btnFulllistGroupDate) btnFulllistGroupDate.addEventListener('click', () => setGroupingMode('timeline'));
+  btnFulllistGroupDate = document.getElementById('btn-fulllist-group-date');
+  btnFulllistGroupCourse = document.getElementById('btn-fulllist-group-course');
+  if (btnFulllistGroupDate) btnFulllistGroupDate.addEventListener('click', () => setGroupingMode('timeline'));
   if (btnFulllistGroupCourse) btnFulllistGroupCourse.addEventListener('click', () => setGroupingMode('bycourse'));
 
   // Sorting Toggles (Newest vs Oldest in both Popup & FullTab)
-  btnSortNewest = document.getElementById('btn-sort-newest');  btnSortOldest = document.getElementById('btn-sort-oldest');  if (btnSortNewest) btnSortNewest.addEventListener('click', () => setSortOrder('newest'));
+  btnSortNewest = document.getElementById('btn-sort-newest');
+  btnSortOldest = document.getElementById('btn-sort-oldest');
+  if (btnSortNewest) btnSortNewest.addEventListener('click', () => setSortOrder('newest'));
   if (btnSortOldest) btnSortOldest.addEventListener('click', () => setSortOrder('oldest'));
 
-  btnFulllistSortNewest = document.getElementById('btn-fulllist-sort-newest');  btnFulllistSortOldest = document.getElementById('btn-fulllist-sort-oldest');  if (btnFulllistSortNewest) btnFulllistSortNewest.addEventListener('click', () => setSortOrder('newest'));
+  btnFulllistSortNewest = document.getElementById('btn-fulllist-sort-newest');
+  btnFulllistSortOldest = document.getElementById('btn-fulllist-sort-oldest');
+  if (btnFulllistSortNewest) btnFulllistSortNewest.addEventListener('click', () => setSortOrder('newest'));
   if (btnFulllistSortOldest) btnFulllistSortOldest.addEventListener('click', () => setSortOrder('oldest'));
 
   // Check URL params for direct sub-tab navigation
-  urlParams = new URLSearchParams(window.location.search);  requestedTab = urlParams.get('tab') || 'tab-activities';  requestedSub = urlParams.get('sub');
+  urlParams = new URLSearchParams(window.location.search);
+  requestedTab = urlParams.get('tab') || 'tab-activities';
+  requestedSub = urlParams.get('sub');
+
   // 2. Tab Switching (Tab 1: Activities, Tab 2: Course Materials, etc.)
   tabButtons.forEach(btn => {
     btn.addEventListener('click', () => {
@@ -593,7 +808,11 @@ function popupBoot1() {
   });
 
   // Direct Click on KPI Cards to navigate instantly to sub-tab & filters
-  kpiAnnCard = document.getElementById('kpi-announcements-card');  kpiPendingCard = document.getElementById('kpi-pending-card');  kpiOverdueCard = document.getElementById('kpi-overdue-card');  kpiActiveAttCard = document.getElementById('kpi-active-att-card');
+  kpiAnnCard = document.getElementById('kpi-announcements-card');
+  kpiPendingCard = document.getElementById('kpi-pending-card');
+  kpiOverdueCard = document.getElementById('kpi-overdue-card');
+  kpiActiveAttCard = document.getElementById('kpi-active-att-card');
+
   if (kpiAnnCard) {
     kpiAnnCard.addEventListener('click', () => switchActivitiesSubTab('sub-announcements'));
   }

@@ -35,7 +35,10 @@ function popupBoot3() {
   syncAutoAttBadge();
 
   // Auto-Attendance Friendly Guide (Collapsible Box)
-  btnAutoAttInfo = document.getElementById('btn-auto-att-info');  infoBox = document.getElementById('pref-auto-att-info-box');  btnCloseInfo = document.getElementById('btn-close-auto-att-info');  if (btnAutoAttInfo && infoBox && !btnAutoAttInfo._hasInfoListener) {
+  btnAutoAttInfo = document.getElementById('btn-auto-att-info');
+  infoBox = document.getElementById('pref-auto-att-info-box');
+  btnCloseInfo = document.getElementById('btn-close-auto-att-info');
+  if (btnAutoAttInfo && infoBox && !btnAutoAttInfo._hasInfoListener) {
     btnAutoAttInfo._hasInfoListener = true;
     btnAutoAttInfo.addEventListener('click', (e) => {
       e.preventDefault();
@@ -52,7 +55,9 @@ function popupBoot3() {
       infoBox.style.display = 'none';
     });
   }
-  selCapsuleStyle = document.getElementById('sel-course-capsule-style');  badgeCapsuleStyle = document.getElementById('pref-capsule-style-badge');  courseFilterLabelStyle = stored.courseFilterLabelStyle || 'code';
+  selCapsuleStyle = document.getElementById('sel-course-capsule-style');
+  badgeCapsuleStyle = document.getElementById('pref-capsule-style-badge');
+  courseFilterLabelStyle = stored.courseFilterLabelStyle || 'code';
   if (selCapsuleStyle) {
     selCapsuleStyle.value = courseFilterLabelStyle;
     if (badgeCapsuleStyle) {
@@ -77,7 +82,9 @@ function popupBoot3() {
   hiddenAssignmentIds = stored.hiddenAssignmentIds || [];
   hiddenAssignmentDetails = stored.hiddenAssignmentDetails || {};
   customSem1StartDate = stored.customSem1StartDate || '';
-  prefSemStartInput = document.getElementById('pref-sem-start-input');  btnResetSemStart = document.getElementById('btn-reset-sem-start');  if (prefSemStartInput) {
+  prefSemStartInput = document.getElementById('pref-sem-start-input');
+  btnResetSemStart = document.getElementById('btn-reset-sem-start');
+  if (prefSemStartInput) {
     prefSemStartInput.value = customSem1StartDate || '2026-10-05';
   }
   if (btnResetSemStart) {
@@ -100,7 +107,9 @@ function popupBoot3() {
   syncMimePills();
 
   // Default Academic OCC Stepper
-  btnDefaultOccMinus = document.getElementById('btn-default-occ-minus');  btnDefaultOccPlus = document.getElementById('btn-default-occ-plus');  if (btnDefaultOccMinus && defaultOccInput) {
+  btnDefaultOccMinus = document.getElementById('btn-default-occ-minus');
+  btnDefaultOccPlus = document.getElementById('btn-default-occ-plus');
+  if (btnDefaultOccMinus && defaultOccInput) {
     btnDefaultOccMinus.addEventListener('click', () => {
       let cur = parseInt(defaultOccInput.value.trim() || '4', 10);
       if (isNaN(cur) || cur <= 1) cur = 1;
@@ -216,7 +225,8 @@ function popupBoot3() {
   });
 
   // Track any modifications made in Preferences pane
-  prefPaneContainer = document.getElementById('tab-filters');  if (prefPaneContainer) {
+  prefPaneContainer = document.getElementById('tab-filters');
+  if (prefPaneContainer) {
     prefPaneContainer.addEventListener('input', (e) => {
       if (e.target.closest('#btn-clear-cache') || e.target.closest('#btn-save-settings')) return;
       hasUnsavedPreferences = true;
@@ -235,7 +245,8 @@ function popupBoot3() {
   });
 
   // Auto-Detect All OCC Groups in Preferences
-  btnAutoDetectAllOcc = document.getElementById('btn-autodetect-all-occ');  if (btnAutoDetectAllOcc) {
+  btnAutoDetectAllOcc = document.getElementById('btn-autodetect-all-occ');
+  if (btnAutoDetectAllOcc) {
     btnAutoDetectAllOcc.addEventListener('click', async () => {
       const origText = btnAutoDetectAllOcc.textContent;
       btnAutoDetectAllOcc.disabled = true;
@@ -316,7 +327,9 @@ function popupBoot3() {
   }
 
   // Reset All OCC Preferences (Reset to initial state for testing)
-  btnResetAllOcc = document.getElementById('btn-reset-all-occ');  resetOccStatus = document.getElementById('reset-occ-status');  if (btnResetAllOcc) {
+  btnResetAllOcc = document.getElementById('btn-reset-all-occ');
+  resetOccStatus = document.getElementById('reset-occ-status');
+  if (btnResetAllOcc) {
     btnResetAllOcc.addEventListener('click', async () => {
       defaultOcc = '';
       courseOccs = {};

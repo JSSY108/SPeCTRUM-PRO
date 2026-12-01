@@ -8,7 +8,9 @@ function popupBoot6() {
     !activeSpectrumTab.url.includes('/login/') &&
     !activeSpectrumTab.url.includes('login.microsoftonline.com')
   );
-  hasAnyCached = cached.cachedCoursesData && cached.cachedCoursesData.length > 0;  if (!hasPrivacyConsent) {
+
+  hasAnyCached = cached.cachedCoursesData && cached.cachedCoursesData.length > 0;
+  if (!hasPrivacyConsent) {
     showPrivacyConsent(false);
   } else {
     if (!activeSpectrumTab) {
@@ -50,7 +52,9 @@ function popupBoot6() {
   hasCachedActivities = (cached.cachedAssignments && cached.cachedAssignments.length > 0) ||
                               (cached.cachedAttendances && cached.cachedAttendances.length > 0) ||
                               (cached.cachedAnnouncements && cached.cachedAnnouncements.length > 0);
-  isRealCourse = c => c && c.id && /^\d+$/.test(String(c.id));  if (cached.cachedCoursesData && Array.isArray(cached.cachedCoursesData)) {
+
+  isRealCourse = c => c && c.id && /^\d+$/.test(String(c.id));
+  if (cached.cachedCoursesData && Array.isArray(cached.cachedCoursesData)) {
     const validCourses = cached.cachedCoursesData.filter(isRealCourse);
     let sectionsCleaned = false;
     let idsRepaired = false;
@@ -384,7 +388,8 @@ function popupBoot6() {
   // VIEW 3: FULL-TAB DAY-BY-DAY PAGED LIST MODE
   // ==========================================================================
   fullListCurrentDate = new Date();
-  popupFullListWheelCooldown = 0;  window.openSpectrumLogin = popupOpenSpectrumLogin;
+  popupFullListWheelCooldown = 0;
+  window.openSpectrumLogin = popupOpenSpectrumLogin;
 
   authWatcherTimer = null;
   isWatchingForLogin = false;
@@ -545,10 +550,12 @@ function popupBoot6() {
   }
 
   // Attach listeners to both buttons
-  btnQuickAutoTake = document.getElementById('btn-quick-auto-take');  if (btnQuickAutoTake) {
+  btnQuickAutoTake = document.getElementById('btn-quick-auto-take');
+  if (btnQuickAutoTake) {
     btnQuickAutoTake.addEventListener('click', () => executeQuickAutoTake(btnQuickAutoTake));
   }
-  btnAttLogs = document.getElementById('btn-att-logs');  if (btnAttLogs && diagPanel) {
+  btnAttLogs = document.getElementById('btn-att-logs');
+  if (btnAttLogs && diagPanel) {
     btnAttLogs.addEventListener('click', async () => {
       diagPanel.style.display = 'block';
       if (diagBody) diagBody.style.display = 'block';
@@ -557,12 +564,14 @@ function popupBoot6() {
       diagPanel.scrollIntoView({ behavior: 'smooth' });
     });
   }
-  btnFulltabQuickAutoTake = document.getElementById('btn-fulltab-quick-auto-take');  if (btnFulltabQuickAutoTake) {
+  btnFulltabQuickAutoTake = document.getElementById('btn-fulltab-quick-auto-take');
+  if (btnFulltabQuickAutoTake) {
     btnFulltabQuickAutoTake.addEventListener('click', () => executeQuickAutoTake(btnFulltabQuickAutoTake));
   }
 
   // Hook Hero attendance button click
-  btnHeroAttendance = document.getElementById('btn-hero-attendance');  if (btnHeroAttendance && !btnHeroAttendance._hasHeroClickListener) {
+  btnHeroAttendance = document.getElementById('btn-hero-attendance');
+  if (btnHeroAttendance && !btnHeroAttendance._hasHeroClickListener) {
     btnHeroAttendance._hasHeroClickListener = true;
     btnHeroAttendance.addEventListener('click', async () => {
       const att = btnHeroAttendance._matchingAtt;
@@ -674,7 +683,8 @@ function popupBoot6() {
   // Mandatory / Fast OCC Setup Modal Logic
   hasSkippedOccSetup = false;
 
-  btnModalAutoDetect = document.getElementById('btn-modal-autodetect-occ');  if (btnModalAutoDetect && !btnModalAutoDetect.dataset.bound) {
+  btnModalAutoDetect = document.getElementById('btn-modal-autodetect-occ');
+  if (btnModalAutoDetect && !btnModalAutoDetect.dataset.bound) {
     btnModalAutoDetect.dataset.bound = 'true';
     btnModalAutoDetect.addEventListener('click', async (e) => {
       e.preventDefault();
@@ -830,6 +840,7 @@ function popupBoot6() {
     topic: `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>`,
     weightage: `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="5" x2="5" y2="19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></svg>`
   };
+
   initAboutModal();
 
   if (btnCloseAnnModal) btnCloseAnnModal.addEventListener('click', () => { annModal.style.display = 'none'; });
@@ -889,14 +900,16 @@ function popupBoot6() {
   window.onLanguageChange = applyLanguageUiRefresh;
 
   // Continue My Work & Sync Overlay Controls
-  btnSyncContinueWork = document.getElementById('btn-sync-continue-work');  if (btnSyncContinueWork) {
+  btnSyncContinueWork = document.getElementById('btn-sync-continue-work');
+  if (btnSyncContinueWork) {
     btnSyncContinueWork.addEventListener('click', (e) => {
       e.stopPropagation();
       popupDismissSyncOverlay();
     });
   }
 
-  syncCinematicOverlay = document.getElementById('sync-cinematic-overlay');  if (syncCinematicOverlay) {
+  syncCinematicOverlay = document.getElementById('sync-cinematic-overlay');
+  if (syncCinematicOverlay) {
     syncCinematicOverlay.addEventListener('click', (e) => {
       // Allow clicking backdrop to continue work without blocking
       if (e.target === syncCinematicOverlay) {
@@ -906,7 +919,11 @@ function popupBoot6() {
   }
 
   // Auth Prompt Modal & Banner Listeners
-  btnCloseAuthModal = document.getElementById('btn-close-auth-modal');  btnAuthModalLogin = document.getElementById('btn-auth-modal-login');  btnAuthModalRetry = document.getElementById('btn-auth-modal-retry');  authPromptModal = document.getElementById('auth-prompt-modal');
+  btnCloseAuthModal = document.getElementById('btn-close-auth-modal');
+  btnAuthModalLogin = document.getElementById('btn-auth-modal-login');
+  btnAuthModalRetry = document.getElementById('btn-auth-modal-retry');
+  authPromptModal = document.getElementById('auth-prompt-modal');
+
   if (btnCloseAuthModal && authPromptModal) {
     btnCloseAuthModal.addEventListener('click', () => {
       authPromptModal.style.display = 'none';
@@ -953,7 +970,11 @@ function popupBoot6() {
   }
 
   // Popup Auth Banner
-  btnAuthBannerLogin = document.getElementById('btn-auth-banner-login');  btnAuthBannerRetry = document.getElementById('btn-auth-banner-retry');  btnAuthBannerClose = document.getElementById('btn-auth-banner-close');  spectrumAuthBanner = document.getElementById('spectrum-auth-banner');
+  btnAuthBannerLogin = document.getElementById('btn-auth-banner-login');
+  btnAuthBannerRetry = document.getElementById('btn-auth-banner-retry');
+  btnAuthBannerClose = document.getElementById('btn-auth-banner-close');
+  spectrumAuthBanner = document.getElementById('spectrum-auth-banner');
+
   if (btnAuthBannerLogin) {
     btnAuthBannerLogin.addEventListener('click', () => popupOpenSpectrumLogin());
   }
@@ -967,7 +988,11 @@ function popupBoot6() {
   }
 
   // Fulltab Auth Banner
-  btnFulltabAuthBannerLogin = document.getElementById('btn-fulltab-auth-banner-login');  btnFulltabAuthBannerRetry = document.getElementById('btn-fulltab-auth-banner-retry');  btnFulltabAuthBannerClose = document.getElementById('btn-fulltab-auth-banner-close');  fulltabAuthBanner = document.getElementById('fulltab-auth-banner');
+  btnFulltabAuthBannerLogin = document.getElementById('btn-fulltab-auth-banner-login');
+  btnFulltabAuthBannerRetry = document.getElementById('btn-fulltab-auth-banner-retry');
+  btnFulltabAuthBannerClose = document.getElementById('btn-fulltab-auth-banner-close');
+  fulltabAuthBanner = document.getElementById('fulltab-auth-banner');
+
   if (btnFulltabAuthBannerLogin) {
     btnFulltabAuthBannerLogin.addEventListener('click', () => popupOpenSpectrumLogin());
   }

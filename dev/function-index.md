@@ -419,22 +419,22 @@ Lines: 316
 
 ### frontend/boot/popup-boot-1.js
 
-Lines: 751
+Lines: 970
 
 | name | line | where |
 |---|---|---|
-| debounceSaveCache | 61 | window.* export |
-| dismissSyncOverlay | 11 | window.* export |
-| isSyncOverlayDismissed | 350 | window.* export |
+| debounceSaveCache | 194 | window.* export |
+| dismissSyncOverlay | 21 | window.* export |
+| isSyncOverlayDismissed | 540 | window.* export |
 | onLanguageChange | 6 | window.* export |
-| populateAttendanceCourseFilterOptions | 45 | window.* export |
+| populateAttendanceCourseFilterOptions | 178 | window.* export |
 | popupBoot1 | 2 | top-level |
-| refreshDiagLogsDisplay | 62 | window.* export |
-| renderOccPreferencesTable | 60 | window.* export |
+| refreshDiagLogsDisplay | 195 | window.* export |
+| renderOccPreferencesTable | 193 | window.* export |
 
 ### frontend/boot/popup-boot-2.js
 
-Lines: 50
+Lines: 52
 
 | name | line | where |
 |---|---|---|
@@ -442,7 +442,7 @@ Lines: 50
 
 ### frontend/boot/popup-boot-3.js
 
-Lines: 365
+Lines: 378
 
 | name | line | where |
 |---|---|---|
@@ -458,7 +458,7 @@ Lines: 34
 
 ### frontend/boot/popup-boot-5.js
 
-Lines: 26
+Lines: 31
 
 | name | line | where |
 |---|---|---|
@@ -466,29 +466,29 @@ Lines: 26
 
 ### frontend/boot/popup-boot-6.js
 
-Lines: 1013
+Lines: 1038
 
 | name | line | where |
 |---|---|---|
-| checkAndAutoSyncIfLoggedIn | 393 | window.* export |
-| computeAttendanceCardViewModel | 1004 | window.* export |
-| deleteAssignmentActivity | 999 | window.* export |
-| hideLoginPrompt | 397 | window.* export |
-| initCardTooltips | 1008 | window.* export |
-| isSyncOverlayDismissed | 412 | window.* export |
-| normalizeMidnightDeadline | 1007 | window.* export |
-| onLanguageChange | 889 | window.* export |
-| openSpectrumLogin | 387 | window.* export |
+| checkAndAutoSyncIfLoggedIn | 398 | window.* export |
+| computeAttendanceCardViewModel | 1029 | window.* export |
+| deleteAssignmentActivity | 1024 | window.* export |
+| hideLoginPrompt | 402 | window.* export |
+| initCardTooltips | 1033 | window.* export |
+| isSyncOverlayDismissed | 417 | window.* export |
+| normalizeMidnightDeadline | 1032 | window.* export |
+| onLanguageChange | 900 | window.* export |
+| openSpectrumLogin | 392 | window.* export |
 | popupBoot6 | 2 | top-level |
-| renderAssignmentsList | 1002 | window.* export |
-| renderAttendanceList | 1006 | window.* export |
-| renderHiddenAssignmentSettings | 1003 | window.* export |
-| renderUnifiedAttendanceCardHtml | 1005 | window.* export |
-| restoreAllAssignmentActivities | 1001 | window.* export |
-| restoreAssignmentActivity | 1000 | window.* export |
-| showLoginPrompt | 396 | window.* export |
-| startAutoLoginWatcher | 394 | window.* export |
-| stopAutoLoginWatcher | 395 | window.* export |
+| renderAssignmentsList | 1027 | window.* export |
+| renderAttendanceList | 1031 | window.* export |
+| renderHiddenAssignmentSettings | 1028 | window.* export |
+| renderUnifiedAttendanceCardHtml | 1030 | window.* export |
+| restoreAllAssignmentActivities | 1026 | window.* export |
+| restoreAssignmentActivity | 1025 | window.* export |
+| showLoginPrompt | 401 | window.* export |
+| startAutoLoginWatcher | 399 | window.* export |
+| stopAutoLoginWatcher | 400 | window.* export |
 
 ### frontend/calendar/academic-semester.js
 
@@ -1099,7 +1099,7 @@ marker, because duplicate names across files matter here.
 | calculateAssignmentTiming | backend/fetchers/exports.js:10 | dup |
 | calculateRefractionProfile | popup/modules/liquid-glass.js:34 |  |
 | canHideAttendanceItem | frontend/activities/deadlines-and-hidden.js:225 |  |
-| checkAndAutoSyncIfLoggedIn | frontend/boot/popup-boot-6.js:393 |  |
+| checkAndAutoSyncIfLoggedIn | frontend/boot/popup-boot-6.js:398 |  |
 | checkCourseAttendance | backend/background/background.js:1025 |  |
 | checkInitialLoad | popup/pptx_viewer.js:366 |  |
 | checkIsFullTab | frontend/surfaces/modes-and-windows.js:5 |  |
@@ -1125,7 +1125,7 @@ marker, because duplicate names across files matter here.
 | closeOccSetupModal | frontend/modals/occ-setup.js:76 |  |
 | compressUploadedImage | popup/modules/liquid-glass.js:150 |  |
 | computeAssignmentCardViewModel | frontend/activities/card-views.js:370 |  |
-| computeAttendanceCardViewModel | frontend/boot/popup-boot-6.js:1004 |  |
+| computeAttendanceCardViewModel | frontend/boot/popup-boot-6.js:1029 |  |
 | computeFallbackStatsFromSessions | frontend/activities/attendance-cards.js:85 |  |
 | computeNextCheckPlan | backend/background/background.js:105 |  |
 | computeNoticeCardViewModel | frontend/activities/card-views.js:629 |  |
@@ -1139,12 +1139,12 @@ marker, because duplicate names across files matter here.
 | currentLang | frontend/core/i18n.js:1311 |  |
 | currentTheme | frontend/core/theme-and-bindings.js:12 |  |
 | currentTimetableLayout | popup/modules/timetable.js:187 |  |
-| debounceSaveCache | frontend/boot/popup-boot-1.js:61 |  |
-| deleteAssignmentActivity | frontend/boot/popup-boot-6.js:999 |  |
+| debounceSaveCache | frontend/boot/popup-boot-1.js:194 |  |
+| deleteAssignmentActivity | frontend/boot/popup-boot-6.js:1024 |  |
 | detectActualAcademicTerm | popup/modules/utils.js:449 |  |
 | detectActualAcademicTerm | popup/modules/utils.js:706 |  |
 | detectFileBadge | popup/modules/materials.js:216 |  |
-| dismissSyncOverlay | frontend/boot/popup-boot-1.js:11 |  |
+| dismissSyncOverlay | frontend/boot/popup-boot-1.js:21 |  |
 | downloadBlobFile | popup/modules/utils.js:503 |  |
 | downloadBlobFile | popup/modules/utils.js:708 |  |
 | downloadCoursePack | popup/modules/materials.js:210 |  |
@@ -1270,13 +1270,13 @@ marker, because duplicate names across files matter here.
 | hideActivitiesFetchProgress | backend/sync/login-watcher-and-progress.js:277 |  |
 | hideCourseFetchProgress | popup/modules/materials.js:191 |  |
 | hideLoading | popup/pptx_viewer.js:70 |  |
-| hideLoginPrompt | frontend/boot/popup-boot-6.js:397 |  |
+| hideLoginPrompt | frontend/boot/popup-boot-6.js:402 |  |
 | hidePageNavControls | frontend/materials/materials-preview.js:845 |  |
 | hidePrivacyConsent | backend/sync/cache-boot.js:14 |  |
 | I18N | frontend/core/i18n.js:1302 |  |
 | initAboutModal | frontend/modals/about-search-misc.js:7 |  |
 | initAllGlassSliders | frontend/core/diagnostics-and-rescan.js:177 |  |
-| initCardTooltips | frontend/boot/popup-boot-6.js:1008 |  |
+| initCardTooltips | frontend/boot/popup-boot-6.js:1033 |  |
 | initFullListMoveHandlers | frontend/calendar/calendar-and-full-list.js:1625 |  |
 | initGlassTuner | frontend/preferences/glass-tuner.js:113 |  |
 | initHeaderBrandLogo | frontend/surfaces/header-logo.js:9 |  |
@@ -1312,8 +1312,8 @@ marker, because duplicate names across files matter here.
 | isSessionWindowActive | popup/modules/utils.js:703 | dup |
 | isSpectrumSsoRedirect | backend/attendance/live-probe.js:4 |  |
 | isSyncOverlayDismissed | backend/sync/refresh.js:21 | dup |
-| isSyncOverlayDismissed | frontend/boot/popup-boot-1.js:350 | dup |
-| isSyncOverlayDismissed | frontend/boot/popup-boot-6.js:412 | dup |
+| isSyncOverlayDismissed | frontend/boot/popup-boot-1.js:540 | dup |
+| isSyncOverlayDismissed | frontend/boot/popup-boot-6.js:417 | dup |
 | isSyncOverlayDismissed | frontend/core/diagnostics-and-rescan.js:47 | dup |
 | isSyncOverlayDismissed | frontend/core/diagnostics-and-rescan.js:100 | dup |
 | isSyncOverlayDismissed | frontend/materials/materials-tree.js:182 | dup |
@@ -1367,11 +1367,11 @@ marker, because duplicate names across files matter here.
 | normalizeManualSessionRecord | backend/timetable/timetable-data.js:47 |  |
 | normalizeMidnightDeadline | backend/fetchers/date-parsing.js:156 | dup |
 | normalizeMidnightDeadline | backend/fetchers/exports.js:14 | dup |
-| normalizeMidnightDeadline | frontend/boot/popup-boot-6.js:1007 | dup |
+| normalizeMidnightDeadline | frontend/boot/popup-boot-6.js:1032 | dup |
 | normalizeResyncOption | frontend/preferences/auto-attendance-ui.js:4 |  |
 | onDateFilterChanged | frontend/activities/tabs-sort-and-date-range.js:331 |  |
 | onLanguageChange | frontend/boot/popup-boot-1.js:6 | dup |
-| onLanguageChange | frontend/boot/popup-boot-6.js:889 | dup |
+| onLanguageChange | frontend/boot/popup-boot-6.js:900 | dup |
 | openAnnouncementModal | frontend/modals/announcements-and-tests.js:513 |  |
 | openDetachedWindow | frontend/surfaces/modes-and-windows.js:98 |  |
 | openFileInspector | popup/modules/materials.js:208 |  |
@@ -1380,7 +1380,7 @@ marker, because duplicate names across files matter here.
 | openOccSetupModal | frontend/modals/occ-setup.js:3 |  |
 | openPinModal | backend/attendance/auto-take-and-submit.js:289 |  |
 | openPptxFullReader | frontend/materials/materials-preview.js:638 |  |
-| openSpectrumLogin | frontend/boot/popup-boot-6.js:387 |  |
+| openSpectrumLogin | frontend/boot/popup-boot-6.js:392 |  |
 | openTestDetailsModal | frontend/modals/announcements-and-tests.js:335 |  |
 | parseAttendanceFormDetails | backend/attendance/live-probe.js:17 |  |
 | parseAttendanceSummaryStats | backend/fetchers/attendance.js:3 | dup |
@@ -1398,7 +1398,7 @@ marker, because duplicate names across files matter here.
 | parseTimeRangeRobust | popup/modules/utils.js:702 |  |
 | persistCoursesCache | backend/materials/moodle-files.js:174 |  |
 | persistManualTimetableSessions | backend/timetable/timetable-data.js:143 |  |
-| populateAttendanceCourseFilterOptions | frontend/boot/popup-boot-1.js:45 |  |
+| populateAttendanceCourseFilterOptions | frontend/boot/popup-boot-1.js:178 |  |
 | populateCourseChildren | popup/modules/materials.js:198 |  |
 | populateManualCourseChips | frontend/timetable/timetable-mode-and-modals.js:231 |  |
 | popupBoot1 | frontend/boot/popup-boot-1.js:2 |  |
@@ -1444,17 +1444,17 @@ marker, because duplicate names across files matter here.
 | probeCourseAttendanceLive | backend/attendance/live-probe.js:168 |  |
 | recordAttendanceSuccess | backend/background/background.js:647 |  |
 | refreshActivities | backend/sync/refresh.js:3 |  |
-| refreshDiagLogsDisplay | frontend/boot/popup-boot-1.js:62 |  |
+| refreshDiagLogsDisplay | frontend/boot/popup-boot-1.js:195 |  |
 | removeAttendanceDuplicate | frontend/activities/deadlines-and-hidden.js:258 |  |
 | removeCustomWallpaper | popup/modules/liquid-glass.js:254 |  |
 | renderAllActivities | frontend/activities/lists-and-timeline.js:275 |  |
 | renderAnnouncementCardHtml | frontend/activities/lists-and-timeline.js:1370 |  |
 | renderAnnouncementsList | frontend/activities/lists-and-timeline.js:1287 |  |
 | renderAssignmentCardHtml | frontend/activities/lists-and-timeline.js:1496 |  |
-| renderAssignmentsList | frontend/boot/popup-boot-6.js:1002 |  |
+| renderAssignmentsList | frontend/boot/popup-boot-6.js:1027 |  |
 | renderAttendanceCardHtml | frontend/calendar/calendar-and-full-list.js:19 |  |
 | renderAttendanceHierarchicalSubItemHtml | frontend/activities/lists-and-timeline-2.js:318 |  |
-| renderAttendanceList | frontend/boot/popup-boot-6.js:1006 |  |
+| renderAttendanceList | frontend/boot/popup-boot-6.js:1031 |  |
 | renderByCourseScopedFeed | frontend/activities/course-feed-and-rail.js:3 |  |
 | renderCachedPreview | frontend/materials/materials-preview.js:1265 |  |
 | renderCalCellHtml | frontend/calendar/calendar-and-full-list.js:542 |  |
@@ -1466,14 +1466,14 @@ marker, because duplicate names across files matter here.
 | renderFromCache | backend/sync/cache-boot.js:45 |  |
 | renderFullListMode | frontend/calendar/calendar-and-full-list.js:1020 |  |
 | renderHeroNextClassCard | backend/attendance/auto-take-and-submit.js:64 |  |
-| renderHiddenAssignmentSettings | frontend/boot/popup-boot-6.js:1003 |  |
+| renderHiddenAssignmentSettings | frontend/boot/popup-boot-6.js:1028 |  |
 | renderHorizontalGrid | frontend/timetable/timetable-grid.js:186 |  |
 | renderHorizontalTimetableToCanvas | frontend/timetable/timetable-export.js:300 |  |
 | renderMiniCalCell | frontend/activities/course-feed-and-rail.js:1157 |  |
 | renderMiniCalendar | frontend/activities/course-feed-and-rail.js:1050 |  |
 | renderNextCheckLabel | frontend/preferences/auto-attendance-ui.js:39 |  |
 | renderOccBanners | frontend/activities/lists-and-timeline.js:178 |  |
-| renderOccPreferencesTable | frontend/boot/popup-boot-1.js:60 |  |
+| renderOccPreferencesTable | frontend/boot/popup-boot-1.js:193 |  |
 | renderPdfDocPage | frontend/materials/materials-preview.js:550 |  |
 | renderPlaceholder | frontend/materials/materials-preview.js:1361 |  |
 | renderPopupMonograms | frontend/activities/course-feed-and-rail.js:348 |  |
@@ -1490,7 +1490,7 @@ marker, because duplicate names across files matter here.
 | renderTimetableMode | popup/modules/timetable.js:181 |  |
 | renderTimetableToCanvas | popup/modules/timetable.js:185 |  |
 | renderUnifiedAssignmentCardHtml | frontend/activities/card-views.js:566 |  |
-| renderUnifiedAttendanceCardHtml | frontend/boot/popup-boot-6.js:1005 |  |
+| renderUnifiedAttendanceCardHtml | frontend/boot/popup-boot-6.js:1030 |  |
 | renderUnifiedNoticeCardHtml | frontend/activities/card-views.js:690 |  |
 | renderVerticalGrid | frontend/timetable/timetable-grid.js:423 |  |
 | renderVerticalTimetableToCanvas | frontend/timetable/timetable-export.js:816 |  |
@@ -1498,10 +1498,10 @@ marker, because duplicate names across files matter here.
 | resolveAssignmentDate | frontend/preferences/preferences-and-consent.js:120 |  |
 | resolveAttendanceTone | frontend/activities/attendance-cards.js:134 |  |
 | resolveAttendanceView5Url | frontend/activities/attendance-cards.js:159 |  |
-| restoreAllAssignmentActivities | frontend/boot/popup-boot-6.js:1001 |  |
+| restoreAllAssignmentActivities | frontend/boot/popup-boot-6.js:1026 |  |
 | restoreAllAttendanceActivities | frontend/activities/deadlines-and-hidden.js:398 |  |
 | restoreAllDeletedSessions | backend/timetable/timetable-data.js:191 |  |
-| restoreAssignmentActivity | frontend/boot/popup-boot-6.js:1000 |  |
+| restoreAssignmentActivity | frontend/boot/popup-boot-6.js:1025 |  |
 | restoreAttendanceActivity | frontend/activities/deadlines-and-hidden.js:349 |  |
 | resyncIntervalMinutes | backend/background/background.js:84 |  |
 | revertPreferencesToSaved | frontend/preferences/preferences-and-consent.js:30 |  |
@@ -1534,7 +1534,7 @@ marker, because duplicate names across files matter here.
 | showDayAgenda | frontend/calendar/calendar-and-full-list.js:603 |  |
 | showDesktopNotification | backend/background/background.js:1397 |  |
 | showLoading | popup/pptx_viewer.js:65 |  |
-| showLoginPrompt | frontend/boot/popup-boot-6.js:396 |  |
+| showLoginPrompt | frontend/boot/popup-boot-6.js:401 |  |
 | showNotLoggedInState | backend/sync/login-watcher-and-progress.js:102 |  |
 | showOccNotification | frontend/core/diagnostics-and-rescan.js:85 |  |
 | showPrivacyConsent | backend/sync/cache-boot.js:3 |  |
@@ -1542,12 +1542,12 @@ marker, because duplicate names across files matter here.
 | sortAssignments | frontend/activities/lists-and-timeline.js:1244 |  |
 | sortAssignmentsAscending | frontend/activities/lists-and-timeline.js:1263 |  |
 | sortAttendanceItems | frontend/activities/lists-and-timeline.js:1267 |  |
-| startAutoLoginWatcher | frontend/boot/popup-boot-6.js:394 |  |
+| startAutoLoginWatcher | frontend/boot/popup-boot-6.js:399 |  |
 | startLiveTimeTracker | frontend/timetable/timetable-grid.js:759 |  |
 | startOfDayMs | backend/background/background.js:78 |  |
 | startSyncProgressTicker | backend/sync/login-watcher-and-progress.js:206 |  |
 | stepFullListDay | frontend/calendar/calendar-and-full-list.js:1614 |  |
-| stopAutoLoginWatcher | frontend/boot/popup-boot-6.js:395 |  |
+| stopAutoLoginWatcher | frontend/boot/popup-boot-6.js:400 |  |
 | stopSyncProgressTicker | backend/sync/login-watcher-and-progress.js:247 |  |
 | submitAttendance | backend/background/background.js:1256 |  |
 | submitAttendanceDirect | backend/fetchers/attendance.js:908 | dup |
