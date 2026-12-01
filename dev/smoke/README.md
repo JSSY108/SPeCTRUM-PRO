@@ -64,7 +64,10 @@ shows up immediately:
 - Content scripts, browser chrome, real cookies (the stub reports no
   MoodleSession cookie, so the popup takes its "logged out, cached data"
   path ? exactly what we want for deterministic snapshots).
-- Visual pixel differences: the comparison is DOM/HTML-level.
+- Perceptual visual diffs: screenshots are captured for every scenario but are
+  compared by sha256, then per pixel with a per-channel tolerance (default 3);
+  not a perceptual diff. See
+  "Screenshots" below.
 
 ## Determinism
 
@@ -102,6 +105,61 @@ node dev/smoke/run.js --compare <dirA> <dirB>  # diff two recordings
 MATCH/DIFF per scenario, shows the first differing lines of any DIFF, and
 exits 1 if any scenario differs.
 
+## Screenshots
+
+`run.js --out <dir>` also saves one PNG per scenario to
+`<dir>/screenshots/<scenario-id>.png` (taken after the DOM snapshot, so it
+shows exactly the state that was snapshotted, even when a click failed). A
+failed screenshot is recorded as `screenshotError` in the scenario JSON and in
+`summary.json` and never aborts the run; a scenario that fails outright has no
+PNG. `compare.js` ignores both fields.
+
+The pointer is parked in the bottom-right corner of the viewport before each capture so hover tooltips don't appear.
+
+Each scenario is rendered at the real size of its surface:
+
+| Surface | Scenarios | Viewport |
+| --- | --- | --- |
+| Toolbar popup, floating panel page | default, `?mode=floating`, `?sub=...`, popup interactions | 780x600 |
+| Full tab | `?mode=full` | 1440x900 |
+| PPTX viewer | `pptx-viewer` | 1280x800 |
+
+Compare two recordings side by side:
+
+```powershell
+node dev/smoke/screens.js <dirA> <dirB> [--report <file.html>] [--tolerance <n>]
+```
+
+It prints `SAME` / `SAME~` / `CHANGED` / `ONLY-A` / `ONLY-B` per image plus
+counts, and writes `<dirB>/screens-report.html` (or the `--report` path):
+changed images first, then SAME~ images, A and B side by side; only exact
+SAME images are collapsed at the bottom. Exit code 0 means nothing is CHANGED or ONLY-*, 1 means something
+differs, 2 means bad arguments. A missing directory or `screenshots` folder
+counts as empty. If neither side has any screenshot it prints
+`no screenshots found in <dirA> or <dirB>` to stderr, writes no report and
+exits 2. `run.js --out` deletes the output dir's `screenshots` folder before
+recording, so stale PNGs from an earlier run cannot pass as current.
+
+The comparison rule: identical sha256 is SAME. On a hash mismatch both PNGs are
+decoded (Node `zlib`, 8-bit RGB/RGBA only; anything else is reported as
+CHANGED with an "unsupported PNG" reason) and compared pixel by pixel. A pixel
+differs if any channel differs by more than the tolerance (default 3, set with
+`--tolerance <n>`). No differing pixel means SAME, printed as `SAME~ <id> (max
+delta N)`; otherwise CHANGED, with the differing-pixel count and max delta.
+Different dimensions are CHANGED. This is a thresholded pixel check, not a
+perceptual diff.
+
+The tolerance exists because the screenshots are not byte-deterministic: two
+runs of unchanged code gave hash mismatches on 2 of 24 images
+(`popup-full-glass`, `interact-tab-tab-timetable`), both with max delta 1 on 3
+and 95 pixels (gradient and anti-aliasing noise). With `--tolerance 0` those
+show as CHANGED.
+
+The viewports above differ from the default 1280x720 used before screenshots
+were added, so DOM snapshots (and some counts) change against recordings made
+with the old harness. Record a fresh baseline with the new harness before
+comparing a refactor.
+
 ## Failure policy
 
 Every UI interaction uses a 5 second timeout. If a click fails, the scenario
@@ -113,6 +171,7 @@ in the comparison instead of silently truncating the run.
 
 ## Files
 
+- `screens.js` - screenshot side-by-side report for two recordings.
 - `run.js` ? the Node runner (record + compare).
 - `chrome-stub.js` ? browser-side fake of `window.chrome`, injected before
   any page script runs.

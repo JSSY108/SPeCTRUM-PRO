@@ -124,9 +124,21 @@ async function settle(page) {
   await page.waitForTimeout(300);
 }
 
+/**
+ * Real size of the surface a scenario renders: toolbar popup / floating panel
+ * page are 780x600, the full tab is a normal browser tab, the pptx viewer is a
+ * wide document page.
+ */
+function viewportFor(scenario) {
+  if (scenario.kind === 'pptx') return { width: 1280, height: 800 };
+  if (String(scenario.query || '').indexOf('mode=full') !== -1) return { width: 1440, height: 900 };
+  return { width: 780, height: 600 };
+}
+
 // ---------------------------------------------------------------- one scenario
 async function runScenario(context, fixture, scenario, outDir) {
   const page = await context.newPage();
+  await page.setViewportSize(viewportFor(scenario));
   const recorded = {
     scenario: scenario.id,
     scenarioError: null,
@@ -231,6 +243,28 @@ async function runScenario(context, fixture, scenario, outDir) {
   };
   recorded.counts = snapshot.counts;
 
+  // Screenshot at the surface's real size. A failure is recorded but never
+  // aborts the run and never overwrites scenarioError.
+  recorded.screenshot = null;
+  recorded.screenshotError = null;
+  try {
+    fs.mkdirSync(path.join(outDir, 'screenshots'), { recursive: true });
+    // Park the pointer in the bottom-right corner so hover tooltips from the last click are gone.
+    const vp = viewportFor(scenario);
+    await page.mouse.move(vp.width - 1, vp.height - 1);
+    await page.waitForTimeout(300);
+    await page.screenshot({
+      path: path.join(outDir, 'screenshots', scenario.id + '.png'),
+      animations: 'disabled',
+      caret: 'hide',
+      fullPage: false,
+      timeout: 10000
+    });
+    recorded.screenshot = 'screenshots/' + scenario.id + '.png';
+  } catch (err) {
+    recorded.screenshotError = String((err && err.message) ? err.message : err);
+  }
+
   try { await page.close(); } catch (e) { /* page already closed */ }
 
   const file = path.join(outDir, scenario.id + '.json');
@@ -253,6 +287,9 @@ async function recordAll(outDir) {
     args: ['--allow-file-access-from-files']
   });
   const context = await browser.newContext();
+
+  // Stale PNGs from an earlier run in the same dir must not pass as current.
+  fs.rmSync(path.join(outDir, 'screenshots'), { recursive: true, force: true });
 
   const results = [];
   for (const scenario of allScenarios()) {
@@ -285,6 +322,8 @@ async function recordAll(outDir) {
     scenarios: results.map((r) => ({
       id: r.scenario,
       scenarioError: r.scenarioError || null,
+      screenshot: r.screenshot || null,
+      screenshotError: r.screenshotError || null,
       pageErrors: r.pageErrors.length,
       consoleErrors: r.consoleErrors.length,
       consoleWarnings: r.consoleWarnings.length,

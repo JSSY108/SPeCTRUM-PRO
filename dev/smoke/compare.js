@@ -22,6 +22,7 @@ for (const f of fs.readdirSync(A).filter(f => f.endsWith('.json') && f !== 'summ
   const b = JSON.parse(fs.readFileSync(path.join(B, f)));
   const bad = [];
   for (const k of new Set([...Object.keys(a), ...Object.keys(b)])) {
+    if (k === 'screenshot' || k === 'screenshotError') continue; // screens.js owns image comparison
     const x = norm(JSON.stringify(a[k] ?? null)), y = norm(JSON.stringify(b[k] ?? null));
     if (x !== y) {
       let i = 0; while (x[i] === y[i]) i++;
