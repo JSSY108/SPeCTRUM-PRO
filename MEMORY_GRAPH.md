@@ -9,7 +9,12 @@
 > keeps the five awaits. 42 names that clashed with other scripts gained a `popup` prefix
 > (e.g. `escapeHtml` -> `popupEscapeHtml`);
 > `modules/fetchers.js` is now `backend/fetchers/*`; `scripts/content.*` is now `frontend/content/`;
-> `scripts/background.js` is now `backend/background/background.js`. For where a function lives today,
+> `scripts/background.js` is now `backend/background/background.js`. The `timetable.js` and
+> `materials.js` IIFEs were split the same way: functions in `backend/timetable/`, `frontend/timetable/`,
+> `backend/materials/` and `frontend/materials/`, variables in `frontend/core/{timetable,materials}-globals.js`,
+> and the load-time statements stay at top level of `popup/modules/{timetable,materials}.js`. Clashing
+> names gained a `timetable` (18) or `materials` (77) prefix; the `window.*` exports kept their names.
+> For where a function lives today,
 > see `dev/function-index.md` (regenerate with `node dev/function-index.js`). Status and remaining plan:
 > `dev/refactor-plan.md`. The architecture facts below still hold.
 

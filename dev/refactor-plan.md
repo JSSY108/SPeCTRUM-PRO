@@ -14,6 +14,8 @@ compare equal with `dev/smoke/compare.js`).
 | `84c8b38` | `popup.js` top-level code -> `frontend/core/*`, `frontend/preferences/glass-tuner.js`; `fetchers.js` -> `backend/fetchers/*` | concat byte-identical; acorn load-order check clean; 24/24 scenarios match |
 | phase 4a | `popup.js` `DOMContentLoaded` closure -> 25 feature files, `frontend/core/popup-globals.js`, `frontend/boot/popup-boot-1..6.js`; `popup.js` is now a 34-line driver | token-level check (every function and statement once, in order, only the 42 renames changed); load-order clean; smoke differs only by the TDZ change below; Opus audit PASS |
 
+| phase 5 | `timetable.js` IIFE -> `backend/timetable/timetable-data.js`, `frontend/timetable/{grid,mode-and-modals,export,controls}`, `frontend/core/timetable-globals.js`; `materials.js` IIFE -> `frontend/materials/{tree,preview,download-and-filters}`, `backend/materials/{moodle-files,file-utils}`, `frontend/core/materials-globals.js`; the load-time statements stay in the original files (189 and 171 lines); 18 + 77 renames | token-level iife check (64/64 + 57/57 functions, 32/32 + 100/100 statements); load-order clean over 63 scripts; smoke 24/24 equal |
+
 Behaviour change in phase 4a: the two TDZ reads described under the plan below no longer
 throw, so the first i18n refresh at boot completes and the diagnostics log gains a few lines.
 
@@ -21,12 +23,7 @@ throw, so the first i18n refresh at boot completes and the diagnostics log gains
 
 | File | Lines | Shape |
 |---|---|---|
-| `popup/popup.html` | 2,232 | HTML shell; grew past the cap with the 32 new script tags |
-| `popup/modules/timetable.js` | 4,197 | one IIFE `(function (window) { ... })` |
-| `popup/modules/materials.js` | 3,819 | one IIFE |
-
-These can't be cut by line range: a function body can't span script files, and everything inside
-shares the function's local scope.
+| `popup/popup.html` | 2,246 | HTML shell: markup, 78 inline SVGs and 65 script tags. An extension page has no HTML includes, so cutting it means runtime-loaded partials (a behaviour change) or moving the SVGs out; not decided |
 
 ## Plan for the three closures (a codemod, not hand edits)
 
