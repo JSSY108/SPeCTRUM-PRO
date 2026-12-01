@@ -1087,3 +1087,48 @@
   display: inline-flex;
   text-decoration: none;
 }
+
+/* ---------- Updates T3 additions ---------- */
+.du-page div.du-row[role="button"] {
+  cursor: pointer;
+}
+
+.du-page div.du-row[role="button"]:focus-visible {
+  outline: 2px solid var(--border-active);
+  outline-offset: -2px;
+}
+
+#updates-section .du-row {
+  grid-template-columns: 3px 90px minmax(0, 1fr) auto;
+}
+
+#updates-section .du-row .du-star {
+  flex-shrink: 0;
+}
+
+.du-page .du-title-row .du-detail-title {
+  min-width: 0;
+  flex: 1 1 auto;
+  overflow-wrap: anywhere;
+}
+
+.du-page .du-title-row .du-star {
+  flex: 0 0 auto;
+}
+
+#updates-section .du-crumbs {
+  flex-wrap: nowrap;
+  min-width: 0;
+}
+
+#updates-section .du-crumbs .du-code,
+#updates-section .du-crumbs .du-crumb-occ {
+  flex-shrink: 0;
+}
+
+#updates-section .du-crumbs .du-crumb-name {
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

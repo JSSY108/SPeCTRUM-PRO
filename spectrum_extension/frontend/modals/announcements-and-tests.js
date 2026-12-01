@@ -555,12 +555,8 @@
     }
   }
 
-  async function openAnnouncementModal(ann) {
-    if (!annModal) return;
-    if (modalAnnCourseBadge) modalAnnCourseBadge.textContent = ann.courseCode || ann.courseName || 'NOTICE';
-    if (modalAnnDate) modalAnnDate.textContent = ann.dateStr || '';
-    if (modalAnnTitle) modalAnnTitle.textContent = ann.title || 'Announcement';
-    if (modalAnnAuthor) modalAnnAuthor.textContent = ann.author || 'Lecturer';
+  async function loadAnnouncementBody(ann) {
+    if (!ann) return { status: 'error', error: 'Network timeout or session error' };
 
     // Auto-resolve discussUrl if missing
     if (!ann.discussUrl) {
@@ -574,70 +570,19 @@
       }
     }
 
-    if (modalAnnLink) {
-      if (ann.discussUrl) {
-        modalAnnLink.href = ann.discussUrl;
-        modalAnnLink.style.display = 'inline-flex';
-      } else {
-        modalAnnLink.style.display = 'none';
-      }
-    }
-
-    // If already cached, display immediately
-    if (ann.contentHtml && modalAnnContent) {
-      const parsedTest = popupParseStructuredTestDetails(ann.contentHtml || ann.preview, ann.title);
-      renderTestModalBody(ann.contentHtml, ann.preview || '', parsedTest);
-      annModal.style.display = 'flex';
-      return;
-    }
-
-    // Animated loading spinner + immediate preview
-    if (modalAnnContent) {
-      modalAnnContent.innerHTML = `
-        ${ann.preview ? `
-          <div style="margin-bottom:14px;padding:12px;background:var(--bg-subtle);border:1px solid var(--border-hairline);border-radius:var(--radius-xs);font-size:12px;line-height:1.55;color:var(--text-secondary);">
-            ${popupEscapeHtml(ann.preview)}
-          </div>
-        ` : ''}
-        <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px 16px;gap:10px;color:var(--text-secondary);">
-          <div class="spinner" style="width:22px;height:22px;border-width:2.5px;"></div>
-          <p style="font-size:11.5px;color:var(--text-muted);">Loading full announcement from SPeCTRUM...</p>
-        </div>
-      `;
-    }
-    annModal.style.display = 'flex';
-
-    if (!ann.discussUrl) {
-      if (modalAnnContent) {
-        modalAnnContent.innerHTML = ann.preview ? `
-          <div style="padding:14px;background:var(--bg-subtle);border-radius:var(--radius-xs);font-size:12.5px;line-height:1.55;color:var(--text-primary);">
-            ${popupEscapeHtml(ann.preview)}
-          </div>
-        ` : `<p style="padding:16px;color:var(--text-muted);font-size:12px;">No direct discussion link available.</p>`;
-      }
-      return;
-    }
+    if (!ann.discussUrl) return { status: 'nourl' };
 
     try {
       const res = await fetchWithTimeout(ann.discussUrl, { credentials: 'include' }, 12000);
       if (!res.ok) {
-        throw new Error(`HTTP ${res.status}: ${res.statusText}`);
+        return { status: 'error', error: `HTTP ${res.status}: ${res.statusText}` };
       }
 
       const html = await res.text();
       const origin = 'https://spectrum.um.edu.my';
 
       if (res.url.includes('/login/') || html.includes('id="page-login-index"')) {
-        if (modalAnnContent) {
-          modalAnnContent.innerHTML = `
-            <div style="padding:16px;background:rgba(239,68,68,0.1);border-radius:8px;border:1px solid rgba(239,68,68,0.25);font-size:12px;color:var(--text-secondary);text-align:center;">
-              <p style="margin-bottom:8px;font-weight:600;color:var(--signal-urgent);">⚠️ SPeCTRUM Session Expired</p>
-              <p style="margin-bottom:12px;">Please log in to your SPeCTRUM account to read this announcement.</p>
-              <a href="https://spectrum.um.edu.my/login/index.php" target="_blank" class="btn-cta-solid" style="display:inline-block;padding:6px 14px;font-size:11.5px;text-decoration:none;">Log In to SPeCTRUM ↗</a>
-            </div>
-          `;
-        }
-        return;
+        return { status: 'login' };
       }
 
       const doc = new DOMParser().parseFromString(`<base href="${origin}/">${html}`, 'text/html');
@@ -709,32 +654,135 @@
         }
 
         ann.contentHtml = contentHtml;
-        const parsedTest = popupParseStructuredTestDetails(contentHtml, ann.title);
-        renderTestModalBody(contentHtml, '', parsedTest);
         popupDebounceSaveCache();
+        return { status: 'ok', contentHtml };
+      }
+
+      return { status: 'empty' };
+    } catch (err) {
+      console.log('[SPeCTRUM Pro] Failed to load full announcement:', err);
+      return { status: 'error', error: err?.message || 'Network timeout or session error' };
+    }
+  }
+
+  async function openAnnouncementModal(ann) {
+    if (!annModal) return;
+    if (modalAnnCourseBadge) modalAnnCourseBadge.textContent = ann.courseCode || ann.courseName || 'NOTICE';
+    if (modalAnnDate) modalAnnDate.textContent = ann.dateStr || '';
+    if (modalAnnTitle) modalAnnTitle.textContent = ann.title || 'Announcement';
+    if (modalAnnAuthor) modalAnnAuthor.textContent = ann.author || 'Lecturer';
+
+    // Auto-resolve discussUrl if missing
+    if (!ann.discussUrl) {
+      if (ann.discussionId) {
+        ann.discussUrl = `https://spectrum.um.edu.my/mod/forum/discuss.php?d=${ann.discussionId}`;
+      } else if (ann.id) {
+        const dMatch = String(ann.id).match(/_(\d+)$/);
+        if (dMatch) {
+          ann.discussUrl = `https://spectrum.um.edu.my/mod/forum/discuss.php?d=${dMatch[1]}`;
+        }
+      }
+    }
+
+    if (modalAnnLink) {
+      if (ann.discussUrl) {
+        modalAnnLink.href = ann.discussUrl;
+        modalAnnLink.style.display = 'inline-flex';
       } else {
+        modalAnnLink.style.display = 'none';
+      }
+    }
+
+    // If already cached, display immediately
+    if (ann.contentHtml && modalAnnContent) {
+      const parsedTest = popupParseStructuredTestDetails(ann.contentHtml || ann.preview, ann.title);
+      renderTestModalBody(ann.contentHtml, ann.preview || '', parsedTest);
+      annModal.style.display = 'flex';
+      return;
+    }
+
+    // Animated loading spinner + immediate preview
+    if (modalAnnContent) {
+      modalAnnContent.innerHTML = `
+        ${ann.preview ? `
+          <div style="margin-bottom:14px;padding:12px;background:var(--bg-subtle);border:1px solid var(--border-hairline);border-radius:var(--radius-xs);font-size:12px;line-height:1.55;color:var(--text-secondary);">
+            ${popupEscapeHtml(ann.preview)}
+          </div>
+        ` : ''}
+        <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px 16px;gap:10px;color:var(--text-secondary);">
+          <div class="spinner" style="width:22px;height:22px;border-width:2.5px;"></div>
+          <p style="font-size:11.5px;color:var(--text-muted);">Loading full announcement from SPeCTRUM...</p>
+        </div>
+      `;
+    }
+    annModal.style.display = 'flex';
+
+    const r = await loadAnnouncementBody(ann);
+
+    if (r.status === 'nourl') {
+      if (modalAnnContent) {
+        modalAnnContent.innerHTML = ann.preview ? `
+          <div style="padding:14px;background:var(--bg-subtle);border-radius:var(--radius-xs);font-size:12.5px;line-height:1.55;color:var(--text-primary);">
+            ${popupEscapeHtml(ann.preview)}
+          </div>
+        ` : `<p style="padding:16px;color:var(--text-muted);font-size:12px;">No direct discussion link available.</p>`;
+      }
+      return;
+    }
+
+    if (r.status === 'login') {
+      if (modalAnnContent) {
+        modalAnnContent.innerHTML = `
+          <div style="padding:16px;background:rgba(239,68,68,0.1);border-radius:8px;border:1px solid rgba(239,68,68,0.25);font-size:12px;color:var(--text-secondary);text-align:center;">
+            <p style="margin-bottom:8px;font-weight:600;color:var(--signal-urgent);">⚠️ SPeCTRUM Session Expired</p>
+            <p style="margin-bottom:12px;">Please log in to your SPeCTRUM account to read this announcement.</p>
+            <a href="https://spectrum.um.edu.my/login/index.php" target="_blank" class="btn-cta-solid" style="display:inline-block;padding:6px 14px;font-size:11.5px;text-decoration:none;">Log In to SPeCTRUM ↗</a>
+          </div>
+        `;
+      }
+      return;
+    }
+
+    if (r.status === 'ok') {
+      try {
+        const parsedTest = popupParseStructuredTestDetails(r.contentHtml, ann.title);
+        renderTestModalBody(r.contentHtml, '', parsedTest);
+      } catch (err) {
+        console.log('[SPeCTRUM Pro] Failed to load full announcement:', err);
         if (modalAnnContent) {
           modalAnnContent.innerHTML = `
-            <div style="padding:20px;text-align:center;color:var(--text-muted);font-size:12px;">
-              <p style="margin-bottom:12px;">The announcement text could not be loaded into this preview window.</p>
-              <a href="${popupEscapeHtml(ann.discussUrl)}" target="_blank" class="btn-cta-solid" style="display:inline-flex;align-items:center;gap:6px;padding:7px 16px;font-size:11.5px;text-decoration:none;border-radius:6px;font-weight:600;">
-                Read Full Notice on SPeCTRUM ↗
-              </a>
+            <div style="padding:16px;text-align:center;color:var(--text-secondary);font-size:12px;">
+              <p style="color:var(--signal-urgent);font-weight:600;margin-bottom:6px;">⚠️ Could not connect to SPeCTRUM</p>
+              <p style="font-size:11px;color:var(--text-muted);margin-bottom:12px;">${popupEscapeHtml(err?.message || 'Network timeout or session error')}</p>
+              <a href="${popupEscapeHtml(ann.discussUrl)}" target="_blank" class="btn-wireframe" style="display:inline-block;padding:6px 14px;font-size:11px;text-decoration:none;">Open in SPeCTRUM ↗</a>
             </div>
           `;
         }
       }
+      return;
+    }
 
-    } catch (err) {
-      console.log('[SPeCTRUM Pro] Failed to load full announcement:', err);
+    if (r.status === 'empty') {
       if (modalAnnContent) {
         modalAnnContent.innerHTML = `
-          <div style="padding:16px;text-align:center;color:var(--text-secondary);font-size:12px;">
-            <p style="color:var(--signal-urgent);font-weight:600;margin-bottom:6px;">⚠️ Could not connect to SPeCTRUM</p>
-            <p style="font-size:11px;color:var(--text-muted);margin-bottom:12px;">${popupEscapeHtml(err?.message || 'Network timeout or session error')}</p>
-            <a href="${popupEscapeHtml(ann.discussUrl)}" target="_blank" class="btn-wireframe" style="display:inline-block;padding:6px 14px;font-size:11px;text-decoration:none;">Open in SPeCTRUM ↗</a>
+          <div style="padding:20px;text-align:center;color:var(--text-muted);font-size:12px;">
+            <p style="margin-bottom:12px;">The announcement text could not be loaded into this preview window.</p>
+            <a href="${popupEscapeHtml(ann.discussUrl)}" target="_blank" class="btn-cta-solid" style="display:inline-flex;align-items:center;gap:6px;padding:7px 16px;font-size:11.5px;text-decoration:none;border-radius:6px;font-weight:600;">
+              Read Full Notice on SPeCTRUM ↗
+            </a>
           </div>
         `;
       }
+      return;
+    }
+
+    if (modalAnnContent) {
+      modalAnnContent.innerHTML = `
+        <div style="padding:16px;text-align:center;color:var(--text-secondary);font-size:12px;">
+          <p style="color:var(--signal-urgent);font-weight:600;margin-bottom:6px;">⚠️ Could not connect to SPeCTRUM</p>
+          <p style="font-size:11px;color:var(--text-muted);margin-bottom:12px;">${popupEscapeHtml(r.error || 'Network timeout or session error')}</p>
+          <a href="${popupEscapeHtml(ann.discussUrl)}" target="_blank" class="btn-wireframe" style="display:inline-block;padding:6px 14px;font-size:11px;text-decoration:none;">Open in SPeCTRUM ↗</a>
+        </div>
+      `;
     }
   }

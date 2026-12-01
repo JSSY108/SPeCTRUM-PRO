@@ -795,7 +795,8 @@ async function renderUpdatesView() {
     const courses = duCourseList();
     const anyVisibleCourse = courses.some((c) => duIsCourseVisible(c.code));
 
-    if (anns.length === 0) {
+    const assignsForEmpty = Array.isArray(assignmentsData) ? assignmentsData : [];
+    if (anns.length === 0 && assignsForEmpty.length === 0) {
       if (listEl) listEl.innerHTML = duEmptyStateHtml('nosync');
       if (detailEl) detailEl.innerHTML = '';
     } else if (courses.length > 0 && !anyVisibleCourse) {
