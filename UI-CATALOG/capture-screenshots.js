@@ -67,8 +67,8 @@ const shots = [
   ['full-calendar', '?mode=full&view=calendar', FULL, 'light', (p) => clickRail(p, 'calendar')],
   ['full-calendar-dark', '?mode=full&view=calendar', FULL, 'dark', (p) => clickRail(p, 'calendar')],
   ['full-calendar-glass', '?mode=full&view=calendar', FULL, 'glass', (p) => clickRail(p, 'calendar')],
-  ['full-timeline', '?mode=full&view=calendar', FULL, 'light', (p) => clickRail(p, 'timeline')],
-  ['full-list', '?mode=full&view=calendar', FULL, 'light', (p) => clickRail(p, 'list')],
+  ['full-due', '?mode=full&view=calendar', FULL, 'light', (p) => clickRail(p, 'due')],
+  ['full-updates', '?mode=full&view=calendar', FULL, 'light', (p) => clickRail(p, 'updates')],
   ['full-hover-attendance-rate', '?mode=full&view=calendar', FULL, 'light', async (p) => { const b = p.locator('.att-rate-badge:visible, .course-att-rate-badge:visible').first(); await b.hover({ timeout: 5000 }); await p.waitForTimeout(600); }],
   ['full-timetable', '?mode=full&view=calendar', FULL, 'light', (p) => clickRail(p, 'timetable')],
   ['full-materials', '?mode=full&view=calendar', FULL, 'light', async (p) => { await p.click('#rail-btn-mat'); await settle(p); }],
@@ -78,8 +78,8 @@ const shots = [
   // ---- Modals / overlays
   ['modal-about', '', POP, 'light', async (p) => { await p.click('#btn-about-app-popup'); await settle(p, 800); }],
   ['modal-announcement', '?mode=full&view=calendar', FULL, 'light', async (p) => {
-    await clickRail(p, 'list');
-    await p.evaluate(() => { const el = Array.from(document.querySelectorAll('#fulllist-wrapper button, #fulllist-wrapper a, #fulllist-wrapper span')).find((e) => /Open Full/.test(e.textContent) && e.offsetParent); if (el) el.click(); });
+    await clickRail(p, 'updates');
+    await p.evaluate(() => { const el = Array.from(document.querySelectorAll('#updates-list .du-row')).find((e) => e.offsetParent); if (el) el.click(); });
     await settle(p, 800);
     const shown = await p.evaluate(() => getComputedStyle(document.getElementById('announcement-modal')).display !== 'none');
     if (!shown) await forceShow(p, '#announcement-modal');

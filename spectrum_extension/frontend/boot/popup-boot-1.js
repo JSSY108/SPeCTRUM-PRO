@@ -278,14 +278,14 @@ function popupBoot1() {
   currentFullTabMode = (() => {
     try {
       const urlParams = new URLSearchParams(window.location.search);
-      const viewParam = urlParams.get('view');
-      const validModes = ['calendar', 'timeline', 'list', 'timetable', 'materials', 'preferences'];
+      const viewParam = duNormalizeFullTabMode(urlParams.get('view'));
+      const validModes = ['calendar', 'due', 'updates', 'timetable', 'materials', 'preferences'];
       if (viewParam && validModes.includes(viewParam)) return viewParam;
-      const s = localStorage.getItem('spectrum_last_fulltab_mode');
+      const s = duNormalizeFullTabMode(localStorage.getItem('spectrum_last_fulltab_mode'));
       if (validModes.includes(s)) return s;
     } catch (e) {}
     return 'calendar';
-  })(); // 'timeline' | 'calendar' | 'list' | 'materials' | 'preferences' | 'timetable'
+  })(); // 'due' | 'calendar' | 'updates' | 'materials' | 'preferences' | 'timetable'
   timelineHeaderRaf = null;
   selectedCourseFilterId = null;
   selectedCourseFilterCode = null;
@@ -585,19 +585,19 @@ function popupBoot1() {
   bindRailToggle(railToggleAtt, chkCalAtt, chkTlAtt);
   bindRailToggle(railToggleNotice, chkCalAnn, chkTlAnn);
 
-  // Left Rail View Switcher (Timeline, Calendar, List, Timetable)
-  railModeTimeline = document.getElementById('rail-mode-timeline');
+  // Left Rail View Switcher (Due, Updates, Calendar, Timetable)
+  railModeDue = document.getElementById('rail-mode-due');
   railModeCalendar = document.getElementById('rail-mode-calendar');
-  railModeList = document.getElementById('rail-mode-list');
+  railModeUpdates = document.getElementById('rail-mode-updates');
   railModeTimetable = document.getElementById('rail-mode-timetable');
   railBtnPref = document.getElementById('rail-btn-pref');
   railBtnMat = document.getElementById('rail-btn-mat');
 
   hasUnsavedPreferences = false;
 
-  if (railModeTimeline) railModeTimeline.addEventListener('click', () => setFullTabMode('timeline'));
+  if (railModeDue) railModeDue.addEventListener('click', () => setFullTabMode('due'));
   if (railModeCalendar) railModeCalendar.addEventListener('click', () => setFullTabMode('calendar'));
-  if (railModeList) railModeList.addEventListener('click', () => setFullTabMode('list'));
+  if (railModeUpdates) railModeUpdates.addEventListener('click', () => setFullTabMode('updates'));
   if (railModeTimetable) railModeTimetable.addEventListener('click', () => setFullTabMode('timetable'));
 
   // Left Rail Top Utilities (Preferences & Materials)
@@ -607,13 +607,13 @@ function popupBoot1() {
   // Initialize Full Tab Mode on load
   if (isFullTab) {
     const urlParams = new URLSearchParams(window.location.search);
-    const validModes = ['calendar', 'timeline', 'list', 'timetable', 'materials', 'preferences'];
+    const validModes = ['calendar', 'due', 'updates', 'timetable', 'materials', 'preferences'];
     let savedMode = null;
     try {
-      savedMode = localStorage.getItem('spectrum_last_fulltab_mode');
+      savedMode = duNormalizeFullTabMode(localStorage.getItem('spectrum_last_fulltab_mode'));
     } catch (e) {}
 
-    const viewParam = urlParams.get('view');
+    const viewParam = duNormalizeFullTabMode(urlParams.get('view'));
     let initialMode = 'calendar';
     if (viewParam && validModes.includes(viewParam)) {
       initialMode = viewParam;
@@ -847,7 +847,7 @@ function popupBoot1() {
   if (btnCalPrev) {
     btnCalPrev.addEventListener('click', () => {
       if (document.body.classList.contains('is-full-tab')) {
-        if (currentFullTabMode === 'materials' || currentFullTabMode === 'preferences' || currentFullTabMode === 'timetable' || currentFullTabMode === 'list') return;
+        if (currentFullTabMode === 'materials' || currentFullTabMode === 'preferences' || currentFullTabMode === 'timetable' || currentFullTabMode === 'list' || currentFullTabMode === 'due' || currentFullTabMode === 'updates') return;
         if (currentFullTabMode === 'timeline') {
           navigateTimelineMonth(-1);
           return;
@@ -865,7 +865,7 @@ function popupBoot1() {
   if (btnCalNext) {
     btnCalNext.addEventListener('click', () => {
       if (document.body.classList.contains('is-full-tab')) {
-        if (currentFullTabMode === 'materials' || currentFullTabMode === 'preferences' || currentFullTabMode === 'timetable' || currentFullTabMode === 'list') return;
+        if (currentFullTabMode === 'materials' || currentFullTabMode === 'preferences' || currentFullTabMode === 'timetable' || currentFullTabMode === 'list' || currentFullTabMode === 'due' || currentFullTabMode === 'updates') return;
         if (currentFullTabMode === 'timeline') {
           navigateTimelineMonth(1);
           return;
@@ -883,7 +883,7 @@ function popupBoot1() {
   if (btnCalToday) {
     btnCalToday.addEventListener('click', () => {
       if (document.body.classList.contains('is-full-tab')) {
-        if (currentFullTabMode === 'materials' || currentFullTabMode === 'preferences') return;
+        if (currentFullTabMode === 'materials' || currentFullTabMode === 'preferences' || currentFullTabMode === 'due' || currentFullTabMode === 'updates') return;
         if (currentFullTabMode === 'timeline') {
           scrollToToday(false);
           return;

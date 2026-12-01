@@ -468,3 +468,74 @@ body.has-custom-bg #btn-fulllist-sort-oldest.active {
 }
 
 
+/* 5.5 FULL-TAB DUE & UPDATES VIEWS */
+[data-theme="glass"] .du-page,
+body.has-custom-bg .du-page {
+  --bg-canvas: rgb(15, 23, 42);
+  --bg-panel: rgba(15, 23, 42, 0.35);
+  --bg-surface: rgba(15, 23, 42, 0.45);
+  --text-primary: rgba(255, 255, 255, 0.96);
+  --text-secondary: rgba(255, 255, 255, 0.80);
+  --text-muted: rgba(255, 255, 255, 0.62);
+  --bg-selected: rgba(255, 255, 255, 0.18);
+  --bg-card-hover: rgba(255, 255, 255, 0.10);
+  --bg-interactive: rgba(255, 255, 255, 0.10);
+  --bg-primary-cta: rgba(255, 255, 255, 0.95);
+  --bg-cta-hover: rgb(255, 255, 255);
+  --text-on-dark: rgb(15, 23, 42);
+  --border-subtle: rgba(255, 255, 255, 0.14);
+  --border-medium: rgba(255, 255, 255, 0.22);
+  --border-strong: rgba(255, 255, 255, 0.40);
+  --border-active: rgba(255, 255, 255, 0.65);
+  --due-week: rgb(250, 204, 21);
+  --due-later: rgb(167, 139, 250);
+  --due-star: rgb(250, 204, 21);
+  --signal-urgent: rgb(248, 113, 113);
+  --signal-notice: rgb(56, 189, 248);
+  --signal-verified: rgb(52, 211, 153);
+  background: transparent !important;
+}
+
+[data-theme="glass"] .du-page .du-cbox,
+body.has-custom-bg .du-page .du-cbox {
+  color: var(--text-on-dark);
+}
+
+[data-theme="glass"] .du-page .du-toolbar,
+[data-theme="glass"] .du-page .du-cdrop-btn,
+[data-theme="glass"] .du-page .du-list-col,
+[data-theme="glass"] .du-page .du-detail,
+[data-theme="glass"] .du-page .du-col,
+[data-theme="glass"] .du-page .du-card,
+[data-theme="glass"] .du-page .du-fact,
+body.has-custom-bg .du-page .du-toolbar,
+body.has-custom-bg .du-page .du-cdrop-btn,
+body.has-custom-bg .du-page .du-list-col,
+body.has-custom-bg .du-page .du-detail,
+body.has-custom-bg .du-page .du-col,
+body.has-custom-bg .du-page .du-card,
+body.has-custom-bg .du-page .du-fact {
+  background: rgba(15, 23, 42, var(--glass-card-op, 0.28)) !important;
+  backdrop-filter: blur(var(--glass-blur, 18px)) saturate(160%) !important;
+  -webkit-backdrop-filter: blur(var(--glass-blur, 18px)) saturate(160%) !important;
+  border-color: rgba(255, 255, 255, 0.18) !important;
+}
+
+[data-theme="glass"] .du-page .du-cdrop-panel,
+body.has-custom-bg .du-page .du-cdrop-panel {
+  background: rgba(15, 23, 42, 0.92) !important;
+  border-color: rgba(255, 255, 255, 0.18) !important;
+}
+
+[data-theme="glass"] .du-page .du-title,
+[data-theme="glass"] .du-page .du-col-head h2,
+[data-theme="glass"] .du-page .du-card .du-card-title,
+[data-theme="glass"] .du-page .du-row .du-ti,
+[data-theme="glass"] .du-page .du-detail h2,
+body.has-custom-bg .du-page .du-title,
+body.has-custom-bg .du-page .du-col-head h2,
+body.has-custom-bg .du-page .du-card .du-card-title,
+body.has-custom-bg .du-page .du-row .du-ti,
+body.has-custom-bg .du-page .du-detail h2 {
+  color: var(--text-primary);
+}

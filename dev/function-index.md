@@ -17,8 +17,8 @@ Output is deterministic (sorted, no timestamps).
 
 | metric | count |
 |---|---|
-| files indexed | 66 |
-| functions listed | 426 |
+| files indexed | 67 |
+| functions listed | 451 |
 | window.* exports listed | 141 |
 | parse errors | 0 |
 
@@ -492,7 +492,7 @@ Lines: 1038
 
 ### frontend/calendar/academic-semester.js
 
-Lines: 193
+Lines: 197
 
 | name | line | where |
 |---|---|---|
@@ -580,24 +580,24 @@ Lines: 190
 
 ### frontend/core/i18n.js
 
-Lines: 1354
+Lines: 1456
 
 | name | line | where |
 |---|---|---|
-| currentLang | 1311 | window.* export |
-| formatMonthYearHeading | 739 | top-level |
-| formatMonthYearHeading | 835 | window.* export |
-| I18N | 1302 | window.* export |
-| setAppLanguage | 1303 | window.* export |
-| setAppLanguage | 1314 | top-level |
-| t | 730 | top-level |
-| t | 1301 | window.* export |
-| updateHeaderTranslations | 1135 | top-level |
-| updateMaterialsTranslations | 1034 | top-level |
-| updatePreferencesTranslations | 872 | top-level |
-| updateSidebarLabels | 837 | top-level |
-| updateTimetableTranslations | 752 | top-level |
-| updateTimetableTranslations | 834 | window.* export |
+| currentLang | 1413 | window.* export |
+| formatMonthYearHeading | 841 | top-level |
+| formatMonthYearHeading | 937 | window.* export |
+| I18N | 1404 | window.* export |
+| setAppLanguage | 1405 | window.* export |
+| setAppLanguage | 1416 | top-level |
+| t | 832 | top-level |
+| t | 1403 | window.* export |
+| updateHeaderTranslations | 1237 | top-level |
+| updateMaterialsTranslations | 1136 | top-level |
+| updatePreferencesTranslations | 974 | top-level |
+| updateSidebarLabels | 939 | top-level |
+| updateTimetableTranslations | 854 | top-level |
+| updateTimetableTranslations | 936 | window.* export |
 
 ### frontend/core/materials-globals.js
 
@@ -645,6 +645,38 @@ Lines: 13
 | name | line | where |
 |---|---|---|
 | (none found) | - | - |
+
+### frontend/due-updates/shared-list.js
+
+Lines: 800
+
+| name | line | where |
+|---|---|---|
+| duAllCoursesHidden | 414 | top-level |
+| duArrayToSet | 38 | top-level |
+| duBindPageActions | 562 | top-level |
+| duBindSections | 357 | top-level |
+| duCloseCourseDropdowns | 173 | top-level |
+| duCourseColor | 158 | top-level |
+| duCourseList | 127 | top-level |
+| duDueBucketCounts | 419 | top-level |
+| duEmptyStateHtml | 545 | top-level |
+| duEnsureDocDropdownListeners | 183 | top-level |
+| duEsc | 27 | top-level |
+| duFormatCountdown | 376 | top-level |
+| duIsCourseVisible | 168 | top-level |
+| duLoadState | 50 | top-level |
+| duNewUpdatesCount | 463 | top-level |
+| duNormalizeFullTabMode | 21 | top-level |
+| duParseDueMs | 407 | top-level |
+| duRenderCourseDropdown | 213 | top-level |
+| duSaveState | 97 | top-level |
+| duSectionHtml | 340 | top-level |
+| duStopDueTicker | 581 | top-level |
+| duUpdateRailBadges | 514 | top-level |
+| duVisibleAnnouncementsCount | 491 | top-level |
+| renderDueView | 588 | top-level |
+| renderUpdatesView | 696 | top-level |
 
 ### frontend/materials/materials-download-and-filters.js
 
@@ -814,7 +846,7 @@ Lines: 170
 
 ### frontend/surfaces/modes-and-windows.js
 
-Lines: 352
+Lines: 358
 
 | name | line | where |
 |---|---|---|
@@ -1136,7 +1168,7 @@ marker, because duplicate names across files matter here.
 | coursesData | frontend/materials/materials-tree.js:286 | dup |
 | coursesData | frontend/materials/materials-tree.js:707 | dup |
 | createCourseTreeShell | backend/sync/login-helpers.js:6 |  |
-| currentLang | frontend/core/i18n.js:1311 |  |
+| currentLang | frontend/core/i18n.js:1413 |  |
 | currentTheme | frontend/core/theme-and-bindings.js:12 |  |
 | currentTimetableLayout | popup/modules/timetable.js:187 |  |
 | debounceSaveCache | frontend/boot/popup-boot-1.js:194 |  |
@@ -1151,6 +1183,29 @@ marker, because duplicate names across files matter here.
 | downloadSingleFile | popup/modules/materials.js:209 |  |
 | drawCanvasGradient | frontend/timetable/timetable-export.js:100 |  |
 | drawCanvasPrismLogo | frontend/timetable/timetable-export.js:202 |  |
+| duAllCoursesHidden | frontend/due-updates/shared-list.js:414 |  |
+| duArrayToSet | frontend/due-updates/shared-list.js:38 |  |
+| duBindPageActions | frontend/due-updates/shared-list.js:562 |  |
+| duBindSections | frontend/due-updates/shared-list.js:357 |  |
+| duCloseCourseDropdowns | frontend/due-updates/shared-list.js:173 |  |
+| duCourseColor | frontend/due-updates/shared-list.js:158 |  |
+| duCourseList | frontend/due-updates/shared-list.js:127 |  |
+| duDueBucketCounts | frontend/due-updates/shared-list.js:419 |  |
+| duEmptyStateHtml | frontend/due-updates/shared-list.js:545 |  |
+| duEnsureDocDropdownListeners | frontend/due-updates/shared-list.js:183 |  |
+| duEsc | frontend/due-updates/shared-list.js:27 |  |
+| duFormatCountdown | frontend/due-updates/shared-list.js:376 |  |
+| duIsCourseVisible | frontend/due-updates/shared-list.js:168 |  |
+| duLoadState | frontend/due-updates/shared-list.js:50 |  |
+| duNewUpdatesCount | frontend/due-updates/shared-list.js:463 |  |
+| duNormalizeFullTabMode | frontend/due-updates/shared-list.js:21 |  |
+| duParseDueMs | frontend/due-updates/shared-list.js:407 |  |
+| duRenderCourseDropdown | frontend/due-updates/shared-list.js:213 |  |
+| duSaveState | frontend/due-updates/shared-list.js:97 |  |
+| duSectionHtml | frontend/due-updates/shared-list.js:340 |  |
+| duStopDueTicker | frontend/due-updates/shared-list.js:581 |  |
+| duUpdateRailBadges | frontend/due-updates/shared-list.js:514 |  |
+| duVisibleAnnouncementsCount | frontend/due-updates/shared-list.js:491 |  |
 | enforceMaxSpan | frontend/activities/tabs-sort-and-date-range.js:293 |  |
 | ensurePptxLibraryLoaded | frontend/materials/materials-preview.js:651 |  |
 | ensureTabsInCorrectSurface | frontend/surfaces/modes-and-windows.js:9 |  |
@@ -1209,8 +1264,8 @@ marker, because duplicate names across files matter here.
 | formatDateKeyToShort | popup/modules/utils.js:692 |  |
 | formatDurationMinutes | frontend/timetable/timetable-mode-and-modals.js:142 |  |
 | formatIcsCapsuleName | backend/timetable/timetable-data.js:474 |  |
-| formatMonthYearHeading | frontend/core/i18n.js:739 |  |
-| formatMonthYearHeading | frontend/core/i18n.js:835 |  |
+| formatMonthYearHeading | frontend/core/i18n.js:841 |  |
+| formatMonthYearHeading | frontend/core/i18n.js:937 |  |
 | formatOccTag | frontend/core/helpers.js:42 | dup |
 | formatOccTag | popup/modules/utils.js:96 | dup |
 | formatOccTag | popup/modules/utils.js:694 | dup |
@@ -1273,7 +1328,7 @@ marker, because duplicate names across files matter here.
 | hideLoginPrompt | frontend/boot/popup-boot-6.js:402 |  |
 | hidePageNavControls | frontend/materials/materials-preview.js:845 |  |
 | hidePrivacyConsent | backend/sync/cache-boot.js:14 |  |
-| I18N | frontend/core/i18n.js:1302 |  |
+| I18N | frontend/core/i18n.js:1404 |  |
 | initAboutModal | frontend/modals/about-search-misc.js:7 |  |
 | initAllGlassSliders | frontend/core/diagnostics-and-rescan.js:177 |  |
 | initCardTooltips | frontend/boot/popup-boot-6.js:1033 |  |
@@ -1462,6 +1517,7 @@ marker, because duplicate names across files matter here.
 | renderCourseFilterMatrix | frontend/activities/course-feed-and-rail.js:438 |  |
 | renderCourseTreeShells | popup/modules/materials.js:197 |  |
 | renderDocCard | frontend/materials/materials-preview.js:1211 |  |
+| renderDueView | frontend/due-updates/shared-list.js:588 |  |
 | renderFolderPreview | frontend/materials/materials-preview.js:1247 |  |
 | renderFromCache | backend/sync/cache-boot.js:45 |  |
 | renderFullListMode | frontend/calendar/calendar-and-full-list.js:1020 |  |
@@ -1492,6 +1548,7 @@ marker, because duplicate names across files matter here.
 | renderUnifiedAssignmentCardHtml | frontend/activities/card-views.js:566 |  |
 | renderUnifiedAttendanceCardHtml | frontend/boot/popup-boot-6.js:1030 |  |
 | renderUnifiedNoticeCardHtml | frontend/activities/card-views.js:690 |  |
+| renderUpdatesView | frontend/due-updates/shared-list.js:696 |  |
 | renderVerticalGrid | frontend/timetable/timetable-grid.js:423 |  |
 | renderVerticalTimetableToCanvas | frontend/timetable/timetable-export.js:816 |  |
 | resetPreviewZoom | frontend/materials/materials-preview.js:956 |  |
@@ -1516,8 +1573,8 @@ marker, because duplicate names across files matter here.
 | scrollSpineToToday | frontend/activities/timeline-spine.js:208 |  |
 | scrollToToday | frontend/activities/lists-and-timeline.js:1108 |  |
 | sessionSlotKey | backend/background/background.js:91 |  |
-| setAppLanguage | frontend/core/i18n.js:1314 |  |
-| setAppLanguage | frontend/core/i18n.js:1303 |  |
+| setAppLanguage | frontend/core/i18n.js:1416 |  |
+| setAppLanguage | frontend/core/i18n.js:1405 |  |
 | setAppTheme | frontend/core/theme-and-bindings.js:15 |  |
 | setDiagBadge | frontend/core/diagnostics-and-rescan.js:183 |  |
 | setFullTabMode | frontend/surfaces/modes-and-windows.js:225 |  |
@@ -1566,8 +1623,8 @@ marker, because duplicate names across files matter here.
 | syncRailCounts | frontend/activities/course-feed-and-rail.js:1455 |  |
 | syncSingleCourseAttendance | backend/attendance/live-probe.js:248 |  |
 | syncSpineFocalUI | frontend/activities/timeline-spine.js:76 |  |
-| t | frontend/core/i18n.js:730 |  |
-| t | frontend/core/i18n.js:1301 |  |
+| t | frontend/core/i18n.js:832 |  |
+| t | frontend/core/i18n.js:1403 |  |
 | timetableApplyOnePageScaling | frontend/timetable/timetable-grid.js:48 |  |
 | timetableCleanSingleCourseCode | backend/timetable/timetable-data.js:280 |  |
 | timetableCleanTimetableCourseName | backend/timetable/timetable-data.js:288 |  |
@@ -1600,14 +1657,14 @@ marker, because duplicate names across files matter here.
 | updateExpandAllButtonState | popup/modules/materials.js:200 |  |
 | updateFullTabHeader | frontend/calendar/academic-semester.js:153 |  |
 | updateGlassTunerTranslations | frontend/preferences/glass-tuner.js:72 |  |
-| updateHeaderTranslations | frontend/core/i18n.js:1135 |  |
+| updateHeaderTranslations | frontend/core/i18n.js:1237 |  |
 | updateHorizontalTracker | frontend/timetable/timetable-grid.js:714 |  |
 | updateIcsCapsuleUI | backend/timetable/timetable-data.js:492 |  |
 | updateInspectorExpandUI | frontend/materials/materials-preview.js:1201 |  |
 | updateKpiCards | backend/sync/refresh.js:377 |  |
 | updateLayoutSwitchUI | frontend/timetable/timetable-grid.js:4 |  |
 | updateLiveTimeTracker | popup/modules/timetable.js:191 |  |
-| updateMaterialsTranslations | frontend/core/i18n.js:1034 |  |
+| updateMaterialsTranslations | frontend/core/i18n.js:1136 |  |
 | updateMiniCalSummaryChip | frontend/activities/course-feed-and-rail.js:1187 |  |
 | updateNavigationUI | popup/pptx_viewer.js:75 |  |
 | updateOnePageButtonUI | frontend/timetable/timetable-grid.js:25 |  |
@@ -1615,10 +1672,10 @@ marker, because duplicate names across files matter here.
 | updateParentCourseCheckbox | popup/modules/materials.js:213 |  |
 | updateParentSectionCheckbox | popup/modules/materials.js:212 |  |
 | updatePreferencesStorageStats | frontend/preferences/preferences-and-consent.js:4 |  |
-| updatePreferencesTranslations | frontend/core/i18n.js:872 |  |
+| updatePreferencesTranslations | frontend/core/i18n.js:974 |  |
 | updateSelectAllButtonState | popup/modules/materials.js:199 |  |
 | updateSidebarFileBadge | backend/materials/moodle-files.js:163 |  |
-| updateSidebarLabels | frontend/core/i18n.js:837 |  |
+| updateSidebarLabels | frontend/core/i18n.js:939 |  |
 | updateSliderFillPct | frontend/core/diagnostics-and-rescan.js:168 |  |
 | updateSvgLiquidGlassFilter | popup/modules/liquid-glass.js:115 |  |
 | updateSyncButtonProgress | frontend/core/diagnostics-and-rescan.js:60 |  |
@@ -1626,8 +1683,8 @@ marker, because duplicate names across files matter here.
 | updateTimeDurationPreview | frontend/timetable/timetable-mode-and-modals.js:155 |  |
 | updateTimelineFloatingNavButtons | frontend/activities/lists-and-timeline.js:1093 |  |
 | updateTimelineHeaderFromScroll | frontend/activities/lists-and-timeline.js:962 |  |
-| updateTimetableTranslations | frontend/core/i18n.js:752 |  |
-| updateTimetableTranslations | frontend/core/i18n.js:834 |  |
+| updateTimetableTranslations | frontend/core/i18n.js:854 |  |
+| updateTimetableTranslations | frontend/core/i18n.js:936 |  |
 | updateVerticalTracker | frontend/timetable/timetable-grid.js:679 |  |
 | updateWallpaperPrefUi | popup/modules/liquid-glass.js:288 |  |
 | wrapCanvasTitle | backend/timetable/timetable-data.js:230 |  |

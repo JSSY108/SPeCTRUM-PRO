@@ -66,6 +66,10 @@
 
   --signal-verified: #059669;
 
+  --due-week: #a16207;
+  --due-later: #7c3aed;
+  --due-star: #ca8a04;
+
   /* SPeCTRUM PRO Production Typography Configuration */
   --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
@@ -192,6 +196,10 @@ body[data-theme="dark"],
   --signal-test-text: #a5b4fc;
   --signal-test-bar: #818cf8;                           /* 左侧重点指示条：3px 纯净靛蓝锚条 */
   --signal-test-border: rgba(129, 140, 248, 0.25);
+
+  --due-week: #facc15;
+  --due-later: #a78bfa;
+  --due-star: #facc15;
 
   /* --------------------------------------------------------------------------
      5. 交互控件与行为权重 (Action & Button Tokens)
