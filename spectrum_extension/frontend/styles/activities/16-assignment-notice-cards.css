@@ -1,0 +1,755 @@
+/* ==========================================================================
+   Variant B · Option 1: Swiss Academic Editorial Assignment Cards (~92px Height)
+   Single 3px Urgency Hairline, Unified Reading Baseline, Zero Nested Boxes
+   ========================================================================== */
+.spectrum-card.card-assignment,
+.scoped-card.scoped-card-assignment {
+  background: var(--bg-surface, #ffffff);
+  border: 1px solid var(--border-hairline, #e4e4e7);
+  border-left: 3.5px solid var(--signal-assignment, #F97316) !important;
+  border-radius: 6px;
+  padding: 10px 14px;
+  min-height: 84px;
+  flex-shrink: 0 !important;
+  box-sizing: border-box;
+  width: 100%;
+  box-shadow: none !important;
+  transition: all 0.15s ease;
+}
+
+.spectrum-card.card-assignment.is-overdue,
+.scoped-card.scoped-card-assignment.is-overdue {
+  border-left-color: #E11D48 !important; /* Crimson Urgency Hairline */
+}
+
+.spectrum-card.card-assignment.is-submitted,
+.scoped-card.scoped-card-assignment.is-submitted {
+  border-left-color: #10B981 !important; /* Emerald Hairline */
+}
+
+/* Row 1: Unified Top Baseline (Course Code / Course Name · OCC) */
+.assign-row-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  line-height: 1.2;
+}
+
+.assign-header-left {
+  font-family: var(--font-mono, monospace);
+  font-size: var(--fs-header-code, 12.7px);
+  font-weight: 700;
+  color: #71717A;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  flex: 1;
+  min-width: 0;
+}
+
+.assign-header-right {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.btn-delete-assignment {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  color: var(--text-muted);
+  cursor: pointer;
+  opacity: 0.45;
+  transition: all 0.15s ease;
+  flex-shrink: 0;
+  line-height: 1;
+}
+
+.spectrum-card:hover .btn-delete-assignment,
+.assignment-card:hover .btn-delete-assignment,
+.attendance-card:hover .btn-delete-assignment,
+.card-attendance:hover .btn-delete-assignment,
+.spectrum-card:hover .btn-delete-attendance,
+.attendance-card:hover .btn-delete-attendance,
+.card-attendance:hover .btn-delete-attendance {
+  opacity: 0.9;
+}
+
+.btn-delete-assignment:hover,
+.btn-delete-attendance:hover {
+  opacity: 1 !important;
+  color: #EF4444 !important;
+  background: rgba(239, 68, 68, 0.12) !important;
+  border-color: rgba(239, 68, 68, 0.3) !important;
+  transform: scale(1.08);
+}
+
+.btn-delete-assignment:active,
+.btn-delete-attendance:active {
+  transform: scale(0.95);
+}
+
+.btn-delete-assignment svg,
+.btn-delete-attendance svg {
+  display: block;
+  pointer-events: none;
+}
+
+.assign-hidden-restore-bar {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 10px 0 6px 0;
+}
+
+.assign-hidden-restore-btn {
+  font-family: var(--font-mono, monospace);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 5px 12px;
+  border-radius: 4px;
+  background: transparent;
+  border: 1px dashed rgba(239, 68, 68, 0.4);
+  color: #EF4444;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.assign-hidden-restore-btn:hover {
+  background: rgba(239, 68, 68, 0.1);
+  border-color: #EF4444;
+}
+
+.assign-occ-pill {
+  font-family: var(--font-mono, monospace);
+  font-size: var(--fs-occ-badge, 15.4px);
+  font-weight: 700;
+  background: #F4F4F5;
+  color: #52525B;
+  padding: 2px 7px;
+  border-radius: 3px;
+  letter-spacing: 0.3px;
+  white-space: nowrap;
+}
+
+/* Row 2: Assignment Title */
+.assign-row-title {
+  margin: 1px 0 3px 0;
+}
+
+.assign-title-text {
+  font-family: var(--font-sans);
+  font-size: var(--fs-card-title, 16.5px);
+  letter-spacing: var(--ls-card-title, 0em);
+  font-weight: 700;
+  color: #18181B;
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: block;
+}
+
+/* Row 3: Unified Bottom Baseline (Indicator dot · Token · Timestamp · Inline 28px CTA) */
+.assign-row-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.assign-footer-left {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono, monospace);
+  font-size: var(--fs-timestamp, 13.8px);
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  white-space: nowrap;
+  flex: 1 1 auto;
+  min-width: fit-content;
+  font-variant-numeric: tabular-nums;
+}
+
+.assign-dot {
+  font-size: 10px;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.assign-dot.dot-overdue {
+  color: #E11D48;
+}
+
+.assign-dot.dot-upcoming {
+  color: #F97316;
+}
+
+.assign-dot.dot-submitted {
+  color: #10B981;
+}
+
+.assign-token {
+  font-weight: 800;
+  letter-spacing: 0.4px;
+}
+
+.assign-token.token-overdue {
+  color: #E11D48;
+}
+
+.assign-token.token-upcoming {
+  color: #F97316;
+}
+
+.assign-token.token-submitted {
+  color: #10B981;
+}
+
+.assign-footer-sep {
+  color: #A1A1AA;
+  font-weight: 400;
+}
+
+.assign-timestamp {
+  color: #71717A;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.assign-footer-right {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  margin-left: auto;
+}
+
+/* Inline 28px CTA Buttons */
+.btn-assign-action {
+  height: var(--h-action-btn, 32px);
+  padding: 0 14px;
+  border-radius: 4px;
+  font-family: var(--font-sans, inherit);
+  font-size: var(--fs-action-btn, 14.3px);
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
+  line-height: 1;
+  box-sizing: border-box;
+  transition: all 0.15s ease;
+}
+
+/* Overdue State: High-contrast Dark CTA */
+.btn-assign-action.btn-assign-overdue {
+  background: #0F172A !important;
+  color: #FFFFFF !important;
+  border: 1px solid #0F172A !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+}
+
+.btn-assign-action.btn-assign-overdue:hover {
+  background: #1E293B !important;
+  border-color: #1E293B !important;
+  transform: translateY(-1px);
+}
+
+/* Normal / Upcoming State: Clean Wireframe Slate CTA */
+.btn-assign-action.btn-assign-normal {
+  background: #E2E8F0 !important;
+  color: #1E293B !important;
+  border: 1px solid #CBD5E1 !important;
+}
+
+.btn-assign-action.btn-assign-normal:hover {
+  background: #CBD5E1 !important;
+  color: #0F172A !important;
+  border-color: #94A3B8 !important;
+  transform: translateY(-1px);
+}
+
+/* Submitted State: Subtle Emerald Tint CTA */
+.btn-assign-action.btn-assign-submitted {
+  background: #ECFDF5 !important;
+  color: #047857 !important;
+  border: 1px solid #A7F3D0 !important;
+}
+
+.btn-assign-action.btn-assign-submitted:hover {
+  background: #D1FAE5 !important;
+  transform: translateY(-1px);
+}
+
+/* Dark Theme Adaptations (Design Tokens Spec) */
+[data-theme="dark"] .spectrum-card.card-assignment,
+[data-theme="dark"] .scoped-card.scoped-card-assignment {
+  background: var(--bg-card, #181c22) !important;
+  border-color: var(--border-subtle, rgba(255, 255, 255, 0.07)) !important;
+  border-left-color: var(--signal-assignment-bar, #f97316) !important;
+}
+
+[data-theme="dark"] .spectrum-card.card-assignment.is-overdue,
+[data-theme="dark"] .scoped-card.scoped-card-assignment.is-overdue {
+  border-left-color: #f87171 !important;
+}
+
+[data-theme="dark"] .assign-header-left {
+  color: #94a3b8;
+}
+
+[data-theme="dark"] .assign-occ-pill {
+  background: rgba(255, 255, 255, 0.06);
+  color: #94a3b8;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+[data-theme="dark"] .assign-title-text {
+  color: #f1f5f9;
+}
+
+[data-theme="dark"] .assign-timestamp {
+  color: #fb923c;
+}
+
+[data-theme="dark"] .spectrum-card.card-assignment.is-overdue .assign-timestamp,
+[data-theme="dark"] .scoped-card.scoped-card-assignment.is-overdue .assign-timestamp {
+  color: #f87171;
+}
+
+/* Action Button: Secondary (Check Portal / Normal) - High contrast white matching attendance */
+[data-theme="dark"] .btn-assign-action.btn-assign-normal,
+[data-theme="dark"] .btn-assign-action:not(.btn-assign-submitted):not(.btn-assign-overdue) {
+  background: #E4E4E7 !important;
+  color: #18181B !important;
+  border: 1px solid #D4D4D8 !important;
+  font-weight: 700 !important;
+  border-radius: 4px !important;
+}
+
+[data-theme="dark"] .btn-assign-action.btn-assign-normal:hover,
+[data-theme="dark"] .btn-assign-action:not(.btn-assign-submitted):not(.btn-assign-overdue):hover {
+  background: #D4D4D8 !important;
+  color: #0F172A !important;
+  border-color: #94A3B8 !important;
+  transform: translateY(-1px);
+}
+
+/* Action Button: Primary (Submit / Take Action) */
+[data-theme="dark"] .btn-assign-action.btn-assign-overdue,
+[data-theme="dark"] .btn-primary {
+  background: #f8fafc !important;
+  color: #0f172a !important;
+  border: 1px solid #f8fafc !important;
+  font-weight: 700 !important;
+}
+
+[data-theme="dark"] .btn-assign-action.btn-assign-overdue:hover,
+[data-theme="dark"] .btn-primary:hover {
+  background: #ffffff !important;
+  color: #000000 !important;
+  border-color: #ffffff !important;
+  box-shadow: 0 2px 10px rgba(255, 255, 255, 0.2) !important;
+}
+
+[data-theme="dark"] .btn-assign-action.btn-assign-submitted {
+  background: rgba(52, 211, 153, 0.10) !important;
+  color: #34d399 !important;
+  border: 1px solid rgba(52, 211, 153, 0.20) !important;
+}
+
+
+/* ==========================================================================
+   Bounded Semantic Icons Architecture (Notice, Assignment, Attendance)
+   Preserves Peripheral Type Recognition Across All Activity Taxonomies
+   ========================================================================== */
+.spectrum-card,
+.scoped-card {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: stretch !important;
+  gap: 12px !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+  overflow: hidden !important;
+  flex-shrink: 0 !important;
+  min-height: fit-content !important;
+}
+
+.card-bounded-icon {
+  width: 38px;
+  min-width: 38px;
+  max-width: 38px;
+  height: 38px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  align-self: flex-start;
+  margin-top: 1px;
+  box-sizing: border-box;
+  transition: all 0.15s ease;
+}
+
+.card-bounded-icon .icon-svg {
+  width: 18px;
+  height: 18px;
+  stroke-width: 2px;
+}
+
+/* 1. Notice: Cobalt Blue Megaphone */
+.icon-box-notice {
+  background: var(--signal-notice-bg, #EFF6FF);
+  border: 1px solid rgba(37, 99, 235, 0.2);
+  color: var(--signal-notice, #2563EB);
+}
+
+.icon-box-notice .icon-svg {
+  stroke: var(--signal-notice, #2563EB) !important;
+  color: var(--signal-notice, #2563EB) !important;
+}
+
+/* 2. Assignment: Amber Task Sheet (or Crimson if Overdue, Emerald if Submitted) */
+.icon-box-assignment {
+  background: var(--signal-assignment-bg, #FFF7ED);
+  border: 1px solid rgba(249, 115, 22, 0.2);
+  color: var(--signal-assignment, #F97316);
+}
+
+.icon-box-assignment .icon-svg {
+  stroke: var(--signal-assignment, #F97316) !important;
+  color: var(--signal-assignment, #F97316) !important;
+}
+
+.icon-box-assignment.is-overdue {
+  background: var(--signal-urgent-bg, #FFF1F2) !important;
+  border-color: rgba(225, 29, 72, 0.25) !important;
+  color: #E11D48 !important;
+}
+
+.icon-box-assignment.is-overdue .icon-svg {
+  stroke: #E11D48 !important;
+  color: #E11D48 !important;
+}
+
+.icon-box-assignment.is-submitted {
+  background: var(--signal-attendance-bg, #ECFDF5) !important;
+  border-color: rgba(16, 185, 129, 0.25) !important;
+  color: #10B981 !important;
+}
+
+.icon-box-assignment.is-submitted .icon-svg {
+  stroke: #10B981 !important;
+  color: #10B981 !important;
+}
+
+/* 3. Attendance: Emerald Check-In */
+.icon-box-attendance {
+  background: var(--signal-attendance-bg, #ECFDF5);
+  border: 1px solid rgba(16, 185, 129, 0.25);
+  color: var(--signal-attendance, #10B981);
+}
+
+.icon-box-attendance .icon-svg {
+  fill: var(--signal-attendance, #10B981) !important;
+  stroke: none !important;
+  color: var(--signal-attendance, #10B981) !important;
+}
+
+/* 4. Test / Exam: Indigo Examination Sheet with Angled Pencil */
+.icon-box-test {
+  background: var(--signal-test-bg, #EEF2FF);
+  border: 1px solid var(--signal-test-border, rgba(99, 102, 241, 0.25));
+  color: var(--signal-test, #6366F1);
+}
+
+.icon-box-test .icon-svg {
+  stroke: var(--signal-test, #6366F1) !important;
+  color: var(--signal-test, #6366F1) !important;
+}
+
+.icon-box-test.is-overdue {
+  background: var(--signal-urgent-bg, #FFF1F2) !important;
+  border-color: rgba(225, 29, 72, 0.25) !important;
+  color: #E11D48 !important;
+}
+
+.icon-box-test.is-overdue .icon-svg {
+  stroke: #E11D48 !important;
+  color: #E11D48 !important;
+}
+
+.icon-box-test.is-submitted {
+  background: var(--signal-attendance-bg, #ECFDF5) !important;
+  border-color: rgba(16, 185, 129, 0.25) !important;
+  color: #10B981 !important;
+}
+
+.icon-box-test.is-submitted .icon-svg {
+  stroke: #10B981 !important;
+  color: #10B981 !important;
+}
+
+.scoped-card.scoped-card-test {
+  border-left: 3.5px solid var(--signal-test, #6366F1) !important;
+}
+
+[data-theme="dark"] .scoped-card.scoped-card-test {
+  border-left-color: var(--signal-test-bar, #818CF8) !important;
+}
+
+.card-content-wrap {
+  flex: 1 !important;
+  min-width: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+  gap: 5px !important;
+  overflow: hidden !important;
+}
+
+/* ==========================================================================
+   Redesigned Notice Card: Swiss Academic Editorial
+   Zero Date Duplication, Removed Nested Container Clutter, Harmonized Baseline
+   ========================================================================== */
+.spectrum-card.card-notice,
+.scoped-card.scoped-card-notice {
+  background: var(--bg-surface, #ffffff);
+  border: 1px solid var(--border-hairline, #e4e4e7);
+  border-left: 3.5px solid var(--signal-notice, #2563EB) !important;
+  border-radius: 6px;
+  padding: 10px 14px;
+  min-height: 84px;
+  flex-shrink: 0 !important;
+  box-sizing: border-box;
+  width: 100%;
+  box-shadow: none !important;
+  transition: all 0.15s ease;
+  cursor: pointer;
+}
+
+.spectrum-card.card-notice:hover,
+.scoped-card.scoped-card-notice:hover {
+  border-color: rgba(37, 99, 235, 0.35);
+  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.06) !important;
+}
+
+/* Notice Row 1: Header (Course Code/Name · Top Right Date) */
+.notice-row-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  line-height: 1.2;
+}
+
+.notice-header-left {
+  font-family: var(--font-mono, monospace);
+  font-size: var(--fs-header-code, 12.7px);
+  font-weight: 700;
+  color: #71717A;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  flex: 1;
+  min-width: 0;
+}
+
+.notice-header-right {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.notice-dot {
+  color: var(--signal-notice, #2563EB);
+  font-size: 9px;
+  line-height: 1;
+}
+
+.notice-date-text {
+  font-family: var(--font-mono, monospace);
+  font-size: var(--fs-timestamp, 13.8px);
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  color: #18181B;
+}
+
+/* Notice Row 2: Title */
+.notice-row-title {
+  margin: 1px 0 3px 0;
+}
+
+.notice-title-text {
+  font-family: var(--font-sans);
+  font-size: var(--fs-card-title, 16.5px);
+  letter-spacing: var(--ls-card-title, 0em);
+  font-weight: 700;
+  color: #18181B;
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: block;
+}
+
+/* Notice Row 3: Footer (NOTICE · Author | Open Full →) */
+.notice-row-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.notice-footer-left {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono, monospace);
+  font-size: var(--fs-timestamp, 13.8px);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  flex: 1;
+  min-width: 0;
+}
+
+.notice-type-tag {
+  color: #71717A;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+}
+
+.notice-sep {
+  color: #A1A1AA;
+}
+
+.notice-author {
+  font-family: var(--font-sans);
+  font-size: var(--fs-author, 13.8px);
+  font-weight: 600;
+  color: #52525B;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+  display: inline-block !important;
+  max-width: 100% !important;
+}
+
+.notice-footer-right {
+  flex-shrink: 0;
+}
+
+.btn-notice-open {
+  background: transparent;
+  border: none;
+  padding: 0;
+  font-family: var(--font-sans, inherit);
+  height: var(--h-action-btn, 32px);
+  font-size: var(--fs-action-btn, 14.3px);
+  font-weight: 700;
+  color: var(--signal-notice, #2563EB);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  transition: transform 0.15s ease, opacity 0.15s ease;
+}
+
+.btn-notice-open:hover {
+  opacity: 0.85;
+  transform: translateX(2px);
+}
+
+/* Dark Theme Adaptations for Notice & Bounded Icons (Design Tokens Spec) */
+[data-theme="dark"] .spectrum-card.card-notice,
+[data-theme="dark"] .scoped-card.scoped-card-notice {
+  background: var(--bg-card, #181c22) !important;
+  border-color: var(--border-subtle, rgba(255, 255, 255, 0.07)) !important;
+  border-left-color: var(--signal-notice-bar, #38bdf8) !important;
+}
+
+[data-theme="dark"] .notice-header-left {
+  color: #94a3b8;
+}
+
+[data-theme="dark"] .notice-date-text {
+  color: #94a3b8;
+}
+
+[data-theme="dark"] .notice-title-text {
+  color: #f1f5f9;
+}
+
+[data-theme="dark"] .notice-author {
+  color: #94a3b8;
+}
+
+[data-theme="dark"] .btn-notice-open {
+  background: #E4E4E7 !important;
+  color: #18181B !important;
+  border: 1px solid #D4D4D8 !important;
+  font-weight: 700 !important;
+  border-radius: 4px !important;
+  padding: 0 14px;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-decoration: none !important;
+  box-sizing: border-box !important;
+  transition: all 0.15s ease !important;
+}
+
+[data-theme="dark"] .btn-notice-open:hover {
+  background: #D4D4D8 !important;
+  color: #0F172A !important;
+  border-color: #94A3B8 !important;
+  transform: translateY(-1px);
+  opacity: 1 !important;
+}
+
+/* 4. Academic Activity Tokens: Bounded Semantic Icons */
+[data-theme="dark"] .icon-box-notice {
+  background: rgba(56, 189, 248, 0.10);
+  border: 1px solid rgba(56, 189, 248, 0.20);
+  color: #38bdf8;
+}
+
+[data-theme="dark"] .icon-box-assignment {
+  background: rgba(251, 146, 60, 0.10);
+  border: 1px solid rgba(251, 146, 60, 0.20);
+  color: #fb923c;
+}
+
+[data-theme="dark"] .icon-box-attendance {
+  background: rgba(52, 211, 153, 0.10);
+  border: 1px solid rgba(52, 211, 153, 0.20);
+  color: #34d399;
+}
+

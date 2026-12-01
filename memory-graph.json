@@ -1,0 +1,414 @@
+{
+  "nodes": [
+    {
+      "id": "spectrum_extension/manifest.json",
+      "kind": "manifest",
+      "lines": 72,
+      "summary": "MV3 manifest: popup=popup/popup.html, service_worker=scripts/background.js, content scripts on spectrum.um.edu.my, permissions storage/alarms/notifications/scripting/downloads/cookies, command toggle-floating-panel (Alt+S), web_accessible_resources icon48+popup.html"
+    },
+    {
+      "id": "spectrum_extension/scripts/background.js",
+      "kind": "script",
+      "lines": 1409,
+      "summary": "Service worker: deadline-driven one-shot alarm auto-attendance daemon, desktop notifications, file preview fetching, form attendance submission. Handles LOG_EVENT/UPDATE_ALARM_SETTINGS/CHECK_ATTENDANCE_NOW/SUBMIT_ATTENDANCE_FORM/FETCH_FILE_PREVIEW"
+    },
+    {
+      "id": "spectrum_extension/scripts/content.js",
+      "kind": "script",
+      "lines": 597,
+      "summary": "Content script on spectrum.um.edu.my: floating capsule button + draggable iframe panel hosting popup.html?mode=floating, auto 'Present' pre-selection on attendance forms, module-hash deep-link scrolling. Handles OPEN_FLOATING_PANEL/TOGGLE_FLOATING_PANEL"
+    },
+    {
+      "id": "spectrum_extension/scripts/content.css",
+      "kind": "style",
+      "lines": 371,
+      "summary": "Styles for #spectrum-pro-floating-btn capsule and #spectrum-pro-floating-panel, theme-light/dark variants, all !important to survive Moodle CSS"
+    },
+    {
+      "id": "spectrum_extension/popup/popup.html",
+      "kind": "html",
+      "lines": 2156,
+      "summary": "Single UI shell serving 4 surfaces (popup, ?mode=full, ?mode=floating, detached). Includes theme-init.js, popup.css, libs (jszip, pdf.js), 5 modules, popup.js in fixed order (2033-2040). Tabs: activities/timetable/materials/preferences"
+    },
+    {
+      "id": "spectrum_extension/popup/theme-init.js",
+      "kind": "script",
+      "lines": 94,
+      "summary": "Synchronous pre-paint theme bootstrap in head: reads localStorage spectrum_theme/spectrum_custom_bg, sets data-theme dark/glass before first paint (FOUC killer)"
+    },
+    {
+      "id": "spectrum_extension/popup/popup.js",
+      "kind": "script",
+      "lines": 17123,
+      "summary": "Main controller: i18n (en/bm/zh), theme, global mutable data state, DOMContentLoaded mega-boot, renderers for all views, live attendance probing, auto-attendance UI, modals, glass tuner"
+    },
+    {
+      "id": "spectrum_extension/popup/popup.css",
+      "kind": "style",
+      "lines": 19587,
+      "summary": "Monolithic stylesheet: fonts, design tokens, 4 surfaces, 3 card archetypes, materials explorer, timetable, glass theme engine (14577+), glass studio tuner"
+    },
+    {
+      "id": "spectrum_extension/popup/modules/utils.js",
+      "kind": "script",
+      "lines": 711,
+      "summary": "Utilities IIFE: CSP-safe HTML cleaning, diagnostics, date/OCC/time parsers, UM academic calendar math, escapeHtml, downloadBlobFile, generateUniqueFileId. Exports ~24 fns on window"
+    },
+    {
+      "id": "spectrum_extension/popup/modules/fetchers.js",
+      "kind": "script",
+      "lines": 2697,
+      "summary": "SPeCTRUM scrapers with session cookies: courses, OCC discovery (3-tier), materials, announcements, assignments, attendance sessions, direct attendance submission, Moodle date parser"
+    },
+    {
+      "id": "spectrum_extension/popup/modules/timetable.js",
+      "kind": "script",
+      "lines": 4197,
+      "summary": "Weekly timetable: att->slots transform, vertical/horizontal grids, manual session editing, ICS import, canvas PNG export, zero-dependency PDF writer, live tracker"
+    },
+    {
+      "id": "spectrum_extension/popup/modules/materials.js",
+      "kind": "script",
+      "lines": 3819,
+      "summary": "Materials tree + batch ZIP downloader + preview engine (pdf.js/JSZip/office) + file inspector + pptx full-reader launcher"
+    },
+    {
+      "id": "spectrum_extension/popup/modules/liquid-glass.js",
+      "kind": "script",
+      "lines": 530,
+      "summary": "Liquid glass wallpaper engine: refraction math, SVG displacement filters, custom wallpaper upload/compression. Exports window.LiquidGlass"
+    },
+    {
+      "id": "spectrum_extension/popup/pptx_viewer.html",
+      "kind": "html",
+      "lines": 461,
+      "summary": "Standalone PPTX reader page: links pptx-vanilla-viewer.styles.css + popup.css, includes the vendored viewer bundle"
+    },
+    {
+      "id": "spectrum_extension/popup/pptx_viewer.js",
+      "kind": "script",
+      "lines": 391,
+      "summary": "PPTX reader controller: resolves viewer factory, nav/zoom/fullscreen/drag-drop, loads from url param or pending_pptx_preview storage key"
+    },
+    {
+      "id": "spectrum_extension/libs/jszip.min.js",
+      "kind": "lib",
+      "lines": 0,
+      "summary": "Vendored JSZip (zip creation/parsing for materials packs and office previews)"
+    },
+    {
+      "id": "spectrum_extension/libs/pdf.min.js",
+      "kind": "lib",
+      "lines": 0,
+      "summary": "Vendored pdf.js for materials mini-previews"
+    },
+    {
+      "id": "spectrum_extension/libs/pdf.worker.min.js",
+      "kind": "lib",
+      "lines": 0,
+      "summary": "pdf.js worker; workerSrc wired at materials.js:1271"
+    },
+    {
+      "id": "spectrum_extension/libs/pptx-vanilla-viewer.bundle.js",
+      "kind": "lib",
+      "lines": 0,
+      "summary": "Vendored pptx-vanilla-viewer ^3.61.0 (npm), 12.8MB"
+    },
+    {
+      "id": "spectrum_extension/libs/pptx-vanilla-viewer.styles.css",
+      "kind": "lib",
+      "lines": 0,
+      "summary": "Vendored stylesheet for the pptx viewer"
+    },
+    {
+      "id": "spectrum_extension/popup/fonts/",
+      "kind": "asset",
+      "lines": 0,
+      "summary": "6 self-hosted woff2 (Hanken Grotesk, JetBrains Mono, Plus Jakarta Sans; normal+italic latin)"
+    },
+    {
+      "id": "spectrum_extension/icons/",
+      "kind": "asset",
+      "lines": 0,
+      "summary": "icon16/32/48/128.png, logo.png/svg/300x300, icon_exam.png, duitnow_qr.png (tip jar)"
+    }
+  ],
+  "edges": [
+    {
+      "from": "spectrum_extension/manifest.json",
+      "to": "spectrum_extension/popup/popup.html",
+      "type": "includes",
+      "detail": "action.default_popup"
+    },
+    {
+      "from": "spectrum_extension/manifest.json",
+      "to": "spectrum_extension/scripts/content.js",
+      "type": "includes",
+      "detail": "content_scripts.js, document_idle, spectrum.um.edu.my"
+    },
+    {
+      "from": "spectrum_extension/manifest.json",
+      "to": "spectrum_extension/scripts/content.css",
+      "type": "includes",
+      "detail": "content_scripts.css"
+    },
+    {
+      "from": "spectrum_extension/manifest.json",
+      "to": "spectrum_extension/scripts/background.js",
+      "type": "includes",
+      "detail": "background.service_worker"
+    },
+    {
+      "from": "spectrum_extension/popup/popup.html",
+      "to": "spectrum_extension/popup/theme-init.js",
+      "type": "includes",
+      "detail": "line 7, before CSS to kill FOUC"
+    },
+    {
+      "from": "spectrum_extension/popup/popup.html",
+      "to": "spectrum_extension/popup/popup.css",
+      "type": "includes",
+      "detail": "line 8 stylesheet link"
+    },
+    {
+      "from": "spectrum_extension/popup/popup.html",
+      "to": "spectrum_extension/libs/jszip.min.js",
+      "type": "includes",
+      "detail": "line 2033"
+    },
+    {
+      "from": "spectrum_extension/popup/popup.html",
+      "to": "spectrum_extension/libs/pdf.min.js",
+      "type": "includes",
+      "detail": "line 2034"
+    },
+    {
+      "from": "spectrum_extension/popup/popup.html",
+      "to": "spectrum_extension/popup/modules/utils.js",
+      "type": "includes",
+      "detail": "line 2035 (first module)"
+    },
+    {
+      "from": "spectrum_extension/popup/popup.html",
+      "to": "spectrum_extension/popup/modules/timetable.js",
+      "type": "includes",
+      "detail": "line 2036"
+    },
+    {
+      "from": "spectrum_extension/popup/popup.html",
+      "to": "spectrum_extension/popup/modules/fetchers.js",
+      "type": "includes",
+      "detail": "line 2037"
+    },
+    {
+      "from": "spectrum_extension/popup/popup.html",
+      "to": "spectrum_extension/popup/modules/materials.js",
+      "type": "includes",
+      "detail": "line 2038"
+    },
+    {
+      "from": "spectrum_extension/popup/popup.html",
+      "to": "spectrum_extension/popup/modules/liquid-glass.js",
+      "type": "includes",
+      "detail": "line 2039"
+    },
+    {
+      "from": "spectrum_extension/popup/popup.html",
+      "to": "spectrum_extension/popup/popup.js",
+      "type": "includes",
+      "detail": "line 2040 (last, consumes all modules)"
+    },
+    {
+      "from": "spectrum_extension/popup/popup.css",
+      "to": "spectrum_extension/popup/fonts/",
+      "type": "includes",
+      "detail": "6 @font-face url(./fonts/*.woff2), css lines 4-54"
+    },
+    {
+      "from": "spectrum_extension/popup/pptx_viewer.html",
+      "to": "spectrum_extension/libs/pptx-vanilla-viewer.styles.css",
+      "type": "includes",
+      "detail": "line 9"
+    },
+    {
+      "from": "spectrum_extension/popup/pptx_viewer.html",
+      "to": "spectrum_extension/popup/popup.css",
+      "type": "includes",
+      "detail": "line 10"
+    },
+    {
+      "from": "spectrum_extension/popup/pptx_viewer.html",
+      "to": "spectrum_extension/libs/pptx-vanilla-viewer.bundle.js",
+      "type": "includes",
+      "detail": "line 458"
+    },
+    {
+      "from": "spectrum_extension/popup/pptx_viewer.html",
+      "to": "spectrum_extension/popup/pptx_viewer.js",
+      "type": "includes",
+      "detail": "line 459"
+    },
+    {
+      "from": "spectrum_extension/popup/modules/materials.js",
+      "to": "spectrum_extension/popup/modules/utils.js",
+      "type": "calls",
+      "detail": "eval-time window.* resolution of t/cleanHtmlForParser/logDiag/formatDateKey/cleanSectionTitle/generateCourseAcronym/generateUniqueFileId/findSpectrumTab (materials.js 10-42)"
+    },
+    {
+      "from": "spectrum_extension/popup/modules/materials.js",
+      "to": "spectrum_extension/popup/modules/fetchers.js",
+      "type": "calls",
+      "detail": "window.fetchCourseMaterialsDirectly + window.fetchEnrolledCoursesDirectly resolved at eval time (41-42)"
+    },
+    {
+      "from": "spectrum_extension/popup/modules/materials.js",
+      "to": "spectrum_extension/popup/popup.js",
+      "type": "calls",
+      "detail": "reads window.coursesData/allCoursesDiscovered live bindings (75-77) and window.fetchWithTimeout (42; late-exported at popup.js 1757 so often falls back to raw fetch)"
+    },
+    {
+      "from": "spectrum_extension/popup/modules/materials.js",
+      "to": "spectrum_extension/libs/jszip.min.js",
+      "type": "calls",
+      "detail": "JSZip for office parsing (1465) and course pack zips (3076)"
+    },
+    {
+      "from": "spectrum_extension/popup/modules/materials.js",
+      "to": "spectrum_extension/libs/pdf.min.js",
+      "type": "calls",
+      "detail": "pdfjsLib.getDocument for mini previews (1767); workerSrc set to libs/pdf.worker.min.js (1271)"
+    },
+    {
+      "from": "spectrum_extension/popup/modules/materials.js",
+      "to": "spectrum_extension/popup/pptx_viewer.html",
+      "type": "calls",
+      "detail": "opens popup/pptx_viewer.html?url=...&title=... (2109, 2181, 2757)"
+    },
+    {
+      "from": "spectrum_extension/popup/modules/timetable.js",
+      "to": "spectrum_extension/popup/modules/utils.js",
+      "type": "calls",
+      "detail": "safe resolvers for getUmAcademicInfo/detectActualAcademicTerm/parseTimeRangeRobust/escapeHtml (13-30, 2715, 3171)"
+    },
+    {
+      "from": "spectrum_extension/popup/modules/timetable.js",
+      "to": "spectrum_extension/popup/popup.js",
+      "type": "calls",
+      "detail": "reads window.attendancesData/coursesData via safe getters (13-24); storage.onChanged live sync guarded by window._hasTimetableStorageListener (1793-1802)"
+    },
+    {
+      "from": "spectrum_extension/popup/modules/fetchers.js",
+      "to": "spectrum_extension/popup/modules/utils.js",
+      "type": "calls",
+      "detail": "uses extractTextWithLineBreaks when available (1036) and duplicates parseStructuredTestDetails (1168) as local fallback"
+    },
+    {
+      "from": "spectrum_extension/popup/modules/liquid-glass.js",
+      "to": "spectrum_extension/popup/popup.js",
+      "type": "calls",
+      "detail": "calls window.setAppTheme when activating glass theme (208, 269)"
+    },
+    {
+      "from": "spectrum_extension/popup/popup.js",
+      "to": "spectrum_extension/popup/modules/utils.js",
+      "type": "calls",
+      "detail": "safe resolvers for escapeHtml etc. (2252-2272); duplicates several utils fns locally (1569-1758) as fallbacks"
+    },
+    {
+      "from": "spectrum_extension/popup/popup.js",
+      "to": "spectrum_extension/popup/modules/fetchers.js",
+      "type": "calls",
+      "detail": "refreshActivities drives fetchEnrolledCoursesDirectly (8484, 13609), fetchCourseAnnouncements/Assignments/Attendance (13744-13768), syncSingleCourseAttendance (14249)"
+    },
+    {
+      "from": "spectrum_extension/popup/popup.js",
+      "to": "spectrum_extension/popup/modules/timetable.js",
+      "type": "calls",
+      "detail": "renderTimetableMode (3943, 7625, 9245, 9625, 16456)"
+    },
+    {
+      "from": "spectrum_extension/popup/popup.js",
+      "to": "spectrum_extension/popup/modules/materials.js",
+      "type": "calls",
+      "detail": "initMaterialsTab (16108), scanCourses (3955, 7630)"
+    },
+    {
+      "from": "spectrum_extension/popup/popup.js",
+      "to": "spectrum_extension/popup/modules/liquid-glass.js",
+      "type": "calls",
+      "detail": "window.LiquidGlass.applyCustomWallpaper for default glass wallpaper (1478-1487)"
+    },
+    {
+      "from": "spectrum_extension/popup/popup.js",
+      "to": "spectrum_extension/scripts/background.js",
+      "type": "message",
+      "detail": "sends LOG_EVENT (8373), UPDATE_ALARM_SETTINGS (8083/8092/8367), CHECK_ATTENDANCE_NOW (14659), SUBMIT_ATTENDANCE_FORM (14922), DATA_UPDATED (8614), LANGUAGE_CHANGED (1397), THEME_CHANGED (1522)"
+    },
+    {
+      "from": "spectrum_extension/popup/popup.js",
+      "to": "spectrum_extension/scripts/content.js",
+      "type": "message",
+      "detail": "chrome.tabs.sendMessage OPEN_FLOATING_PANEL (3631/3650) for the pin-panel; window.postMessage TOGGLE_SPECTRUM_PIN (3612) and CLOSE_SPECTRUM_FLOATING (3696) to the host page iframe"
+    },
+    {
+      "from": "spectrum_extension/scripts/background.js",
+      "to": "spectrum_extension/popup/popup.js",
+      "type": "message",
+      "detail": "sends DATA_UPDATED after background attendance check (693); popup handles it at 9282-9340"
+    },
+    {
+      "from": "spectrum_extension/scripts/background.js",
+      "to": "spectrum_extension/scripts/content.js",
+      "type": "message",
+      "detail": "chrome.tabs.sendMessage TOGGLE_FLOATING_PANEL for Alt+S command (341/347), with dynamic re-injection of content.css/content.js"
+    },
+    {
+      "from": "spectrum_extension/scripts/content.js",
+      "to": "spectrum_extension/scripts/background.js",
+      "type": "message",
+      "detail": "sends LOG_EVENT (371/410/435/444) and DATA_UPDATED (353)"
+    },
+    {
+      "from": "spectrum_extension/scripts/content.js",
+      "to": "spectrum_extension/popup/popup.html",
+      "type": "includes",
+      "detail": "iframes chrome.runtime.getURL popup/popup.html?mode=floating (16) and ?mode=full (84)"
+    },
+    {
+      "from": "spectrum_extension/popup/pptx_viewer.js",
+      "to": "spectrum_extension/popup/modules/materials.js",
+      "type": "storage",
+      "detail": "reads pending_pptx_preview/active_doc_preview handoff key (377-382)"
+    },
+    {
+      "from": "spectrum_extension/popup/popup.js",
+      "to": "spectrum_extension/scripts/background.js",
+      "type": "storage",
+      "detail": "shared keys: cachedAttendances (8390/14314), autoAttendanceEnabled/Interval (8082/8091), autoAttendanceLogs (2142), nextAttendanceCheckAt (8207), lastAttendanceCheckTime (14665); background reads/writes the same (45/106/227/682/713)"
+    },
+    {
+      "from": "spectrum_extension/popup/popup.js",
+      "to": "spectrum_extension/popup/modules/materials.js",
+      "type": "storage",
+      "detail": "shared cachedCoursesData + cachedCoursesTime (popup 8838/9069/13628; materials 491/1456) and duplicate defaultSettings blocks (popup 8045, materials 67)"
+    },
+    {
+      "from": "spectrum_extension/popup/modules/timetable.js",
+      "to": "spectrum_extension/popup/popup.js",
+      "type": "storage",
+      "detail": "cross-window live sync via storage.onChanged on timetableLocations/timetableSessionOverrides/manualTimetableSessions/activeIcs*/cachedAttendances (1795-1801); popup storage.onChanged at 9209"
+    },
+    {
+      "from": "spectrum_extension/popup/theme-init.js",
+      "to": "spectrum_extension/popup/popup.js",
+      "type": "storage",
+      "detail": "reads localStorage spectrum_theme written by popup.js setAppTheme (1528); liquid-glass.js writes spectrum_custom_bg (245)"
+    },
+    {
+      "from": "spectrum_extension/scripts/content.js",
+      "to": "spectrum_extension/popup/popup.js",
+      "type": "storage",
+      "detail": "reads theme/cachedTheme + autoAttendanceEnabled (226/361); theme mirrored by popup setAppTheme"
+    }
+  ]
+}

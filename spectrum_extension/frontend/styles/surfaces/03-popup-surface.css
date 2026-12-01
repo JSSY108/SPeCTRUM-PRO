@@ -1,0 +1,1330 @@
+/* ==========================================================================
+   SURFACE B: EXTENSION POPUP (Default: 520px × 600px)
+   Strictly a fast list-feed. No left rail, no calendar grid, no kanban.
+   ========================================================================== */
+html:not(.is-full-tab) body:not(.is-full-tab) {
+  width: 780px;
+  height: 600px;
+  max-width: 800px;
+  max-height: 600px;
+  overflow: hidden;
+  user-select: none;
+
+  /* Scaled Typographic Tokens for Extension Popup (Expanded 760px Natural Ratio) */
+  --fs-card-title: 14.5px;
+  --ls-card-title: 0em;
+  --fs-header-code: 11px;
+  --fs-occ-badge: 11px;
+  --fs-timestamp: 11.5px;
+  --fs-author: 11.5px;
+  --h-action-btn: 27px;
+  --fs-action-btn: 11.5px;
+}
+
+/* Extension Popup Proportional Card & Rail Scaling */
+body:not(.is-full-tab) .spectrum-card,
+body:not(.is-full-tab) .scoped-card {
+  padding: 9px 12px !important;
+  min-height: unset !important;
+  gap: 6px !important;
+  border-radius: 6px !important;
+}
+
+body:not(.is-full-tab) .card-bounded-icon {
+  width: 34px !important;
+  min-width: 34px !important;
+  max-width: 34px !important;
+  height: 34px !important;
+  border-radius: 6px !important;
+}
+
+body:not(.is-full-tab) .card-bounded-icon .icon-svg {
+  width: 16px !important;
+  height: 16px !important;
+}
+
+body:not(.is-full-tab) .card-content-wrap {
+  gap: 4px !important;
+  overflow: visible !important;
+}
+
+body:not(.is-full-tab) .spectrum-card,
+body:not(.is-full-tab) .scoped-card {
+  overflow: visible !important;
+}
+
+body:not(.is-full-tab) .assign-row-title,
+body:not(.is-full-tab) .notice-row-title,
+body:not(.is-full-tab) .att-row-hero {
+  margin: 0 !important;
+}
+
+/* Swapped Attendance Card Typography in Extension: Time is the Hero headline */
+body:not(.is-full-tab) .att-time-hero {
+  font-size: 14px !important;
+  font-weight: 800 !important;
+}
+
+body:not(.is-full-tab) .att-course-title,
+body:not(.is-full-tab) .att-course-name,
+body:not(.is-full-tab) .att-header-left {
+  font-size: 11px !important;
+}
+
+body:not(.is-full-tab) .att-code-pill,
+body:not(.is-full-tab) .assign-code-pill,
+body:not(.is-full-tab) .notice-code-pill {
+  font-size: 11px !important;
+  padding: 1px 4px !important;
+}
+
+body:not(.is-full-tab) .assign-occ-pill,
+body:not(.is-full-tab) .att-occ-tag {
+  font-size: 10.5px !important;
+  padding: 1px 5px !important;
+}
+
+body:not(.is-full-tab) .btn-assign-action,
+body:not(.is-full-tab) .btn-att-action,
+body:not(.is-full-tab) .btn-notice-open {
+  height: 25px !important;
+  font-size: 11px !important;
+  padding: 0 8px !important;
+  border-radius: 4px !important;
+  margin-left: auto !important;
+  flex-shrink: 0 !important;
+  white-space: nowrap !important;
+}
+
+body:not(.is-full-tab) .assign-row-footer {
+  gap: 6px !important;
+  flex-wrap: wrap !important;
+  margin-top: 4px !important;
+}
+
+body:not(.is-full-tab) .assign-footer-left {
+  font-size: 11.2px !important;
+  gap: 4px !important;
+  letter-spacing: 0.1px !important;
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  white-space: nowrap !important;
+}
+
+body:not(.is-full-tab) .assign-token {
+  font-size: 10.5px !important;
+  letter-spacing: 0.2px !important;
+}
+
+body:not(.is-full-tab) .assign-timestamp {
+  font-size: 11px !important;
+  letter-spacing: 0.1px !important;
+  white-space: nowrap !important;
+}
+
+body:not(.is-full-tab) .att-row-action {
+  gap: 8px !important;
+  margin-top: 1px !important;
+}
+
+body:not(.is-full-tab) .att-progress-track {
+  height: 3px !important;
+}
+
+body:not(.is-full-tab) .att-window-label,
+body:not(.is-full-tab) .att-window-sub {
+  font-size: 10.5px !important;
+}
+
+/* Left Sidebar Rail Scaled Geometry (1.25x Calendar Scale) */
+body:not(.is-full-tab) .split-date-sticky-box.popup-sidebar-rail,
+body:not(.is-full-tab) .split-date-container.is-calendar-expanded .popup-sidebar-rail,
+body:not(.is-full-tab) .split-date-sticky-box.popup-sidebar-rail.is-calendar-expanded {
+  width: var(--cal-rail-width, 280px) !important;
+  padding: 7px 10px !important;
+}
+
+/* Collapsed Rail in Courses Mode (Slim 58px Icon Strip) */
+body:not(.is-full-tab) .split-date-sticky-box.popup-sidebar-rail.is-collapsed,
+body:not(.is-full-tab) .split-date-sticky-box.popup-sidebar-rail.rail-mode-courses,
+body:not(.is-full-tab) .split-date-container .split-date-sticky-box.is-collapsed,
+body:not(.is-full-tab) .split-date-container .split-date-sticky-box.rail-mode-courses,
+.split-date-sticky-box.is-collapsed,
+.split-date-sticky-box.rail-mode-courses {
+  width: 58px !important;
+  min-width: 58px !important;
+  max-width: 58px !important;
+  padding: 10px 6px !important;
+  align-items: center !important;
+  box-sizing: border-box !important;
+}
+
+body:not(.is-full-tab) .cal-exp-header-box {
+  padding: 4px 2px 10px 2px !important;
+  margin-bottom: 2px !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  border: none !important;
+}
+
+body:not(.is-full-tab) .cal-hero-numeral {
+  font-size: 32px !important;
+  line-height: 1 !important;
+}
+
+body:not(.is-full-tab) .cal-exp-main-date {
+  font-size: var(--cal-header-date-size, 15px) !important;
+  margin: 2px 0 1px 0 !important;
+}
+
+body:not(.is-full-tab) .mini-cal-card {
+  padding: 7px 7px !important;
+}
+
+body:not(.is-full-tab) .mini-cal-nav-row,
+body:not(.is-full-tab) .mini-cal-toggle-row {
+  margin-bottom: 4px !important;
+}
+
+body:not(.is-full-tab) .mini-cal-month-title {
+  font-size: var(--cal-month-title-size, 13px) !important;
+  font-weight: 800 !important;
+}
+
+body:not(.is-full-tab) .mini-cal-arrow-btn {
+  width: var(--cal-arrow-btn-size, 22px) !important;
+  height: var(--cal-arrow-btn-size, 22px) !important;
+  font-size: 11px !important;
+}
+
+body:not(.is-full-tab) .seg-btn {
+  font-size: 9.5px !important;
+  padding: 2px 6px !important;
+}
+
+body:not(.is-full-tab) .mini-cal-day-headers {
+  margin-bottom: 3px !important;
+  font-size: var(--cal-day-header-size, 11px) !important;
+}
+
+body:not(.is-full-tab) .mini-cal-day-cell {
+  height: var(--cal-cell-height, 25px) !important;
+  font-size: var(--cal-cell-font-size, 12px) !important;
+  font-weight: 700 !important;
+}
+
+body:not(.is-full-tab) .cell-dots-wrap {
+  height: 4px !important;
+  margin-top: 1px !important;
+  gap: 2px !important;
+}
+
+body:not(.is-full-tab) .cell-dot {
+  width: var(--cal-dot-size, 4px) !important;
+  height: var(--cal-dot-size, 4px) !important;
+}
+
+body:not(.is-full-tab) .cell-count-badge {
+  font-size: 8.5px !important;
+  padding: 1px 4px !important;
+}
+
+body:not(.is-full-tab) .mini-cal-legend {
+  margin-top: 6px !important;
+  font-size: 9px !important;
+  gap: 2px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  padding: 4px 1px 2px 1px !important;
+  box-sizing: border-box !important;
+  flex-wrap: nowrap !important;
+}
+
+body:not(.is-full-tab) .legend-item {
+  font-size: 9px !important;
+  gap: 2px !important;
+  letter-spacing: -0.2px !important;
+  white-space: nowrap !important;
+}
+
+body:not(.is-full-tab) .legend-dot {
+  width: 5px !important;
+  height: 5px !important;
+  border-radius: 50% !important;
+  flex-shrink: 0 !important;
+}
+
+body:not(.is-full-tab) .legend-rect.rect-today {
+  width: 6.5px !important;
+  height: 6.5px !important;
+  border-radius: 2px !important;
+  flex-shrink: 0 !important;
+}
+
+body:not(.is-full-tab) .legend-today-btn {
+  font-size: 9px !important;
+  padding: 1px 2px !important;
+  gap: 2px !important;
+  letter-spacing: -0.2px !important;
+}
+
+body:not(.is-full-tab) .rail-course-matrix-card {
+  padding: 5px 6px !important;
+  margin-top: 4px !important;
+}
+
+body:not(.is-full-tab) .matrix-header-row {
+  margin-bottom: 3px !important;
+}
+
+body:not(.is-full-tab) .matrix-header-title {
+  font-size: 9px !important;
+}
+
+body:not(.is-full-tab) .course-filter-matrix {
+  gap: 3px !important;
+}
+
+body:not(.is-full-tab) .matrix-monogram-btn {
+  height: 24px !important;
+  font-size: 9.5px !important;
+  padding: 0 2px !important;
+}
+
+body:not(.is-full-tab) .matrix-btn-text {
+  font-size: 9.5px !important;
+}
+
+body:not(.is-full-tab) .matrix-btn-count {
+  font-size: 9px !important;
+  padding: 1px 4px !important;
+}
+
+body:not(.is-full-tab) .rail-docked-filters {
+  margin-top: 4px !important;
+}
+
+body:not(.is-full-tab) .dock-filter-btn {
+  height: 26px !important;
+}
+
+body:not(.is-full-tab) .dock-filter-btn .icon-svg {
+  width: 14px !important;
+  height: 14px !important;
+}
+
+body:not(.is-full-tab) .dock-badge {
+  font-size: 10.5px !important;
+  font-weight: 800 !important;
+  min-width: 16px !important;
+  height: 16px !important;
+  line-height: 16px !important;
+  padding: 0 4px !important;
+  top: -5px !important;
+  right: -5px !important;
+  border-radius: 999px !important;
+  border: 1.5px solid var(--bg-surface, #FFFFFF) !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+html:not(.is-full-tab) body:not(.is-full-tab) .fulltab-only {
+  display: none !important;
+}
+
+.popup-container {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 100%;
+  height: 100%;
+  background: var(--bg-canvas);
+  position: relative;
+  overflow-x: hidden !important;
+}
+
+/* Popup Header (Image 4) */
+.popup-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 16px 8px;
+  background: var(--bg-surface);
+  border-bottom: 1px solid var(--border-hairline);
+  flex-shrink: 0;
+}
+
+.popup-logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.brand-logo-img {
+  width: 22px;
+  height: 22px;
+  border-radius: 5px;
+  object-fit: contain;
+  flex-shrink: 0;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: #090909;
+}
+
+.popup-logo h1 {
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: -0.3px;
+  color: var(--text-primary);
+}
+
+.popup-logo .version-tag {
+  font-size: 10px;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.popup-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn-wireframe {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: transparent;
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-sm);
+  color: var(--text-secondary);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 8px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  text-decoration: none;
+}
+
+.btn-wireframe:hover {
+  background: var(--bg-subtle);
+  color: var(--text-primary);
+  border-color: var(--border-strong);
+}
+
+/* Primary Top Navigation Tabs (Unified Single Row with By: Date | Course) */
+.primary-tabs-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 16px;
+  background: var(--bg-surface);
+  border-bottom: 1px solid var(--border-hairline);
+  flex-shrink: 0;
+}
+
+.primary-tabs-left {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+
+.primary-tabs-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.primary-tab-btn {
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid transparent;
+  padding: 9px 2px 8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.primary-tab-btn:hover {
+  color: var(--text-primary);
+}
+
+.primary-tab-btn.active {
+  color: var(--text-primary);
+  border-bottom-color: var(--border-strong);
+}
+
+.tab-badge-pill {
+  font-size: 9.5px;
+  font-weight: 700;
+  padding: 1px 5px;
+  border-radius: 10px;
+  background: var(--signal-urgent);
+  color: #fff;
+}
+
+/* Sub-toolbar (Radio Sub-tabs & By Date/Course) */
+.popup-subtoolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 16px;
+  background: var(--bg-surface);
+  border-bottom: 1px solid var(--border-hairline);
+  flex-shrink: 0;
+}
+
+.radio-pills-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.radio-pill-btn {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: 16px;
+  padding: 3px 10px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.15s ease;
+}
+
+.radio-pill-btn .color-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.radio-pill-btn[data-sub="notice"] .color-dot { background-color: var(--signal-notice); }
+.radio-pill-btn[data-sub="tutorial"] .color-dot { background-color: var(--signal-assignment); }
+.radio-pill-btn[data-sub="attendance"] .color-dot { background-color: var(--signal-attendance); }
+
+.radio-pill-btn:hover {
+  background: var(--bg-subtle);
+  color: var(--text-primary);
+}
+
+.radio-pill-btn.active {
+  background: var(--bg-primary-cta);
+  color: var(--text-on-dark);
+  border-color: var(--bg-primary-cta);
+}
+
+.radio-pill-btn.active .color-dot {
+  box-shadow: 0 0 0 1px #fff;
+}
+
+/* Sidebar Mode Switcher (Calendar vs Courses) in Primary Navigation */
+.sidebar-mode-toggle {
+  display: inline-flex;
+  align-items: center;
+  background: var(--bg-subtle, #F4F4F5);
+  padding: 2px;
+  border-radius: 6px;
+  border: 1px solid var(--border-hairline, #E4E4E7);
+  gap: 2px;
+}
+
+.sidebar-mode-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  border: none;
+  background: transparent;
+  border-radius: 4px;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-secondary, #71717A);
+  cursor: pointer;
+  transition: all 0.15s ease;
+  line-height: 1;
+}
+
+.sidebar-mode-btn .icon-svg {
+  width: 12px;
+  height: 12px;
+  stroke: currentColor;
+}
+
+.sidebar-mode-btn:hover {
+  color: var(--text-primary, #18181B);
+}
+
+.sidebar-mode-btn.active {
+  background: #FFFFFF !important;
+  color: #111111 !important;
+  font-weight: 700;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+[data-theme="dark"] .sidebar-mode-toggle {
+  background: #27272A;
+  border-color: #3F3F46;
+}
+
+[data-theme="dark"] .sidebar-mode-btn.active {
+  background: #18181B !important;
+  color: #FAFAFA !important;
+}
+
+.grouping-toggle {
+  font-size: 11px;
+  color: var(--text-secondary);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.grouping-toggle span.label {
+  color: var(--text-muted);
+}
+
+.group-toggle-link {
+  background: none;
+  border: none;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  cursor: pointer;
+  padding: 0 2px;
+}
+
+.group-toggle-link:hover {
+  color: var(--text-primary);
+  text-decoration: underline;
+}
+
+.group-toggle-link.active {
+  color: var(--text-primary);
+  text-decoration: underline;
+}
+
+.sorting-toggle {
+  font-size: 11px;
+  color: var(--text-secondary);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.sorting-toggle span.label {
+  color: var(--text-muted);
+}
+
+.sort-toggle-link {
+  background: none;
+  border: none;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  cursor: pointer;
+  padding: 0 2px;
+  transition: all 0.15s ease;
+}
+
+.sort-toggle-link:hover {
+  color: var(--text-primary);
+  text-decoration: underline;
+}
+
+.sort-toggle-link.active {
+  color: var(--text-primary);
+  text-decoration: underline;
+  font-weight: 700;
+}
+
+/* Full-Tab List Mode Top Controls Toolbar */
+.fulllist-top-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 18px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+  margin-bottom: 4px;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+
+#fulllist-grouping-toggle,
+#fulllist-grouping-toggle + span {
+  display: none !important;
+}
+
+.fulllist-top-toolbar .grouping-toggle,
+.fulllist-top-toolbar .sorting-toggle {
+  font-size: 11.5px;
+}
+
+.fulllist-top-toolbar .group-toggle-link,
+.fulllist-top-toolbar .sort-toggle-link {
+  font-size: 11.5px;
+  padding: 0 3px;
+}
+
+.fulllist-course-jump-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  cursor: pointer;
+  transition: all 0.15s ease;
+  text-decoration: none;
+}
+
+.fulllist-course-jump-item:hover {
+  color: var(--text-primary);
+  border-color: var(--primary-accent);
+  background: var(--bg-subtle);
+  transform: translateX(2px);
+}
+
+/* Attendance Dedicated Filter Deck (Course, Date, Time / Status + Fast Sync) */
+.attendance-filter-bar {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-sm, 6px);
+  padding: 8px 10px;
+  margin-bottom: 8px;
+  flex-shrink: 0;
+}
+
+.att-filter-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.att-filter-control {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--bg-canvas, #fafafa);
+  border: 1px solid var(--border-hairline);
+  border-radius: 4px;
+  padding: 2px 6px;
+  font-size: 11px;
+}
+
+.att-filter-icon {
+  font-size: 11px;
+  opacity: 0.85;
+  user-select: none;
+}
+
+.att-filter-select {
+  border: none;
+  background: transparent;
+  font-size: 11px;
+  color: var(--text-primary);
+  font-family: inherit;
+  font-weight: 500;
+  cursor: pointer;
+  outline: none;
+  max-width: 140px;
+}
+
+.att-filter-select:focus {
+  outline: none;
+}
+
+.att-date-picker-input {
+  border: 1px solid var(--border-hairline);
+  background: var(--bg-surface);
+  font-size: 10.5px;
+  padding: 1px 4px;
+  border-radius: 3px;
+  outline: none;
+  font-family: inherit;
+  color: var(--text-primary);
+}
+
+.btn-sync-att {
+  margin-left: auto;
+  padding: 3px 8px;
+  font-size: 10.5px;
+  font-weight: 600;
+  cursor: pointer;
+  border-radius: 4px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  transition: all 0.15s ease;
+}
+
+.btn-sync-att:hover {
+  background: var(--bg-primary-cta);
+  color: var(--text-on-dark);
+  border-color: var(--bg-primary-cta);
+}
+
+/* Auto-Attendance Daemon Status Row */
+.att-daemon-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px dashed var(--border-hairline);
+  font-size: 10.5px;
+}
+
+.att-daemon-status-wrap {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--text-secondary);
+}
+
+.att-daemon-dot {
+  font-size: 9px;
+  color: #10B981;
+  line-height: 1;
+}
+
+.att-daemon-dot.disabled {
+  color: #71717A;
+}
+
+.att-daemon-dot.error {
+  color: #EF4444;
+}
+
+.att-daemon-label {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.att-daemon-time {
+  color: var(--text-muted);
+}
+
+.btn-quick-auto-take {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--bg-primary-cta, #0f172a);
+  color: var(--text-on-dark, #ffffff);
+  border: 1px solid var(--bg-primary-cta, #0f172a);
+  border-radius: 4px;
+  padding: 2.5px 8px;
+  font-size: 10px;
+  font-weight: 700;
+  cursor: pointer;
+  letter-spacing: 0.2px;
+  transition: all 0.15s ease;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.btn-quick-auto-take:hover {
+  background: #1e293b;
+  border-color: #1e293b;
+}
+
+[data-theme="dark"] .btn-quick-auto-take {
+  background: #f8fafc;
+  color: #0f172a;
+  border: 1px solid #f8fafc;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+[data-theme="dark"] .btn-quick-auto-take:hover {
+  background: #ffffff;
+  border-color: #ffffff;
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+}
+
+.btn-quick-auto-take.has-open {
+  background: #ffffff !important;
+  border-color: #ffffff !important;
+  color: #0f172a !important;
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.5) !important;
+}
+
+.btn-quick-auto-take:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Popup Main Content Area */
+.popup-body {
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+  overflow: hidden;
+  position: relative;
+  display: flex;
+}
+
+/* Split Sticky Scroll View (By: Date) */
+.split-date-container {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  overflow-x: hidden !important;
+  overflow-y: hidden;
+  position: relative;
+}
+
+/* Left Sidebar Rail (104px Collapsed -> 210px Expanded Mini-Calendar) */
+.split-date-sticky-box.popup-sidebar-rail,
+.split-date-sticky-box {
+  width: 104px;
+  padding: 10px 8px;
+  background: var(--bg-surface);
+  border-right: 1px solid var(--border-hairline);
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  height: 100%;
+  overflow-y: auto;
+  overflow-x: visible;
+  scrollbar-width: none;
+  transition: width 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+  user-select: none;
+}
+
+.split-date-sticky-box::-webkit-scrollbar {
+  display: none;
+}
+
+/* Expanded state width */
+.split-date-container.is-calendar-expanded .popup-sidebar-rail,
+.split-date-sticky-box.popup-sidebar-rail.is-calendar-expanded,
+.split-date-container.is-calendar-expanded .split-date-sticky-box {
+  width: 210px;
+  padding: 10px 10px;
+}
+
+/* Collapsed Rail View & First-Letter Course Monograms - ONLY displayed in Courses mode */
+.rail-collapsed-view,
+body:not(.is-full-tab) .rail-collapsed-view {
+  display: none !important;
+}
+
+body:not(.is-full-tab) .rail-mode-courses .rail-collapsed-view,
+body:not(.is-full-tab) .is-collapsed .rail-collapsed-view,
+.rail-mode-courses .rail-collapsed-view,
+.is-collapsed .rail-collapsed-view {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  width: 100% !important;
+  flex: 1 1 0% !important;
+  min-height: 0 !important;
+  overflow: hidden !important;
+}
+
+.rail-monograms-list,
+body:not(.is-full-tab) .rail-monograms-list {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  gap: 8px !important;
+  width: 100% !important;
+  padding: 4px 0 !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  scrollbar-width: none !important;
+}
+
+.rail-monograms-list::-webkit-scrollbar {
+  display: none !important;
+}
+
+/* Tactical First-Letter Course Monogram Icon Button */
+.rail-monogram-btn,
+body:not(.is-full-tab) .rail-monogram-btn {
+  width: 40px !important;
+  height: 40px !important;
+  min-height: 40px !important;
+  border-radius: 8px !important;
+  background: var(--bg-surface, #FFFFFF) !important;
+  border: 1.5px solid var(--border-hairline, #E4E4E7) !important;
+  color: #18181B !important;
+  font-family: var(--font-mono, 'JetBrains Mono', monospace) !important;
+  font-size: 11.5px !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.02em !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  cursor: pointer !important;
+  position: relative !important;
+  flex-shrink: 0 !important;
+  box-sizing: border-box !important;
+  transition: all 0.15s ease !important;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04) !important;
+  padding: 0 !important;
+}
+
+.rail-monogram-btn:hover,
+body:not(.is-full-tab) .rail-monogram-btn:hover {
+  background: #F4F4F5 !important;
+  border-color: #A1A1AA !important;
+  transform: translateY(-1px) !important;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.08) !important;
+}
+
+/* Active Selected Course State */
+.rail-monogram-btn.active,
+body:not(.is-full-tab) .rail-monogram-btn.active {
+  background: #111111 !important;
+  color: #FFFFFF !important;
+  border-color: #111111 !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25) !important;
+  transform: none !important;
+}
+
+/* Dark Theme Monograms */
+[data-theme="dark"] .rail-monogram-btn,
+body[data-theme="dark"]:not(.is-full-tab) .rail-monogram-btn {
+  background: #27272A !important;
+  border-color: #3F3F46 !important;
+  color: #FAFAFA !important;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3) !important;
+}
+
+[data-theme="dark"] .rail-monogram-btn:hover,
+body[data-theme="dark"]:not(.is-full-tab) .rail-monogram-btn:hover {
+  background: #3F3F46 !important;
+  border-color: #71717A !important;
+}
+
+[data-theme="dark"] .rail-monogram-btn.active,
+body[data-theme="dark"]:not(.is-full-tab) .rail-monogram-btn.active {
+  background: #FAFAFA !important;
+  color: #111111 !important;
+  border-color: #FAFAFA !important;
+  box-shadow: 0 2px 8px rgba(255, 255, 255, 0.15) !important;
+}
+
+/* Status Indicator Dot on Monogram Icon in By Course Mode (Hidden per user spec) */
+.rail-monogram-dot {
+  display: none !important;
+}
+
+/* Docked Activity Filters in Courses / Collapsed Rail Mode */
+body:not(.is-full-tab) .rail-mode-courses .rail-docked-filters,
+body:not(.is-full-tab) .is-collapsed .rail-docked-filters,
+.rail-mode-courses .rail-docked-filters,
+.is-collapsed .rail-docked-filters {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  gap: 6px !important;
+  width: 100% !important;
+  margin-top: auto !important;
+  padding-top: 8px !important;
+  border-top: 1px solid var(--border-hairline, #E4E4E7) !important;
+}
+
+body:not(.is-full-tab) .rail-mode-courses .dock-filter-btn,
+body:not(.is-full-tab) .is-collapsed .dock-filter-btn,
+.rail-mode-courses .dock-filter-btn,
+.is-collapsed .dock-filter-btn {
+  width: 38px !important;
+  height: 32px !important;
+  flex: none !important;
+  justify-content: center !important;
+  padding: 0 !important;
+  border-radius: 6px !important;
+  position: relative !important;
+  box-sizing: border-box !important;
+}
+
+body:not(.is-full-tab) .rail-mode-courses .dock-filter-btn .icon-svg,
+body:not(.is-full-tab) .is-collapsed .dock-filter-btn .icon-svg,
+.rail-mode-courses .dock-filter-btn .icon-svg,
+.is-collapsed .dock-filter-btn .icon-svg {
+  width: 16px !important;
+  height: 16px !important;
+}
+
+body:not(.is-full-tab) .rail-mode-courses .dock-badge,
+body:not(.is-full-tab) .is-collapsed .dock-badge,
+.rail-mode-courses .dock-badge,
+.is-collapsed .dock-badge {
+  position: absolute !important;
+  top: -5px !important;
+  right: -5px !important;
+  font-size: 10px !important;
+  font-weight: 800 !important;
+  min-width: 15px !important;
+  height: 15px !important;
+  line-height: 15px !important;
+  padding: 0 3.5px !important;
+  border-radius: 999px !important;
+  border: 1.5px solid var(--bg-surface, #FFFFFF) !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+/* Date Card Accordion Trigger */
+.sticky-date-card {
+  width: 100%;
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-sm);
+  background: var(--bg-canvas);
+  padding: 10px 6px 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+  position: relative;
+  transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.15s ease;
+}
+
+.sticky-date-card.accordion-trigger:hover {
+  border-color: var(--border-strong);
+  background: var(--bg-subtle);
+  transform: translateY(-1px);
+}
+
+.sticky-date-day {
+  font-size: 30px;
+  font-weight: 900;
+  line-height: 1;
+  color: var(--text-primary);
+  letter-spacing: -1.5px;
+}
+
+.sticky-date-month {
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--text-primary);
+  letter-spacing: 0.5px;
+  margin-top: 3px;
+}
+
+/* Weekday + SemWeek on same row */
+.sticky-date-bottom-row {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 4px;
+  width: 100%;
+  justify-content: center;
+}
+
+.sticky-date-weekday {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+.sticky-date-semweek {
+  font-size: 9px;
+  font-weight: 700;
+  color: var(--text-muted);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-hairline);
+  border-radius: 3px;
+  padding: 1px 4px;
+  white-space: nowrap;
+  text-transform: uppercase;
+}
+
+.date-card-accordion-arrow {
+  font-size: 9px;
+  color: var(--text-muted);
+  line-height: 1;
+  margin-top: 5px;
+  transition: transform 0.2s ease;
+}
+
+.sticky-date-card.accordion-trigger:hover .date-card-accordion-arrow {
+  color: var(--text-primary);
+}
+
+/* Tooltip System for Sidebar Rail — JS-driven fixed overlay (see initSidebarRail) */
+.has-rail-tooltip {
+  position: relative;
+}
+
+/* Pure-CSS ::after tooltips suppressed — #rail-tooltip-overlay handles rendering */
+.has-rail-tooltip::after {
+  display: none !important;
+}
+
+/* Single shared floating tooltip element */
+#rail-tooltip-overlay {
+  position: fixed;
+  background: #111111;
+  color: #FFFFFF;
+  padding: 5px 10px;
+  border-radius: 5px;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.45;
+  white-space: pre-line;
+  text-align: left;
+  pointer-events: none;
+  z-index: 99999;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  letter-spacing: 0.2px;
+  opacity: 0;
+  transform: scale(0.92);
+  transition: opacity 0.12s ease, transform 0.12s ease;
+  max-width: 280px;
+  word-break: break-word;
+}
+#rail-tooltip-overlay.visible {
+  opacity: 1;
+  transform: scale(1);
+}
+[data-theme="dark"] #rail-tooltip-overlay {
+  background: #1c1f26;
+  color: #F8FAFC;
+  border-color: rgba(255, 255, 255, 0.2);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.55);
+}
+
+/* View Mode Toggles (Timeline, Grid, List) */
+.rail-view-modes {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+  align-items: center;
+}
+
+.rail-mode-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 6px;
+  border: 1px solid var(--border-hairline);
+  background: var(--bg-surface);
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.rail-mode-btn:hover {
+  background: var(--bg-subtle);
+  color: var(--text-primary);
+  border-color: var(--border-strong);
+}
+
+.rail-mode-btn.active {
+  background: #111111 !important;
+  color: #FFFFFF !important;
+  border-color: #111111 !important;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+.rail-mode-btn .icon-svg {
+  width: 15px;
+  height: 15px;
+}
+
+/* Activity Filter Buttons (Notice, Tutorial, Attendance) */
+.rail-activity-filters {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  align-items: center;
+  margin-top: 4px;
+}
+
+.rail-activity-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 7px;
+  border: 1px solid var(--border-hairline);
+  background: var(--bg-surface);
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  position: relative;
+  transition: all 0.15s ease;
+}
+
+.rail-activity-btn:hover {
+  background: var(--bg-subtle);
+  color: var(--text-primary);
+  border-color: var(--border-strong);
+}
+
+.rail-activity-btn.active {
+  background: #111111 !important;
+  color: #FFFFFF !important;
+  border-color: #111111 !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+}
+
+.rail-activity-btn.active .icon-svg {
+  color: #FFFFFF !important;
+  stroke: #FFFFFF !important;
+}
+
+.rail-badge-counter {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  border-radius: 999px;
+  font-size: 9px;
+  font-weight: 800;
+  padding: 0 4px;
+  line-height: 14px;
+  height: 14px;
+  min-width: 14px;
+  text-align: center;
+  pointer-events: none;
+}
+
+.rail-badge-counter.badge-ann {
+  background: #F97316;
+  color: #FFFFFF;
+  box-shadow: 0 1px 3px rgba(249, 115, 22, 0.4);
+}
+
+.rail-badge-counter.badge-assign {
+  background: #ECECEF;
+  color: #52525B;
+  border: 1px solid var(--border-hairline);
+}
+
+.rail-badge-counter.badge-att {
+  background: #ECECEF;
+  color: #52525B;
+  border: 1px solid var(--border-hairline);
+}
+

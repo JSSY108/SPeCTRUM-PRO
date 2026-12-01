@@ -1,0 +1,593 @@
+/* ==========================================================================
+   Horizontal Compact Attendance Cards (~4:1 Aspect Ratio) with Inline Actions
+   Green Color Theme Restored & OCC Alignment in Row 1 Right
+   ========================================================================== */
+.spectrum-card.card-attendance,
+.scoped-card.scoped-card-attendance {
+  background: var(--bg-surface, #ffffff);
+  border: 1px solid var(--border-hairline, #e4e4e7);
+  border-left: 3.5px solid var(--signal-attendance, #10B981) !important;
+  border-radius: 6px;
+  padding: 10px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  box-shadow: none !important;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 84px;
+  flex-shrink: 0 !important;
+  transition: all 0.15s ease;
+}
+
+.spectrum-card.card-attendance.state-open,
+.scoped-card.scoped-card-attendance.state-open {
+  border-left-color: var(--signal-attendance, #10B981) !important;
+  box-shadow: 0 0 0 1px rgba(16, 185, 129, 0.2), 0 2px 8px rgba(16, 185, 129, 0.08) !important;
+}
+
+.spectrum-card.card-attendance.state-recorded,
+.scoped-card.scoped-card-attendance.state-recorded {
+  border-left-color: var(--signal-attendance, #10B981) !important;
+}
+
+.spectrum-card.card-attendance.state-ended,
+.scoped-card.scoped-card-attendance.state-ended {
+  border-left-color: #A7F3D0 !important;
+  opacity: 0.88;
+}
+
+/* Attendance Card Left Aside Column: Bounded Icon + Sub-Badge (Lec / Tut / Lab) */
+.att-card-aside {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  flex-shrink: 0;
+  width: 38px;
+}
+
+body:not(.is-full-tab) .att-card-aside {
+  width: 34px !important;
+}
+
+.att-card-aside .card-bounded-icon {
+  margin-top: 0 !important;
+  align-self: center !important;
+}
+
+.badge-session-sub {
+  font-size: 8.5px !important;
+  font-weight: 800 !important;
+  padding: 1px 3px !important;
+  border-radius: 3px !important;
+  line-height: 1.15 !important;
+  text-align: center;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  letter-spacing: 0.2px;
+}
+
+/* Row 1: Unified Course Identification Header (Code / Course Name · OCC) */
+.att-row-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  line-height: 1.2;
+}
+
+.att-header-left {
+  font-family: var(--font-mono, monospace);
+  font-size: var(--fs-header-code, 12.7px);
+  font-weight: 700;
+  color: #71717A;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.att-header-sep {
+  color: #A1A1AA;
+  font-size: var(--fs-header-code, 12.7px);
+  font-weight: 400;
+  margin: 0 2px;
+}
+
+.att-course-title,
+.att-course-name {
+  font-family: var(--font-mono, monospace);
+  font-size: var(--fs-header-code, 12.7px);
+  font-weight: 700;
+  color: #71717A;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.att-code-pill {
+  font-family: var(--font-mono, monospace);
+  font-size: var(--fs-header-code, 12.7px);
+  font-weight: 700;
+  background: #F4F4F5;
+  color: #27272A;
+  padding: 1.5px 6px;
+  border-radius: 3px;
+  letter-spacing: 0.2px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.att-header-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.att-occ-tag {
+  font-family: var(--font-mono, monospace);
+  font-size: var(--fs-occ-badge, 15.4px);
+  font-weight: 700;
+  color: #71717A;
+  white-space: nowrap;
+  letter-spacing: 0.3px;
+  background: #F4F4F5;
+  padding: 1.5px 6px;
+  border-radius: 3px;
+}
+
+.att-state-badge {
+  font-family: var(--font-mono, monospace);
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 4px;
+  letter-spacing: 0.3px;
+  line-height: 1.2;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.att-state-badge.state-open {
+  background: var(--signal-attendance-bg, #ECFDF5);
+  color: #047857;
+  border: 1px solid rgba(16, 185, 129, 0.3);
+}
+
+.att-state-badge.state-open .dot-green {
+  color: var(--signal-attendance, #10B981);
+  font-size: 11px;
+}
+
+.att-state-badge.state-password {
+  background: #F4F4F5;
+  color: #52525B;
+  border: 1px solid #E4E4E7;
+}
+
+.att-state-badge.state-locked {
+  color: #A1A1AA;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+/* Row 2: Hero Timehead (Swapped with course name per user request: time is the key point) */
+.att-row-hero {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+  margin: 1px 0 2px 0;
+  line-height: 1.2;
+}
+
+.att-hero-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.att-time-hero {
+  font-family: var(--font-mono, monospace);
+  font-size: var(--fs-card-title, 16.5px);
+  letter-spacing: var(--ls-card-title, 0em);
+  font-weight: 800;
+  color: #18181B;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.att-urgent-pill {
+  font-family: var(--font-mono, monospace);
+  font-size: 9.5px;
+  font-weight: 800;
+  background: #000000;
+  color: #FFFFFF;
+  padding: 2px 6px;
+  border-radius: 3px;
+  letter-spacing: 0.4px;
+  line-height: 1;
+}
+
+.att-status-pill {
+  font-family: var(--font-mono, monospace);
+  font-size: 9.5px;
+  font-weight: 700;
+  background: #E4E4E7;
+  color: #52525B;
+  padding: 2px 6px;
+  border-radius: 3px;
+  letter-spacing: 0.3px;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.att-status-pill.pill-upcoming {
+  background: var(--bg-hover) !important;
+  color: var(--text-muted) !important;
+  border: 1px solid var(--border-hairline) !important;
+}
+
+/* Redundant status pills (ENDED / RECORDED) removed across ALL themes per user request */
+.att-status-pill.pill-recorded,
+.card-attendance.state-recorded .att-status-pill,
+.card-attendance.state-ended .att-status-pill,
+.scoped-card-attendance.state-recorded .att-status-pill,
+.scoped-card-attendance.state-ended .att-status-pill,
+.attendance-card.state-recorded .att-status-pill,
+.attendance-card.state-ended .att-status-pill {
+  display: none !important;
+}
+
+.att-status-pill.pill-active {
+  background: var(--signal-attendance-bg, #ECFDF5) !important;
+  color: #047857 !important;
+  border: 1px solid rgba(16, 185, 129, 0.3) !important;
+}
+
+/* Row 3: Progress Bar & Inline Action Button */
+.att-row-action {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-top: 2px;
+}
+
+.att-progress-section {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.att-progress-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.att-window-label {
+  font-family: var(--font-mono, monospace);
+  font-size: var(--fs-header-code, 12.7px) !important;
+  font-weight: 600;
+  color: #71717A;
+  letter-spacing: 0.2px;
+  font-variant-numeric: tabular-nums;
+}
+
+.att-window-sub {
+  font-family: var(--font-mono, monospace);
+  font-size: var(--fs-header-code, 12.7px) !important;
+  font-weight: 600;
+  color: #A1A1AA;
+  font-variant-numeric: tabular-nums;
+}
+
+.att-progress-track {
+  width: 100%;
+  height: 3.5px;
+  background: #E4E4E7;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.att-progress-fill {
+  height: 100%;
+  background: var(--signal-attendance, #10B981);
+  border-radius: 999px;
+  transition: width 0.3s ease;
+}
+
+.state-recorded .att-progress-fill {
+  background: var(--signal-attendance, #10B981) !important;
+}
+
+.state-ended .att-progress-fill {
+  background: #A1A1AA !important;
+}
+
+.att-action-wrap {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Action Buttons & Badges */
+.btn-att-action {
+  font-family: var(--font-sans, inherit);
+  height: var(--h-action-btn, 32px);
+  font-size: var(--fs-action-btn, 14.3px);
+  font-weight: 700;
+  padding: 0 14px;
+  border-radius: 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
+  line-height: 1;
+  transition: all 0.15s ease;
+  box-sizing: border-box;
+}
+
+.btn-att-black {
+  background: #000000 !important;
+  color: #FFFFFF !important;
+  border: 1px solid #000000 !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+}
+
+.btn-att-black:hover {
+  background: #047857 !important;
+  border-color: #047857 !important;
+  transform: translateY(-1px);
+}
+
+.btn-att-wireframe {
+  background: #E4E4E7 !important;
+  color: #18181B !important;
+  border: 1px solid #D4D4D8 !important;
+}
+
+.btn-att-wireframe:hover {
+  background: #D4D4D8 !important;
+}
+
+.btn-att-present {
+  background: var(--signal-attendance-bg, #ECFDF5) !important;
+  color: #047857 !important;
+  border: 1px solid rgba(16, 185, 129, 0.35) !important;
+  cursor: pointer !important;
+  text-decoration: none !important;
+  transition: all 0.15s ease;
+}
+
+.btn-att-present:hover {
+  background: rgba(16, 185, 129, 0.22) !important;
+  border-color: rgba(16, 185, 129, 0.65) !important;
+  color: #065F46 !important;
+  transform: translateY(-1px);
+  box-shadow: 0 2px 6px rgba(16, 185, 129, 0.2);
+}
+
+.btn-att-present:active {
+  transform: translateY(0);
+}
+
+.btn-att-faint {
+  background: #F4F4F5 !important;
+  color: #71717A !important;
+  border: 1px solid #E4E4E7 !important;
+}
+
+.btn-att-faint:hover {
+  color: #18181B !important;
+  border-color: #D4D4D8 !important;
+}
+
+/* Minimalist Attendance Rate Badge (Option A: [100% (2/2) · 14.3% of 14]) */
+.att-rate-badge,
+.course-att-rate-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-family: var(--font-mono, monospace);
+  font-size: 10px;
+  font-weight: 600;
+  padding: 1.5px 6px;
+  border-radius: 4px;
+  background: #F4F4F5;
+  border: 1px solid var(--border-hairline, #E4E4E7);
+  color: #3F3F46;
+  white-space: nowrap;
+  letter-spacing: 0.1px;
+  cursor: pointer !important;
+  text-decoration: none !important;
+  transition: all 0.15s ease;
+}
+
+.att-rate-badge:hover,
+.course-att-rate-badge:hover {
+  border-color: #059669 !important;
+  background: #ECFDF5 !important;
+  color: #065F46 !important;
+  box-shadow: 0 1px 4px rgba(16, 185, 129, 0.15);
+  transform: translateY(-0.5px);
+}
+
+[data-theme="dark"] .att-rate-badge,
+[data-theme="dark"] .course-att-rate-badge {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.09);
+  color: #E2E8F0;
+  cursor: pointer !important;
+  text-decoration: none !important;
+}
+
+[data-theme="dark"] .att-rate-badge:hover,
+[data-theme="dark"] .course-att-rate-badge:hover {
+  border-color: #10B981 !important;
+  background: rgba(16, 185, 129, 0.15) !important;
+  color: #34D399 !important;
+  box-shadow: 0 1px 6px rgba(16, 185, 129, 0.25);
+}
+
+.att-rate-link-icon {
+  font-size: 9px;
+  opacity: 0.55;
+  margin-left: 1px;
+  transition: opacity 0.15s ease, transform 0.15s ease;
+  line-height: 1;
+}
+
+.att-rate-badge:hover .att-rate-link-icon,
+.course-att-rate-badge:hover .att-rate-link-icon {
+  opacity: 1;
+  color: #059669;
+  transform: translate(1px, -1px);
+}
+
+[data-theme="dark"] .att-rate-badge:hover .att-rate-link-icon,
+[data-theme="dark"] .course-att-rate-badge:hover .att-rate-link-icon {
+  color: #34D399;
+}
+
+.att-rate-badge .att-rate-primary,
+.course-att-rate-badge .att-rate-primary {
+  font-weight: 700;
+  color: var(--text-primary, #18181B);
+}
+
+[data-theme="dark"] .att-rate-badge .att-rate-primary,
+[data-theme="dark"] .course-att-rate-badge .att-rate-primary {
+  color: #F8FAFC;
+}
+
+.att-rate-badge.tone-good .att-rate-primary,
+.course-att-rate-badge.tone-good .att-rate-primary {
+  color: #059669;
+}
+[data-theme="dark"] .att-rate-badge.tone-good .att-rate-primary,
+[data-theme="dark"] .course-att-rate-badge.tone-good .att-rate-primary {
+  color: #34D399;
+}
+
+.att-rate-badge.tone-warn .att-rate-primary,
+.course-att-rate-badge.tone-warn .att-rate-primary {
+  color: #D97706;
+}
+[data-theme="dark"] .att-rate-badge.tone-warn .att-rate-primary,
+[data-theme="dark"] .course-att-rate-badge.tone-warn .att-rate-primary {
+  color: #FBBF24;
+}
+
+.att-rate-badge.tone-danger .att-rate-primary,
+.course-att-rate-badge.tone-danger .att-rate-primary {
+  color: #DC2626;
+}
+[data-theme="dark"] .att-rate-badge.tone-danger .att-rate-primary,
+[data-theme="dark"] .course-att-rate-badge.tone-danger .att-rate-primary {
+  color: #F87171;
+}
+
+.att-rate-badge .att-rate-sep,
+.course-att-rate-badge .att-rate-sep {
+  color: #A1A1AA;
+  font-size: 9px;
+  opacity: 0.7;
+}
+
+[data-theme="dark"] .att-rate-badge .att-rate-sep,
+[data-theme="dark"] .course-att-rate-badge .att-rate-sep {
+  color: #64748B;
+}
+
+.att-rate-badge .att-rate-secondary,
+.course-att-rate-badge .att-rate-secondary {
+  font-size: 9.5px;
+  font-weight: 500;
+  color: #71717A;
+}
+
+[data-theme="dark"] .att-rate-badge .att-rate-secondary,
+[data-theme="dark"] .course-att-rate-badge .att-rate-secondary {
+  color: #94A3B8;
+}
+
+[data-theme="dark"] .spectrum-card.card-attendance,
+[data-theme="dark"] .scoped-card.scoped-card-attendance {
+  background: var(--bg-card, #181c22) !important;
+  border-color: var(--border-subtle, rgba(255, 255, 255, 0.07)) !important;
+  border-left-color: var(--signal-attendance-bar, #10b981) !important;
+}
+
+[data-theme="dark"] .att-status-pill.pill-recorded,
+[data-theme="dark"] .att-status-pill.pill-active,
+[data-theme="dark"] .att-state-badge.state-open {
+  background: rgba(52, 211, 153, 0.10) !important;
+  color: #34d399 !important;
+  border: 1px solid rgba(52, 211, 153, 0.20) !important;
+}
+
+[data-theme="dark"] .btn-att-present {
+  background: rgba(52, 211, 153, 0.12) !important;
+  color: #34d399 !important;
+  border: 1px solid rgba(52, 211, 153, 0.30) !important;
+  cursor: pointer !important;
+  text-decoration: none !important;
+  transition: all 0.15s ease;
+}
+
+[data-theme="dark"] .btn-att-present:hover {
+  background: rgba(52, 211, 153, 0.24) !important;
+  border-color: rgba(52, 211, 153, 0.55) !important;
+  color: #6ee7b7 !important;
+  transform: translateY(-1px);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+}
+
+[data-theme="dark"] .btn-att-present:active {
+  transform: translateY(0);
+}
+
+[data-theme="dark"] .att-header-left,
+[data-theme="dark"] .att-course-title {
+  color: #94a3b8 !important;
+}
+
+[data-theme="dark"] .att-course-name {
+  color: #f1f5f9 !important;
+}
+
+[data-theme="dark"] .att-time-hero {
+  color: #34d399 !important;
+}
+
+[data-theme="dark"] .att-code-pill,
+[data-theme="dark"] .att-occ-tag {
+  background: rgba(255, 255, 255, 0.06) !important;
+  color: #94a3b8 !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+
+

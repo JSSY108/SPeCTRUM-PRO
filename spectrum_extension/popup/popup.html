@@ -5,7 +5,41 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>SPeCTRUM PRO — Course, Activities & Attendance Hub</title>
   <script src="theme-init.js"></script>
-  <link rel="stylesheet" href="popup.css">
+  <link rel="stylesheet" href="../frontend/styles/base/01-fonts.css">
+  <link rel="stylesheet" href="../frontend/styles/base/02-tokens.css">
+  <link rel="stylesheet" href="../frontend/styles/surfaces/03-popup-surface.css">
+  <link rel="stylesheet" href="../frontend/styles/surfaces/04-mini-calendar-rail.css">
+  <link rel="stylesheet" href="../frontend/styles/activities/05-cards-shared.css">
+  <link rel="stylesheet" href="../frontend/styles/surfaces/06-fulltab-surface.css">
+  <link rel="stylesheet" href="../frontend/styles/surfaces/07-theme-switch.css">
+  <link rel="stylesheet" href="../frontend/styles/activities/08-view-calendar-timeline.css">
+  <link rel="stylesheet" href="../frontend/styles/activities/09-view-list.css">
+  <link rel="stylesheet" href="../frontend/styles/modals/10-modals-base.css">
+  <link rel="stylesheet" href="../frontend/styles/materials/11-materials-explorer.css">
+  <link rel="stylesheet" href="../frontend/styles/materials/12-materials-preview.css">
+  <link rel="stylesheet" href="../frontend/styles/preferences/13-preferences.css">
+  <link rel="stylesheet" href="../frontend/styles/surfaces/14-logo-sync-overlay.css">
+  <link rel="stylesheet" href="../frontend/styles/activities/15-attendance-cards.css">
+  <link rel="stylesheet" href="../frontend/styles/activities/16-assignment-notice-cards.css">
+  <link rel="stylesheet" href="../frontend/styles/activities/17-spine.css">
+  <link rel="stylesheet" href="../frontend/styles/timetable/18-timetable.css">
+  <link rel="stylesheet" href="../frontend/styles/timetable/19-timetable-tracker.css">
+  <link rel="stylesheet" href="../frontend/styles/surfaces/20-fulltab-bycourse.css">
+  <link rel="stylesheet" href="../frontend/styles/base/21-dark-polish.css">
+  <link rel="stylesheet" href="../frontend/styles/materials/22-pptx-inspector.css">
+  <link rel="stylesheet" href="../frontend/styles/modals/23-auth-consent.css">
+  <link rel="stylesheet" href="../frontend/styles/surfaces/24-sync-button.css">
+  <link rel="stylesheet" href="../frontend/styles/surfaces/25-floating-window.css">
+  <link rel="stylesheet" href="../frontend/styles/activities/26-hero-card.css">
+  <link rel="stylesheet" href="../frontend/styles/glass/27-glass-engine.css">
+  <link rel="stylesheet" href="../frontend/styles/glass/28-glass-color-optics.css">
+  <link rel="stylesheet" href="../frontend/styles/glass/29-glass-cards.css">
+  <link rel="stylesheet" href="../frontend/styles/glass/30-glass-tuner.css">
+  <link rel="stylesheet" href="../frontend/styles/glass/31-glass-header.css">
+  <link rel="stylesheet" href="../frontend/styles/glass/32-glass-timeline-list.css">
+  <link rel="stylesheet" href="../frontend/styles/glass/33-glass-timetable.css">
+  <link rel="stylesheet" href="../frontend/styles/glass/34-glass-prefs-materials.css">
+  <link rel="stylesheet" href="../frontend/styles/glass/35-glass-modals.css">
 </head>
 <body>
   <!-- Fixed Custom Wallpaper Layer -->
@@ -2033,11 +2067,67 @@
   <script src="../libs/jszip.min.js"></script>
   <script src="../libs/pdf.min.js"></script>
   <script src="modules/utils.js"></script>
+  <script src="../frontend/core/timetable-globals.js"></script>
+  <script src="../backend/timetable/timetable-data.js"></script>
+  <script src="../frontend/timetable/timetable-grid.js"></script>
+  <script src="../frontend/timetable/timetable-mode-and-modals.js"></script>
+  <script src="../frontend/timetable/timetable-export.js"></script>
+  <script src="../frontend/timetable/timetable-controls.js"></script>
   <script src="modules/timetable.js"></script>
-  <script src="modules/fetchers.js"></script>
+  <script src="../backend/fetchers/courses.js"></script>
+  <script src="../backend/fetchers/materials.js"></script>
+  <script src="../backend/fetchers/announcements.js"></script>
+  <script src="../backend/fetchers/assignments.js"></script>
+  <script src="../backend/fetchers/date-parsing.js"></script>
+  <script src="../backend/fetchers/attendance.js"></script>
+  <script src="../backend/fetchers/exports.js"></script>
+  <script src="../frontend/core/materials-globals.js"></script>
+  <script src="../frontend/materials/materials-tree.js"></script>
+  <script src="../backend/materials/moodle-files.js"></script>
+  <script src="../frontend/materials/materials-preview.js"></script>
+  <script src="../frontend/materials/materials-download-and-filters.js"></script>
+  <script src="../backend/materials/file-utils.js"></script>
   <script src="modules/materials.js"></script>
   <script src="modules/liquid-glass.js"></script>
+  <script src="../frontend/core/csp-diagnostics.js"></script>
+  <script src="../frontend/core/state.js"></script>
+  <script src="../frontend/core/i18n.js"></script>
+  <script src="../frontend/core/theme-and-bindings.js"></script>
+  <script src="../frontend/core/helpers.js"></script>
+  <script src="../frontend/core/popup-globals.js"></script>
+  <script src="../frontend/core/diagnostics-and-rescan.js"></script>
+  <script src="../frontend/activities/deadlines-and-hidden.js"></script>
+  <script src="../frontend/calendar/academic-semester.js"></script>
+  <script src="../frontend/surfaces/modes-and-windows.js"></script>
+  <script src="../frontend/activities/card-views.js"></script>
+  <script src="../frontend/activities/attendance-cards.js"></script>
+  <script src="../frontend/activities/timeline-spine.js"></script>
+  <script src="../frontend/activities/course-feed-and-rail.js"></script>
+  <script src="../frontend/activities/tabs-sort-and-date-range.js"></script>
+  <script src="../frontend/preferences/auto-attendance-ui.js"></script>
+  <script src="../frontend/preferences/preferences-and-consent.js"></script>
+  <script src="../backend/sync/cache-boot.js"></script>
+  <script src="../frontend/activities/lists-and-timeline.js"></script>
+  <script src="../frontend/activities/lists-and-timeline-2.js"></script>
+  <script src="../frontend/calendar/calendar-and-full-list.js"></script>
+  <script src="../backend/sync/login-helpers.js"></script>
+  <script src="../backend/sync/login-watcher-and-progress.js"></script>
+  <script src="../backend/sync/refresh.js"></script>
+  <script src="../backend/attendance/live-probe.js"></script>
+  <script src="../backend/attendance/auto-take-and-submit.js"></script>
+  <script src="../frontend/modals/occ-setup.js"></script>
+  <script src="../frontend/modals/announcements-and-tests.js"></script>
+  <script src="../frontend/modals/about-search-misc.js"></script>
+  <script src="../frontend/surfaces/header-logo.js"></script>
+  <script src="../frontend/surfaces/auth-banners-and-tooltips.js"></script>
+  <script src="../frontend/boot/popup-boot-1.js"></script>
+  <script src="../frontend/boot/popup-boot-2.js"></script>
+  <script src="../frontend/boot/popup-boot-3.js"></script>
+  <script src="../frontend/boot/popup-boot-4.js"></script>
+  <script src="../frontend/boot/popup-boot-5.js"></script>
+  <script src="../frontend/boot/popup-boot-6.js"></script>
   <script src="popup.js"></script>
+  <script src="../frontend/preferences/glass-tuner.js"></script>
 
   <!-- Floating Glass Studio Tuner Panel (Live Tuner) -->
   <aside id="glass-studio-panel" class="glass-studio-panel" role="region" aria-label="Glassmorphism Live Tuner">

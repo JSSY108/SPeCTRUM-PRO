@@ -1,0 +1,268 @@
+/* ==========================================================================
+   SPeCTRUM PRO v1.0 — Master Editorial Minimalist Design System
+   Swiss Grids, 90% Monochrome / 10% Semantic Signal Architecture
+   ========================================================================== */
+
+:root {
+  /* ==========================================================================
+     SPeCTRUM PRO — Surfaces & Elevation Tokens (Light Mode)
+     ========================================================================== */
+  --bg-canvas: #f9f9f9;              /* 全局窗口底层底板 (纯净微暖浅灰) */
+  --bg-panel: #ffffff;               /* 侧边栏、顶部导航、月历大网格底座 */
+  --bg-surface: #ffffff;             /* 任务卡片、详情抽屉默认背景 */
+  --bg-card: #ffffff;                /* 任务卡片背景 */
+  --bg-card-hover: #f8fafc;          /* 卡片悬浮状态 (Hover 浅霜白) */
+  --bg-selected: #ffffff;            /* 日历选中日期格子 / 激活菜单 (配黑框) */
+  --bg-interactive: #f1f5f9;         /* 次级按钮、输入框、折叠胶囊柔和底色 */
+  --bg-subtle: #f1f5f9;              /* 辅助弱背景 */
+  --bg-primary-cta: #0f172a;         /* 核心主按钮背景 (纯黑) */
+  --bg-cta-hover: #1e293b;
+
+  /* Typography & Contrast Tokens (Light Mode) */
+  --text-primary: #0f172a;           /* 核心标题、课程名、关键时间点 */
+  --text-secondary: #475569;         /* 课程代码、老师名称、普通正文 */
+  --text-muted: #94a3b8;             /* 倒计时标签副文本、已归档状态 */
+  --text-disabled: #cbd5e1;          /* 过去过期未参加、不可点控件 */
+  --text-on-dark: #ffffff;           /* 主按钮纯黑底上的白字 */
+
+  /* Border & Stroke Tokens (Light Mode) */
+  --border-subtle: #e2e8f0;          /* 月历日表格线、卡片通用外边框 (实色灰) */
+  --border-medium: #cbd5e1;          /* 容器外围分割线、弹窗边框 */
+  --border-hairline: #e2e8f0;        /* 兼容既有细边框 */
+  --border-active: #0f172a;          /* 选中状态、获得焦点的输入框 (粗黑框) */
+  --border-strong: #0f172a;          /* 强边框 */
+  --divider: #f1f5f9;                /* 卡片内横向细分割线 */
+
+  /* Academic Activity Tokens (Light Mode) */
+  --signal-attendance: #10b981;      /* 翡翠绿锚点 */
+  --signal-attendance-bg: #ecfdf5;   /* 已签到 / 进行中背景 (浅薄荷绿) */
+  --signal-attendance-text: #047857; /* 签到状态标签文本 (墨绿) */
+  --signal-attendance-bar: #10b981;  /* 3px 纯净绿锚点指示条 */
+  --signal-attendance-border: rgba(16, 185, 129, 0.35);
+
+  --signal-assignment: #ea580c;      /* 橙色锚点指示条 */
+  --signal-assignment-bg: #fff7ed;   /* 正常进行中背景 (极浅橙) */
+  --signal-assignment-text: #c2410c; /* 正常进行中文本 (深橙) */
+  --signal-assignment-bar: #ea580c;  /* 3px 橙色重点指示条 */
+  --signal-assignment-border: rgba(234, 88, 12, 0.35);
+
+  --signal-test: #6366f1;            /* 测验/考试指示条 (靛蓝/紫罗兰) */
+  --signal-test-bg: #eef2ff;         /* 测验背景 (浅靛蓝) */
+  --signal-test-text: #4338ca;       /* 测验状态标签文本 (深靛蓝) */
+  --signal-test-bar: #6366f1;        /* 3px 纯净靛蓝重点指示条 */
+  --signal-test-border: rgba(99, 102, 241, 0.35);
+
+  --signal-notice: #0284c7;          /* 钴蓝指示条 */
+  --signal-notice-bg: #f0f9ff;       /* 通知胶囊背景 (浅天蓝) */
+  --signal-notice-text: #0369a1;     /* 通知标题/图标文本 (深蓝) */
+  --signal-notice-bar: #0284c7;      /* 3px 纯净蓝色锚条 */
+  --signal-notice-border: rgba(2, 132, 199, 0.35);
+
+  --signal-urgent: #b91c1c;          /* 逾期警示文本 (深红) */
+  --signal-urgent-bg: #fef2f2;       /* 逾期警示背景 (极淡红) */
+  --signal-urgent-text: #b91c1c;
+  --signal-urgent-bar: #ea580c;
+  --signal-urgent-border: rgba(185, 28, 28, 0.35);
+
+  --signal-verified: #059669;
+
+  /* SPeCTRUM PRO Production Typography Configuration */
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Scaled Typographic Tokens */
+  --fs-card-title: 16.5px;
+  --ls-card-title: 0em;
+  --fs-header-code: 12.7px;
+  --fs-occ-badge: 15.4px;
+  --fs-timestamp: 13.8px;
+  --fs-author: 13.8px;
+  --h-action-btn: 32px;
+  --fs-action-btn: 14.3px;
+  --fs-cal-legend: 10.8px;
+
+  /* ==========================================================================
+     CALENDAR TUNING CONFIGURATION (TUNE CALENDAR SIZES HERE)
+     Change these values to scale the calendar up or down!
+     ========================================================================== */
+  --cal-rail-width: 280px;            /* Rail width: 1.25x scale (default was 230px) */
+  --cal-cell-height: 25px;            /* Day cell height: 1.25x scale (default was 20px) */
+  --cal-cell-font-size: 12px;         /* Date number text: 1.25x scale (default was 9.5px) */
+  --cal-header-date-size: 15px;       /* Header main date text: 1.25x scale (default was 12px) */
+  --cal-month-title-size: 13px;       /* Month title text: 1.25x scale (default was 10.5px) */
+  --cal-day-header-size: 11px;        /* Weekday M T W T F S S: 1.25x scale (default was 8.5px) */
+  --cal-dot-size: 4px;                /* Event dot size: 1.25x scale (default was 3px) */
+  --cal-arrow-btn-size: 22px;         /* Month prev/next arrow button size */
+
+  /* Timeline Mode Day Column Tuning Tokens */
+  --kanban-col-width: 560px;          /* Day column width in Full Tab Timeline mode (expanded so due timestamps are never cut) */
+  --kanban-col-min-width: 520px;      /* Minimum day column width to prevent text truncating */
+  --kanban-col-max-width: 680px;      /* Maximum day column width */
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.04);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.06);
+  --shadow-lg: 0 10px 24px rgba(0, 0, 0, 0.08);
+
+  --radius-xs: 3px;
+  --radius-sm: 5px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+}
+
+/* ==========================================================================
+   SPeCTRUM PRO — 深色模式色彩规范对照表 (Design Tokens Spec)
+   基于顶级暗色 UI「光层海拔理论 (Elevation & Luma Hierarchy)」与学术速达性制定
+   ========================================================================== */
+:root[data-theme="dark"],
+body[data-theme="dark"],
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* --------------------------------------------------------------------------
+     1. 表面与空间层级 (Surfaces & Elevation Tokens)
+     杜绝纯黑死黑，通过微妙灰阶海拔阶梯（近亮远暗）建立清晰三维空间感
+     -------------------------------------------------------------------------- */
+  --bg-canvas: #0d0f12;                                /* 0阶底层：沉稳黑曜石灰蓝 (全局窗口底层底板) */
+  --bg-panel: #13161b;                                 /* 1阶底座：侧边栏、顶部导航、月历大网格基底 */
+  --bg-surface: #181c22;                               /* 2阶浮层：任务卡片、详情抽屉默认背景 */
+  --bg-card: #181c22;                                  /* 2阶浮层：任务卡片背景 */
+  --bg-card-hover: #1f242c;                            /* 卡片悬浮状态 (Hover 微妙提亮交互反馈) */
+  --bg-selected: #232832;                              /* 3阶高海拔高亮：日历选中日期格子 / 激活菜单 */
+  --bg-interactive: rgba(255, 255, 255, 0.06);         /* 次级按钮、输入框、折叠胶囊 (半透明自动融入海拔) */
+  --bg-subtle: rgba(255, 255, 255, 0.06);              /* 辅助弱背景 */
+  --bg-primary-cta: #f8fafc;                           /* 核心主按钮高亮白 (暗色视野中的绝对视觉重心) */
+  --bg-cta-hover: #ffffff;                             /* 核心主按钮悬浮纯白 */
+
+  /* --------------------------------------------------------------------------
+     2. 边框与微光分隔线 (Border & Stroke Tokens)
+     带 Alpha 透明度白色微光边框 (Subtle Rim Lighting)，模拟暗室边缘折射
+     -------------------------------------------------------------------------- */
+  --border-subtle: rgba(255, 255, 255, 0.07);          /* 极细透光边框 (月历日表格线、卡片通用外边框) */
+  --border-medium: rgba(255, 255, 255, 0.12);          /* 主容器外围分割线、弹窗边框 */
+  --border-hairline: rgba(255, 255, 255, 0.07);        /* 兼容通用 hairline */
+  --border-active: rgba(255, 255, 255, 0.28);          /* 28% 晶莹白清晰聚焦边框 (选中状态/获得焦点) */
+  --border-strong: rgba(255, 255, 255, 0.28);          /* 强聚焦边框 */
+  --divider: rgba(255, 255, 255, 0.05);                /* 极弱卡片呼吸分隔线 (不抢主体内容视线) */
+
+  /* --------------------------------------------------------------------------
+     3. 文字与排版对比度 (Typography & Contrast Tokens)
+     杜绝纯白晕光 (Halation Effect)，保障 WCAG AAA 舒适学术阅读
+     -------------------------------------------------------------------------- */
+  --text-primary: #f1f5f9;                             /* 95% 暖冷白：核心标题、课程名、关键时间点 */
+  --text-secondary: #94a3b8;                           /* 冷浅灰：课程代码、老师名称、普通正文 */
+  --text-muted: #64748b;                               /* 暗灰：倒计时标签副文本、已归档状态 */
+  --text-disabled: #475569;                            /* 过去过期未参加、不可点禁用控件 */
+  --text-on-dark: #0f172a;                             /* 主按钮高亮白底上的纯黑字 */
+
+  /* --------------------------------------------------------------------------
+     4. 学术业务语义色 (Academic Activity Tokens)
+     降低饱和度，半透明暗色背胶 + 柔光高亮文字，彻底消除夜间荧光刺眼
+     -------------------------------------------------------------------------- */
+  /* 4.1 作业与截止时间 (Assignment / Deadlines · 暖橙与警示红) */
+  --signal-assignment: #fb923c;                        /* 正常进行中文本：暖金橙 400 (高辨识度) */
+  --signal-assignment-bg: rgba(251, 146, 60, 0.10);    /* 正常进行中背景：10% 橙色微光底色 */
+  --signal-assignment-text: #fb923c;
+  --signal-assignment-bar: #f97316;                    /* 卡片左侧重点指示条：3px 纯净橙色锚点 */
+  --signal-assignment-border: rgba(251, 146, 60, 0.20);
+
+  --signal-urgent: #f87171;                            /* 逾期警示文本：珊瑚浅红 (醒目而不刺眼) */
+  --signal-urgent-bg: rgba(248, 113, 113, 0.12);       /* 逾期警示背景：12% 柔和警报底色 */
+  --signal-urgent-text: #f87171;
+  --signal-urgent-bar: #f97316;                        /* 保持清晰色彩锚点 */
+  --signal-urgent-border: rgba(248, 113, 113, 0.20);
+
+  /* 4.2 考勤与签到 (Attendance / Sessions · 翡翠绿) */
+  --signal-attendance: #34d399;                        /* 签到状态标签文本：翡翠绿 400 (通过与安心隐喻) */
+  --signal-attendance-bg: rgba(52, 211, 153, 0.10);    /* 已签到 / 进行中背景：10% 翡翠微绿背胶 */
+  --signal-attendance-text: #34d399;
+  --signal-attendance-bar: #10b981;                    /* 签到卡片时间指示条：3px 纯净绿锚点 */
+  --signal-attendance-border: rgba(52, 211, 153, 0.20);
+  --signal-verified: #34d399;
+
+  /* 4.3 官方通知与公告 (Notice / Circulars · 钴蓝/冰蓝) */
+  --signal-notice: #38bdf8;                            /* 通知标题/图标文本：冰蓝 400 (精准冷静无眩光) */
+  --signal-notice-bg: rgba(56, 189, 248, 0.10);        /* 通知胶囊背景：10% 克制冰蓝背胶 */
+  --signal-notice-text: #38bdf8;
+  --signal-notice-bar: #38bdf8;                        /* 左侧重点指示条：3px 纯净蓝色锚条 */
+  --signal-notice-border: rgba(56, 189, 248, 0.20);
+
+  /* 4.4 测验与考试 (Test / Quizzes · 靛蓝/紫罗兰) */
+  --signal-test: #818cf8;                               /* 测验与考试文本：靛蓝 400 (高辨识度) */
+  --signal-test-bg: rgba(129, 140, 248, 0.12);         /* 测验背景：12% 柔和靛蓝底色 */
+  --signal-test-text: #a5b4fc;
+  --signal-test-bar: #818cf8;                           /* 左侧重点指示条：3px 纯净靛蓝锚条 */
+  --signal-test-border: rgba(129, 140, 248, 0.25);
+
+  /* --------------------------------------------------------------------------
+     5. 交互控件与行为权重 (Action & Button Tokens)
+     -------------------------------------------------------------------------- */
+  /* 阴影：深色细腻海拔投影 */
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.55);
+  --shadow-lg: 0 12px 30px rgba(0, 0, 0, 0.7);
+}
+
+
+/* Base Reset */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Minimalist Vector SVG Icon System */
+.icon-svg {
+  display: inline-block;
+  vertical-align: middle;
+  width: 15px;
+  height: 15px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex-shrink: 0;
+}
+
+/* Activity Semantic Colors for Icons & Labels */
+.icon-notice {
+  color: var(--signal-notice) !important;
+}
+
+.icon-assignment {
+  color: var(--signal-assignment) !important;
+}
+
+.icon-test {
+  color: var(--signal-test, #6366f1) !important;
+}
+
+.legend-dot.dot-test {
+  background: var(--signal-test, #6366f1) !important;
+}
+
+.icon-attendance {
+  color: var(--signal-attendance) !important;
+}
+
+.icon-svg.icon-attendance,
+.dock-filter-btn .icon-svg.icon-attendance,
+.dock-filter-btn:hover .icon-svg.icon-attendance,
+.rail-toggle-pill .icon-svg.icon-attendance,
+.rail-toggle-pill:hover .icon-svg.icon-attendance,
+.card-bounded-icon .icon-svg.icon-attendance,
+.icon-box-attendance .icon-svg {
+  fill: currentColor !important;
+  stroke: none !important;
+}
+

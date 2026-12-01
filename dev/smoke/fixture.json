@@ -1,0 +1,561 @@
+{
+  "privacyConsentAccepted": true,
+  "cachedCoursesTime": 1791937800000,
+  "cachedActivitiesTime": 1791937800000,
+  "cachedActivitiesMode": "timeline",
+  "cachedSortOrder": "newest",
+  "cachedFullListGroupingMode": "date",
+  "appTheme": "light",
+  "appLanguage": "en",
+  "courseOccs": {
+    "2001": "1",
+    "2002": "2",
+    "2003": "1"
+  },
+  "cachedCoursesData": [
+    {
+      "id": "2001",
+      "code": "WIA1002",
+      "title": "Introduction to Programming",
+      "name": "WIA1002 Introduction to Programming",
+      "url": "https://spectrum.um.edu.my/course/view.php?id=2001",
+      "isInProgress": true,
+      "isPast": false,
+      "checked": true,
+      "expanded": false,
+      "loaded": true,
+      "sections": [
+        {
+          "name": "Week 1 Notes",
+          "checked": true,
+          "expanded": false,
+          "files": [
+            {
+              "id": "2001_Week_1_Notes_0_wia1002_week1.pdf",
+              "title": "wia1002_week1.pdf",
+              "url": "https://spectrum.um.edu.my/mod/resource/view.php?id=30001",
+              "type": "pdf",
+              "typeHint": "",
+              "badge": {
+                "label": "PDF",
+                "cls": "badge-pdf"
+              },
+              "checked": true
+            },
+            {
+              "id": "2001_Week_1_Notes_1_wia1002_week1.pptx",
+              "title": "wia1002_week1.pptx",
+              "url": "https://spectrum.um.edu.my/mod/resource/view.php?id=30002",
+              "type": "pptx",
+              "typeHint": "",
+              "badge": {
+                "label": "PPTX",
+                "cls": "badge-pptx"
+              },
+              "checked": true
+            }
+          ]
+        },
+        {
+          "name": "Lab Sheets",
+          "checked": true,
+          "expanded": false,
+          "files": [
+            {
+              "id": "2001_Lab_Sheets_0_wia1002_lab1.pdf",
+              "title": "wia1002_lab1.pdf",
+              "url": "https://spectrum.um.edu.my/mod/resource/view.php?id=30003",
+              "type": "pdf",
+              "typeHint": "",
+              "badge": {
+                "label": "PDF",
+                "cls": "badge-pdf"
+              },
+              "checked": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2002",
+      "code": "WIA2003",
+      "title": "Data Structures and Algorithms",
+      "name": "WIA2003 Data Structures and Algorithms",
+      "url": "https://spectrum.um.edu.my/course/view.php?id=2002",
+      "isInProgress": true,
+      "isPast": false,
+      "checked": true,
+      "expanded": false,
+      "loaded": true,
+      "sections": [
+        {
+          "name": "Lecture Slides",
+          "checked": true,
+          "expanded": false,
+          "files": [
+            {
+              "id": "2002_Lecture_Slides_0_wia2003_topic1.pdf",
+              "title": "wia2003_topic1.pdf",
+              "url": "https://spectrum.um.edu.my/mod/resource/view.php?id=30011",
+              "type": "pdf",
+              "typeHint": "",
+              "badge": {
+                "label": "PDF",
+                "cls": "badge-pdf"
+              },
+              "checked": true
+            },
+            {
+              "id": "2002_Lecture_Slides_1_wia2003_topic1.zip",
+              "title": "wia2003_topic1.zip",
+              "url": "https://spectrum.um.edu.my/mod/resource/view.php?id=30012",
+              "type": "zip",
+              "typeHint": "",
+              "badge": {
+                "label": "ZIP",
+                "cls": "badge-zip"
+              },
+              "checked": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2003",
+      "code": "GIX2006",
+      "title": "Data Analytics",
+      "name": "GIX2006 Data Analytics",
+      "url": "https://spectrum.um.edu.my/course/view.php?id=2003",
+      "isInProgress": true,
+      "isPast": false,
+      "checked": true,
+      "expanded": false,
+      "loaded": true,
+      "sections": [
+        {
+          "name": "Datasets",
+          "checked": true,
+          "expanded": false,
+          "files": [
+            {
+              "id": "2003_Datasets_0_gix2006_dataset.xlsx",
+              "title": "gix2006_dataset.xlsx",
+              "url": "https://spectrum.um.edu.my/mod/resource/view.php?id=30021",
+              "type": "xlsx",
+              "typeHint": "",
+              "badge": {
+                "label": "XLSX",
+                "cls": "badge-csv"
+              },
+              "checked": true
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "cachedAnnouncements": [
+    {
+      "id": "ann_2001_101",
+      "courseId": "2001",
+      "courseCode": "WIA1002",
+      "courseName": "Introduction to Programming",
+      "title": "Lab 1 submission portal is open",
+      "discussUrl": "https://spectrum.um.edu.my/mod/forum/discuss.php?d=101",
+      "discussionId": "101",
+      "author": "Dr. Alice Lim",
+      "dateStr": "Monday, 12 October 2026",
+      "timestamp": 1791770400000,
+      "preview": "",
+      "unread": false,
+      "isExamNotice": false,
+      "examDate": null,
+      "examTimeStr": ""
+    },
+    {
+      "id": "ann_2002_102",
+      "courseId": "2002",
+      "courseCode": "WIA2003",
+      "courseName": "Data Structures and Algorithms",
+      "title": "Tutorial group registration closes this week",
+      "discussUrl": "https://spectrum.um.edu.my/mod/forum/discuss.php?d=102",
+      "discussionId": "102",
+      "author": "Dr. Bernard Tan",
+      "dateStr": "Tuesday, 13 October 2026",
+      "timestamp": 1791855000000,
+      "preview": "",
+      "unread": true,
+      "isExamNotice": false,
+      "examDate": null,
+      "examTimeStr": ""
+    },
+    {
+      "id": "ann_2003_103",
+      "courseId": "2003",
+      "courseCode": "GIX2006",
+      "courseName": "Data Analytics",
+      "title": "Guest lecture on data ethics",
+      "discussUrl": "https://spectrum.um.edu.my/mod/forum/discuss.php?d=103",
+      "discussionId": "103",
+      "author": "Dr. Carol Wong",
+      "dateStr": "Tuesday, 13 October 2026",
+      "timestamp": 1791860400000,
+      "preview": "",
+      "unread": false,
+      "isExamNotice": false,
+      "examDate": null,
+      "examTimeStr": ""
+    }
+  ],
+  "cachedAssignments": [
+    {
+      "id": "assign_2001_4001",
+      "courseId": "2001",
+      "courseCode": "WIA1002",
+      "courseName": "Introduction to Programming",
+      "title": "Assignment 1: Recursion drills",
+      "url": "https://spectrum.um.edu.my/mod/assign/view.php?id=4001",
+      "dueDateStr": "Tuesday, 13 October 2026, 11:59 PM",
+      "dueDate": "2026-10-13T23:59:00+08:00",
+      "statusText": "Not submitted",
+      "isSubmitted": false,
+      "isOverdue": true,
+      "isDueSoon": false,
+      "timeRemaining": "Overdue by 1d",
+      "badgeClass": "badge-due-urgent",
+      "badgeLabel": "⚠️ Overdue"
+    },
+    {
+      "id": "assign_2002_4002",
+      "courseId": "2002",
+      "courseCode": "WIA2003",
+      "courseName": "Data Structures and Algorithms",
+      "title": "Assignment 2: Balanced trees",
+      "url": "https://spectrum.um.edu.my/mod/assign/view.php?id=4002",
+      "dueDateStr": "Wednesday, 14 October 2026, 11:59 PM",
+      "dueDate": "2026-10-14T23:59:00+08:00",
+      "statusText": "Not submitted",
+      "isSubmitted": false,
+      "isOverdue": false,
+      "isDueSoon": true,
+      "timeRemaining": "Due in 14h",
+      "badgeClass": "badge-due-warning",
+      "badgeLabel": "⏳ Due Soon"
+    },
+    {
+      "id": "assign_2003_4003",
+      "courseId": "2003",
+      "courseCode": "GIX2006",
+      "courseName": "Data Analytics",
+      "title": "Assignment 3: Regression report",
+      "url": "https://spectrum.um.edu.my/mod/assign/view.php?id=4003",
+      "dueDateStr": "Wednesday, 21 October 2026, 11:59 PM",
+      "dueDate": "2026-10-21T23:59:00+08:00",
+      "statusText": "Not submitted",
+      "isSubmitted": false,
+      "isOverdue": false,
+      "isDueSoon": false,
+      "timeRemaining": "Due in 7d",
+      "badgeClass": "badge-due-ok",
+      "badgeLabel": "Upcoming"
+    },
+    {
+      "id": "quiz_2001_4004",
+      "courseId": "2001",
+      "courseCode": "WIA1002",
+      "courseName": "Introduction to Programming",
+      "title": "Quiz 1: Syntax basics",
+      "url": "https://spectrum.um.edu.my/mod/quiz/view.php?id=4004",
+      "dueDateStr": "Friday, 16 October 2026, 11:59 PM",
+      "dueDate": "2026-10-16T23:59:00+08:00",
+      "statusText": "Not submitted",
+      "isSubmitted": false,
+      "isOverdue": false,
+      "isDueSoon": false,
+      "timeRemaining": "Due in 2d",
+      "badgeClass": "badge-due-ok",
+      "badgeLabel": "Upcoming"
+    },
+    {
+      "id": "quiz_2002_4005",
+      "courseId": "2002",
+      "courseCode": "WIA2003",
+      "courseName": "Data Structures and Algorithms",
+      "title": "Mid-sem test (coverage: topics 1-4)",
+      "url": "https://spectrum.um.edu.my/mod/quiz/view.php?id=4005",
+      "dueDateStr": "Wednesday, 28 October 2026, 09:00 AM",
+      "dueDate": "2026-10-28T09:00:00+08:00",
+      "statusText": "Not submitted",
+      "isSubmitted": false,
+      "isOverdue": false,
+      "isDueSoon": false,
+      "timeRemaining": "Due in 14d",
+      "badgeClass": "badge-due-ok",
+      "badgeLabel": "Upcoming"
+    }
+  ],
+  "cachedAttendances": [
+    {
+      "id": "att_2001_5001_lec",
+      "cmid": "5001",
+      "courseId": "2001",
+      "courseCode": "WIA1002",
+      "courseName": "Introduction to Programming",
+      "attTitle": "Attendance (Lecture)",
+      "subType": "lecture",
+      "attUrl": "https://spectrum.um.edu.my/mod/attendance/view.php?id=5001",
+      "detectedOccs": [
+        "1",
+        "2"
+      ],
+      "userOcc": "1",
+      "activeSession": null,
+      "nextSession": {
+        "date": "2026-10-16T10:00:00+08:00",
+        "dateKey": "2026-10-16",
+        "dateStr": "Friday, 16 October 2026",
+        "time": "10:00 - 11:00",
+        "desc": "Lecture Hall A",
+        "status": "",
+        "statusType": "future",
+        "statusLabel": "⏳ Scheduled",
+        "isFuture": true,
+        "isToday": false,
+        "isPresent": false
+      },
+      "summaryStats": {
+        "percentageOverAll": "82%",
+        "percentageOverTaken": "85%",
+        "attendedSessions": 14,
+        "takenSessions": 16,
+        "totalSessions": 18
+      },
+      "pastStats": {
+        "percentage": "85",
+        "attended": "14",
+        "total": "16"
+      },
+      "lastRecordedStatus": "✓ Present",
+      "sessions": [
+        {
+          "date": "2026-10-06T10:00:00+08:00",
+          "dateKey": "2026-10-06",
+          "dateStr": "Tuesday, 6 October 2026 10:00",
+          "time": "10:00 - 11:00",
+          "desc": "Lecture Hall A",
+          "status": "✓ Present",
+          "statusType": "present",
+          "statusLabel": "✓ Present",
+          "isFuture": false,
+          "isToday": false,
+          "isPresent": true
+        },
+        {
+          "date": "2026-10-09T10:00:00+08:00",
+          "dateKey": "2026-10-09",
+          "dateStr": "Friday, 9 October 2026 10:00",
+          "time": "10:00 - 11:00",
+          "desc": "Lecture Hall A",
+          "status": "✓ Present",
+          "statusType": "present",
+          "statusLabel": "✓ Present",
+          "isFuture": false,
+          "isToday": false,
+          "isPresent": true
+        },
+        {
+          "date": "2026-10-13T10:00:00+08:00",
+          "dateKey": "2026-10-13",
+          "dateStr": "Tuesday, 13 October 2026 10:00",
+          "time": "10:00 - 11:00",
+          "desc": "Lecture Hall A",
+          "status": "",
+          "statusType": "unrecorded",
+          "statusLabel": "Unrecorded",
+          "isFuture": false,
+          "isToday": false,
+          "isPresent": false
+        },
+        {
+          "date": "2026-10-16T10:00:00+08:00",
+          "dateKey": "2026-10-16",
+          "dateStr": "Friday, 16 October 2026 10:00",
+          "time": "10:00 - 11:00",
+          "desc": "Lecture Hall A",
+          "status": "",
+          "statusType": "future",
+          "statusLabel": "⏳ Scheduled",
+          "isFuture": true,
+          "isToday": false,
+          "isPresent": false
+        }
+      ]
+    },
+    {
+      "id": "att_2002_5002_tut",
+      "cmid": "5002",
+      "courseId": "2002",
+      "courseCode": "WIA2003",
+      "courseName": "Data Structures and Algorithms",
+      "attTitle": "Attendance (Tutorial)",
+      "subType": "tutorial",
+      "attUrl": "https://spectrum.um.edu.my/mod/attendance/view.php?id=5002",
+      "detectedOccs": [
+        "1",
+        "2"
+      ],
+      "userOcc": "2",
+      "activeSession": {
+        "date": "2026-10-14T09:00:00+08:00",
+        "dateKey": "2026-10-14",
+        "dateStr": "Wednesday, 14 October 2026 09:00",
+        "time": "09:00 - 10:00",
+        "desc": "Tutorial Room 2",
+        "status": "",
+        "statusType": "active",
+        "statusLabel": "🟢 OPEN NOW",
+        "isFuture": false,
+        "isToday": true,
+        "isPresent": false
+      },
+      "nextSession": {
+        "date": "2026-10-21T09:00:00+08:00",
+        "dateKey": "2026-10-21",
+        "dateStr": "Wednesday, 21 October 2026",
+        "time": "09:00 - 10:00",
+        "desc": "Tutorial Room 2",
+        "status": "",
+        "statusType": "future",
+        "statusLabel": "⏳ Scheduled",
+        "isFuture": true,
+        "isToday": false,
+        "isPresent": false
+      },
+      "summaryStats": {
+        "percentageOverAll": "70%",
+        "percentageOverTaken": "75%",
+        "attendedSessions": 9,
+        "takenSessions": 12,
+        "totalSessions": 13
+      },
+      "pastStats": {
+        "percentage": "75",
+        "attended": "9",
+        "total": "12"
+      },
+      "lastRecordedStatus": "✓ Present",
+      "sessions": [
+        {
+          "date": "2026-10-07T09:00:00+08:00",
+          "dateKey": "2026-10-07",
+          "dateStr": "Wednesday, 7 October 2026 09:00",
+          "time": "09:00 - 10:00",
+          "desc": "Tutorial Room 2",
+          "status": "✓ Present",
+          "statusType": "present",
+          "statusLabel": "✓ Present",
+          "isFuture": false,
+          "isToday": false,
+          "isPresent": true
+        },
+        {
+          "date": "2026-10-14T09:00:00+08:00",
+          "dateKey": "2026-10-14",
+          "dateStr": "Wednesday, 14 October 2026 09:00",
+          "time": "09:00 - 10:00",
+          "desc": "Tutorial Room 2",
+          "status": "",
+          "statusType": "active",
+          "statusLabel": "🟢 OPEN NOW",
+          "isFuture": false,
+          "isToday": true,
+          "isPresent": false
+        },
+        {
+          "date": "2026-10-21T09:00:00+08:00",
+          "dateKey": "2026-10-21",
+          "dateStr": "Wednesday, 21 October 2026 09:00",
+          "time": "09:00 - 10:00",
+          "desc": "Tutorial Room 2",
+          "status": "",
+          "statusType": "future",
+          "statusLabel": "⏳ Scheduled",
+          "isFuture": true,
+          "isToday": false,
+          "isPresent": false
+        }
+      ]
+    },
+    {
+      "id": "att_2003_5003_lec",
+      "cmid": "5003",
+      "courseId": "2003",
+      "courseCode": "GIX2006",
+      "courseName": "Data Analytics",
+      "attTitle": "Attendance (Lecture)",
+      "subType": "lecture",
+      "attUrl": "https://spectrum.um.edu.my/mod/attendance/view.php?id=5003",
+      "detectedOccs": [
+        "1"
+      ],
+      "userOcc": "1",
+      "activeSession": null,
+      "nextSession": {
+        "date": "2026-10-15T14:00:00+08:00",
+        "dateKey": "2026-10-15",
+        "dateStr": "Thursday, 15 October 2026",
+        "time": "14:00 - 16:00",
+        "desc": "Lab 3",
+        "status": "",
+        "statusType": "future",
+        "statusLabel": "⏳ Scheduled",
+        "isFuture": true,
+        "isToday": false,
+        "isPresent": false
+      },
+      "summaryStats": {
+        "percentageOverAll": "90%",
+        "percentageOverTaken": "92%",
+        "attendedSessions": 11,
+        "takenSessions": 12,
+        "totalSessions": 12
+      },
+      "pastStats": {
+        "percentage": "92",
+        "attended": "11",
+        "total": "12"
+      },
+      "lastRecordedStatus": "✓ Present",
+      "sessions": [
+        {
+          "date": "2026-10-08T14:00:00+08:00",
+          "dateKey": "2026-10-08",
+          "dateStr": "Thursday, 8 October 2026 14:00",
+          "time": "14:00 - 16:00",
+          "desc": "Lab 3",
+          "status": "✓ Present",
+          "statusType": "present",
+          "statusLabel": "✓ Present",
+          "isFuture": false,
+          "isToday": false,
+          "isPresent": true
+        },
+        {
+          "date": "2026-10-15T14:00:00+08:00",
+          "dateKey": "2026-10-15",
+          "dateStr": "Thursday, 15 October 2026 14:00",
+          "time": "14:00 - 16:00",
+          "desc": "Lab 3",
+          "status": "",
+          "statusType": "future",
+          "statusLabel": "⏳ Scheduled",
+          "isFuture": true,
+          "isToday": false,
+          "isPresent": false
+        }
+      ]
+    }
+  ]
+}
