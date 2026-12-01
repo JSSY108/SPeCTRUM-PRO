@@ -1,6 +1,15 @@
 # SPeCTRUM Pro — Repository Memory Graph
 
-One-paragraph summary: SPeCTRUM Pro (v1.0.7, Manifest V3) is an "all-in-one academic companion" for Universiti Malaya students that scrapes `spectrum.um.edu.my` (a Moodle LMS) and re-renders it as a polished desktop-app-like UI. It loads via three entry points declared in `spectrum_extension/manifest.json`: (1) the browser-action popup `popup/popup.html` (a 1,986-line HTML shell that includes `theme-init.js`, the 17,261-line `popup.css`, two vendored libs from `../libs/` (jszip, pdf.js), five IIFE modules (`modules/utils.js`, `timetable.js`, `fetchers.js`, `materials.js`, `liquid-glass.js`), and finally the 15,410-line `popup.js` controller — the same page also serves as the "Full Workstation" tab and the in-page floating panel via `?mode=full` / `?mode=floating` URL params; (2) the background service worker `scripts/background.js` (1,409 lines) which runs deadline-driven auto-attendance checks armed by one-shot chrome.alarms; and (3) the content script `scripts/content.js` + `content.css` injected on `https://spectrum.um.edu.my/*` which draws a draggable floating capsule/panel that iframes the popup page, pre-selects "Present" on Moodle attendance forms, and handles module-hash deep links.
+> **Layout changed on 2026-12-01 (branch `joseph`).** This graph was mapped before the file split, so
+> its paths and line numbers describe the old layout: `popup.css` is now `frontend/styles/<feature>/*.css`;
+> `popup.js`'s top-level code is now in `frontend/core/*` and `frontend/preferences/glass-tuner.js`, and
+> `popup/popup.js` keeps only the `DOMContentLoaded` handler (old lines 1759-16767, now starting at line 1);
+> `modules/fetchers.js` is now `backend/fetchers/*`; `scripts/content.*` is now `frontend/content/`;
+> `scripts/background.js` is now `backend/background/background.js`. For where a function lives today,
+> see `dev/function-index.md` (regenerate with `node dev/function-index.js`). Status and remaining plan:
+> `dev/refactor-plan.md`. The architecture facts below still hold.
+
+One-paragraph summary: SPeCTRUM Pro (v1.0.7, Manifest V3) is an "all-in-one academic companion" for Universiti Malaya students that scrapes `spectrum.um.edu.my` (a Moodle LMS) and re-renders it as a polished desktop-app-like UI. It loads via three entry points declared in `spectrum_extension/manifest.json`: (1) the browser-action popup `popup/popup.html` (a 2,156-line HTML shell that includes `theme-init.js`, the 19,587-line `popup.css`, two vendored libs from `../libs/` (jszip, pdf.js), five IIFE modules (`modules/utils.js`, `timetable.js`, `fetchers.js`, `materials.js`, `liquid-glass.js`), and finally the 17,123-line `popup.js` controller — the same page also serves as the "Full Workstation" tab and the in-page floating panel via `?mode=full` / `?mode=floating` URL params; (2) the background service worker `scripts/background.js` (1,409 lines) which runs deadline-driven auto-attendance checks armed by one-shot chrome.alarms; and (3) the content script `scripts/content.js` + `content.css` injected on `https://spectrum.um.edu.my/*` which draws a draggable floating capsule/panel that iframes the popup page, pre-selects "Present" on Moodle attendance forms, and handles module-hash deep links.
 
 ## File dependency graph (Mermaid)
 
