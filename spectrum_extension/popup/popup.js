@@ -1883,11 +1883,11 @@ document.addEventListener('DOMContentLoaded', async () => {
               if (chrome.scripting) {
                 await chrome.scripting.insertCSS({
                   target: { tabId: activeTab.id },
-                  files: ['scripts/content.css']
+                  files: ['frontend/content/content.css']
                 });
                 await chrome.scripting.executeScript({
                   target: { tabId: activeTab.id },
-                  files: ['scripts/content.js']
+                  files: ['frontend/content/content.js']
                 });
                 setTimeout(() => {
                   chrome.tabs.sendMessage(activeTab.id, {

@@ -341,8 +341,8 @@ if (chrome.commands && chrome.commands.onCommand) {
           chrome.tabs.sendMessage(tab.id, { type: 'TOGGLE_FLOATING_PANEL' }, async (res) => {
             if (chrome.runtime.lastError || !res) {
               try {
-                await chrome.scripting.insertCSS({ target: { tabId: tab.id }, files: ['scripts/content.css'] });
-                await chrome.scripting.executeScript({ target: { tabId: tab.id }, files: ['scripts/content.js'] });
+                await chrome.scripting.insertCSS({ target: { tabId: tab.id }, files: ['frontend/content/content.css'] });
+                await chrome.scripting.executeScript({ target: { tabId: tab.id }, files: ['frontend/content/content.js'] });
                 setTimeout(() => {
                   chrome.tabs.sendMessage(tab.id, { type: 'TOGGLE_FLOATING_PANEL' });
                 }, 80);
