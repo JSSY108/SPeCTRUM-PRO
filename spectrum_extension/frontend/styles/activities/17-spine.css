@@ -1,0 +1,218 @@
+/* ==========================================================================
+   BY-COURSE TIMELINE SPINDLE (Chronological Spine Timeline - Matching Image 2)
+   ========================================================================== */
+.chronological-spine-timeline {
+  position: relative;
+  padding-left: 20px;
+  margin-left: 8px;
+  margin-top: 6px;
+  margin-right: 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding-bottom: 24px;
+}
+
+.chronological-spine-timeline::before {
+  content: "";
+  position: absolute;
+  top: 8px;
+  bottom: 12px;
+  left: 4px;
+  width: 2px;
+  background: var(--border-hairline, #E4E4E7);
+  z-index: 1;
+}
+
+[data-theme="dark"] .chronological-spine-timeline::before {
+  background: var(--border-hairline, #27272A);
+}
+
+.spine-date-group {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.spine-node-header {
+  display: flex;
+  align-items: center;
+  position: relative;
+  min-height: 18px;
+}
+
+.spine-node-dot {
+  position: absolute;
+  left: -15px;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #FFFFFF !important;
+  border: 2px solid #000000 !important;
+  box-sizing: border-box;
+  z-index: 2;
+  transition: background-color 0.22s cubic-bezier(0.4, 0, 0.2, 1),
+              border-color 0.22s cubic-bezier(0.4, 0, 0.2, 1),
+              transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1),
+              box-shadow 0.22s ease;
+}
+
+.spine-node-dot.is-today {
+  width: 10px;
+  height: 10px;
+  box-shadow: 0 0 0 2px var(--bg-body, #F8F9FA);
+}
+
+/* Active node / date in sight: smoothly animates from hollow (white in middle) to solid filled */
+.spine-date-group.is-active .spine-node-dot,
+.spine-node-dot.is-active {
+  background: #000000 !important;
+  border-color: #000000 !important;
+  transform: translate(-50%, -50%) scale(1.25);
+  box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.18);
+}
+
+[data-theme="dark"] .spine-node-dot {
+  background: #121214 !important;
+  border-color: #FAFAFA !important;
+}
+
+[data-theme="dark"] .spine-node-dot.is-today {
+  box-shadow: 0 0 0 2px #121214;
+}
+
+[data-theme="dark"] .spine-date-group.is-active .spine-node-dot,
+[data-theme="dark"] .spine-node-dot.is-active {
+  background: #FFFFFF !important;
+  border-color: #FFFFFF !important;
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.25);
+}
+
+.spine-node-title {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: var(--text-primary, #18181B);
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  line-height: 1;
+}
+
+.spine-node-date {
+  font-weight: 500;
+  color: var(--text-secondary, #71717A);
+}
+
+[data-theme="dark"] .spine-node-title {
+  color: #FAFAFA;
+}
+
+[data-theme="dark"] .spine-node-date {
+  color: #A1A1AA;
+}
+
+.spine-node-badge {
+  display: none !important;
+}
+
+.spine-date-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+}
+
+.spine-date-cards:empty {
+  display: none !important;
+}
+
+/* Spine Focal Trigger Guideline & Slider UI */
+.spine-focal-guideline {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 0;
+  border-top: 1.5px dashed rgba(0, 0, 0, 0.45);
+  z-index: 99;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: 20px;
+}
+
+.spine-focal-guideline.is-visible {
+  opacity: 1;
+}
+
+[data-theme="dark"] .spine-focal-guideline {
+  border-top-color: rgba(255, 255, 255, 0.45);
+}
+
+.focal-guideline-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  font-weight: 700;
+  background: #18181B;
+  color: #FFFFFF;
+  padding: 2px 7px;
+  border-radius: 4px;
+  transform: translateY(-50%);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+  letter-spacing: 0.3px;
+}
+
+[data-theme="dark"] .focal-guideline-badge {
+  background: #FAFAFA;
+  color: #18181B;
+}
+
+/* Toolbar focal tuner slider */
+.spine-focal-tune-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 3px 8px;
+  background: var(--bg-hover, rgba(0, 0, 0, 0.03));
+  border: 1px solid var(--border-hairline);
+  border-radius: 6px;
+  user-select: none;
+}
+
+.spine-focal-tune-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+.spine-focal-range {
+  width: 65px;
+  height: 4px;
+  accent-color: #18181B;
+  cursor: pointer;
+  margin: 0;
+}
+
+[data-theme="dark"] .spine-focal-range {
+  accent-color: #FAFAFA;
+}
+
+.spine-focal-val {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9.5px;
+  font-weight: 700;
+  color: var(--text-primary);
+  min-width: 48px;
+}
+
