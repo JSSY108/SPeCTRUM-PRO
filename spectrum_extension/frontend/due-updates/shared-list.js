@@ -1,6 +1,7 @@
 // Shared state, course filter dropdown, collapsible sections, countdowns, badges, and view shells for full-tab Due & Updates.
 
 const DU_COURSE_PALETTE = ['#60a5fa', '#a78bfa', '#f59e0b', '#f87171', '#f472b6', '#34d399', '#22d3ee', '#fb923c'];
+const DU_DEFAULT_COLLAPSED = new Set(['due:done']);
 
 const duState = {
   loaded: false,
@@ -12,6 +13,14 @@ const duState = {
   lastSeenAt: 0,
   seenIds: new Set()
 };
+
+function duIsSectionClosed(id) {
+  const secId = String(id || '');
+  if (DU_DEFAULT_COLLAPSED.has(secId)) {
+    return !duState.collapsed.has(secId + ':open');
+  }
+  return duState.collapsed.has(secId);
+}
 
 let duDueTickerId = null;
 let duLoadPromise = null;
@@ -339,7 +348,7 @@ function duRenderCourseDropdown(container, onChange) {
 
 function duSectionHtml(id, title, toneClass, count, bodyHtml) {
   const secId = String(id || '');
-  const isClosed = duState.collapsed.has(secId);
+  const isClosed = duIsSectionClosed(secId);
   const chevSvg = '<svg class="du-chev" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 4.5l3 3 3-3"/></svg>';
   const cls = toneClass ? `du-grp ${duEsc(toneClass)}` : 'du-grp';
   return (
@@ -366,8 +375,13 @@ function duBindSections(root) {
     const nowClosed = sec.classList.toggle('closed');
     grp.setAttribute('aria-expanded', nowClosed ? 'false' : 'true');
     if (secId) {
-      if (nowClosed) duState.collapsed.add(secId);
-      else duState.collapsed.delete(secId);
+      if (DU_DEFAULT_COLLAPSED.has(secId)) {
+        if (nowClosed) duState.collapsed.delete(secId + ':open');
+        else duState.collapsed.add(secId + ':open');
+      } else {
+        if (nowClosed) duState.collapsed.add(secId);
+        else duState.collapsed.delete(secId);
+      }
       duSaveState(['dueUpdatesCollapsed']);
     }
   });
@@ -659,10 +673,11 @@ async function renderDueView() {
     }
 
     const assigns = Array.isArray(assignmentsData) ? assignmentsData : [];
+    const anns = Array.isArray(announcementsData) ? announcementsData : [];
     const courses = duCourseList();
     const anyVisibleCourse = courses.some((c) => duIsCourseVisible(c.code));
 
-    if (assigns.length === 0) {
+    if (assigns.length === 0 && anns.length === 0) {
       const empty = duEmptyStateHtml('nosync');
       if (listEl) listEl.innerHTML = empty;
       if (boardEl) boardEl.innerHTML = empty;

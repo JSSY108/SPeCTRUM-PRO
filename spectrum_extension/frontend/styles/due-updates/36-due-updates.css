@@ -969,3 +969,121 @@
   color: var(--text-muted);
   font-size: 14px;
 }
+
+/* ---------- Due T2 additions ---------- */
+.du-page .du-grp.g-done {
+  color: var(--text-muted);
+}
+
+.du-page .du-row {
+  appearance: none;
+}
+
+#due-section .du-row {
+  grid-template-columns: 3px 90px minmax(0, 1fr) auto;
+}
+
+.du-page .du-row .du-when {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.du-page .du-row .du-when .du-d {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.du-page .du-row .du-main {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.du-page .du-muted {
+  color: var(--text-muted);
+}
+
+.du-page .du-col {
+  min-width: 0;
+}
+
+.du-page .du-col-head {
+  min-width: 0;
+}
+
+.du-page .du-col-head h2,
+.du-page .du-col-head .du-n {
+  flex-shrink: 0;
+}
+
+.du-page .du-col-head .du-range {
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.du-page .du-card {
+  min-width: 0;
+}
+
+.du-page a.du-card {
+  color: inherit;
+  text-decoration: none;
+}
+
+.du-page .du-card-nolink {
+  cursor: default;
+}
+
+.du-page .du-card .du-card-top,
+.du-page .du-card .du-card-bottom {
+  min-width: 0;
+}
+
+.du-page .du-card .du-card-title {
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.du-page .du-card .du-card-bottom {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+#due-section .du-crumbs {
+  flex-wrap: nowrap;
+  min-width: 0;
+}
+
+#due-section .du-crumbs .du-code,
+#due-section .du-crumbs .du-crumb-occ {
+  flex-shrink: 0;
+}
+
+#due-section .du-crumbs .du-crumb-name {
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.du-page .du-body-text a {
+  color: inherit;
+  text-decoration: underline;
+}
+
+.du-page .du-actions:empty {
+  display: none;
+}
+
+.du-page a.du-btn {
+  display: inline-flex;
+  text-decoration: none;
+}

@@ -332,75 +332,54 @@
     }
   }
 
-  async function openTestDetailsModal(testItem) {
-    if (!testItem || !annModal) return;
-
-    const courseCode = testItem.courseCode || popupCleanSingleCourseCode(testItem.courseName) || 'TEST';
-    if (modalAnnCourseBadge) modalAnnCourseBadge.textContent = courseCode;
-    if (modalAnnDate) modalAnnDate.textContent = testItem.dueDateStr || '';
-
-    const cleanTitle = (testItem.title || 'Test Details').replace(/^(?:Select activity|Bulk edit|Activity)\s+/i, '').trim();
-    if (modalAnnTitle) modalAnnTitle.textContent = cleanTitle;
-
-    const authorText = (currentLang === 'zh') ? '测试 / 考试通知' : ((currentLang === 'bm') ? 'Notis Ujian / Peperiksaan' : 'Test / Exam Notice');
-    if (modalAnnAuthor) {
-      modalAnnAuthor.innerHTML = `<span style="display:inline-flex;align-items:center;gap:5px;">${TEST_META_ICONS.format} ${authorText}</span>`;
+  async function loadActivityDescription(item, opts = {}) {
+    if (!item) {
+      return { status: 'error', contentHtml: '', text: '', parsed: null, url: '' };
     }
+    const fromDue = Boolean(opts && opts.fromDue);
 
-    const viewSpectrumText = (currentLang === 'zh') ? '在 SPeCTRUM 查看 ↗' : ((currentLang === 'bm') ? 'Lihat di SPeCTRUM ↗' : 'View on SPeCTRUM ↗');
-    if (modalAnnLink) {
-      modalAnnLink.href = testItem.url || testItem.viewUrl || '#';
-      modalAnnLink.textContent = viewSpectrumText;
-      modalAnnLink.style.display = 'inline-flex';
-    }
+    const cleanTitle = (item.title || 'Test Details').replace(/^(?:Select activity|Bulk edit|Activity)\s+/i, '').trim();
 
-    // 1. If we already have full contentHtml or parsedExam cached
-    let rawText = testItem.contentText || testItem.description || '';
-    let parsed = testItem.parsedExam || (typeof popupParseStructuredTestDetails === 'function' ? popupParseStructuredTestDetails(rawText || cleanTitle, cleanTitle) : null);
-
-    if (testItem.contentHtml || (rawText && rawText.length > 25 && parsed && (parsed.date || parsed.time || parsed.topic || parsed.format))) {
-      renderTestModalBody(testItem.contentHtml, rawText, parsed);
-      annModal.style.display = 'flex';
-      return;
-    }
-
-    // Show loading spinner while fetching full details from course page
-    if (modalAnnContent) {
-      modalAnnContent.innerHTML = `
-        <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px 16px;gap:10px;color:var(--text-secondary);">
-          <div class="spinner" style="width:22px;height:22px;border-width:2.5px;"></div>
-          <p style="font-size:11.5px;color:var(--text-muted);">Loading details from SPeCTRUM...</p>
-        </div>
-      `;
-    }
-    annModal.style.display = 'flex';
-
-    // 2. Resolve course page and fetch full notice
-    let targetUrl = testItem.url || testItem.viewUrl || '';
-    const courseId = testItem.courseId || 
-                     (targetUrl.match(/id=(\d+)/) || [])[1] || 
-                     (String(testItem.id || '').match(/_(\d+)_/) || [])[1] || '';
+    // Resolve course page and fetch full notice
+    let targetUrl = item.url || item.viewUrl || '';
+    const courseId = item.courseId ||
+                     (targetUrl.match(/id=(\d+)/) || [])[1] ||
+                     (String(item.id || '').match(/_(\d+)_/) || [])[1] || '';
 
     // If targetUrl is missing or just spectrum home, build course URL
     if (!targetUrl || targetUrl === '#' || (!targetUrl.includes('/course/view.php') && !targetUrl.includes('/mod/'))) {
       if (courseId) {
         targetUrl = `https://spectrum.um.edu.my/course/view.php?id=${courseId}`;
       } else {
-        renderTestModalBody('', rawText || `Scheduled Date: ${testItem.dueDateStr || 'Refer to SPeCTRUM'}`, parsed);
-        return;
+        return { status: 'nourl', contentHtml: '', text: '', parsed: null, url: item.url };
       }
     }
 
     try {
       const res = await fetchWithTimeout(targetUrl, { credentials: 'include' }, 12000);
-      if (res.ok && !res.url.includes('/login/')) {
-        const html = await res.text();
-        const origin = 'https://spectrum.um.edu.my';
-        const cleanH = typeof cleanHtmlForParser === 'function' ? cleanHtmlForParser(html) : html;
-        const doc = new DOMParser().parseFromString(`<base href="${origin}/">${cleanH}`, 'text/html');
+      if (!res || !res.ok) {
+        return { status: 'error', contentHtml: '', text: '', parsed: null, url: item.url };
+      }
+      if ((res.url || '').includes('/login/')) {
+        return { status: 'login', contentHtml: '', text: '', parsed: null, url: item.url };
+      }
 
-        let introEl = null;
-        let resolvedAnchor = (targetUrl.match(/module-\d+/i) || [])[0] || testItem.moduleAnchor || '';
+      const html = await res.text();
+      const origin = 'https://spectrum.um.edu.my';
+      const cleanH = typeof cleanHtmlForParser === 'function' ? cleanHtmlForParser(html) : html;
+      const doc = new DOMParser().parseFromString(`<base href="${origin}/">${cleanH}`, 'text/html');
+
+      let introEl = null;
+      const isDueModPage = fromDue && targetUrl.includes('/mod/');
+
+      if (isDueModPage) {
+        if (targetUrl.includes('/mod/quiz/')) {
+          introEl = doc.querySelector('#intro, .quizinfo, [data-region="activity-information"], .generalbox');
+        } else {
+          introEl = doc.querySelector('#intro, .activity-description, [data-region="activity-information"]');
+        }
+      } else {
+        let resolvedAnchor = (targetUrl.match(/module-\d+/i) || [])[0] || item.moduleAnchor || '';
 
         // A. If we have a specific module anchor in URL or item
         if (resolvedAnchor) {
@@ -462,46 +441,112 @@
           introEl = doc.querySelector('#intro, .quizinfo, [data-region="activity-information"], .generalbox');
         }
 
-        // Update target URL and link if we resolved the exact module anchor
+        // Update target URL if we resolved the exact module anchor
         if (resolvedAnchor && courseId) {
-          testItem.moduleAnchor = resolvedAnchor;
-          testItem.url = `${origin}/course/view.php?id=${courseId}#${resolvedAnchor}`;
-          if (modalAnnLink) {
-            modalAnnLink.href = testItem.url;
+          item.moduleAnchor = resolvedAnchor;
+          if (!fromDue) {
+            item.url = `${origin}/course/view.php?id=${courseId}#${resolvedAnchor}`;
           }
         }
+      }
 
-        let contentHtml = '';
-        let text = '';
-        if (introEl) {
-          const contentContainer = introEl.querySelector('.contentwithoutlink, .activity-description, .no-overflow, .activity-clean') || introEl;
-          const clone = contentContainer.cloneNode(true);
-          clone.querySelectorAll('.accesshide, .sr-only, input, label[for*="activity-select"], a[href*="#maincontent"], .activity-actions').forEach(el => el.remove());
-          contentHtml = clone.innerHTML.trim();
-          text = (typeof extractTextWithLineBreaks === 'function' ? extractTextWithLineBreaks(clone) : (clone.innerText || clone.textContent || '')).trim();
-        }
+      let contentHtml = '';
+      let text = '';
+      if (introEl) {
+        const contentContainer = introEl.querySelector('.contentwithoutlink, .activity-description, .no-overflow, .activity-clean') || introEl;
+        const clone = contentContainer.cloneNode(true);
+        clone.querySelectorAll('.accesshide, .sr-only, input, label[for*="activity-select"], a[href*="#maincontent"], .activity-actions').forEach(el => el.remove());
+        contentHtml = clone.innerHTML.trim();
+        text = (typeof extractTextWithLineBreaks === 'function' ? extractTextWithLineBreaks(clone) : (clone.innerText || clone.textContent || '')).trim();
+      }
 
-        if (text && text.length > 15) {
-          parsed = (typeof popupParseStructuredTestDetails === 'function') ? popupParseStructuredTestDetails(text, cleanTitle) : null;
-          testItem.contentHtml = contentHtml;
-          testItem.contentText = text;
-          testItem.parsedExam = parsed;
+      if (text && text.length > 15) {
+        const parsed = (typeof popupParseStructuredTestDetails === 'function') ? popupParseStructuredTestDetails(text, cleanTitle) : null;
+        item.contentHtml = contentHtml;
+        item.contentText = text;
+        item.parsedExam = parsed;
 
-          // Also update the cached entry in assignmentsData
-          const idx = assignmentsData.findIndex(a => a.id === testItem.id || (testItem.title && a.title === testItem.title));
+        // Also update the cached entry in assignmentsData
+        if (Array.isArray(assignmentsData)) {
+          let idx = assignmentsData.indexOf(item);
+          if (idx === -1 && item.id !== undefined && item.id !== null && item.id !== '') {
+            idx = assignmentsData.findIndex(a => a && a.id === item.id);
+          }
+          if (idx === -1 && item.title) {
+            idx = assignmentsData.findIndex(a => a && a.title === item.title);
+          }
           if (idx !== -1) {
             assignmentsData[idx].contentHtml = contentHtml;
             assignmentsData[idx].contentText = text;
             assignmentsData[idx].parsedExam = parsed;
-            if (testItem.moduleAnchor) assignmentsData[idx].moduleAnchor = testItem.moduleAnchor;
-            if (testItem.url) assignmentsData[idx].url = testItem.url;
-            chrome.storage.local.set({ cachedAssignments: assignmentsData }).catch(() => {});
+            if (!isDueModPage && item.moduleAnchor) assignmentsData[idx].moduleAnchor = item.moduleAnchor;
+            if (!fromDue && item.url) assignmentsData[idx].url = item.url;
+            if (typeof chrome !== 'undefined' && chrome.storage && chrome.storage.local && typeof chrome.storage.local.set === 'function') {
+              const saveRes = chrome.storage.local.set({ cachedAssignments: assignmentsData });
+              if (saveRes && typeof saveRes.catch === 'function') saveRes.catch(() => {});
+            }
           }
-
-          renderTestModalBody(contentHtml, text, parsed);
-        } else {
-          renderTestModalBody('', rawText || `Scheduled Date: ${testItem.dueDateStr || 'Refer to SPeCTRUM'}`, parsed);
         }
+
+        return { status: 'ok', contentHtml, text, parsed, url: item.url };
+      }
+
+      return { status: 'empty', contentHtml: '', text: '', parsed: null, url: item.url };
+    } catch (e) {
+      return { status: 'error', contentHtml: '', text: '', parsed: null, url: item.url };
+    }
+  }
+
+  async function openTestDetailsModal(testItem) {
+    if (!testItem || !annModal) return;
+
+    const courseCode = testItem.courseCode || popupCleanSingleCourseCode(testItem.courseName) || 'TEST';
+    if (modalAnnCourseBadge) modalAnnCourseBadge.textContent = courseCode;
+    if (modalAnnDate) modalAnnDate.textContent = testItem.dueDateStr || '';
+
+    const cleanTitle = (testItem.title || 'Test Details').replace(/^(?:Select activity|Bulk edit|Activity)\s+/i, '').trim();
+    if (modalAnnTitle) modalAnnTitle.textContent = cleanTitle;
+
+    const authorText = (currentLang === 'zh') ? '测试 / 考试通知' : ((currentLang === 'bm') ? 'Notis Ujian / Peperiksaan' : 'Test / Exam Notice');
+    if (modalAnnAuthor) {
+      modalAnnAuthor.innerHTML = `<span style="display:inline-flex;align-items:center;gap:5px;">${TEST_META_ICONS.format} ${authorText}</span>`;
+    }
+
+    const viewSpectrumText = (currentLang === 'zh') ? '在 SPeCTRUM 查看 ↗' : ((currentLang === 'bm') ? 'Lihat di SPeCTRUM ↗' : 'View on SPeCTRUM ↗');
+    if (modalAnnLink) {
+      modalAnnLink.href = testItem.url || testItem.viewUrl || '#';
+      modalAnnLink.textContent = viewSpectrumText;
+      modalAnnLink.style.display = 'inline-flex';
+    }
+
+    // 1. If we already have full contentHtml or parsedExam cached
+    let rawText = testItem.contentText || testItem.description || '';
+    let parsed = testItem.parsedExam || (typeof popupParseStructuredTestDetails === 'function' ? popupParseStructuredTestDetails(rawText || cleanTitle, cleanTitle) : null);
+
+    if (testItem.contentHtml || (rawText && rawText.length > 25 && parsed && (parsed.date || parsed.time || parsed.topic || parsed.format))) {
+      renderTestModalBody(testItem.contentHtml, rawText, parsed);
+      annModal.style.display = 'flex';
+      return;
+    }
+
+    // Show loading spinner while fetching full details from course page
+    if (modalAnnContent) {
+      modalAnnContent.innerHTML = `
+        <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px 16px;gap:10px;color:var(--text-secondary);">
+          <div class="spinner" style="width:22px;height:22px;border-width:2.5px;"></div>
+          <p style="font-size:11.5px;color:var(--text-muted);">Loading details from SPeCTRUM...</p>
+        </div>
+      `;
+    }
+    annModal.style.display = 'flex';
+
+    const r = await loadActivityDescription(testItem);
+    if (modalAnnLink && r.url) {
+      modalAnnLink.href = testItem.url;
+    }
+    try {
+      if (r.status === 'ok') {
+        renderTestModalBody(r.contentHtml, r.text, r.parsed);
       } else {
         renderTestModalBody('', rawText || `Scheduled Date: ${testItem.dueDateStr || 'Refer to SPeCTRUM'}`, parsed);
       }
