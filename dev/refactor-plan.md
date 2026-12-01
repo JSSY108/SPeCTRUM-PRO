@@ -12,12 +12,16 @@ compare equal with `dev/smoke/compare.js`).
 | `fae7f5c` | `popup.css` -> 35 files in `frontend/styles/<feature>/` | concat byte-identical; same 2,309 rules and fonts in both pages |
 | `830fa99` | `dev/smoke` harness | two runs of unchanged code compare equal |
 | `84c8b38` | `popup.js` top-level code -> `frontend/core/*`, `frontend/preferences/glass-tuner.js`; `fetchers.js` -> `backend/fetchers/*` | concat byte-identical; acorn load-order check clean; 24/24 scenarios match |
+| phase 4a | `popup.js` `DOMContentLoaded` closure -> 25 feature files, `frontend/core/popup-globals.js`, `frontend/boot/popup-boot-1..6.js`; `popup.js` is now a 34-line driver | token-level check (every function and statement once, in order, only the 42 renames changed); load-order clean; smoke differs only by the TDZ change below; Opus audit PASS |
+
+Behaviour change in phase 4a: the two TDZ reads described under the plan below no longer
+throw, so the first i18n refresh at boot completes and the diagnostics log gains a few lines.
 
 ## Still over 2,000 lines
 
 | File | Lines | Shape |
 |---|---|---|
-| `popup/popup.js` | 15,010 | one `DOMContentLoaded` async arrow function |
+| `popup/popup.html` | 2,232 | HTML shell; grew past the cap with the 32 new script tags |
 | `popup/modules/timetable.js` | 4,197 | one IIFE `(function (window) { ... })` |
 | `popup/modules/materials.js` | 3,819 | one IIFE |
 

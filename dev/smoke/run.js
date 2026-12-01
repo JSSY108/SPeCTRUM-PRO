@@ -56,9 +56,10 @@ function surfaceScenarios() {
 // ACTIVITY_SUBTABS: the .sub-tab-btn pills live inside the permanently hidden
 // "compatibility bridge" div in popup.html, so they are never visible on any
 // surface. The app's real sub-tab navigation is the ?sub= URL parameter
-// (popup.js requestedSub -> switchActivitiesSubTab), so the harness drives that.
+// (requestedSub in frontend/boot/popup-boot-1.js -> switchActivitiesSubTab in
+// frontend/activities/tabs-sort-and-date-range.js), so the harness drives that.
 // FULLTAB_MODES: on the full surface the visible view-mode controls are the
-// left-rail #rail-mode-* buttons (popup.js setFullTabMode click listeners).
+// left-rail #rail-mode-* buttons (setFullTabMode in frontend/surfaces/modes-and-windows.js).
 const POPUP_TABS = ['tab-activities', 'tab-timetable', 'tab-materials', 'tab-filters', 'tab-support'];
 const ACTIVITY_SUBTABS = ['sub-announcements', 'sub-assignments', 'sub-tests', 'sub-attendance'];
 const FULLTAB_MODES = ['calendar', 'timeline', 'list', 'timetable'];

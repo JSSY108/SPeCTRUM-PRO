@@ -2,8 +2,12 @@
 
 > **Layout changed on 2026-12-01 (branch `joseph`).** This graph was mapped before the file split, so
 > its paths and line numbers describe the old layout: `popup.css` is now `frontend/styles/<feature>/*.css`;
-> `popup.js`'s top-level code is now in `frontend/core/*` and `frontend/preferences/glass-tuner.js`, and
-> `popup/popup.js` keeps only the `DOMContentLoaded` handler (old lines 1759-16767, now starting at line 1);
+> `popup.js`'s top-level code is now in `frontend/core/*` and `frontend/preferences/glass-tuner.js`. Its
+> `DOMContentLoaded` handler was split too: functions are in feature files under `frontend/` and
+> `backend/sync|attendance/`, its variables are top-level `let`s in `frontend/core/popup-globals.js`, its
+> statements are in `frontend/boot/popup-boot-1..6.js`, and `popup/popup.js` is a 34-line driver that
+> keeps the five awaits. 42 names that clashed with other scripts gained a `popup` prefix
+> (e.g. `escapeHtml` -> `popupEscapeHtml`);
 > `modules/fetchers.js` is now `backend/fetchers/*`; `scripts/content.*` is now `frontend/content/`;
 > `scripts/background.js` is now `backend/background/background.js`. For where a function lives today,
 > see `dev/function-index.md` (regenerate with `node dev/function-index.js`). Status and remaining plan:
