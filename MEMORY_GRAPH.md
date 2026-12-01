@@ -1,5 +1,43 @@
 # SPeCTRUM Pro — Repository Memory Graph
 
+Rules for changing this file, `memory-graph.json` and the folder layout: [AGENTS.md](AGENTS.md).
+`npm run check` fails when they drift from the code.
+
+## Folder map (current)
+
+Where code goes. One line per folder; `npm run check` fails if a folder under `frontend/` or `backend/`
+is missing here or from `memory-graph.json`. No line numbers in this section: they go stale.
+For a single function, look it up in `dev/function-index.md`.
+
+| Folder | What lives there |
+|---|---|
+| `spectrum_extension/popup/` | `popup.html` (the UI shell for every surface), `theme-init.js`, the small `popup.js` driver, `pptx_viewer.html/.js`. Closed to new files. |
+| `spectrum_extension/popup/modules/` | `utils.js`, `liquid-glass.js`, and the load-time statements of `timetable.js` / `materials.js`. Closed to new files. |
+| `spectrum_extension/frontend/core/` | Shared state, i18n, theme, helpers, CSP diagnostics, and the `*-globals.js` files holding top-level `let`s |
+| `spectrum_extension/frontend/boot/` | `popup-boot-1..6.js`: the boot statements, in order, awaited by `popup/popup.js` |
+| `spectrum_extension/frontend/activities/` | Activities tab: cards, timeline spine, by-course feed, rail, lists, sort and date range |
+| `spectrum_extension/frontend/calendar/` | Academic semester engine, calendar view, day agenda, full-tab day list |
+| `spectrum_extension/frontend/surfaces/` | Popup / full tab / floating / detached modes, header logo, auth banners, tooltips |
+| `spectrum_extension/frontend/preferences/` | Preferences tab, auto-attendance UI, privacy consent, glass tuner |
+| `spectrum_extension/frontend/modals/` | OCC setup, announcement and test modals, about, search |
+| `spectrum_extension/frontend/timetable/` | Timetable tab UI: grid, modes, export, controls |
+| `spectrum_extension/frontend/materials/` | Materials tab UI: tree, previews, download and filters |
+| `spectrum_extension/frontend/content/` | Content script and its CSS, injected on spectrum.um.edu.my |
+| `spectrum_extension/frontend/styles/` | All popup CSS as `NN-name.css` in feature subfolders; `NN` is the load order |
+| `spectrum_extension/backend/background/` | Service worker: auto-attendance alarm, notifications, file preview, form submit |
+| `spectrum_extension/backend/fetchers/` | Scrapers for spectrum.um.edu.my (courses, materials, announcements, assignments, attendance) |
+| `spectrum_extension/backend/sync/` | Cache boot, login watcher, sync progress, `refreshActivities` |
+| `spectrum_extension/backend/attendance/` | Live attendance probing, quick auto-take, submit, PIN modal |
+| `spectrum_extension/backend/timetable/` | Timetable data and storage |
+| `spectrum_extension/backend/materials/` | Moodle file resolution and file helpers |
+| `spectrum_extension/libs/` | Vendored libraries. Never edit. |
+| `spectrum_extension/icons/` | Icons and images |
+
+Everything below this line is the **pre-split map** (historical). Its file paths and line numbers
+describe the old single-file layout; the architecture facts in it still hold.
+
+---
+
 > **Layout changed on 2026-12-01 (branch `joseph`).** This graph was mapped before the file split, so
 > its paths and line numbers describe the old layout: `popup.css` is now `frontend/styles/<feature>/*.css`;
 > `popup.js`'s top-level code is now in `frontend/core/*` and `frontend/preferences/glass-tuner.js`. Its

@@ -75,6 +75,14 @@ Tired of navigating nested folders and disjointed course pages? SPeCTRUM Pro uni
 
 ---
 
+## 🛠️ Contributing
+
+Read [AGENTS.md](AGENTS.md) before changing code, and give it to your AI assistant if it doesn't
+pick it up on its own. Run `npm install` once (turns on the pre-commit check), then `npm run check`
+before every commit.
+
+---
+
 ## 🚀 How to Load & Test Locally
 
 ### In Google Chrome / Microsoft Edge

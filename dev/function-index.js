@@ -9,7 +9,13 @@
 //   - window.<name> = ... assignments at any depth, listed as exports.
 //
 // Re-run after changing source files:
-//     node dev/function-index.js
+//     node dev/function-index.js        (or: npm run index)
+//
+// Check mode (writes nothing):
+//     node dev/function-index.js --check
+// Rebuilds the index in memory and compares it with dev/function-index.md (line endings ignored).
+// Exits 1 if the file is out of date or missing, or if any file fails to parse; otherwise exits 0.
+// `npm run check` runs this after dev/check-structure.js.
 //
 // acorn resolution: this script first tries require('acorn') (works when acorn
 // is installed in the repo or reachable via NODE_PATH). If that fails, it reads the path to
@@ -23,6 +29,7 @@
 
 const fs = require('fs');
 const path = require('path');
+const { execFileSync } = require('child_process');
 
 function loadAcorn() {
   try { return require('acorn'); } catch (e) { /* fall through to ACORN_PATH */ }
@@ -50,17 +57,81 @@ const PARSE_OPTS = {
   allowHashBang: true
 };
 
-// Recursively list .js files under dir, skipping the top-level libs/ dir. Sorted by path.
-function listJsFiles(dir) {
-  const out = [];
-  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
-    const isExtDir = path.resolve(dir) === path.resolve(EXT_DIR);
-    if (isExtDir && entry.name === 'libs' && entry.isDirectory()) continue;
-    const full = path.join(dir, entry.name);
-    if (entry.isDirectory()) out.push(...listJsFiles(full));
-    else if (entry.isFile() && entry.name.endsWith('.js')) out.push(full);
+// CHECK_STAGED=1 (the pre-commit hook): the file list and every file read come from the git
+// index, not the working tree. Without it, the working tree plus untracked files is used.
+const STAGED = process.env.CHECK_STAGED === '1';
+const EXT_NAME = 'spectrum_extension';
+
+function git(args) {
+  return execFileSync('git', args, {
+    cwd: ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], maxBuffer: 64 * 1024 * 1024
+  });
+}
+
+let stagedPathsCache = null;
+
+function stagedPaths() {
+  if (!stagedPathsCache) {
+    let raw;
+    try {
+      raw = git(['ls-files', '-z', '--cached']);
+    } catch (e) {
+      throw new Error('CHECK_STAGED=1 needs git to read the index, but git failed (' +
+        String(e && e.message ? e.message : e).split('\n')[0] + ')');
+    }
+    stagedPathsCache = new Set(raw.split('\0').filter(Boolean).map((p) => p.replace(/\\/g, '/')));
   }
-  return out.sort((a, b) => a.localeCompare(b));
+  return stagedPathsCache;
+}
+
+// Reads a repo-relative file as utf8; staged mode reads the index (missing = ENOENT).
+function readRepoFile(repoRel) {
+  if (!STAGED) return fs.readFileSync(path.join(ROOT, repoRel), 'utf8');
+  if (!stagedPaths().has(repoRel)) {
+    const err = new Error('not in the git index: ' + repoRel);
+    err.code = 'ENOENT';
+    throw err;
+  }
+  return git(['show', ':' + repoRel]);
+}
+
+function walkJs(dir, out) {
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) walkJs(full, out);
+    else if (entry.isFile()) out.push(path.relative(EXT_DIR, full).split(path.sep).join('/'));
+  }
+}
+
+// .js files under spectrum_extension/ (paths relative to it), skipping the top-level libs/ dir.
+// Same file set as dev/check-structure.js: git's view (tracked + untracked, minus ignored), or
+// the index only in staged mode. Falls back to a filesystem walk if git fails (not in staged mode).
+function listJsFiles() {
+  const prefix = EXT_NAME + '/';
+  let rels = null;
+  if (STAGED) {
+    rels = [...stagedPaths()].filter((p) => p.startsWith(prefix)).map((p) => p.slice(prefix.length));
+  } else {
+    try {
+      const raw = git(['ls-files', '-z', '--cached', '--others', '--exclude-standard', '--', EXT_NAME]);
+      rels = raw.split('\0').filter(Boolean)
+        .map((p) => p.replace(/\\/g, '/'))
+        .filter((p) => p.startsWith(prefix))
+        .map((p) => p.slice(prefix.length));
+    } catch (e) {
+      rels = null;
+    }
+    if (rels === null) {
+      rels = [];
+      if (fs.existsSync(EXT_DIR)) walkJs(EXT_DIR, rels);
+    }
+    rels = [...new Set(rels)].filter((rel) => {
+      try { return fs.statSync(path.join(EXT_DIR, rel)).isFile(); } catch (e) { return false; }
+    });
+  }
+  return rels
+    .filter((rel) => rel.endsWith('.js') && !rel.startsWith('libs/'))
+    .sort((a, b) => a.localeCompare(b));
 }
 
 function endsWithNewline(src) { var nl = '\n', cr = '\r'; return src.length > 0 && (src.endsWith(nl) || src.endsWith(cr)); }
@@ -165,8 +236,8 @@ function collectWindowExports(ast, out) {
   });
 }
 
-function indexFile(absPath, relPath) {
-  const src = fs.readFileSync(absPath, 'utf8');
+function indexFile(relPath) {
+  const src = readRepoFile(EXT_NAME + '/' + relPath);
   const entries = { functions: [], exports: [] };
   const lineCount = src.length === 0 ? 0 : src.split(/\r?\n/).length - (endsWithNewline(src) ? 1 : 0);
   let ast;
@@ -297,18 +368,34 @@ function render(files) {
 }
 
 function main() {
-  const absFiles = listJsFiles(EXT_DIR);
-  const files = absFiles.map((p) => indexFile(p, path.relative(EXT_DIR, p).split(path.sep).join('/')));
+  const checkMode = process.argv.slice(2).includes('--check');
+  const files = listJsFiles().map((rel) => indexFile(rel));
   files.sort((a, b) => a.relPath.localeCompare(b));
   const md = render(files);
-  fs.writeFileSync(OUT_FILE, md, 'utf8');
-  const totalFunctions = files.reduce((s, f) => s + f.entries.functions.length, 0);
-  const totalExports = files.reduce((s, f) => s + f.entries.exports.length, 0);
-  console.log('Wrote ' + path.relative(ROOT, OUT_FILE) + ': ' + files.length + ' files, ' +
-    totalFunctions + ' functions, ' + totalExports + ' window.* exports.');
-  for (const f of files) {
-    if (f.parseError) console.log('PARSE ERROR in ' + f.relPath + ': ' + f.parseError);
+  const parseFailures = files.filter((f) => f.parseError);
+  let failed = false;
+  if (checkMode) {
+    let onDisk = null;
+    try { onDisk = readRepoFile(path.relative(ROOT, OUT_FILE).split(path.sep).join('/')); } catch (e) { onDisk = null; }
+    const norm = (t) => t.replace(/\r\n/g, '\n');
+    if (onDisk === null || norm(onDisk) !== norm(md)) {
+      console.log('FAIL [function-index] dev/function-index.md is out of date. Run: npm run index, then commit dev/function-index.md');
+      failed = true;
+    } else {
+      console.log('OK function-index up to date');
+    }
+  } else {
+    fs.writeFileSync(OUT_FILE, md, 'utf8');
+    const totalFunctions = files.reduce((s, f) => s + f.entries.functions.length, 0);
+    const totalExports = files.reduce((s, f) => s + f.entries.exports.length, 0);
+    console.log('Wrote ' + path.relative(ROOT, OUT_FILE) + ': ' + files.length + ' files, ' +
+      totalFunctions + ' functions, ' + totalExports + ' window.* exports.');
   }
+  for (const f of parseFailures) {
+    console.log((checkMode ? 'FAIL [function-index] ' : '') + 'PARSE ERROR in ' + f.relPath + ': ' + f.parseError);
+  }
+  if (parseFailures.length) failed = true;
+  if (failed) process.exit(1);
 }
 
 main();
