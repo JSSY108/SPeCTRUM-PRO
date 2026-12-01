@@ -18,7 +18,7 @@ Output is deterministic (sorted, no timestamps).
 | metric | count |
 |---|---|
 | files indexed | 69 |
-| functions listed | 499 |
+| functions listed | 501 |
 | window.* exports listed | 141 |
 | parse errors | 0 |
 
@@ -648,13 +648,13 @@ Lines: 13
 
 ### frontend/due-updates/due-view.js
 
-Lines: 738
+Lines: 742
 
 | name | line | where |
 |---|---|---|
-| duBindDueDetailEvents | 551 | top-level |
+| duBindDueDetailEvents | 556 | top-level |
 | duBindDueListEvents | 497 | top-level |
-| duCaptureDueFocus | 575 | top-level |
+| duCaptureDueFocus | 580 | top-level |
 | duDueActionsInnerHtml | 333 | top-level |
 | duDueCardHtml | 166 | top-level |
 | duDueCrumbsInnerHtml | 299 | top-level |
@@ -666,59 +666,61 @@ Lines: 738
 | duFormatDueTime | 17 | top-level |
 | duHasRealId | 25 | top-level |
 | duPrepareDueDescription | 234 | top-level |
-| duRenderDueBody | 643 | top-level |
+| duRenderDueBody | 648 | top-level |
 | duRenderDueDetail | 370 | top-level |
 | duResolveDueOcc | 36 | top-level |
 | duResolveDueUrl | 29 | top-level |
-| duRestoreDueFocus | 609 | top-level |
+| duRestoreDueFocus | 614 | top-level |
 | duUpdateDueDetailInPlace | 345 | top-level |
 
 ### frontend/due-updates/shared-list.js
 
-Lines: 816
+Lines: 910
 
 | name | line | where |
 |---|---|---|
-| duAllCoursesHidden | 428 | top-level |
-| duArrayToSet | 47 | top-level |
-| duBindPageActions | 576 | top-level |
-| duBindSections | 366 | top-level |
-| duCloseCourseDropdowns | 182 | top-level |
-| duCourseColor | 167 | top-level |
-| duCourseList | 136 | top-level |
-| duDueBucketCounts | 433 | top-level |
-| duEmptyStateHtml | 559 | top-level |
-| duEnsureDocDropdownListeners | 192 | top-level |
-| duEsc | 36 | top-level |
-| duFormatCountdown | 390 | top-level |
-| duIsCourseVisible | 177 | top-level |
+| duAllCoursesHidden | 521 | top-level |
+| duArrayToSet | 49 | top-level |
+| duBindPageActions | 670 | top-level |
+| duBindSections | 459 | top-level |
+| duBindStorageSync | 177 | top-level |
+| duCloseCourseDropdowns | 275 | top-level |
+| duCourseList | 239 | top-level |
+| duDueBucketCounts | 526 | top-level |
+| duEmptyStateHtml | 653 | top-level |
+| duEnsureDocDropdownListeners | 285 | top-level |
+| duEsc | 38 | top-level |
+| duFormatCountdown | 483 | top-level |
+| duIsCourseVisible | 270 | top-level |
 | duIsSectionClosed | 17 | top-level |
-| duLoadState | 59 | top-level |
-| duNewUpdatesCount | 477 | top-level |
-| duNormalizeFullTabMode | 30 | top-level |
-| duParseDueMs | 421 | top-level |
-| duRenderCourseDropdown | 222 | top-level |
-| duSaveState | 106 | top-level |
-| duSectionHtml | 349 | top-level |
-| duStopDueTicker | 595 | top-level |
-| duUpdateRailBadges | 528 | top-level |
-| duVisibleAnnouncementsCount | 505 | top-level |
-| renderDueView | 602 | top-level |
-| renderUpdatesView | 711 | top-level |
+| duLoadState | 61 | top-level |
+| duNewUpdatesCount | 570 | top-level |
+| duNormalizeFullTabMode | 32 | top-level |
+| duOnStorageChanged | 117 | top-level |
+| duParseDueMs | 514 | top-level |
+| duRenderCourseDropdown | 315 | top-level |
+| duSameSet | 109 | top-level |
+| duSaveState | 186 | top-level |
+| duSectionHtml | 442 | top-level |
+| duStopDueTicker | 689 | top-level |
+| duUpdateRailBadges | 622 | top-level |
+| duVisibleAnnouncementsCount | 599 | top-level |
+| renderDueView | 696 | top-level |
+| renderUpdatesView | 805 | top-level |
 
 ### frontend/due-updates/updates-view.js
 
-Lines: 612
+Lines: 639
 
 | name | line | where |
 |---|---|---|
-| duCaptureUpdFocus | 480 | top-level |
-| duRenderUpdatesBody | 555 | top-level |
-| duRestoreUpdFocus | 517 | top-level |
+| duCaptureUpdFocus | 496 | top-level |
+| duRenderUpdatesBody | 571 | top-level |
+| duRestoreUpdFocus | 533 | top-level |
 | duUpdActionsHtml | 215 | top-level |
 | duUpdApplyBodyResult | 252 | top-level |
-| duUpdBindDetail | 469 | top-level |
-| duUpdBindList | 420 | top-level |
+| duUpdBindDetail | 485 | top-level |
+| duUpdBindList | 431 | top-level |
 | duUpdBuildGroups | 61 | top-level |
 | duUpdCrumbsHtml | 185 | top-level |
 | duUpdFactsHtml | 198 | top-level |
@@ -730,7 +732,7 @@ Lines: 612
 | duUpdRenderDetail | 296 | top-level |
 | duUpdResolveUrl | 171 | top-level |
 | duUpdRowHtml | 152 | top-level |
-| duUpdSelectRow | 400 | top-level |
+| duUpdSelectRow | 411 | top-level |
 | duUpdSortDesc | 52 | top-level |
 | duUpdStarBtnHtml | 139 | top-level |
 | duUpdTitleRowInnerHtml | 194 | top-level |
@@ -1245,56 +1247,58 @@ marker, because duplicate names across files matter here.
 | downloadSingleFile | popup/modules/materials.js:209 |  |
 | drawCanvasGradient | frontend/timetable/timetable-export.js:100 |  |
 | drawCanvasPrismLogo | frontend/timetable/timetable-export.js:202 |  |
-| duAllCoursesHidden | frontend/due-updates/shared-list.js:428 |  |
-| duArrayToSet | frontend/due-updates/shared-list.js:47 |  |
-| duBindDueDetailEvents | frontend/due-updates/due-view.js:551 |  |
+| duAllCoursesHidden | frontend/due-updates/shared-list.js:521 |  |
+| duArrayToSet | frontend/due-updates/shared-list.js:49 |  |
+| duBindDueDetailEvents | frontend/due-updates/due-view.js:556 |  |
 | duBindDueListEvents | frontend/due-updates/due-view.js:497 |  |
-| duBindPageActions | frontend/due-updates/shared-list.js:576 |  |
-| duBindSections | frontend/due-updates/shared-list.js:366 |  |
-| duCaptureDueFocus | frontend/due-updates/due-view.js:575 |  |
-| duCaptureUpdFocus | frontend/due-updates/updates-view.js:480 |  |
-| duCloseCourseDropdowns | frontend/due-updates/shared-list.js:182 |  |
-| duCourseColor | frontend/due-updates/shared-list.js:167 |  |
-| duCourseList | frontend/due-updates/shared-list.js:136 |  |
+| duBindPageActions | frontend/due-updates/shared-list.js:670 |  |
+| duBindSections | frontend/due-updates/shared-list.js:459 |  |
+| duBindStorageSync | frontend/due-updates/shared-list.js:177 |  |
+| duCaptureDueFocus | frontend/due-updates/due-view.js:580 |  |
+| duCaptureUpdFocus | frontend/due-updates/updates-view.js:496 |  |
+| duCloseCourseDropdowns | frontend/due-updates/shared-list.js:275 |  |
+| duCourseList | frontend/due-updates/shared-list.js:239 |  |
 | duDueActionsInnerHtml | frontend/due-updates/due-view.js:333 |  |
-| duDueBucketCounts | frontend/due-updates/shared-list.js:433 |  |
+| duDueBucketCounts | frontend/due-updates/shared-list.js:526 |  |
 | duDueCardHtml | frontend/due-updates/due-view.js:166 |  |
 | duDueCrumbsInnerHtml | frontend/due-updates/due-view.js:299 |  |
 | duDueFactsInnerHtml | frontend/due-updates/due-view.js:310 |  |
 | duDueItems | frontend/due-updates/due-view.js:44 |  |
 | duDueRenderBoard | frontend/due-updates/due-view.js:203 |  |
 | duDueRowHtml | frontend/due-updates/due-view.js:133 |  |
-| duEmptyStateHtml | frontend/due-updates/shared-list.js:559 |  |
-| duEnsureDocDropdownListeners | frontend/due-updates/shared-list.js:192 |  |
-| duEsc | frontend/due-updates/shared-list.js:36 |  |
-| duFormatCountdown | frontend/due-updates/shared-list.js:390 |  |
+| duEmptyStateHtml | frontend/due-updates/shared-list.js:653 |  |
+| duEnsureDocDropdownListeners | frontend/due-updates/shared-list.js:285 |  |
+| duEsc | frontend/due-updates/shared-list.js:38 |  |
+| duFormatCountdown | frontend/due-updates/shared-list.js:483 |  |
 | duFormatDueDay | frontend/due-updates/due-view.js:9 |  |
 | duFormatDueTime | frontend/due-updates/due-view.js:17 |  |
 | duHasRealId | frontend/due-updates/due-view.js:25 |  |
-| duIsCourseVisible | frontend/due-updates/shared-list.js:177 |  |
+| duIsCourseVisible | frontend/due-updates/shared-list.js:270 |  |
 | duIsSectionClosed | frontend/due-updates/shared-list.js:17 |  |
-| duLoadState | frontend/due-updates/shared-list.js:59 |  |
-| duNewUpdatesCount | frontend/due-updates/shared-list.js:477 |  |
-| duNormalizeFullTabMode | frontend/due-updates/shared-list.js:30 |  |
-| duParseDueMs | frontend/due-updates/shared-list.js:421 |  |
+| duLoadState | frontend/due-updates/shared-list.js:61 |  |
+| duNewUpdatesCount | frontend/due-updates/shared-list.js:570 |  |
+| duNormalizeFullTabMode | frontend/due-updates/shared-list.js:32 |  |
+| duOnStorageChanged | frontend/due-updates/shared-list.js:117 |  |
+| duParseDueMs | frontend/due-updates/shared-list.js:514 |  |
 | duPrepareDueDescription | frontend/due-updates/due-view.js:234 |  |
-| duRenderCourseDropdown | frontend/due-updates/shared-list.js:222 |  |
-| duRenderDueBody | frontend/due-updates/due-view.js:643 |  |
+| duRenderCourseDropdown | frontend/due-updates/shared-list.js:315 |  |
+| duRenderDueBody | frontend/due-updates/due-view.js:648 |  |
 | duRenderDueDetail | frontend/due-updates/due-view.js:370 |  |
-| duRenderUpdatesBody | frontend/due-updates/updates-view.js:555 |  |
+| duRenderUpdatesBody | frontend/due-updates/updates-view.js:571 |  |
 | duResolveDueOcc | frontend/due-updates/due-view.js:36 |  |
 | duResolveDueUrl | frontend/due-updates/due-view.js:29 |  |
-| duRestoreDueFocus | frontend/due-updates/due-view.js:609 |  |
-| duRestoreUpdFocus | frontend/due-updates/updates-view.js:517 |  |
-| duSaveState | frontend/due-updates/shared-list.js:106 |  |
-| duSectionHtml | frontend/due-updates/shared-list.js:349 |  |
-| duStopDueTicker | frontend/due-updates/shared-list.js:595 |  |
+| duRestoreDueFocus | frontend/due-updates/due-view.js:614 |  |
+| duRestoreUpdFocus | frontend/due-updates/updates-view.js:533 |  |
+| duSameSet | frontend/due-updates/shared-list.js:109 |  |
+| duSaveState | frontend/due-updates/shared-list.js:186 |  |
+| duSectionHtml | frontend/due-updates/shared-list.js:442 |  |
+| duStopDueTicker | frontend/due-updates/shared-list.js:689 |  |
 | duUpdActionsHtml | frontend/due-updates/updates-view.js:215 |  |
 | duUpdApplyBodyResult | frontend/due-updates/updates-view.js:252 |  |
 | duUpdateDueDetailInPlace | frontend/due-updates/due-view.js:345 |  |
-| duUpdateRailBadges | frontend/due-updates/shared-list.js:528 |  |
-| duUpdBindDetail | frontend/due-updates/updates-view.js:469 |  |
-| duUpdBindList | frontend/due-updates/updates-view.js:420 |  |
+| duUpdateRailBadges | frontend/due-updates/shared-list.js:622 |  |
+| duUpdBindDetail | frontend/due-updates/updates-view.js:485 |  |
+| duUpdBindList | frontend/due-updates/updates-view.js:431 |  |
 | duUpdBuildGroups | frontend/due-updates/updates-view.js:61 |  |
 | duUpdCrumbsHtml | frontend/due-updates/updates-view.js:185 |  |
 | duUpdFactsHtml | frontend/due-updates/updates-view.js:198 |  |
@@ -1306,14 +1310,14 @@ marker, because duplicate names across files matter here.
 | duUpdRenderDetail | frontend/due-updates/updates-view.js:296 |  |
 | duUpdResolveUrl | frontend/due-updates/updates-view.js:171 |  |
 | duUpdRowHtml | frontend/due-updates/updates-view.js:152 |  |
-| duUpdSelectRow | frontend/due-updates/updates-view.js:400 |  |
+| duUpdSelectRow | frontend/due-updates/updates-view.js:411 |  |
 | duUpdSortDesc | frontend/due-updates/updates-view.js:52 |  |
 | duUpdStarBtnHtml | frontend/due-updates/updates-view.js:139 |  |
 | duUpdTitleRowInnerHtml | frontend/due-updates/updates-view.js:194 |  |
 | duUpdToggleStar | frontend/due-updates/updates-view.js:364 |  |
 | duUpdUpdateDetailInPlace | frontend/due-updates/updates-view.js:341 |  |
 | duUpdWhen | frontend/due-updates/updates-view.js:127 |  |
-| duVisibleAnnouncementsCount | frontend/due-updates/shared-list.js:505 |  |
+| duVisibleAnnouncementsCount | frontend/due-updates/shared-list.js:599 |  |
 | enforceMaxSpan | frontend/activities/tabs-sort-and-date-range.js:293 |  |
 | ensurePptxLibraryLoaded | frontend/materials/materials-preview.js:651 |  |
 | ensureTabsInCorrectSurface | frontend/surfaces/modes-and-windows.js:9 |  |
@@ -1627,7 +1631,7 @@ marker, because duplicate names across files matter here.
 | renderCourseFilterMatrix | frontend/activities/course-feed-and-rail.js:438 |  |
 | renderCourseTreeShells | popup/modules/materials.js:197 |  |
 | renderDocCard | frontend/materials/materials-preview.js:1211 |  |
-| renderDueView | frontend/due-updates/shared-list.js:602 |  |
+| renderDueView | frontend/due-updates/shared-list.js:696 |  |
 | renderFolderPreview | frontend/materials/materials-preview.js:1247 |  |
 | renderFromCache | backend/sync/cache-boot.js:45 |  |
 | renderFullListMode | frontend/calendar/calendar-and-full-list.js:1020 |  |
@@ -1658,7 +1662,7 @@ marker, because duplicate names across files matter here.
 | renderUnifiedAssignmentCardHtml | frontend/activities/card-views.js:566 |  |
 | renderUnifiedAttendanceCardHtml | frontend/boot/popup-boot-6.js:1030 |  |
 | renderUnifiedNoticeCardHtml | frontend/activities/card-views.js:690 |  |
-| renderUpdatesView | frontend/due-updates/shared-list.js:711 |  |
+| renderUpdatesView | frontend/due-updates/shared-list.js:805 |  |
 | renderVerticalGrid | frontend/timetable/timetable-grid.js:423 |  |
 | renderVerticalTimetableToCanvas | frontend/timetable/timetable-export.js:816 |  |
 | resetPreviewZoom | frontend/materials/materials-preview.js:956 |  |

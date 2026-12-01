@@ -532,8 +532,13 @@ function duBindDueListEvents(listEl) {
       const curSec = curRow ? curRow.closest('.du-sec') : null;
       if (curSec && !curSec.classList.contains('closed')) return;
 
-      const firstOpenRow = listEl.querySelector('.du-sec:not(.closed) .du-row') || listEl.querySelector('.du-row');
-      if (!firstOpenRow) return;
+      const firstOpenRow = listEl.querySelector('.du-sec:not(.closed) .du-row');
+      if (!firstOpenRow) {
+        duDueSelectedId = null;
+        listEl.querySelectorAll('.du-row.sel').forEach((el) => el.classList.remove('sel'));
+        duRenderDueDetail(duDueLatestDetailEl, null, Date.now());
+        return;
+      }
 
       const nextId = firstOpenRow.getAttribute('data-du-id');
       if (!nextId || nextId === duDueSelectedId) return;
@@ -694,8 +699,8 @@ function duRenderDueBody({ listEl, detailEl, boardEl, nowMs } = {}) {
     if (!duDueSelectedId || !expandedItems.some((it) => it.id === duDueSelectedId)) {
       duDueSelectedId = expandedItems[0].id;
     }
-  } else if (!duDueSelectedId || !items.some((it) => it.id === duDueSelectedId)) {
-    duDueSelectedId = items[0].id;
+  } else {
+    duDueSelectedId = null;
   }
 
   if (listEl) {
@@ -714,8 +719,7 @@ function duRenderDueBody({ listEl, detailEl, boardEl, nowMs } = {}) {
   const selectedItem = duDueSelectedId ? duDueItemsById.get(duDueSelectedId) : null;
   if (detailEl) {
     if (!selectedItem) {
-      detailEl.innerHTML = '';
-      delete detailEl.dataset.duHasBody;
+      duRenderDueDetail(detailEl, null, now);
     } else {
       const marker = detailEl.querySelector('[data-du-detail-for]');
       const sameRenderedId = marker && marker.getAttribute('data-du-detail-for') === selectedItem.id;

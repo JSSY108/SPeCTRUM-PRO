@@ -386,6 +386,17 @@ function duUpdMarkSeenInPlace(item, row) {
   if (!item.isNew || !item.hasId) return;
   item.isNew = false;
   duState.seenIds.add(item.id);
+  const anns = Array.isArray(announcementsData) ? announcementsData : [];
+  if (anns.length > 0) {
+    const existing = new Set();
+    for (let i = 0; i < anns.length; i++) {
+      const a = anns[i];
+      if (a && a.id !== null && a.id !== undefined && String(a.id) !== '') existing.add(String(a.id));
+    }
+    Array.from(duState.seenIds).forEach((sid) => {
+      if (!existing.has(sid)) duState.seenIds.delete(sid);
+    });
+  }
   duSaveState(['updatesSeenIds']);
   if (row) {
     row.classList.remove('unread');
@@ -443,7 +454,12 @@ function duUpdBindList(listEl) {
       if (curSec && !curSec.classList.contains('closed')) return;
 
       const firstOpenRow = listEl.querySelector('.du-sec:not(.closed) .du-row');
-      if (!firstOpenRow) return;
+      if (!firstOpenRow) {
+        duUpdSelectedId = null;
+        listEl.querySelectorAll('.du-row.sel').forEach((el) => el.classList.remove('sel'));
+        duUpdRenderDetail(duUpdDetailEl, null);
+        return;
+      }
       const nextId = firstOpenRow.getAttribute('data-du-id');
       if (!nextId || nextId === duUpdSelectedId) return;
       const nextItem = duUpdItemsById.get(nextId);
@@ -578,21 +594,32 @@ function duRenderUpdatesBody({ listEl, detailEl } = {}) {
 
   const groups = duUpdBuildGroups(items);
 
-  if (!duUpdSelectedId || !duUpdItemsById.has(duUpdSelectedId)) {
-    const firstOpen = groups.find((g) => !duIsSectionClosed(g.id));
-    duUpdSelectedId = (firstOpen || groups[0]).items[0].id;
+  const openIds = new Set();
+  let firstOpenId = null;
+  for (let i = 0; i < groups.length; i++) {
+    if (duIsSectionClosed(groups[i].id)) continue;
+    for (let j = 0; j < groups[i].items.length; j++) {
+      const gid = groups[i].items[j].id;
+      openIds.add(gid);
+      if (firstOpenId === null) firstOpenId = gid;
+    }
+  }
+  if (!duUpdSelectedId || !openIds.has(duUpdSelectedId)) {
+    duUpdSelectedId = firstOpenId;
   }
 
   if (listEl) {
     listEl.innerHTML = groups.map((g) => {
-      const showCode = duState.grouping !== 'course' || g.id === 'upd:star';
+      const showCode = duState.grouping !== 'course' || g.id === 'upd:star' || g.id === 'upd:new';
       const rowsHtml = g.items.map((it) => duUpdRowHtml(it, it.id === duUpdSelectedId, showCode)).join('');
       return duSectionHtml(g.id, g.title, g.tone, g.items.length, rowsHtml);
     }).join('');
   }
 
   const selected = duUpdItemsById.get(duUpdSelectedId);
-  if (detailEl) {
+  if (detailEl && !selected) {
+    duUpdRenderDetail(detailEl, null);
+  } else if (detailEl) {
     const marker = detailEl.querySelector('[data-du-detail-for]');
     const sameRendered = marker && marker.getAttribute('data-du-detail-for') === selected.id;
     const freshBodyArrived = Boolean(

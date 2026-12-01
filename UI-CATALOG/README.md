@@ -80,16 +80,19 @@ Month grid with per-day category chips and a day-detail sidebar. `#rail-mode-cal
 |---|---|
 | ![](screenshots/full-calendar-dark.png) | ![](screenshots/full-calendar-glass.png) |
 
-### F2 · Timeline view
-Horizontal day columns (kanban style) with scroll arrows. `#rail-mode-timeline`.
+### F2 · Due
+Open assignments and quizzes in collapsible groups (Overdue, This week, Later, No deadline, then a
+collapsed Done section), with a detail pane on the right. Course dropdown filter, and a Board /
+List + detail switch. `#rail-mode-due`; code `frontend/due-updates/due-view.js`.
 
-![](screenshots/full-timeline.png)
+![](screenshots/full-due.png)
 
-### F3 · List view (by course)
-Course list on the left, dated card feed on the right, Newest/Oldest sort. `#rail-mode-list`.
-The date/course grouping toggle in the markup (`#fulllist-grouping-toggle`) is not visible.
+### F3 · Updates
+Announcements grouped into Starred, New since last visit, then by month or by course. Rows star on
+hover; the detail pane loads the full text and lists attachments. By date / By course switch and
+Mark all read. `#rail-mode-updates`; code `frontend/due-updates/updates-view.js`.
 
-![](screenshots/full-list.png)
+![](screenshots/full-updates.png)
 
 ### F4 · Weekly timetable
 Same component as P3 at full width. `#rail-mode-timetable`.

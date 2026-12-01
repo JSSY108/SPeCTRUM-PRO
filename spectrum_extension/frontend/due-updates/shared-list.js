@@ -25,6 +25,8 @@ function duIsSectionClosed(id) {
 let duDueTickerId = null;
 let duLoadPromise = null;
 let duDocDropdownBound = false;
+let duStorageSyncBound = false;
+const duPendingWrites = new Map();
 let duKeepingDropdownOpen = null;
 
 function duNormalizeFullTabMode(mode) {
@@ -98,9 +100,87 @@ function duLoadState() {
       console.warn('[SPeCTRUM Pro] duLoadState failed:', err);
     }
     duState.loaded = true;
+    duBindStorageSync();
   })();
 
   return duLoadPromise;
+}
+
+function duSameSet(a, b) {
+  if (a.size !== b.size) return false;
+  for (const v of a) {
+    if (!b.has(v)) return false;
+  }
+  return true;
+}
+
+function duOnStorageChanged(changes, area) {
+  if (area !== 'local' || !changes || typeof changes !== 'object') return;
+
+  let differs = false;
+
+  const setLayout = (val) => {
+    const next = (val === 'board' || val === 'split') ? val : 'split';
+    if (next !== duState.layout) {
+      duState.layout = next;
+      differs = true;
+    }
+  };
+  const setGrouping = (val) => {
+    const next = (val === 'course' || val === 'date') ? val : 'date';
+    if (next !== duState.grouping) {
+      duState.grouping = next;
+      differs = true;
+    }
+  };
+  const setSet = (prop, val) => {
+    const next = duArrayToSet(val);
+    if (!duSameSet(duState[prop], next)) {
+      duState[prop] = next;
+      differs = true;
+    }
+  };
+
+  const isOwnEcho = (key) => {
+    const q = duPendingWrites.get(key);
+    if (!q) return false;
+    const s = JSON.stringify(changes[key].newValue);
+    const idx = q.indexOf(s);
+    if (idx === -1) return false;
+    q.splice(0, idx + 1);
+    return true;
+  };
+
+  if (changes.dueLayout && !isOwnEcho('dueLayout')) setLayout(changes.dueLayout.newValue);
+  if (changes.updatesGrouping && !isOwnEcho('updatesGrouping')) setGrouping(changes.updatesGrouping.newValue);
+  if (changes.dueUpdatesHiddenCourses && !isOwnEcho('dueUpdatesHiddenCourses')) setSet('hiddenCourses', changes.dueUpdatesHiddenCourses.newValue);
+  if (changes.dueUpdatesCollapsed && !isOwnEcho('dueUpdatesCollapsed')) setSet('collapsed', changes.dueUpdatesCollapsed.newValue);
+  if (changes.starredAnnouncementIds && !isOwnEcho('starredAnnouncementIds')) setSet('starred', changes.starredAnnouncementIds.newValue);
+  if (changes.updatesSeenIds && !isOwnEcho('updatesSeenIds')) setSet('seenIds', changes.updatesSeenIds.newValue);
+  if (changes.updatesLastSeenAt && !isOwnEcho('updatesLastSeenAt')) {
+    const val = changes.updatesLastSeenAt.newValue;
+    if (typeof val === 'number' && Number.isFinite(val) && val !== duState.lastSeenAt) {
+      duState.lastSeenAt = val;
+      differs = true;
+    }
+  }
+
+  if (!differs) return;
+
+  if (typeof currentFullTabMode !== 'undefined') {
+    if (currentFullTabMode === 'due' && typeof renderDueView === 'function') renderDueView();
+    else if (currentFullTabMode === 'updates' && typeof renderUpdatesView === 'function') renderUpdatesView();
+  }
+  if (typeof duUpdateRailBadges === 'function') duUpdateRailBadges();
+}
+
+function duBindStorageSync() {
+  if (duStorageSyncBound) return;
+  if (typeof chrome === 'undefined' || !chrome.storage || !chrome.storage.onChanged || typeof chrome.storage.onChanged.addListener !== 'function') {
+    return;
+  }
+  duStorageSyncBound = true;
+  chrome.storage.onChanged.addListener(duOnStorageChanged);
 }
 
 function duSaveState(keys) {
@@ -123,12 +203,35 @@ function duSaveState(keys) {
 
   if (Object.keys(payload).length === 0) return;
 
+  const serialized = {};
+  const payloadKeys = Object.keys(payload);
+  for (let i = 0; i < payloadKeys.length; i++) {
+    const k = payloadKeys[i];
+    const q = duPendingWrites.get(k) || [];
+    serialized[k] = JSON.stringify(payload[k]);
+    q.push(serialized[k]);
+    if (q.length > 20) q.shift();
+    duPendingWrites.set(k, q);
+  }
+  const forgetPending = () => {
+    for (let i = 0; i < payloadKeys.length; i++) {
+      const q = duPendingWrites.get(payloadKeys[i]);
+      if (!q) continue;
+      const idx = q.lastIndexOf(serialized[payloadKeys[i]]);
+      if (idx !== -1) q.splice(idx, 1);
+    }
+  };
+
   try {
     const res = chrome.storage.local.set(payload);
     if (res && typeof res.catch === 'function') {
-      res.catch((err) => console.warn('[SPeCTRUM Pro] duSaveState failed:', err));
+      res.catch((err) => {
+        forgetPending();
+        console.warn('[SPeCTRUM Pro] duSaveState failed:', err);
+      });
     }
   } catch (err) {
+    forgetPending();
     console.warn('[SPeCTRUM Pro] duSaveState failed:', err);
   }
 }
@@ -162,16 +265,6 @@ function duCourseList() {
     name: byCode.get(code) || '',
     color: DU_COURSE_PALETTE[index % DU_COURSE_PALETTE.length]
   }));
-}
-
-function duCourseColor(code) {
-  if (!code) return 'var(--text-muted)';
-  const target = String(code).trim();
-  const list = duCourseList();
-  for (let i = 0; i < list.length; i++) {
-    if (list[i].code === target) return list[i].color;
-  }
-  return 'var(--text-muted)';
 }
 
 function duIsCourseVisible(code) {
@@ -444,7 +537,7 @@ function duDueBucketCounts(nowMs) {
   for (let i = 0; i < list.length; i++) {
     const a = list[i];
     if (!a) continue;
-    if (a.isNotice) continue;
+    if (a.isNotice === true) continue;
     if (typeof isAssignmentHidden === 'function' && isAssignmentHidden(a)) continue;
 
     const code = a.courseCode ? String(a.courseCode).trim() : '';
@@ -490,6 +583,7 @@ function duNewUpdatesCount() {
     if (idKey) {
       if (seen.has(idKey)) continue;
       seen.add(idKey);
+      if (duState.starred.has(idKey)) continue;
       if (duState.seenIds.has(idKey)) continue;
     }
 
