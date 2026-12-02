@@ -6,6 +6,7 @@ saying what changed. When every part is done, this folder also holds the full be
 | Part | What it covers | Commits | Logged |
 |---|---|---|---|
 | [Part one](part-01/README.md) | Full-tab: Timeline becomes Due, List becomes Updates | `e874c6a`..`c5f8505` | 2026-12-02 |
+| [Part two](part-02/README.md) | Weekly timetable, popup and full tab | `1da9869` | 2026-12-02 |
 
 ## Where the images live
 
