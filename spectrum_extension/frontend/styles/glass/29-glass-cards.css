@@ -328,12 +328,10 @@ body.has-custom-bg .att-state-badge.state-open {
 [data-theme="glass"] .att-occ-tag,
 [data-theme="glass"] .notice-occ-tag,
 [data-theme="glass"] .scope-crumb-occ,
-[data-theme="glass"] .cal-occ-pill,
 body.has-custom-bg .assign-occ-pill,
 body.has-custom-bg .att-occ-tag,
 body.has-custom-bg .notice-occ-tag,
-body.has-custom-bg .scope-crumb-occ,
-body.has-custom-bg .cal-occ-pill {
+body.has-custom-bg .scope-crumb-occ {
   background: transparent !important;
   border: none !important;
   box-shadow: none !important;
@@ -527,105 +525,3 @@ body.has-custom-bg .icon-box-notice {
 body.has-custom-bg .card-bounded-icon:hover {
   transform: scale(1.06) !important;
 }
-
-/* 2.7 Calendar Grid Count Pills: Frosted Colored Glass Gems Floating on Cells */
-[data-theme="glass"] .cal-count-pill,
-body.has-custom-bg .cal-count-pill {
-  border-radius: 6px !important;
-  padding: 2px 6px !important;
-  font-weight: 700 !important;
-  backdrop-filter: blur(6px) !important;
-  -webkit-backdrop-filter: blur(6px) !important;
-  transition: all 0.15s ease !important;
-}
-
-[data-theme="glass"] .cal-count-pill .pill-left,
-[data-theme="glass"] .cal-count-pill .pill-count,
-[data-theme="glass"] .cal-count-pill .icon-svg,
-body.has-custom-bg .cal-count-pill .pill-left,
-body.has-custom-bg .cal-count-pill .pill-count,
-body.has-custom-bg .cal-count-pill .icon-svg {
-  color: #FFFFFF !important;
-  font-weight: 700 !important;
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85) !important;
-}
-
-[data-theme="glass"] .cal-count-pill.pill-attendance,
-body.has-custom-bg .cal-count-pill.pill-attendance {
-  background: rgba(16, 185, 129, 0.24) !important;
-  border: 1px solid rgba(52, 211, 153, 0.55) !important;
-  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.4), 0 2px 6px rgba(16, 185, 129, 0.25) !important;
-}
-
-[data-theme="glass"] .cal-count-pill.pill-assignment,
-body.has-custom-bg .cal-count-pill.pill-assignment {
-  background: rgba(249, 115, 22, 0.24) !important;
-  border: 1px solid rgba(251, 146, 60, 0.55) !important;
-  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.4), 0 2px 6px rgba(249, 115, 22, 0.25) !important;
-}
-
-[data-theme="glass"] .cal-count-pill.pill-test,
-body.has-custom-bg .cal-count-pill.pill-test {
-  background: rgba(139, 92, 246, 0.26) !important;
-  border: 1px solid rgba(192, 132, 252, 0.55) !important;
-  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.4), 0 2px 6px rgba(139, 92, 246, 0.25) !important;
-}
-
-[data-theme="glass"] .cal-count-pill.pill-notice,
-body.has-custom-bg .cal-count-pill.pill-notice {
-  background: rgba(14, 165, 233, 0.24) !important;
-  border: 1px solid rgba(56, 189, 248, 0.55) !important;
-  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.4), 0 2px 6px rgba(14, 165, 233, 0.25) !important;
-}
-
-/* Increased Non-Transparency for Activity Capsules in Today / Selected Cells (High Readability) */
-[data-theme="glass"] .cal-grid-cell.is-today .cal-count-pill,
-[data-theme="glass"] .cal-grid-cell.is-selected .cal-count-pill,
-body.has-custom-bg .cal-grid-cell.is-today .cal-count-pill,
-body.has-custom-bg .cal-grid-cell.is-selected .cal-count-pill {
-  backdrop-filter: blur(8px) saturate(190%) !important;
-  -webkit-backdrop-filter: blur(8px) saturate(190%) !important;
-}
-
-[data-theme="glass"] .cal-grid-cell.is-today .cal-count-pill.pill-attendance,
-[data-theme="glass"] .cal-grid-cell.is-selected .cal-count-pill.pill-attendance,
-body.has-custom-bg .cal-grid-cell.is-today .cal-count-pill.pill-attendance,
-body.has-custom-bg .cal-grid-cell.is-selected .cal-count-pill.pill-attendance {
-  background: rgba(6, 95, 70, 0.85) !important;
-  border: 1px solid rgba(52, 211, 153, 0.85) !important;
-  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.55), 0 2px 8px rgba(0, 0, 0, 0.45) !important;
-}
-
-[data-theme="glass"] .cal-grid-cell.is-today .cal-count-pill.pill-assignment,
-[data-theme="glass"] .cal-grid-cell.is-selected .cal-count-pill.pill-assignment,
-body.has-custom-bg .cal-grid-cell.is-today .cal-count-pill.pill-assignment,
-body.has-custom-bg .cal-grid-cell.is-selected .cal-count-pill.pill-assignment {
-  background: rgba(194, 65, 12, 0.88) !important;
-  border: 1px solid rgba(251, 146, 60, 0.85) !important;
-  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.55), 0 2px 8px rgba(0, 0, 0, 0.45) !important;
-}
-
-[data-theme="glass"] .cal-grid-cell.is-today .cal-count-pill.pill-test,
-[data-theme="glass"] .cal-grid-cell.is-selected .cal-count-pill.pill-test,
-body.has-custom-bg .cal-grid-cell.is-today .cal-count-pill.pill-test,
-body.has-custom-bg .cal-grid-cell.is-selected .cal-count-pill.pill-test {
-  background: rgba(109, 40, 217, 0.88) !important;
-  border: 1px solid rgba(192, 132, 252, 0.85) !important;
-  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.55), 0 2px 8px rgba(0, 0, 0, 0.45) !important;
-}
-
-[data-theme="glass"] .cal-grid-cell.is-today .cal-count-pill.pill-notice,
-[data-theme="glass"] .cal-grid-cell.is-selected .cal-count-pill.pill-notice,
-body.has-custom-bg .cal-grid-cell.is-today .cal-count-pill.pill-notice,
-body.has-custom-bg .cal-grid-cell.is-selected .cal-count-pill.pill-notice {
-  background: rgba(3, 105, 161, 0.88) !important;
-  border: 1px solid rgba(56, 189, 248, 0.85) !important;
-  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.55), 0 2px 8px rgba(0, 0, 0, 0.45) !important;
-}
-
-[data-theme="glass"] .cal-count-pill:hover,
-body.has-custom-bg .cal-count-pill:hover {
-  transform: translateY(-1px) scale(1.02) !important;
-  box-shadow: inset 0 1px 1.5px rgba(255, 255, 255, 0.6), 0 4px 10px rgba(0, 0, 0, 0.3) !important;
-}
-

@@ -772,3 +772,184 @@
     transition: none;
   }
 }
+
+/* ==========================================================================
+   Glass theme and custom wallpaper. Glass always turns body.has-custom-bg on, so the
+   body.has-custom-bg rules cover glass, light + wallpaper and dark + wallpaper. They keep the
+   B1 structure above and only swap surfaces and text colours. The month grid pane surface is set
+   in this file; the day panel surface comes from the glass rules in glass/27 and glass/28.
+   ========================================================================== */
+
+/* Glass has no token set of its own (it uses the light one), so give the calendar light-on-dark text. */
+[data-theme="glass"] #calendar-section {
+  --text-primary: #f8fafc;
+  --text-secondary: #d5dde8;
+  --text-muted: #a9b6c8;
+  --text-on-dark: #0f172a;
+  --bg-primary-cta: rgba(255, 255, 255, 0.95);
+  --border-subtle: rgba(255, 255, 255, 0.14);
+  --border-medium: rgba(255, 255, 255, 0.24);
+  --bg-interactive: rgba(255, 255, 255, 0.1);
+  --bg-card-hover: rgba(255, 255, 255, 0.16);
+  --signal-test: #818cf8;
+  --signal-assignment: #fb923c;
+  --signal-attendance: #34d399;
+  --signal-notice: #38bdf8;
+  --signal-attendance-text: #6ee7b7;
+}
+
+/* Local surface values: dark glass by default, white glass for light + wallpaper. */
+body.has-custom-bg #calendar-section {
+  --cx-cell: rgba(255, 255, 255, 0.07);
+  --cx-cell-empty: rgba(255, 255, 255, 0.035);
+  --cx-hover: rgba(255, 255, 255, 0.15);
+  --cx-sel: rgba(255, 255, 255, 0.2);
+  --cx-sel-border: rgba(255, 255, 255, 0.85);
+  --cx-cat: rgba(255, 255, 255, 0.06);
+  --cx-x: rgba(15, 23, 42, 0.9);
+  --cx-chip-base: var(--glass-tint-dark);
+  --cx-chip-mix: 38%;
+}
+
+[data-theme="light"] body.has-custom-bg #calendar-section {
+  --text-secondary: #334155;
+  --text-muted: #4b5a70;
+  --cx-cell: rgba(255, 255, 255, 0.5);
+  --cx-cell-empty: rgba(255, 255, 255, 0.28);
+  --cx-hover: rgba(255, 255, 255, 0.78);
+  --cx-sel: rgba(255, 255, 255, 0.88);
+  --cx-sel-border: var(--border-active);
+  --cx-cat: var(--bg-panel);
+  --cx-x: var(--bg-panel);
+  --cx-chip-base: rgba(255, 255, 255, 0.92);
+  --cx-chip-mix: 26%;
+}
+
+/* The toolbar sits on the wallpaper itself. */
+body.has-custom-bg #calendar-section .cm-title {
+  color: #fff;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+}
+
+body.has-custom-bg #calendar-section .cm-count {
+  color: rgba(255, 255, 255, 0.88);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.7);
+}
+
+body.has-custom-bg #calendar-section .cm-nav-btn,
+body.has-custom-bg #calendar-section .cm-pill,
+body.has-custom-bg #calendar-section .cm-cat {
+  backdrop-filter: blur(var(--glass-blur, 18px)) saturate(180%);
+  -webkit-backdrop-filter: blur(var(--glass-blur, 18px)) saturate(180%);
+}
+
+body.has-custom-bg #calendar-section .cm-cat:not([aria-pressed="true"]) {
+  background: var(--cx-cat);
+}
+
+/* Month grid panel: the glass surface tokens. */
+body.has-custom-bg #calendar-section .cm-body > .cal-main-pane {
+  background: var(--glass-tint-dark);
+  border-color: var(--glass-border-dark);
+  box-shadow: var(--glass-shadow-dark);
+  backdrop-filter: blur(var(--glass-blur, 18px)) saturate(180%);
+  -webkit-backdrop-filter: blur(var(--glass-blur, 18px)) saturate(180%);
+}
+
+[data-theme="light"] body.has-custom-bg #calendar-section .cm-body > .cal-main-pane {
+  background: var(--glass-tint-light);
+  border-color: var(--glass-border-light);
+  box-shadow: var(--glass-shadow-light);
+}
+
+body.has-custom-bg #calendar-section .cal-weekdays-row {
+  color: var(--text-secondary);
+}
+
+/* Day cells: 6px gap, radius 12 and the 2px selected border stay from above; only fills change. */
+body.has-custom-bg #calendar-section .cm-cell {
+  background: var(--cx-cell);
+  border-color: var(--border-subtle);
+}
+
+body.has-custom-bg #calendar-section .cm-cell:hover,
+body.has-custom-bg #calendar-section .cm-cell.cm-empty:not(.is-selected):hover,
+body.has-custom-bg #calendar-section .cm-cell.other-month:hover,
+body.has-custom-bg #calendar-section .cm-cell.cm-empty.other-month:not(.is-selected):hover {
+  background: var(--cx-hover);
+}
+
+body.has-custom-bg #calendar-section .cm-cell.cm-empty:not(.is-selected) {
+  background: var(--cx-cell-empty);
+  border-color: transparent;
+}
+
+body.has-custom-bg #calendar-section .cm-cell.other-month,
+body.has-custom-bg #calendar-section .cm-cell.cm-empty.other-month:not(.is-selected) {
+  background: transparent;
+  border-color: transparent;
+}
+
+body.has-custom-bg #calendar-section .cm-cell.is-selected,
+body.has-custom-bg #calendar-section .cm-cell.other-month.is-selected {
+  background: var(--cx-sel);
+  border-color: var(--cx-sel-border);
+}
+
+/* Chips: a stronger tint over a glass base so the label stays readable on any wallpaper. */
+body.has-custom-bg #calendar-section .cm-chip {
+  --cm-fill: color-mix(in srgb, var(--cm-sig) var(--cx-chip-mix), var(--cx-chip-base));
+}
+
+body.has-custom-bg #calendar-section .cm-cell.other-month .cm-chip {
+  background: color-mix(in srgb, var(--cm-fill) 60%, transparent);
+  color: var(--text-secondary);
+}
+
+body.has-custom-bg #calendar-section .cm-cell.other-month .cm-line {
+  opacity: 0.7;
+}
+
+/* Day panel: rows stay flat. Notice rows carry .announcement-card, which glass/29 paints as a card. */
+body.has-custom-bg #cal-detail-sidebar .cm-row.announcement-card,
+[data-theme="glass"] #cal-detail-sidebar .cm-row.announcement-card {
+  background: none !important;
+  box-shadow: none !important;
+  border-left: 0 !important;
+}
+
+body.has-custom-bg #cal-detail-sidebar .cm-x {
+  background: var(--cx-x);
+}
+
+body.has-custom-bg #cal-detail-sidebar .cm-x:hover,
+[data-theme="glass"] #cal-detail-sidebar .cm-x:hover {
+  background: var(--bg-card-hover);
+}
+
+/* glass/30 paints .btn-open-notice as a white capsule with !important; match the sibling row buttons. */
+body.has-custom-bg #cal-detail-sidebar .cm-mini.btn-open-notice,
+[data-theme="glass"] #cal-detail-sidebar .cm-mini.btn-open-notice {
+  height: 26px !important;
+  padding: 0 10px !important;
+  border-radius: 7px !important;
+  border: 1px solid var(--border-medium) !important;
+  background: var(--bg-interactive) !important;
+  color: var(--text-primary) !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  text-shadow: none !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  transform: none !important;
+}
+
+body.has-custom-bg #cal-detail-sidebar .cm-mini.btn-open-notice:hover,
+[data-theme="glass"] #cal-detail-sidebar .cm-mini.btn-open-notice:hover {
+  background: var(--bg-card-hover) !important;
+  border-color: var(--border-medium) !important;
+  color: var(--text-primary) !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
