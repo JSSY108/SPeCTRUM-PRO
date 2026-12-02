@@ -68,7 +68,15 @@ const shots = [
   ['full-calendar-dark', '?mode=full&view=calendar', FULL, 'dark', (p) => clickRail(p, 'calendar')],
   ['full-calendar-glass', '?mode=full&view=calendar', FULL, 'glass', (p) => clickRail(p, 'calendar')],
   ['full-due', '?mode=full&view=calendar', FULL, 'light', (p) => clickRail(p, 'due')],
+  ['full-due-dark', '?mode=full&view=calendar', FULL, 'dark', (p) => clickRail(p, 'due')],
+  ['full-due-glass', '?mode=full&view=calendar', FULL, 'glass', (p) => clickRail(p, 'due')],
+  ['full-due-board', '?mode=full&view=calendar', FULL, 'light', async (p) => { await clickRail(p, 'due'); await p.click('#due-layout-switch [data-layout="board"]', { timeout: 5000 }); await settle(p, 500); }],
+  ['full-due-course-dropdown', '?mode=full&view=calendar', FULL, 'light', async (p) => { await clickRail(p, 'due'); await p.click('#due-course-drop button', { timeout: 5000 }); await settle(p, 500); }],
   ['full-updates', '?mode=full&view=calendar', FULL, 'light', (p) => clickRail(p, 'updates')],
+  ['full-updates-dark', '?mode=full&view=calendar', FULL, 'dark', (p) => clickRail(p, 'updates')],
+  ['full-updates-glass', '?mode=full&view=calendar', FULL, 'glass', (p) => clickRail(p, 'updates')],
+  ['full-updates-by-course', '?mode=full&view=calendar', FULL, 'light', async (p) => { await clickRail(p, 'updates'); await p.click('#updates-group-switch [data-grouping="course"]', { timeout: 5000 }); await settle(p, 500); }],
+  ['full-updates-starred', '?mode=full&view=calendar', FULL, 'light', async (p) => { await clickRail(p, 'updates'); await p.click('#updates-detail [data-du-star]', { timeout: 5000 }); await settle(p, 500); }],
   ['full-hover-attendance-rate', '?mode=full&view=calendar', FULL, 'light', async (p) => { const b = p.locator('.att-rate-badge:visible, .course-att-rate-badge:visible').first(); await b.hover({ timeout: 5000 }); await p.waitForTimeout(600); }],
   ['full-timetable', '?mode=full&view=calendar', FULL, 'light', (p) => clickRail(p, 'timetable')],
   ['full-materials', '?mode=full&view=calendar', FULL, 'light', async (p) => { await p.click('#rail-btn-mat'); await settle(p); }],
@@ -78,11 +86,9 @@ const shots = [
   // ---- Modals / overlays
   ['modal-about', '', POP, 'light', async (p) => { await p.click('#btn-about-app-popup'); await settle(p, 800); }],
   ['modal-announcement', '?mode=full&view=calendar', FULL, 'light', async (p) => {
-    await clickRail(p, 'updates');
-    await p.evaluate(() => { const el = Array.from(document.querySelectorAll('#updates-list .du-row')).find((e) => e.offsetParent); if (el) el.click(); });
+    await clickRail(p, 'calendar');
+    await p.evaluate(() => { openAnnouncementModal(announcementsData.find((a) => /^Lab 1/.test(a.title)) || announcementsData[0]); });
     await settle(p, 800);
-    const shown = await p.evaluate(() => getComputedStyle(document.getElementById('announcement-modal')).display !== 'none');
-    if (!shown) await forceShow(p, '#announcement-modal');
   }],
   ['modal-attendance-pin', '', POP, 'light', (p) => forceShow(p, '#pin-modal')],
   ['modal-occ-setup', '', POP, 'light', async (p) => {
