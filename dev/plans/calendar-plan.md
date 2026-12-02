@@ -22,6 +22,9 @@ The user's own words. The audit checks these first.
 4. "i would go with b since there's no point to have multiple wix 1001 and have no clue which is it."
 5. "but i still don't quite like the design" (about round 1; round 2 answered it)
 6. "b1"
+7. "Keep +N more"
+8. (with a screenshot of the mockup's day panel) "i want the calendar sidebar to look like this instead of
+   using the original one" -> T2 replaces the old cards in the sidebar with the grouped rows of decision 8.
 
 Out of scope: the popup surface, the mini calendar in the rail, Timetable, Due, Updates, and the
 "Not submitted" shown as "Submitted" bug (deferred until UI/UX work ends).

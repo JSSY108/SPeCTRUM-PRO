@@ -1,0 +1,530 @@
+/* ==========================================================================
+   Full-tab calendar, look B1 "Quiet classes": toolbar above a rounded month grid,
+   with the day panel (#cal-detail-sidebar) always open on the right.
+   Markup and logic: frontend/calendar/calendar-month.js. All colours come from tokens.
+   ========================================================================== */
+
+#calendar-section.calendar-view-wrapper {
+  --cm-row-h: 19px;
+  --cm-row-gap: 3px;
+  flex-direction: column;
+  background: var(--bg-canvas);
+  transition: none;
+}
+
+#calendar-section :focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 2px;
+}
+
+/* ---- Toolbar ---- */
+#calendar-section .cm-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  flex: none;
+  gap: 8px 12px;
+  min-width: 0;
+  min-height: 46px;
+  padding: 14px 16px 12px;
+  box-sizing: border-box;
+}
+
+#calendar-section .cm-nav-btn {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  background: var(--bg-interactive);
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: background 0.12s;
+}
+
+#calendar-section .cm-nav-btn:hover,
+#calendar-section .cm-pill:hover {
+  background: var(--bg-card-hover);
+}
+
+#calendar-section .cm-ic {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+#calendar-section .cm-title {
+  margin: 0;
+  min-width: 0;
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.1;
+  color: var(--text-primary);
+}
+
+#calendar-section .cm-pill {
+  display: inline-flex;
+  align-items: center;
+  height: 28px;
+  padding: 0 13px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 99px;
+  background: var(--bg-interactive);
+  color: var(--text-primary);
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.12s;
+}
+
+#calendar-section .cm-pill-wk {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: var(--text-secondary);
+  cursor: default;
+}
+
+#calendar-section .cm-pill-wk:hover {
+  background: var(--bg-interactive);
+}
+
+#calendar-section .cm-count {
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+
+#calendar-section .cm-cats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-left: auto;
+}
+
+#calendar-section .cm-cat {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 28px;
+  padding: 0 12px 0 8px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 99px;
+  background: var(--bg-panel);
+  color: var(--text-secondary);
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+#calendar-section .cm-cat[aria-pressed="true"] {
+  background: var(--bg-interactive);
+  color: var(--text-primary);
+}
+
+#calendar-section .cm-cb {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 14px;
+  height: 14px;
+  box-sizing: border-box;
+  border: 1.5px solid var(--cm-sig);
+  border-radius: 5px;
+  color: transparent;
+}
+
+#calendar-section .cm-cat[aria-pressed="true"] .cm-cb {
+  background: var(--cm-sig);
+  color: var(--text-on-dark);
+}
+
+#calendar-section .cm-cb .cm-ic {
+  width: 10px;
+  height: 10px;
+  stroke-width: 3.2;
+}
+
+/* ---- Event colour per type ---- */
+#calendar-section .cm-t-test { --cm-sig: var(--signal-test); }
+#calendar-section .cm-t-task { --cm-sig: var(--signal-assignment); }
+#calendar-section .cm-t-att { --cm-sig: var(--signal-attendance); }
+#calendar-section .cm-t-ann { --cm-sig: var(--signal-notice); }
+
+/* ---- Body: grid panel + day panel ---- */
+#calendar-section .cm-body {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: 14px;
+  padding: 0 16px 16px;
+  box-sizing: border-box;
+}
+
+#calendar-section .cm-body > .cal-main-pane {
+  flex: none;
+  max-width: none;
+  min-width: 0;
+  min-height: 0;
+  padding: 12px;
+  box-sizing: border-box;
+  background: var(--bg-panel);
+  border: 1px solid var(--border-subtle);
+  border-radius: 16px;
+  transition: none;
+}
+
+#calendar-section .cal-weekdays-row {
+  gap: 6px;
+  margin-bottom: 8px;
+  background: transparent;
+  border-bottom: 0;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+}
+
+#calendar-section .cal-weekday-cell {
+  padding: 0;
+  border-right: 0;
+}
+
+#calendar-section .cal-cells-grid {
+  grid-auto-rows: minmax(0, 1fr);
+  gap: 6px;
+  overflow: hidden;
+  background: transparent;
+}
+
+#calendar-section .cm-body > .cal-detail-sidebar {
+  min-width: 0;
+  background: var(--bg-panel);
+  border: 1px solid var(--border-subtle);
+  border-radius: 16px;
+}
+
+#calendar-section .cal-sidebar-content {
+  flex: 1 1 0;
+  height: auto;
+  max-height: none;
+}
+
+/* ---- Day cells ---- */
+#calendar-section .cm-cell {
+  container-type: inline-size;
+  container-name: calcell;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+  min-height: 0;
+  padding: 6px 7px;
+  box-sizing: border-box;
+  overflow: hidden;
+  cursor: pointer;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  transition: background 0.12s;
+}
+
+#calendar-section .cm-cell:hover {
+  background: var(--bg-card-hover);
+}
+
+#calendar-section .cm-cell.other-month {
+  background: transparent;
+  border-color: transparent;
+  opacity: 1;
+}
+
+#calendar-section .cm-cell.other-month:hover {
+  background: var(--bg-card-hover);
+}
+
+#calendar-section .cm-cell.cm-empty:not(.is-selected) {
+  background: color-mix(in srgb, var(--bg-subtle) 60%, transparent);
+  border-color: transparent;
+}
+
+#calendar-section .cm-cell.cm-empty:not(.is-selected):hover {
+  background: var(--bg-card-hover);
+}
+
+#calendar-section .cm-cell.cm-empty.other-month:not(.is-selected) {
+  background: transparent;
+}
+
+#calendar-section .cm-cell.cm-empty.other-month:not(.is-selected):hover {
+  background: var(--bg-card-hover);
+}
+
+#calendar-section .cm-cell.is-selected,
+#calendar-section .cm-cell.other-month.is-selected {
+  padding: 5px 6px;
+  background: var(--bg-selected);
+  border: 2px solid var(--border-active);
+  box-shadow: none;
+}
+
+/* Inset so the grid's overflow:hidden never clips the ring; the ID + two classes beat the selected rules. */
+#calendar-section .cal-grid-cell.cm-cell:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: -2px;
+}
+
+#calendar-section .cm-ch {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex: none;
+  gap: 4px;
+  min-height: 22px;
+}
+
+#calendar-section .cm-dn {
+  display: inline-grid;
+  place-items: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 3px;
+  box-sizing: border-box;
+  border-radius: 7px;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--text-primary);
+}
+
+#calendar-section .cm-cell.other-month .cm-dn {
+  color: var(--text-muted);
+}
+
+#calendar-section .cm-cell.is-today .cm-dn {
+  background: #2563eb;
+  color: #fff;
+}
+
+#calendar-section .cm-ct {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+#calendar-section .cm-chips {
+  flex: 1 1 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--cm-row-gap);
+  overflow: hidden;
+}
+
+/* ---- Event lines ---- */
+#calendar-section .cm-chip {
+  --cm-fill: color-mix(in srgb, var(--cm-sig) 24%, var(--bg-surface));
+  display: flex;
+  align-items: center;
+  flex: none;
+  gap: 4px;
+  min-width: 0;
+  height: var(--cm-row-h);
+  padding: 0 5px;
+  box-sizing: border-box;
+  border: 0;
+  border-radius: 3px;
+  background: var(--cm-fill);
+  color: var(--text-primary);
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+#calendar-section .cm-chip svg {
+  width: 11px;
+  height: 11px;
+  flex: none;
+  color: var(--cm-sig);
+  stroke-width: 2.2;
+}
+
+#calendar-section .cm-lb {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#calendar-section .cm-lb b {
+  font-weight: 700;
+}
+
+#calendar-section .cm-lb span {
+  font-weight: 400;
+  color: var(--text-secondary);
+}
+
+#calendar-section .cm-cell.other-month .cm-chip {
+  background: color-mix(in srgb, var(--cm-fill) 35%, var(--bg-panel));
+  color: var(--text-secondary);
+}
+
+#calendar-section .cm-line {
+  display: flex;
+  align-items: center;
+  flex: none;
+  gap: 5px;
+  min-width: 0;
+  height: var(--cm-row-h);
+  padding: 0 2px;
+  box-sizing: border-box;
+  font-size: 11.5px;
+  line-height: 1;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+#calendar-section .cm-line .cm-lb {
+  color: var(--text-secondary);
+}
+
+#calendar-section .cm-dot {
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--signal-attendance);
+}
+
+#calendar-section .cm-tm {
+  flex: none;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+#calendar-section .cm-cell.other-month .cm-line {
+  opacity: 0.55;
+}
+
+/* Cells under 130px wide (content box 114px) give the label the room: no time, no chip icon. */
+@container calcell (max-width: 113.99px) {
+  .cm-tm,
+  .cm-chip svg {
+    display: none;
+  }
+}
+
+#calendar-section .cm-more {
+  display: flex;
+  align-items: center;
+  flex: none;
+  height: var(--cm-row-h);
+  padding: 0 5px;
+  box-sizing: border-box;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+/* ---- Narrow windows: the day panel moves under the grid ---- */
+@media (max-width: 1000px) {
+  #calendar-section.calendar-view-wrapper {
+    overflow-y: auto;
+  }
+
+  #calendar-section .cm-body {
+    flex: none;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  #calendar-section .cm-body > .cal-main-pane #cal-grid {
+    flex: none;
+    height: 660px;
+  }
+
+  #calendar-section .cm-body > .cal-detail-sidebar {
+    max-height: 560px;
+    height: auto;
+  }
+
+  #calendar-section .cal-sidebar-content {
+    flex: 1 1 auto;
+  }
+}
+
+@media (max-width: 600px) {
+  #calendar-section .cm-toolbar {
+    padding: 12px 10px 10px;
+  }
+
+  #calendar-section .cm-title {
+    font-size: 24px;
+  }
+
+  #calendar-section .cm-cats {
+    margin-left: 0;
+  }
+
+  #calendar-section .cm-body {
+    padding: 0 8px 8px;
+  }
+
+  #calendar-section .cm-body > .cal-main-pane {
+    padding: 6px;
+  }
+
+  #calendar-section .cal-weekdays-row,
+  #calendar-section .cal-cells-grid {
+    gap: 3px;
+  }
+
+  #calendar-section .cal-weekday-cell {
+    font-size: 10px;
+    letter-spacing: 0.04em;
+  }
+
+  #calendar-section .cm-cell {
+    padding: 3px;
+  }
+
+  #calendar-section .cm-cell.is-selected,
+  #calendar-section .cm-cell.other-month.is-selected {
+    padding: 2px;
+  }
+
+  #calendar-section .cm-dn {
+    min-width: 20px;
+    height: 20px;
+    font-size: 13px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #calendar-section.calendar-view-wrapper,
+  #calendar-section .cm-nav-btn,
+  #calendar-section .cm-pill,
+  #calendar-section .cm-cell,
+  #calendar-section .cm-body > .cal-main-pane {
+    transition: none;
+  }
+}

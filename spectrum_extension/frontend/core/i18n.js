@@ -17,6 +17,7 @@ const I18N = {
       timelineFeed: 'TIMELINE',
       dueTitle: 'DUE',
       updatesTitle: 'UPDATES',
+      calendarTitle: 'CALENDAR',
       byDate: 'Date',
       byCourse: 'Course',
       by: 'By:',
@@ -29,6 +30,22 @@ const I18N = {
       prevEvent: '⏮ Prev Event',
       nextEvent: 'Next Event ⏭',
       returnToToday: 'Return to Today'
+    },
+    calendarMonth: {
+      today: 'Today',
+      prevMonth: 'Previous month',
+      nextMonth: 'Next month',
+      eventsThisMonth: '{n} events this month',
+      eventThisMonth: '{n} event this month',
+      moreN: '+{n} more',
+      filterAssign: 'Tutorial',
+      filterTest: 'Test',
+      filterAtt: 'Attendance',
+      filterNotice: 'Notice',
+      noDeadline: 'No deadline',
+      noItems: 'no items',
+      itemsOne: '1 item',
+      itemsN: '{n} items'
     },
     tooltips: {
       pref: 'Preferences',
@@ -344,6 +361,7 @@ const I18N = {
       timelineFeed: 'GARIS MASA',
       dueTitle: 'TARIKH AKHIR',
       updatesTitle: 'KEMAS KINI',
+      calendarTitle: 'KALENDAR',
       byDate: 'Tarikh',
       byCourse: 'Kursus',
       by: 'Ikut:',
@@ -356,6 +374,22 @@ const I18N = {
       prevEvent: '⏮ Sebelum',
       nextEvent: 'Seterusnya ⏭',
       returnToToday: 'Kembali ke Hari Ini'
+    },
+    calendarMonth: {
+      today: 'Hari Ini',
+      prevMonth: 'Bulan sebelumnya',
+      nextMonth: 'Bulan seterusnya',
+      eventsThisMonth: '{n} acara bulan ini',
+      eventThisMonth: '{n} acara bulan ini',
+      moreN: '+{n} lagi',
+      filterAssign: 'Tugasan',
+      filterTest: 'Ujian',
+      filterAtt: 'Kehadiran',
+      filterNotice: 'Notis',
+      noDeadline: 'Tiada tarikh akhir',
+      noItems: 'tiada item',
+      itemsOne: '1 item',
+      itemsN: '{n} item'
     },
     tooltips: {
       pref: 'Tetapan',
@@ -671,6 +705,7 @@ const I18N = {
       timelineFeed: '时间轴',
       dueTitle: '待办',
       updatesTitle: '更新',
+      calendarTitle: '日历',
       byDate: '日期',
       byCourse: '课程',
       by: '分组:',
@@ -683,6 +718,22 @@ const I18N = {
       prevEvent: '⏮ 上个活动',
       nextEvent: '下个活动 ⏭',
       returnToToday: '返回今天'
+    },
+    calendarMonth: {
+      today: '今天',
+      prevMonth: '上个月',
+      nextMonth: '下个月',
+      eventsThisMonth: '本月 {n} 项',
+      eventThisMonth: '本月 {n} 项',
+      moreN: '+{n} 更多',
+      filterAssign: '作业',
+      filterTest: '测验',
+      filterAtt: '签到',
+      filterNotice: '通知',
+      noDeadline: '无截止时间',
+      noItems: '无事项',
+      itemsOne: '1 项',
+      itemsN: '{n} 项'
     },
     tooltips: {
       pref: '设置',

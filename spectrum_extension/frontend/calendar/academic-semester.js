@@ -181,6 +181,8 @@
         monthHeading.textContent = t('headers', 'dueTitle');
       } else if (currentFullTabMode === 'updates') {
         monthHeading.textContent = t('headers', 'updatesTitle');
+      } else if (currentFullTabMode === 'calendar') {
+        monthHeading.textContent = t('headers', 'calendarTitle');
       } else if (currentFullTabMode === 'list') {
         monthHeading.textContent = (fullListGroupingMode === 'course')
           ? t('headers', 'byCourseFeed')

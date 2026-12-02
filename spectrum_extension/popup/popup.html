@@ -41,6 +41,7 @@
   <link rel="stylesheet" href="../frontend/styles/glass/34-glass-prefs-materials.css">
   <link rel="stylesheet" href="../frontend/styles/glass/35-glass-modals.css">
   <link rel="stylesheet" href="../frontend/styles/due-updates/36-due-updates.css">
+  <link rel="stylesheet" href="../frontend/styles/calendar/37-calendar-month.css">
 </head>
 <body>
   <!-- Fixed Custom Wallpaper Layer -->
@@ -1331,30 +1332,35 @@
 
         <!-- VIEW 1: Calendar Grid & Master-Detail (Spec 4.1) -->
         <div id="calendar-section" class="calendar-view-wrapper" style="display:flex;">
-          <div class="cal-main-pane">
-            <!-- 7-Column Grid Header -->
-            <div class="cal-weekdays-row" id="cal-weekdays-header">
-              <div class="cal-weekday-cell" data-day-col="0">Mon</div>
-              <div class="cal-weekday-cell" data-day-col="1">Tue</div>
-              <div class="cal-weekday-cell" data-day-col="2">Wed</div>
-              <div class="cal-weekday-cell" data-day-col="3">Thu</div>
-              <div class="cal-weekday-cell" data-day-col="4">Fri</div>
-              <div class="cal-weekday-cell" data-day-col="5">Sat</div>
-              <div class="cal-weekday-cell" data-day-col="6">Sun</div>
+          <!-- Toolbar (filled by calMonthEnsureToolbar in frontend/calendar/calendar-month.js) -->
+          <div class="cm-toolbar" id="cm-toolbar"></div>
+
+          <div class="cm-body">
+            <div class="cal-main-pane">
+              <!-- 7-Column Grid Header -->
+              <div class="cal-weekdays-row" id="cal-weekdays-header">
+                <div class="cal-weekday-cell" data-day-col="0">Mon</div>
+                <div class="cal-weekday-cell" data-day-col="1">Tue</div>
+                <div class="cal-weekday-cell" data-day-col="2">Wed</div>
+                <div class="cal-weekday-cell" data-day-col="3">Thu</div>
+                <div class="cal-weekday-cell" data-day-col="4">Fri</div>
+                <div class="cal-weekday-cell" data-day-col="5">Sat</div>
+                <div class="cal-weekday-cell" data-day-col="6">Sun</div>
+              </div>
+
+              <!-- Calendar Cells -->
+              <div id="cal-grid" class="cal-cells-grid"></div>
             </div>
 
-            <!-- Calendar Cells -->
-            <div id="cal-grid" class="cal-cells-grid"></div>
+            <!-- Day panel, always open (Spec 4.1 Master-Detail) -->
+            <aside class="cal-detail-sidebar" id="cal-detail-sidebar">
+              <div class="cal-sidebar-header">
+                <h3 class="cal-sidebar-date-title" id="cal-sidebar-date-title">Date</h3>
+                <span class="cal-sidebar-count-pill" id="cal-sidebar-item-count">0 Activities</span>
+              </div>
+              <div class="cal-sidebar-content" id="cal-sidebar-cards-list"></div>
+            </aside>
           </div>
-
-          <!-- Master-Detail Right Details Sidebar (Spec 4.1 Redesign) -->
-          <aside class="cal-detail-sidebar" id="cal-detail-sidebar" style="display:none;">
-            <div class="cal-sidebar-header">
-              <h3 class="cal-sidebar-date-title" id="cal-sidebar-date-title">Date</h3>
-              <span class="cal-sidebar-count-pill" id="cal-sidebar-item-count">0 Activities</span>
-            </div>
-            <div class="cal-sidebar-content" id="cal-sidebar-cards-list"></div>
-          </aside>
         </div>
 
         <!-- VIEW 2: Timeline Kanban (Horizontal Scroll Board) -->
@@ -2124,6 +2130,7 @@
   <script src="../frontend/activities/lists-and-timeline.js"></script>
   <script src="../frontend/activities/lists-and-timeline-2.js"></script>
   <script src="../frontend/calendar/calendar-and-full-list.js"></script>
+  <script src="../frontend/calendar/calendar-month.js"></script>
   <script src="../backend/sync/login-helpers.js"></script>
   <script src="../backend/sync/login-watcher-and-progress.js"></script>
   <script src="../backend/sync/refresh.js"></script>

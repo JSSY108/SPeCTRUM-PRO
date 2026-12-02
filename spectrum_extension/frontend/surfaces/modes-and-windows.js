@@ -302,7 +302,8 @@
     const calTodayBtn = document.getElementById('btn-cal-today');
     const weekPill = document.getElementById('fulltab-week-pill');
 
-    const isNonCalendar = ['materials', 'preferences', 'timetable', 'due', 'updates'].includes(mode);
+    // Calendar mode has its own toolbar (calendar-month.js), so the header nav and week pill hide there too.
+    const isNonCalendar = ['materials', 'preferences', 'timetable', 'due', 'updates', 'calendar'].includes(mode);
     const isListMode = (mode === 'list');
     if (calPrevBtn) calPrevBtn.style.display = (isNonCalendar || isListMode) ? 'none' : '';
     if (calNextBtn) calNextBtn.style.display = (isNonCalendar || isListMode) ? 'none' : '';
@@ -315,6 +316,7 @@
       renderDueView();
     } else if (mode === 'calendar') {
       if (calSec) calSec.style.display = 'flex';
+      if (monthHeading) monthHeading.textContent = t('headers', 'calendarTitle');
       renderCalendarView(calCurrentYear, calCurrentMonth);
     } else if (mode === 'updates') {
       if (updSec) updSec.style.display = 'flex';
