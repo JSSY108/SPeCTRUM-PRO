@@ -344,3 +344,199 @@ function calMonthRender(eventsByDate, year, month, umInfo, monthNames) {
     showDayAgenda(calSelectedDateKey, eventsByDate.get(calSelectedDateKey) || []);
   }
 }
+
+// ---------------------------------------------------------------------------
+// Day panel (#cal-detail-sidebar): header + grouped rows. showDayAgenda dedupes and sorts the
+// day's events, then calls calMonthRenderDayPanel. Action buttons reuse the existing delegated
+// handlers (take/PIN, test details, open notice, hide), so nothing here binds listeners.
+// ---------------------------------------------------------------------------
+
+let calMonthPanelKey = '';
+
+const CAL_MONTH_GROUPS = [
+  { key: 'att', cls: 'cm-t-att', label: 'groupClasses' },
+  { key: 'task', cls: 'cm-t-task', label: 'groupTutorials' },
+  { key: 'test', cls: 'cm-t-test', label: 'groupTests' },
+  { key: 'ann', cls: 'cm-t-ann', label: 'groupNotices' }
+];
+
+function calMonthPad(n) {
+  return String(n).padStart(2, '0');
+}
+
+function calMonthJoin(parts) {
+  return parts.filter(Boolean).join(' · ');
+}
+
+function calMonthGroupOf(ev) {
+  const type = ev.type;
+  if (type === 'att' || type === 'attendance') return 'att';
+  if (type === 'task' || type === 'assignment') return 'task';
+  if (type === 'test') return 'test';
+  return 'ann';
+}
+
+// "Wed 2 Dec" (en), ms-MY short form (bm), "12月2日 周三" (zh); the year is added when it is not this year.
+function calMonthShortDate(date) {
+  const withYear = date.getFullYear() !== new Date().getFullYear();
+  if (currentLang === 'zh') {
+    const wd = '日一二三四五六'.charAt(date.getDay());
+    return `${withYear ? date.getFullYear() + '年' : ''}${date.getMonth() + 1}月${date.getDate()}日 周${wd}`;
+  }
+  const loc = currentLang === 'bm' ? 'ms-MY' : 'en-US';
+  const wd = date.toLocaleDateString(loc, { weekday: 'short' });
+  const mon = date.toLocaleDateString(loc, { month: 'short' });
+  return `${wd} ${date.getDate()} ${mon}${withYear ? ' ' + date.getFullYear() : ''}`;
+}
+
+function calMonthDayDiff(date) {
+  const now = new Date();
+  return Math.round((Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) -
+    Date.UTC(now.getFullYear(), now.getMonth(), now.getDate())) / 86400000);
+}
+
+function calMonthRowHtml(cls, attrs, time, title, sub, action, extraCls, hideBtn) {
+  return `<div class="cm-row ${cls}${time ? '' : ' cm-nt'}${extraCls ? ' ' + extraCls : ''}" ${attrs}>` +
+    '<i class="cm-bar"></i>' + time +
+    `<div class="cm-rm"><div class="cm-rti" title="${calMonthAttr(title)}">${calMonthText(title)}</div>` +
+    (sub ? `<div class="cm-rsb" title="${calMonthAttr(sub)}">${calMonthText(sub)}</div>` : '') + '</div>' +
+    `<div class="cm-ra">${action}</div>${hideBtn || ''}</div>`;
+}
+
+function calMonthAttRowHtml(ev, dateKey) {
+  const att = ev.obj || {};
+  const vm = popupComputeAttendanceCardViewModel(att, {
+    session: ev.sessObj,
+    timeStr: ev.timeStr || ev.sessObj?.time || ev.sessObj?.dateStr,
+    isLive: ev.status === 'active',
+    isVerified: ev.status === 'present' || ev.status === 'submitted',
+    dateKey: ev.dateKey || dateKey || ev.sessObj?.dateKey,
+    date: ev.date || ev.sessObj?.date,
+    cid: ev.courseId || att.courseId
+  });
+  const kind = String(vm.shortLabel || '').toUpperCase();
+  const name = (vm.cleanName && String(vm.cleanName).toUpperCase() !== String(vm.code).toUpperCase()) ? vm.cleanName : '';
+  const title = name || calMonthJoin([vm.code, kind]).replace(' · ', ' ');
+  const sub = calMonthJoin([vm.code, kind, vm.occNum ? 'OCC ' + vm.occNum : '']);
+  const hasTime = vm.timeRangeStr && vm.timeRangeStr !== 'Class Session';
+  const time = hasTime
+    ? `<div class="cm-rt"><b>${calMonthPad(vm.startHour)}:${calMonthPad(vm.startMin)}</b><span>${calMonthPad(vm.endHour)}:${calMonthPad(vm.endMin)}</span></div>`
+    : '';
+
+  const act = vm.actionBtnHtml || '';
+  let action;
+  let wide = '';
+  if (/att-btn-direct-take|att-btn-pin/.test(act)) {
+    action = act;
+    wide = 'cm-wide';
+  } else if (vm.isVerified) {
+    action = `<span class="cm-st cm-ok">${calMonthSvg('tick')}${calMonthText(t('calendarMonth', 'present'))}</span>`;
+  } else {
+    const dayKey = vm.dateKey || dateKey;
+    let ended;
+    if (hasTime) {
+      const end = new Date(dayKey + 'T00:00:00');
+      end.setHours(vm.endHour, vm.endMin, 0, 0);
+      ended = !isNaN(end.getTime()) && end.getTime() < Date.now();
+    } else {
+      // No real time: the view model falls back to 09:00-11:00, so judge by the day only.
+      ended = dayKey < formatDateKey(new Date());
+    }
+    action = `<span class="cm-st">${calMonthText(t('calendarMonth', ended ? 'ended' : 'scheduled'))}</span>`;
+  }
+  const hideBtn = vm.isVerified ? '' :
+    `<button type="button" class="cm-x btn-delete-attendance btn-remove-att-duplicate" data-att-id="${calMonthAttr(vm.rawAttId)}" data-course-id="${calMonthAttr(vm.cid)}" title="${calMonthAttr(t('cards', 'deleteAttendanceTip'))}" aria-label="${calMonthAttr(t('cards', 'deleteAttendanceTip'))}">×</button>`;
+  return calMonthRowHtml('cm-t-att att-subitem-card',
+    `data-att-id="${calMonthAttr(vm.rawAttId)}" data-course-id="${calMonthAttr(vm.cid)}"`,
+    time, title, sub, action, wide, hideBtn);
+}
+
+function calMonthTaskRowHtml(ev, group) {
+  const a = ev.obj || ev;
+  const vm = computeAssignmentCardViewModel(a);
+  const rawCode = String(a.courseCode || ev.courseCode || '').trim();
+  const code = rawCode ? (popupCleanSingleCourseCode(rawCode) || rawCode) : '';
+  const rawName = String(a.courseName || '').trim();
+  let name = rawName && typeof popupCleanDisplayCourseName === 'function' ? popupCleanDisplayCourseName(rawName, code) : rawName;
+  if (name && code && String(name).toUpperCase() === code.toUpperCase()) name = '';
+  const undated = ev.timeStr === 'No deadline';
+  const clock = undated ? '' : ((String(vm.timestampText || '').match(/(\d{1,2}:\d{2})\s*$/) || [])[1] || '');
+  const time = clock ? `<div class="cm-rt"><b>${calMonthText(clock)}</b></div>` : '';
+  const sub = calMonthJoin([code, undated ? t('calendarMonth', 'noDeadline') : '', name, vm.occFormatted]);
+
+  let action;
+  if (group === 'test') {
+    action = vm.hasTestDetails
+      ? `<button type="button" class="cm-mini btn-test-details" data-test-id="${calMonthAttr(vm.rawId)}">${calMonthText(t('calendarMonth', 'details'))}</button>`
+      : `<a class="cm-mini" href="${calMonthAttr(vm.submitUrl)}" target="_blank" rel="noopener">${calMonthText(t('calendarMonth', 'view'))}</a>`;
+  } else if (vm.stateClass === 'is-submitted') {
+    action = `<span class="cm-st">${calMonthSvg('tick')}${calMonthText(t('calendarMonth', 'submitted'))}</span>`;
+  } else {
+    const label = t('calendarMonth', vm.stateClass === 'is-overdue' ? 'submitLate' : 'submit');
+    action = `<a class="cm-mini" href="${calMonthAttr(vm.submitUrl)}" target="_blank" rel="noopener">${calMonthText(label)}</a>`;
+  }
+  const hideBtn = `<button type="button" class="cm-x btn-delete-assignment" data-assign-id="${calMonthAttr(vm.rawId)}" title="${calMonthAttr(t('cards', 'deleteAssignmentTip'))}" aria-label="${calMonthAttr(t('cards', 'deleteAssignmentTip'))}">×</button>`;
+  return calMonthRowHtml(group === 'test' ? 'cm-t-test' : 'cm-t-task',
+    `data-assign-id="${calMonthAttr(vm.rawId)}"`, time, vm.title, sub, action, '', hideBtn);
+}
+
+function calMonthNoticeRowHtml(ev) {
+  const vm = computeNoticeCardViewModel(ev.obj || ev);
+  if (!vm) return '';
+  const a = ev.obj || ev;
+  const rawCode = String(a.courseCode || ev.courseCode || '').trim();
+  const code = rawCode ? (popupCleanSingleCourseCode(rawCode) || rawCode) : '';
+  const sub = calMonthJoin([code, vm.author]);
+  const action = `<button type="button" class="cm-mini btn-open-notice" data-ann-id="${calMonthAttr(vm.rawId)}">${calMonthText(t('calendarMonth', 'open'))}</button>`;
+  return calMonthRowHtml('cm-t-ann announcement-card', `data-ann-id="${calMonthAttr(vm.rawId)}"`, '', vm.title, sub, action, '', '');
+}
+
+function calMonthRenderDayPanel(dateKey, events) {
+  const list = document.getElementById('cal-sidebar-cards-list');
+  if (!list) return;
+  const evs = events || [];
+  const date = new Date(dateKey + 'T00:00:00');
+  const valid = !isNaN(date.getTime());
+
+  // Header: label, relative heading, sub line.
+  const diff = valid ? calMonthDayDiff(date) : 99;
+  const rel = diff === 0 ? 'today' : (diff === 1 ? 'tomorrow' : (diff === -1 ? 'yesterday' : ''));
+  const shortDate = valid ? calMonthShortDate(date) : String(dateKey);
+  const classes = evs.filter(e => calMonthGroupOf(e) === 'att').length;
+  const sub = (rel ? shortDate + ' · ' : '') +
+    t('calendarMonth', evs.length === 1 ? 'itemsOne' : 'itemsN', { n: evs.length }) +
+    (classes ? ' · ' + t('calendarMonth', classes === 1 ? 'classOne' : 'classN', { n: classes }) : '');
+  const label = document.getElementById('cal-sidebar-label');
+  const heading = document.getElementById('cal-sidebar-date-title');
+  const subEl = document.getElementById('cal-sidebar-item-count');
+  if (label) label.textContent = t('calendarMonth', 'selectedDay');
+  if (heading) heading.textContent = rel ? t('calendarMonth', rel) : shortDate;
+  if (subEl) subEl.textContent = sub;
+
+  // Groups, empty ones left out.
+  let html = '';
+  CAL_MONTH_GROUPS.forEach(g => {
+    const rows = [];
+    evs.forEach(ev => {
+      if (calMonthGroupOf(ev) !== g.key) return;
+      try {
+        if (g.key === 'att') rows.push(calMonthAttRowHtml(ev, dateKey));
+        else if (g.key === 'ann') rows.push(calMonthNoticeRowHtml(ev));
+        else rows.push(calMonthTaskRowHtml(ev, g.key));
+      } catch (err) {
+        console.warn('[SPeCTRUM Pro] day panel row skipped:', err);
+      }
+    });
+    if (!rows.length) return;
+    html += `<section class="cm-gsec"><div class="cm-gh">${calMonthText(t('calendarMonth', g.label))} <span>${rows.length}</span></div>` +
+      `<div class="cm-rows">${rows.join('')}</div></section>`;
+  });
+  if (!html) html = `<div class="cm-empty-msg">${calMonthText(t('calendarMonth', 'nothingOnDay'))}</div>`;
+
+  // A sync re-render of the same day keeps the scroll position.
+  const keep = (calMonthPanelKey === dateKey) ? list.scrollTop : 0;
+  list.innerHTML = html;
+  list.scrollTop = keep;
+  calMonthPanelKey = dateKey;
+  if (typeof attachAttendanceActions === 'function') attachAttendanceActions(list);
+}

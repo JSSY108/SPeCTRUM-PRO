@@ -492,8 +492,6 @@
     // 1. Full-Tab 35% Right Details Sidebar (Spec 4.1 Master-Detail)
     const sidebar = document.getElementById('cal-detail-sidebar');
     const calSection = document.getElementById('calendar-section');
-    const sidebarTitle = document.getElementById('cal-sidebar-date-title');
-    const sidebarCount = document.getElementById('cal-sidebar-item-count');
     const sidebarList = document.getElementById('cal-sidebar-cards-list');
 
     // Strict deduplication of items for this date (prevents duplicate attendance cards and inflated counts)
@@ -570,22 +568,11 @@
         ? `${uniqueEvents.length} item`
         : `${uniqueEvents.length} item${uniqueEvents.length === 1 ? '' : 's'}`);
 
-    if (sidebar && sidebarTitle && sidebarList) {
+    if (sidebar && sidebarList) {
       if (calSection) calSection.classList.add('has-sidebar');
       sidebar.style.display = 'flex';
-      sidebarTitle.textContent = formattedDate;
-      if (sidebarCount) sidebarCount.textContent = countLabel;
-
-      if (uniqueEvents.length === 0) {
-        sidebarList.innerHTML = `<div style="text-align:center;padding:24px 12px;color:var(--text-muted);font-size:12px;">${t('cards', 'noActToday')}</div>`;
-      } else {
-        sidebarList.innerHTML = uniqueEvents.map(ev => {
-          if (ev.type === 'task' || ev.type === 'assignment' || ev.type === 'test') return renderAssignmentCardHtml(ev.obj || ev);
-          if (ev.type === 'att' || ev.type === 'attendance') return renderTimelineAttendanceCardHtml(ev, dateKey);
-          return renderAnnouncementCardHtml(ev.obj || ev);
-        }).join('');
-        attachAttendanceActions(sidebarList);
-      }
+      // Header and grouped rows live in frontend/calendar/calendar-month.js
+      calMonthRenderDayPanel(dateKey, uniqueEvents);
     }
 
     // 2. Compatibility with existing calDayAgenda drawer

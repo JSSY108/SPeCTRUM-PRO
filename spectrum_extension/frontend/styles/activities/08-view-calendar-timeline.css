@@ -86,52 +86,6 @@
   box-sizing: border-box;
 }
 
-.cal-sidebar-header {
-  padding: 14px 18px;
-  border-bottom: 1px solid var(--border-hairline);
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-shrink: 0;
-  background: var(--bg-surface);
-}
-
-.cal-sidebar-header-top,
-.cal-sidebar-eyebrow,
-#btn-close-cal-sidebar,
-.cal-sidebar-close-btn {
-  display: none !important;
-}
-
-.cal-sidebar-date-title {
-  margin: 0;
-  font-family: 'Hanken Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  font-size: 14.5px;
-  font-weight: 700;
-  color: var(--text-primary);
-  letter-spacing: -0.2px;
-  line-height: 1.2;
-}
-
-.cal-sidebar-count-pill {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 11px;
-  font-weight: 600;
-  color: var(--text-secondary);
-  background: var(--bg-hover);
-  padding: 3px 9px;
-  border-radius: 9999px;
-  border: 1px solid var(--border-hairline);
-  letter-spacing: 0.2px;
-  white-space: nowrap;
-}
-
-.cal-sidebar-title {
-  font-size: 14px;
-  font-weight: 800;
-  color: var(--text-primary);
-}
-
 .cal-sidebar-content {
   flex: 1 1 auto;
   overflow-y: auto !important;

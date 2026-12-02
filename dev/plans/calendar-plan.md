@@ -141,7 +141,9 @@ reach their existing handler. Do not submit real attendance.
 
 ### T3 Glass and cleanup (wf-implementer)
 
-Glass rules for the new classes; remove dead count-pill and old sidebar rules from 08, 27, 28, 29 and 30
+Glass rules for the new classes, including notice rows in the day panel: they carry `.announcement-card`,
+which `29-glass-cards.css` ~248-269 paints as a full card with `!important`, so reset that under
+`#cal-detail-sidebar`; remove dead count-pill and old sidebar rules from 08, 27, 28, 29 and 30
 after a search shows no other user. VERIFY: before and after glass screenshots of Calendar, Due and
 Updates; the last two must not change.
 
@@ -169,8 +171,8 @@ that is visual.
 - **Live attendance:** a sync re-render keeps the selected day and panel scroll position.
 - **Duplicates:** an attendance session listed twice shows once in the cell and in the panel.
 - **Text safety:** every title, code and author goes through `popupEscapeHtml`.
-- **Long or missing data:** an 80-character title clips in the cell and wraps in the panel. A missing
-  course code leaves no gap.
+- **Long or missing data:** an 80-character title clips in the cell and wraps to two lines in the panel,
+  then clips (as the mockup does; the full title is in the tooltip). A missing course code leaves no gap.
 - **Keyboard:** cells are focusable, Enter or Space selects, focus ring visible in all themes. Actions
   inside rows don't trigger the cell or notice click twice.
 - **Narrow windows:** below 1000px the panel moves under the grid. At 400px nothing scrolls sideways;
@@ -178,6 +180,9 @@ that is visual.
 - **Reduced motion:** no new transitions when `prefers-reduced-motion` is set.
 
 ## Settled after review
+
+- **Test rows say "Details" when the test has details** (it opens the in-app test details modal), and "View"
+  otherwise. The mockup's "View" everywhere was placeholder text.
 
 - **Overflow stays "+N more"** (user, 2026-12-02: "Keep +N more"). No per-type summary lines on busy
   days; the day panel lists everything.
