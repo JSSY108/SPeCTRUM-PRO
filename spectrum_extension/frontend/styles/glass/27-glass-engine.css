@@ -112,7 +112,6 @@ body.has-custom-bg .unified-card,
 body.has-custom-bg .fulllist-card,
 body.has-custom-bg .calendar-card,
 body.has-custom-bg .session-card,
-body.has-custom-bg .tt-session-card,
 body.has-custom-bg .attendance-card,
 body.has-custom-bg .pref-card,
 body.has-custom-bg .sticky-date-card,
@@ -141,7 +140,6 @@ body.has-custom-bg .cal-detail-sidebar {
 [data-theme="light"] body.has-custom-bg .fulllist-card,
 [data-theme="light"] body.has-custom-bg .calendar-card,
 [data-theme="light"] body.has-custom-bg .session-card,
-[data-theme="light"] body.has-custom-bg .tt-session-card,
 [data-theme="light"] body.has-custom-bg .attendance-card,
 [data-theme="light"] body.has-custom-bg .pref-card,
 [data-theme="light"] body.has-custom-bg .sticky-date-card,
@@ -163,8 +161,7 @@ body.has-custom-bg .cal-detail-sidebar {
 body.has-custom-bg .spectrum-card:hover,
 body.has-custom-bg .scoped-card:hover,
 body.has-custom-bg .fulllist-card:hover,
-body.has-custom-bg .session-card:hover,
-body.has-custom-bg .tt-session-card:hover {
+body.has-custom-bg .session-card:hover {
   background: rgba(255, 255, 255, 0.12) !important;
   border-color: rgba(255, 255, 255, 0.35) !important;
   box-shadow: 0 12px 36px 0 rgba(0, 0, 0, 0.42), inset 0 1px 1px 0 rgba(255, 255, 255, 0.30) !important;
@@ -173,8 +170,7 @@ body.has-custom-bg .tt-session-card:hover {
 [data-theme="light"] body.has-custom-bg .spectrum-card:hover,
 [data-theme="light"] body.has-custom-bg .scoped-card:hover,
 [data-theme="light"] body.has-custom-bg .fulllist-card:hover,
-[data-theme="light"] body.has-custom-bg .session-card:hover,
-[data-theme="light"] body.has-custom-bg .tt-session-card:hover {
+[data-theme="light"] body.has-custom-bg .session-card:hover {
   background: rgba(255, 255, 255, 0.52) !important;
   border-color: rgba(255, 255, 255, 0.85) !important;
   box-shadow: 0 12px 36px 0 rgba(0, 0, 0, 0.12), inset 0 1.5px 1.5px 0 rgba(255, 255, 255, 0.90) !important;
@@ -506,12 +502,14 @@ body.has-custom-bg .timetable-export-toolbar {
   background: rgba(15, 23, 42, 0.45) !important;
   backdrop-filter: blur(20px) saturate(180%);
   -webkit-backdrop-filter: blur(20px) saturate(180%);
-  border-top: 1px solid rgba(255, 255, 255, 0.12) !important;
+  border-top: none !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12) !important;
 }
 
 [data-theme="light"] body.has-custom-bg .timetable-export-toolbar {
   background: rgba(255, 255, 255, 0.55) !important;
-  border-top: 1px solid rgba(255, 255, 255, 0.45) !important;
+  border-top: none !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.45) !important;
 }
 
 /* Preferences Row Box */

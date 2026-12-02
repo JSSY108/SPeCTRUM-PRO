@@ -5,7 +5,6 @@ let manualTimetableSessions;
 let activeIcsFilename;
 let activeIcsSessions;
 let customOverridesLoaded;
-let timetableCurrentTimetableLayout;
 let timetableIsOnePageMode;
 let liveTrackerTimer;
 let activeSessionForLocation;

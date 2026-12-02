@@ -52,9 +52,7 @@ body.has-custom-bg .version-tag {
 
 /* Refractive Glass Badge Container Tile */
 [data-theme="glass"] .brand-logo-container,
-[data-theme="glass"] .timetable-brand-icon,
-body.has-custom-bg .brand-logo-container,
-body.has-custom-bg .timetable-brand-icon {
+body.has-custom-bg .brand-logo-container {
   background: rgba(255, 255, 255, 0.12) !important;
   backdrop-filter: blur(14px) saturate(160%) !important;
   -webkit-backdrop-filter: blur(14px) saturate(160%) !important;
@@ -65,9 +63,7 @@ body.has-custom-bg .timetable-brand-icon {
 }
 
 [data-theme="glass"] .brand-logo-container:hover,
-[data-theme="glass"] .timetable-brand-icon:hover,
-body.has-custom-bg .brand-logo-container:hover,
-body.has-custom-bg .timetable-brand-icon:hover {
+body.has-custom-bg .brand-logo-container:hover {
   background: rgba(255, 255, 255, 0.20) !important;
   border-color: rgba(255, 255, 255, 0.55) !important;
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3), 0 0 12px rgba(255, 255, 255, 0.4), inset 0 1px 2px rgba(255, 255, 255, 0.65) !important;

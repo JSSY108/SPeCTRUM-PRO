@@ -241,11 +241,16 @@ const I18N = {
     timetable: {
       mainTitle: 'ACADEMIC TIMETABLE',
       term: 'TERM:',
-      contactSessions: '{n} Contact Sessions',
-      singleContactSession: '1 Contact Session',
-      vertical: 'Vertical',
-      horizontal: 'Horizontal',
-      onePage: '1 Page',
+      sem: 'SEM:',
+      semSpecial: 'Special',
+      contactSessions: '{n} classes',
+      singleContactSession: '1 class',
+      fit: 'Fit',
+      expand: 'Expand',
+      fitTitle: 'Fit the whole timetable on one screen',
+      expandTitle: 'Show the timetable at full size',
+      addEvent: 'Add event',
+      export: 'Export',
       addClass: 'Add Class',
       exportCsv: 'Export CSV',
       exportPng: 'Export PNG',
@@ -562,12 +567,17 @@ const I18N = {
     },
     timetable: {
       mainTitle: 'JADUAL WAKTU AKADEMIK',
-      term: 'SEMESTER:',
-      contactSessions: '{n} Sesi Kuliah',
-      singleContactSession: '1 Sesi Kuliah',
-      vertical: 'Menegak',
-      horizontal: 'Melintang',
-      onePage: '1 Halaman',
+      term: 'SESI:',
+      sem: 'SEM:',
+      semSpecial: 'Khas',
+      contactSessions: '{n} kelas',
+      singleContactSession: '1 kelas',
+      fit: 'Muat',
+      expand: 'Kembang',
+      fitTitle: 'Muatkan seluruh jadual dalam satu skrin',
+      expandTitle: 'Papar jadual pada saiz penuh',
+      addEvent: 'Tambah acara',
+      export: 'Eksport',
       addClass: 'Tambah Kelas',
       exportCsv: 'Eksport CSV',
       exportPng: 'Eksport PNG',
@@ -884,12 +894,17 @@ const I18N = {
     },
     timetable: {
       mainTitle: '课表',
-      term: '学期:',
+      term: '学年:',
+      sem: '学期:',
+      semSpecial: '特别',
       contactSessions: '{n} 节课',
       singleContactSession: '1 节课',
-      vertical: '纵向',
-      horizontal: '横向',
-      onePage: '单页',
+      fit: '适应',
+      expand: '展开',
+      fitTitle: '将整个课表适应一屏',
+      expandTitle: '以原始大小显示课表',
+      addEvent: '添加活动',
+      export: '导出',
       addClass: '添加课程',
       exportCsv: '导出 CSV',
       exportPng: '导出 PNG',
@@ -995,36 +1010,36 @@ function formatMonthYearHeading(d) {
   return dt.toLocaleDateString('en-US', { month: 'long', year: 'numeric' }).toUpperCase();
 }
 
-function updateTimetableTranslations() {
-  const mainTitle = document.querySelector('.timetable-main-title');
-  if (mainTitle) mainTitle.textContent = t('timetable', 'mainTitle');
+function formatTimetableSemValue(semType) {
+  const raw = String(semType || '').trim();
+  const key = raw.toUpperCase();
+  if (key === 'SEM I') return 'I';
+  if (key === 'SEM II') return 'II';
+  if (key === 'SPECIAL SEM') return t('timetable', 'semSpecial');
+  return raw;
+}
 
-  const termLabel = document.querySelector('.tt-term-label');
+function updateTimetableTranslations() {
+  const termLabel = document.getElementById('tt-term-label');
   if (termLabel) termLabel.textContent = t('timetable', 'term');
 
-  const btnVertical = document.getElementById('btn-tt-vertical');
-  if (btnVertical) {
-    const span = btnVertical.querySelector('span');
-    if (span) span.textContent = t('timetable', 'vertical');
-  }
+  const semLabel = document.getElementById('tt-sem-label');
+  if (semLabel) semLabel.textContent = t('timetable', 'sem');
 
-  const btnHorizontal = document.getElementById('btn-tt-horizontal');
-  if (btnHorizontal) {
-    const span = btnHorizontal.querySelector('span');
-    if (span) span.textContent = t('timetable', 'horizontal');
-  }
+  // Fit / Expand label, icon state and tooltip follow the current mode
+  if (typeof updateOnePageButtonUI === 'function') updateOnePageButtonUI();
 
-  const btnOnePage = document.getElementById('btn-tt-one-page');
-  if (btnOnePage) {
-    const span = document.getElementById('btn-tt-one-page-label') || btnOnePage.querySelector('span');
-    if (span) span.textContent = t('timetable', 'onePage');
-  }
+  const addEventLabel = t('timetable', 'addEvent');
+  const btnAddEvent = document.getElementById('btn-add-tt-session');
+  if (btnAddEvent) btnAddEvent.setAttribute('aria-label', addEventLabel);
+  const fabTip = document.getElementById('tt-fab-tip');
+  if (fabTip) fabTip.textContent = addEventLabel;
 
-  const btnAddClass = document.getElementById('btn-add-tt-session');
-  if (btnAddClass) {
-    const span = document.getElementById('btn-add-tt-session-label') || btnAddClass.querySelector('span');
-    if (span) span.textContent = t('timetable', 'addClass') || 'Add Class';
-  }
+  const emptyAddSpan = document.querySelector('#btn-empty-add-tt-session span');
+  if (emptyAddSpan) emptyAddSpan.textContent = '+ ' + addEventLabel;
+
+  const exportLabel = document.getElementById('btn-tt-export-label');
+  if (exportLabel) exportLabel.textContent = t('timetable', 'export');
 
   const btnCsv = document.getElementById('btn-export-timetable-csv');
   if (btnCsv) {
@@ -1054,18 +1069,14 @@ function updateTimetableTranslations() {
     : ((typeof window !== 'undefined' && typeof window.getUmAcademicInfo === 'function') ? window.getUmAcademicInfo : null);
   const termInfo = termFn ? termFn(new Date()) : (umFn ? umFn(new Date()) : { academicYear: '2026/2027', semType: 'SEM I' });
   if (acadYearEl && termInfo.academicYear) acadYearEl.textContent = termInfo.academicYear;
-  if (semTypeEl && termInfo.semType) semTypeEl.textContent = termInfo.semType;
+  if (semTypeEl && termInfo.semType) semTypeEl.textContent = formatTimetableSemValue(termInfo.semType);
 
   const countEl = document.getElementById('timetable-session-count');
   if (countEl && typeof extractWeeklyTimetableSessions === 'function') {
     const sessCount = extractWeeklyTimetableSessions().length;
-    if (currentLang === 'zh') {
-      countEl.textContent = `${sessCount} 节课`;
-    } else if (currentLang === 'bm') {
-      countEl.textContent = `${sessCount} Sesi Kuliah`;
-    } else {
-      countEl.textContent = `${sessCount} Contact Session${sessCount === 1 ? '' : 's'}`;
-    }
+    countEl.textContent = sessCount === 1
+      ? t('timetable', 'singleContactSession')
+      : t('timetable', 'contactSessions').replace('{n}', sessCount);
   }
 
   const btnDelLoc = document.getElementById('btn-delete-tt-location');

@@ -2,7 +2,6 @@
 'use strict';
 
   function timetableRenderTimetableMode() {
-    updateLayoutSwitchUI();
     updateOnePageButtonUI();
     updateIcsCapsuleUI();
     const gridEl = document.getElementById('timetable-grid');
@@ -58,14 +57,16 @@
       if (typeof window !== 'undefined' && typeof window.updateTimetableTranslations === 'function') {
         window.updateTimetableTranslations();
       } else {
-        countEl.textContent = `${sessions.length} Contact Session${sessions.length === 1 ? '' : 's'}`;
+        countEl.textContent = sessions.length === 1
+          ? getTimetableText('timetable', 'singleContactSession', '1 class')
+          : getTimetableText('timetable', 'contactSessions', '{n} classes').replace('{n}', sessions.length);
       }
     }
 
     const deletedCount = getDeletedSessionsCount();
     if (countEl) {
       if (deletedCount > 0) {
-        countEl.title = `${deletedCount} class${deletedCount > 1 ? 'es' : ''} deleted. Click to restore or click '+ Add Class'.`;
+        countEl.title = `${deletedCount} class${deletedCount > 1 ? 'es' : ''} deleted. Click to restore or click the + button.`;
         countEl.style.cursor = 'pointer';
         if (!countEl._hasRestoreClick) {
           countEl._hasRestoreClick = true;
@@ -100,7 +101,7 @@
       gridEl.style.minWidth = '0px';
       const esc = getSafeEscapeHtml();
       const emptyTitle = esc(getTimetableText('timetable', 'noSessionsFound', 'No Timetable Sessions Found'));
-      const emptyAddLabel = esc(getTimetableText('timetable', 'addClass', 'Add Class'));
+      const emptyAddLabel = esc(getTimetableText('timetable', 'addEvent', 'Add event'));
       gridEl.innerHTML = `
         <div class="tt-empty-state" style="padding: 56px 24px; text-align: center; font-family: var(--font-sans); color: var(--text-muted);">
           <div style="font-size: 32px; margin-bottom: 12px;">🗓</div>
@@ -123,11 +124,7 @@
       return;
     }
 
-    if (timetableCurrentTimetableLayout === 'horizontal') {
-      renderHorizontalGrid(gridEl, sessions);
-    } else {
-      renderVerticalGrid(gridEl, sessions);
-    }
+    renderVerticalGrid(gridEl, sessions);
 
     timetableApplyOnePageScaling();
     startLiveTimeTracker();

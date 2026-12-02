@@ -314,163 +314,6 @@
     return str.trim() || name;
   }
 
-  // RFC 5545 iCalendar (.ics) Parser for Recurring University Timetables
-  function parseICSCalendarData(icsText) {
-    if (!icsText || typeof icsText !== 'string') return [];
-
-    // Unfold multi-line iCal properties (lines starting with space or tab continue previous line)
-    const unfolded = icsText.replace(/\r\n[ \t]|\r[ \t]|\n[ \t]/g, '');
-    const lines = unfolded.split(/\r\n|\r|\n/);
-
-    const events = [];
-    let inEvent = false;
-    let current = {};
-
-    lines.forEach(line => {
-      const trimmed = line.trim();
-      if (!trimmed) return;
-      if (trimmed === 'BEGIN:VEVENT') {
-        inEvent = true;
-        current = {};
-        return;
-      }
-      if (trimmed === 'END:VEVENT') {
-        if (inEvent && (current.dtstart || current.summary)) {
-          events.push(current);
-        }
-        inEvent = false;
-        current = {};
-        return;
-      }
-      if (!inEvent) return;
-
-      const colonIdx = trimmed.indexOf(':');
-      if (colonIdx === -1) return;
-      const keyPart = trimmed.slice(0, colonIdx).toUpperCase();
-      const val = trimmed.slice(colonIdx + 1).trim();
-
-      const mainKey = keyPart.split(';')[0];
-      if (mainKey === 'SUMMARY') current.summary = val;
-      else if (mainKey === 'LOCATION') current.location = val;
-      else if (mainKey === 'DESCRIPTION') current.description = val;
-      else if (mainKey === 'DTSTART') current.dtstart = val;
-      else if (mainKey === 'DTEND') current.dtend = val;
-      else if (mainKey === 'RRULE') current.rrule = val;
-    });
-
-    const DAY_MAP = { SU: 0, MO: 1, TU: 2, WE: 3, TH: 4, FR: 5, SA: 6 };
-    const parsedSlots = [];
-    const seenSlotKeys = new Set();
-
-    events.forEach((ev, idx) => {
-      const rawSummary = ev.summary || 'Class';
-      // Extract course code e.g. "KIE1003", "GIG1003", "WIA2001"
-      const codeMatch = rawSummary.match(/\b([A-Z]{2,4}\s*\d{4}[A-Z]?)\b/i);
-      const courseCode = codeMatch ? timetableCleanSingleCourseCode(codeMatch[1].replace(/\s+/g, '')) : rawSummary.slice(0, 8).toUpperCase();
-      let courseName = rawSummary;
-      if (codeMatch) {
-        courseName = rawSummary.replace(codeMatch[0], '').replace(/^[-–—:\s/]+|[-–—:\s/]+$/g, '').trim() || courseCode;
-      }
-
-      // Type label
-      let typeLabel = 'LEC';
-      const descAll = `${rawSummary} ${ev.description || ''}`.toLowerCase();
-      if (descAll.includes('tut') || descAll.includes('tuto')) typeLabel = 'TUT';
-      else if (descAll.includes('lab')) typeLabel = 'LAB';
-      else if (descAll.includes('sem')) typeLabel = 'SEM';
-      else if (descAll.includes('wrk') || descAll.includes('workshop')) typeLabel = 'WRK';
-
-      // Occurrence
-      let occ = 'OCC 1';
-      const occMatch = descAll.match(/occ[- ]*(\d+)/i);
-      if (occMatch) occ = `OCC ${parseInt(occMatch[1], 10)}`;
-
-      const venue = ev.location || '';
-
-      const parseICSTime = (dtStr) => {
-        if (!dtStr) return null;
-        const clean = dtStr.replace(/[^\dTZ]/g, '');
-        const m = clean.match(/^(\d{4})(\d{2})(\d{2})(?:T(\d{2})(\d{2})(\d{2})?(Z)?)?/);
-        if (!m) return null;
-        const year = parseInt(m[1], 10);
-        const month = parseInt(m[2], 10) - 1;
-        const day = parseInt(m[3], 10);
-        const isUtc = Boolean(m[7]);
-
-        if (m[4] && m[5]) {
-          let h = parseInt(m[4], 10);
-          let min = parseInt(m[5], 10);
-          if (isUtc) {
-            const dateObj = new Date(Date.UTC(year, month, day, h, min));
-            return {
-              date: dateObj,
-              dayIndex: dateObj.getDay(),
-              hour: dateObj.getHours(),
-              min: dateObj.getMinutes()
-            };
-          } else {
-            const dateObj = new Date(year, month, day, h, min);
-            return {
-              date: dateObj,
-              dayIndex: dateObj.getDay(),
-              hour: h,
-              min
-            };
-          }
-        }
-        const dateObj = new Date(year, month, day);
-        return {
-          date: dateObj,
-          dayIndex: dateObj.getDay(),
-          hour: 9,
-          min: 0
-        };
-      };
-
-      const start = parseICSTime(ev.dtstart);
-      const end = parseICSTime(ev.dtend);
-      if (!start) return;
-
-      let dayIndex = start.dayIndex;
-      if (ev.rrule) {
-        const byDayMatch = ev.rrule.match(/BYDAY=([A-Z,]+)/i);
-        if (byDayMatch) {
-          const firstDay = byDayMatch[1].split(',')[0].trim().toUpperCase();
-          if (DAY_MAP[firstDay] !== undefined) {
-            dayIndex = DAY_MAP[firstDay];
-          }
-        }
-      }
-
-      const startHour = start.hour;
-      const startMin = start.min;
-      const endHour = end ? end.hour : (startHour + 2);
-      const endMin = end ? end.min : startMin;
-
-      const dedupeKey = `${dayIndex}_${startHour}_${startMin}_${endHour}_${endMin}_${courseCode}_${typeLabel}`;
-      if (seenSlotKeys.has(dedupeKey)) return;
-      seenSlotKeys.add(dedupeKey);
-
-      parsedSlots.push({
-        id: `ics_${Date.now()}_${idx}_${Math.random().toString(36).slice(2, 6)}`,
-        courseCode,
-        courseName,
-        typeLabel,
-        occ,
-        dayIndex,
-        startHour,
-        startMin,
-        endHour,
-        endMin,
-        venue,
-        isManual: true,
-        source: 'ics'
-      });
-    });
-
-    return parsedSlots;
-  }
-
   function formatIcsCapsuleName(name, maxLen = 14) {
     if (!name || typeof name !== 'string') return 'Schedule.ics';
     const trimmed = name.trim();
@@ -491,23 +334,20 @@
 
   function updateIcsCapsuleUI() {
     if (typeof document === 'undefined') return;
-    const btnImportIcs = document.getElementById('btn-import-timetable-ics');
     const capsule = document.getElementById('ics-active-capsule');
     const filenameEl = document.getElementById('ics-capsule-filename-text');
 
     const hasActiveIcs = Boolean(activeIcsFilename && Array.isArray(activeIcsSessions) && activeIcsSessions.length > 0);
 
     if (hasActiveIcs) {
-      if (btnImportIcs) btnImportIcs.style.display = 'none';
       if (capsule) {
         capsule.style.display = 'inline-flex';
-        capsule.title = `${activeIcsFilename} (${activeIcsSessions.length} session${activeIcsSessions.length === 1 ? '' : 's'}). Hover to delete or replace.`;
+        capsule.title = `${activeIcsFilename} (${activeIcsSessions.length} session${activeIcsSessions.length === 1 ? '' : 's'}) is replacing your SPeCTRUM timetable. Use x to remove it.`;
       }
       if (filenameEl) {
-        filenameEl.textContent = formatIcsCapsuleName(activeIcsFilename, 14);
+        filenameEl.textContent = formatIcsCapsuleName(activeIcsFilename, 18);
       }
     } else {
-      if (btnImportIcs) btnImportIcs.style.display = 'inline-flex';
       if (capsule) capsule.style.display = 'none';
     }
   }
@@ -944,9 +784,24 @@
       return b.durHours - a.durHours;
     });
 
-    const columns = [];
+    // Overlap clusters: a session that starts at or after the latest end so far opens a new cluster,
+    // so one overlap only narrows the classes it actually touches.
+    let columns = [];
+    let clusterSessions = [];
+    let clusterEnd = -1;
+    const closeCluster = () => {
+      clusterSessions.forEach(s => { s._totalCols = columns.length; });
+      columns = [];
+      clusterSessions = [];
+    };
     sorted.forEach(sess => {
       const sessStart = sess.startHour * 60 + sess.startMin;
+      if (clusterSessions.length > 0 && sessStart >= clusterEnd) {
+        closeCluster();
+        clusterEnd = -1;
+      }
+      clusterEnd = Math.max(clusterEnd, sess.endHour * 60 + sess.endMin);
+      clusterSessions.push(sess);
       let placed = false;
       for (let i = 0; i < columns.length; i++) {
         const lastInCol = columns[i][columns[i].length - 1];
@@ -964,10 +819,7 @@
       }
     });
 
-    const totalCols = columns.length;
-    sorted.forEach(sess => {
-      sess._totalCols = totalCols;
-    });
+    closeCluster();
 
     return sorted;
   }
