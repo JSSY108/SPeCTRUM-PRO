@@ -76,7 +76,10 @@ Logs. Left rail: Preferences, Materials, language (En / BM / 中), category togg
 Code `frontend/surfaces/modes-and-windows.js` (`setFullTabMode`).
 
 ### F1 · Calendar view
-Month grid with per-day category chips and a day-detail sidebar. `#rail-mode-calendar`.
+Toolbar with month arrows, Today, week pill, event count and filter pills, then a month grid of rounded
+cells. Tests, tutorials and notices are tinted chips that lead with their title; classes are quiet lines
+with the course and class type. The selected day's items are grouped in the panel on the right.
+`#rail-mode-calendar`; code `frontend/calendar/calendar-month.js`.
 
 ![](screenshots/full-calendar.png)
 
