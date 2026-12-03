@@ -22,6 +22,7 @@ For a single function, look it up in `dev/function-index.md`.
 | `spectrum_extension/frontend/modals/` | OCC setup, announcement and test modals, about, search |
 | `spectrum_extension/frontend/timetable/` | Timetable tab UI: grid, modes, export, controls |
 | `spectrum_extension/frontend/materials/` | Materials tab UI: tree, previews, download and filters |
+| `spectrum_extension/frontend/due-updates/` | Full-tab Due and Updates views: course filter, sections, countdowns, saved state, rail badges |
 | `spectrum_extension/frontend/content/` | Content script and its CSS, injected on spectrum.um.edu.my |
 | `spectrum_extension/frontend/styles/` | All popup CSS as `NN-name.css` in feature subfolders; `NN` is the load order |
 | `spectrum_extension/backend/background/` | Service worker: auto-attendance alarm, notifications, file preview, form submit |

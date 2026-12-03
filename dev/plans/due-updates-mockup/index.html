@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<title>SPeCTRUM Pro mockup: Due and Updates (web layout)</title>
+<style>
+@font-face { font-family: 'Plus Jakarta Sans'; font-weight: 400 800; src: url('fonts/plus-jakarta-sans-normal-latin.woff2') format('woff2'); }
+@font-face { font-family: 'JetBrains Mono'; font-weight: 400 800; src: url('fonts/jetbrains-mono-normal-latin.woff2') format('woff2'); }
+/* Dark tokens from spectrum_extension/frontend/styles/base/02-tokens.css */
+:root {
+  --bg-canvas: #0d0f12; --bg-panel: #13161b; --bg-surface: #181c22; --bg-hover: #1f242c; --bg-selected: #232832;
+  --bg-interactive: rgba(255,255,255,.06);
+  --border-subtle: rgba(255,255,255,.07); --border-medium: rgba(255,255,255,.12); --border-strong: rgba(255,255,255,.28);
+  --text-primary: #f1f5f9; --text-secondary: #94a3b8; --text-muted: #64748b;
+  --c-assign: #fb923c; --c-urgent: #f87171; --c-ok: #34d399; --c-notice: #38bdf8; --c-test: #818cf8; --c-soon: #f472b6;
+  --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif; --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--bg-canvas); color: var(--text-primary); font-family: var(--font-sans); height: 100vh; overflow: hidden; display: grid; grid-template-rows: 54px 1fr; grid-template-columns: 60px 1fr; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+.mono { font-family: var(--font-mono); }
+
+/* ---------- Shell ---------- */
+header { grid-column: 1 / -1; display: flex; align-items: center; gap: 16px; padding: 0 22px; background: var(--bg-panel); border-bottom: 1px solid var(--border-subtle); }
+.brand { font-weight: 800; font-size: 15px; letter-spacing: -.02em; display: flex; align-items: center; gap: 10px; width: 260px; }
+.brand-mark { width: 30px; height: 30px; border-radius: 6px; background: #000; border: 1px solid var(--border-medium); }
+.hd-title { flex: 1; text-align: center; font-weight: 800; font-size: 17px; letter-spacing: .02em; }
+.hd-right { display: flex; gap: 8px; align-items: center; font-size: 11.5px; width: 260px; justify-content: flex-end; }
+.pill { border: 1px solid var(--border-medium); border-radius: 6px; padding: 5px 10px; color: var(--text-secondary); white-space: nowrap; }
+.pill.on::before { content: ''; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--c-ok); margin-right: 6px; vertical-align: 1px; }
+nav { background: var(--bg-panel); border-right: 1px solid var(--border-subtle); display: flex; flex-direction: column; align-items: center; padding: 14px 0; gap: 6px; }
+nav .spacer { flex: 1; }
+.rail-btn { width: 40px; height: 40px; border-radius: 10px; display: grid; place-items: center; color: var(--text-muted); position: relative; }
+.rail-btn:hover { background: var(--bg-interactive); color: var(--text-secondary); }
+.rail-btn.active { background: var(--bg-selected); color: var(--text-primary); box-shadow: inset 0 0 0 1px var(--border-strong); }
+.rail-btn svg { width: 19px; height: 19px; }
+.rail-btn .tip { position: absolute; left: 48px; white-space: nowrap; background: var(--bg-selected); border: 1px solid var(--border-medium); padding: 4px 8px; border-radius: 6px; font-size: 11.5px; color: var(--text-primary); opacity: 0; pointer-events: none; z-index: 5; }
+.rail-btn:hover .tip { opacity: 1; }
+.rail-btn .badge { position: absolute; top: 4px; right: 4px; min-width: 16px; height: 16px; border-radius: 8px; background: var(--c-urgent); color: #0d0f12; font-size: 10px; font-weight: 800; display: grid; place-items: center; padding: 0 4px; }
+
+main { overflow: hidden; min-height: 0; }
+.page { display: none; height: 100%; min-height: 0; }
+.page.show { display: flex; flex-direction: column; }
+
+/* ---------- Toolbar shared ---------- */
+.toolbar { display: flex; align-items: center; gap: 14px; padding: 16px 24px; border-bottom: 1px solid var(--border-subtle); }
+.toolbar h1 { font-size: 24px; font-weight: 800; letter-spacing: -.03em; }
+.toolbar .summary { color: var(--text-secondary); font-size: 13px; }
+.toolbar .summary b { color: var(--text-primary); font-weight: 700; }
+.toolbar .summary .red { color: var(--c-urgent); }
+.toolbar .grow { flex: 1; }
+.list-col { min-height: 0; display: flex; flex-direction: column; border-right: 1px solid var(--border-subtle); }
+.list-col .split-list { flex: 1; border-right: 0; }
+.filter-row { padding: 16px 24px 4px; }
+.board-filter { padding: 16px 24px 0; }
+.cdrop { position: relative; display: inline-block; width: 360px; }
+.cdrop-btn { display: flex; width: 100%; align-items: center; gap: 10px; padding: 8px 14px 8px 12px; border-radius: 12px; background: var(--bg-surface); border: 1px solid var(--border-medium); font-size: 13px; font-weight: 600; }
+.cdrop-btn .chev { margin-left: auto; }
+.cdrop.open .cdrop-btn { border-radius: 12px 12px 0 0; border-bottom-color: var(--border-subtle); }
+.cdrop-btn:hover, .cdrop.open .cdrop-btn { background: var(--bg-hover); }
+.cdrop-btn .dots { display: flex; }
+.cdrop-btn .dots i { width: 10px; height: 10px; border-radius: 50%; border: 2px solid var(--bg-surface); margin-left: -3px; }
+.cdrop-btn .dots i:first-child { margin-left: 0; }
+.cdrop-btn .lbl { color: var(--text-secondary); font-weight: 500; }
+.cdrop-btn .chev { width: 12px; height: 12px; color: var(--text-muted); transition: transform .15s; }
+.cdrop.open .cdrop-btn .chev { transform: rotate(180deg); }
+.cdrop-panel { display: none; position: absolute; top: 100%; left: 0; right: 0; z-index: 20; padding: 8px; border-radius: 0 0 12px 12px; background: var(--bg-surface); border: 1px solid var(--border-medium); border-top: 0; box-shadow: 0 14px 30px rgba(0,0,0,.6); }
+.cdrop.open .cdrop-panel { display: grid; gap: 4px; }
+.cdrop-panel .cpill { width: 100%; justify-content: flex-start; border-radius: 10px; padding: 9px 12px; }
+.cdrop-panel .cpill .nm { color: var(--text-muted); font-weight: 400; margin-left: auto; padding-left: 14px; font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 190px; }
+.cdrop-foot { display: flex; justify-content: space-between; padding: 6px 6px 2px; border-top: 1px solid var(--border-subtle); margin-top: 4px; font-size: 12px; }
+.cdrop-foot button { color: var(--text-secondary); padding: 4px 6px; border-radius: 6px; }
+.cdrop-foot button:hover { color: var(--text-primary); background: var(--bg-interactive); }
+.cpill { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px 6px 8px; border-radius: 999px; background: var(--bg-surface); border: 1px solid var(--border-subtle); font-size: 13px; font-weight: 500; color: var(--text-secondary); cursor: pointer; user-select: none; }
+.cpill:hover { background: var(--bg-hover); }
+.cpill.on { color: var(--text-primary); }
+.cbox { width: 16px; height: 16px; border-radius: 4px; border: 1.5px solid var(--cc); display: grid; place-items: center; }
+.cpill.on .cbox { background: var(--cc); }
+.cbox svg { width: 11px; height: 11px; opacity: 0; }
+.cpill.on .cbox svg { opacity: 1; }
+.seg { display: flex; border: 1px solid var(--border-medium); border-radius: 8px; overflow: hidden; font-size: 12.5px; font-weight: 600; }
+.seg button { padding: 7px 12px; color: var(--text-secondary); }
+.seg button.on { background: var(--bg-selected); color: var(--text-primary); }
+.icon-btn { width: 34px; height: 34px; border-radius: 8px; display: grid; place-items: center; color: var(--text-secondary); border: 1px solid var(--border-medium); }
+
+/* ---------- DUE: board ---------- */
+.board { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; padding: 18px 24px 22px; }
+.col { min-height: 0; display: flex; flex-direction: column; background: var(--bg-panel); border: 1px solid var(--border-subtle); border-radius: 12px; overflow: hidden; }
+.col-head { display: flex; align-items: baseline; gap: 10px; padding: 14px 16px 12px; border-top: 3px solid var(--text-muted); }
+.col-head h2 { font-size: 15px; font-weight: 800; }
+.col-head .range { font-size: 12px; color: var(--text-muted); }
+.col-head .n { margin-left: auto; font-family: var(--font-mono); font-size: 13px; color: var(--text-secondary); }
+.col.overdue .col-head { border-top-color: var(--c-urgent); }
+.col.week .col-head { border-top-color: var(--c-assign); }
+.col.later .col-head { border-top-color: var(--c-test); }
+.col.overdue { background: linear-gradient(180deg, rgba(248,113,113,.06), var(--bg-panel) 40%); }
+.col-body { flex: 1; overflow-y: auto; padding: 0 12px 12px; display: flex; flex-direction: column; gap: 8px; }
+.col-empty { color: var(--text-muted); font-size: 13px; text-align: center; padding: 30px 0; }
+
+.card { background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: 9px; padding: 12px 14px; cursor: pointer; display: grid; gap: 6px; position: relative; }
+.card:hover { background: var(--bg-hover); border-color: var(--border-medium); }
+.card .top { display: flex; align-items: center; gap: 8px; font-size: 12px; }
+.code { font-family: var(--font-mono); font-size: 11.5px; color: var(--text-secondary); border: 1px solid var(--border-medium); border-radius: 5px; padding: 1px 6px; }
+.kind { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--text-muted); }
+.kind.quiz { color: var(--c-test); }
+.left { margin-left: auto; font-family: var(--font-mono); font-size: 12px; font-weight: 700; padding: 2px 7px; border-radius: 5px; }
+.left.late { color: var(--c-urgent); background: rgba(248,113,113,.12); }
+.left.soon { color: #facc15; background: rgba(250,204,21,.12); }
+.left.week { color: var(--text-secondary); background: var(--bg-interactive); }
+.left.far { color: var(--text-secondary); background: var(--bg-interactive); }
+.card .title { font-size: 14.5px; font-weight: 600; line-height: 1.35; }
+.card .bottom { display: flex; gap: 8px; font-size: 12px; color: var(--text-muted); }
+.card .bottom .st.done { color: var(--c-ok); }
+.card .bottom .st.todo { color: var(--text-secondary); }
+.card .go { position: absolute; right: 12px; bottom: 10px; font-size: 12px; font-weight: 700; opacity: 0; }
+.card:hover .go { opacity: 1; }
+.card.is-done { opacity: .55; }
+
+/* ---------- DUE: split ---------- */
+.split { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(420px, 560px) 1fr; }
+.split-list { overflow-y: auto; border-right: 1px solid var(--border-subtle); padding: 8px 0 20px; }
+.split-list { padding: 0 0 20px !important; }
+.grp { display: flex; align-items: center; gap: 8px; width: 100%; padding: 20px 24px 6px; font-size: 16px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; color: var(--text-primary); text-align: left; }
+.grp:hover .chev { color: var(--text-primary); }
+.grp .chev { width: 14px; height: 14px; color: var(--text-muted); transition: transform .15s; flex: none; }
+.sec.closed .grp .chev { transform: rotate(-90deg); }
+.grp .n { margin-left: auto; font-family: var(--font-mono); font-size: 12.5px; font-weight: 600; color: var(--text-muted); letter-spacing: 0; }
+.sec-body { padding: 0; }
+.sec.closed .sec-body { display: none; }
+.grp.g-overdue { color: var(--c-urgent); }
+.grp.g-week { color: #facc15; }
+.grp.g-later { color: #a78bfa; }
+.grp.g-none, .grp.g-plain { color: var(--text-primary); }
+.grp.blue { color: var(--c-notice); }
+.grp.g-star { color: #facc15; }
+.star { width: 28px; height: 28px; border-radius: 7px; display: grid; place-items: center; color: var(--text-muted); }
+.star svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; }
+.star:hover { color: var(--text-primary); background: var(--bg-interactive); }
+.star.on { color: #facc15; }
+.star.on svg { fill: currentColor; }
+.li .star { opacity: 0; }
+.li:hover .star, .li .star.on { opacity: 1; }
+.title-row { display: flex; align-items: flex-start; gap: 14px; }
+.star.big { width: auto; height: auto; display: inline-flex; gap: 6px; margin-top: 16px; padding: 7px 12px; border: 1px solid var(--border-medium); border-radius: 9px; font-size: 13px; font-weight: 700; white-space: nowrap; }
+.star.big.on { border-color: rgba(250,204,21,.4); background: rgba(250,204,21,.08); }
+.li.unread .ti { font-weight: 800; }
+.li .sub { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.li { display: grid; grid-template-columns: 3px 70px 1fr auto; gap: 12px; align-items: center; padding: 10px 24px; cursor: pointer; }
+.li:hover { background: var(--bg-hover); }
+.li.sel { background: var(--bg-selected); }
+.li .bar { align-self: stretch; border-radius: 2px; }
+.li .d { font-size: 13.5px; font-weight: 600; }
+.li .t { font-family: var(--font-mono); font-size: 11.5px; color: var(--text-muted); }
+.li .ti { font-size: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.li .sub { font-size: 12px; color: var(--text-secondary); }
+
+.detail { overflow-y: auto; padding: 32px 48px; }
+.detail .crumbs { display: flex; gap: 8px; align-items: center; font-size: 13px; color: var(--text-secondary); }
+.detail h2 { font-size: 28px; font-weight: 800; letter-spacing: -.02em; margin: 12px 0 18px; line-height: 1.2; max-width: 820px; }
+.facts { display: flex; gap: 12px; margin-bottom: 24px; flex-wrap: wrap; }
+.fact { background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: 10px; padding: 12px 16px; min-width: 170px; }
+.fact .k { font-size: 11px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--text-muted); }
+.fact .v { font-size: 16px; font-weight: 700; margin-top: 4px; }
+.fact .v.soon { color: #facc15; }
+.split-list, .detail { scrollbar-width: thin; scrollbar-color: rgba(255,255,255,.14) transparent; }
+.body-text { max-width: 760px; color: var(--text-secondary); font-size: 14.5px; line-height: 1.7; }
+.body-text p + p { margin-top: 12px; }
+.files { display: flex; gap: 8px; margin-top: 20px; flex-wrap: wrap; }
+.file { font-size: 13px; border: 1px solid var(--border-medium); border-radius: 8px; padding: 8px 12px; }
+.actions { display: flex; gap: 10px; margin-top: 28px; }
+.btn { font-weight: 700; font-size: 13.5px; padding: 10px 16px; border-radius: 9px; border: 1px solid var(--border-medium); }
+.btn.primary { background: var(--text-primary); color: var(--bg-canvas); border-color: var(--text-primary); }
+
+/* ---------- UPDATES: three-pane reader ---------- */
+.reader { flex: 1; min-height: 0; display: grid; grid-template-columns: 280px minmax(380px, 480px) 1fr; }
+.courses { border-right: 1px solid var(--border-subtle); overflow-y: auto; padding: 12px 10px; background: var(--bg-panel); }
+.course { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; padding: 10px 12px; border-radius: 9px; cursor: pointer; }
+.course:hover { background: var(--bg-hover); }
+.course.sel { background: var(--bg-selected); box-shadow: inset 0 0 0 1px var(--border-medium); }
+.course .cc { font-weight: 800; font-size: 14px; }
+.course .cn { grid-column: 1; font-size: 12px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.course .cnt { grid-row: 1 / 3; grid-column: 2; align-self: center; font-family: var(--font-mono); font-size: 12px; color: var(--text-muted); }
+.course .cnt.new { color: var(--bg-canvas); background: var(--c-notice); border-radius: 10px; padding: 1px 8px; font-weight: 800; }
+.courses .sep { height: 1px; background: var(--border-subtle); margin: 8px 12px; }
+
+.feed { border-right: 1px solid var(--border-subtle); overflow-y: auto; }
+.feed-day { position: sticky; top: 0; background: var(--bg-canvas); padding: 12px 20px 6px; font-size: 11.5px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--text-muted); border-bottom: 1px solid var(--border-subtle); }
+.msg { display: grid; grid-template-columns: 10px 1fr auto; gap: 4px 10px; padding: 12px 20px; cursor: pointer; border-bottom: 1px solid var(--border-subtle); }
+.msg:hover { background: var(--bg-hover); }
+.msg.sel { background: var(--bg-selected); box-shadow: inset 3px 0 0 var(--c-notice); }
+.msg .dot { width: 7px; height: 7px; border-radius: 50%; margin-top: 7px; }
+.msg.new .dot { background: var(--c-notice); }
+.msg .mt { font-size: 14px; font-weight: 600; line-height: 1.35; }
+.msg.new .mt { font-weight: 800; }
+.msg .tm { font-family: var(--font-mono); font-size: 11.5px; color: var(--text-muted); padding-top: 2px; }
+.msg .mp { grid-column: 2 / 4; font-size: 12.5px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.msg .mp .code { margin-right: 6px; }
+
+.read { overflow-y: auto; padding: 32px 48px; }
+.read .meta { display: flex; gap: 10px; align-items: center; font-size: 13px; color: var(--text-secondary); flex-wrap: wrap; }
+.read .meta .av { width: 32px; height: 32px; border-radius: 50%; background: var(--bg-selected); display: grid; place-items: center; font-weight: 800; font-size: 12px; color: var(--text-primary); }
+.read h2 { font-size: 26px; font-weight: 800; letter-spacing: -.02em; line-height: 1.25; margin: 10px 0 20px; max-width: 820px; }
+.hidden { display: none !important; }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><span class="brand-mark"></span>SPeCTRUM PRO</div>
+  <div class="hd-title" id="hd-title">DUE</div>
+  <div class="hd-right"><span class="pill on">Auto-Attendance: ACTIVE</span><span class="pill">Sync</span><span class="pill">Logs</span></div>
+</header>
+
+<nav>
+  <button class="rail-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg><span class="tip">Preferences</span></button>
+  <div class="spacer"></div>
+  <button class="rail-btn active" data-page="due"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg><span class="badge">1</span><span class="tip">Due</span></button>
+  <button class="rail-btn" data-page="updates"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span class="badge" style="background:var(--c-notice)">2</span><span class="tip">Updates</span></button>
+  <button class="rail-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><span class="tip">Calendar (later)</span></button>
+  <button class="rail-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/></svg><span class="tip">Timetable (later)</span></button>
+</nav>
+
+<main>
+<!-- ================= DUE ================= -->
+<section class="page show" id="page-due">
+  <div class="toolbar">
+    <h1>Due</h1>
+    <span class="summary"><b>10 open</b> · <span class="red">1 overdue</span> · 1 due in 24 h · updated 20:40</span>
+    <span class="grow"></span>
+    <div class="cdrop" data-drop="due"></div>
+    <div class="seg" id="due-layout"><button class="on" data-l="board">Board</button><button data-l="split">List + detail</button></div>
+    <button class="icon-btn" title="Refresh"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg></button>
+  </div>
+  <div class="board" id="board"></div>
+  <div class="split hidden" id="split">
+    <div class="list-col"><div class="split-list" id="split-list"></div></div>
+    <div class="detail" id="detail"></div>
+  </div>
+</section>
+
+<!-- ================= UPDATES ================= -->
+<section class="page" id="page-updates">
+  <div class="toolbar">
+    <h1>Updates</h1>
+    <span class="summary"><b>2 new</b> since your last visit · 7 announcements · updated 20:40</span>
+    <span class="grow"></span>
+    <div class="cdrop" data-drop="upd"></div>
+    <div class="seg" id="upd-group"><button class="on" data-g="date">By date</button><button data-g="course">By course</button></div>
+    <button class="icon-btn" title="Mark all read"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12l5 5L18 6M12 17l1 1L22 9"/></svg></button>
+    <button class="icon-btn" title="Refresh"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg></button>
+  </div>
+  <div class="split">
+    <div class="list-col"><div class="split-list" id="upd-list"></div></div>
+    <div class="detail" id="upd-detail"></div>
+  </div>
+</section>
+</main>
+
+<script>
+// ---------- sample data (shapes match what the extension already stores) ----------
+const COURSES = {
+  WIX1001: { name: 'Computing Mathematics I', occ: 1, color: '#60a5fa' },
+  WIX1002: { name: 'Fundamentals of Programming', occ: 12, color: '#a78bfa' },
+  WIX1003: { name: 'Computer Systems and Organization', occ: 17, color: '#f59e0b' },
+  WIX2001: { name: 'Thinking and Communication Skills', occ: 16, color: '#f87171' },
+  GIG1017: { name: 'Philosophy and Current Affairs', occ: 10, color: '#f472b6' },
+};
+const DUE = [
+  { id: 1, code: 'WIX1001', kind: 'Assignment', title: 'Tutorial 3 submission', d: 'Fri 27 Nov', t: '23:59', left: '4 days ago', lv: 'late', col: 'overdue', st: 'Not submitted' },
+  { id: 2, code: 'WIX1002', kind: 'Assignment', title: 'Lab 6: Recursion', d: 'Wed 2 Dec', t: '08:00', left: 'in 11 h', lv: 'soon', col: 'week', st: 'Not submitted' },
+  { id: 3, code: 'WIX1003', kind: 'Quiz', title: 'Quiz 2 closes', d: 'Fri 4 Dec', t: '17:00', left: 'in 3 d', lv: 'week', col: 'week', st: 'Not attempted' },
+  { id: 4, code: 'WIX2001', kind: 'Assignment', title: 'Assignment 2: Critical Reflection Essay', d: 'Mon 7 Dec', t: '23:59', left: 'in 6 d', lv: 'week', col: 'week', st: 'Not submitted' },
+  { id: 5, code: 'GIG1017', kind: 'Assignment', title: 'Philosophy reading response', d: 'Mon 14 Dec', t: '12:00', left: 'in 13 d', lv: 'far', col: 'later', st: 'Submitted', done: true },
+  { id: 6, code: 'WIX1002', kind: 'Assignment', title: 'Group Project Report', d: 'Fri 18 Dec', t: '23:59', left: 'in 17 d', lv: 'far', col: 'later', st: 'Draft saved' },
+  { id: 7, code: 'WIX1003', kind: 'Quiz', title: 'Quiz 3 closes', d: 'Fri 8 Jan', t: '17:00', left: 'in 38 d', lv: 'far', col: 'later', st: 'Not attempted' },
+  { id: 8, code: 'WIX1001', kind: 'Assignment', title: 'Tutorial 2 submission', col: 'none', st: 'Not submitted' },
+  { id: 9, code: 'WIX1001', kind: 'Assignment', title: '[week 5] Tutorial 4 Submission', col: 'none', st: 'Not submitted' },
+  { id: 10, code: 'WIX1001', kind: 'Assignment', title: 'Tutorial Submission (Functions)', col: 'none', st: 'Not submitted' },
+  { id: 11, code: 'WIX1001', kind: 'Assignment', title: 'Tutorial Submission', col: 'none', st: 'Not submitted' },
+];
+const COLS = [
+  { key: 'overdue', name: 'Overdue', range: 'past deadline' },
+  { key: 'week', name: 'This week', range: 'next 7 days' },
+  { key: 'later', name: 'Later', range: 'after 8 Dec' },
+  { key: 'none', name: 'No deadline', range: 'open-ended' },
+];
+const UPD = [
+  { id: 1, code: 'WIX1002', day: 'Today', tm: '16:12', ago: '4 h ago', by: 'Dr. Rasha R. J. Attaallah', scope: 'Course-wide', title: 'Hackathon Registration Deadline Extended', isNew: true, starred: true,
+    body: ['Dear students,', 'The registration deadline for the faculty hackathon has been extended to 5 December. Teams of up to four may register through the form linked below. Students from any OCC are welcome.', 'Briefing will be held in DK1 on 7 December at 2 pm.'], files: ['Hackathon_Rules.pdf'] },
+  { id: 2, code: 'WIX1002', day: 'Today', tm: '09:40', ago: '11 h ago', by: 'Dr. Rasha R. J. Attaallah', scope: 'Course-wide', title: 'Workshop: From Prompt to Program: Agentic Engineering with ILMUcode', isNew: true,
+    body: ['Join a hands-on workshop on building small programs with an AI coding agent.', 'Bring your laptop. Seats are limited to 60, first come first served.'], files: [] },
+  { id: 3, code: 'WIX1002', day: 'Mon 16 Nov', tm: '11:05', ago: '15 d ago', by: 'Dr. Rasha R. J. Attaallah', scope: 'OCC 12', title: 'Lab 5 marks released',
+    body: ['Marks for Lab 5 are now on SPeCTRUM. Please raise any queries within one week.'], files: [] },
+  { id: 4, code: 'WIX1003', day: 'Tue 20 Oct', tm: '14:03', ago: '6 w ago', by: 'Course coordinator', scope: 'Course-wide', title: 'Week 3 Announcement',
+    body: ['Starting week 3, your attendance (lecture and tutorial) will be based on OCC. Please check your timetable.'], files: [] },
+  { id: 5, code: 'WIX1003', day: 'Mon 19 Oct', tm: '07:42', ago: '6 w ago', by: 'Course coordinator', scope: 'Course-wide', title: 'Week 2 - Tutorial (Asynchronous), Lecture (Remain Physical)',
+    body: ['Dear Students,', 'Please be advised that due to the "Majlis" event, the tutorial this week runs online. Lectures remain physical.'], files: ['Tutorial_W2.pdf'] },
+  { id: 6, code: 'WIX2001', day: 'Sun 11 Oct', tm: '14:00', ago: '7 w ago', by: 'Course coordinator', scope: 'Course-wide', title: 'Update: Wednesday (14 Oct 2026) Lecture Shifted Online',
+    body: ['Following the recent announcement from the Deputy Vice-Chancellor regarding the campus event, Wednesday\'s lecture moves online. The meeting link is on the course page.'], files: [] },
+  { id: 7, code: 'GIG1017', day: 'Thu 8 Oct', tm: '10:20', ago: '8 w ago', by: 'Course coordinator', scope: 'OCC 10', title: 'Reading list for weeks 3 to 6',
+    body: ['The reading list for weeks 3 to 6 is attached. Read chapter 2 before the next class.'], files: ['Readings_W3-6.pdf'] },
+];
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const courseOn = new Set(Object.keys(COURSES));
+let dueSel = 2, updSel = 1;
+const codeTag = c => `<span class="code">${c}</span>`;
+const collapsed = new Set();
+const CHEV = '<svg class="chev" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 4.5l3 3 3-3"/></svg>';
+const section = (id, cls, label, n, rows) => `<div class="sec ${collapsed.has(id) ? 'closed' : ''}"><button class="grp ${cls}" data-sec="${id}">${CHEV}${label}<span class="n">${n}</span></button><div class="sec-body">${rows}</div></div>`;
+
+// ---------- DUE ----------
+function dueItems() { return DUE.filter(x => courseOn.has(x.code)); }
+const TICK = '<svg viewBox="0 0 12 12" fill="none" stroke="#0d0f12" stroke-width="2.2"><path d="M2.5 6.2l2.3 2.3 4.7-5"/></svg>';
+function renderPills() {
+  const all = Object.keys(COURSES), on = all.filter(c => courseOn.has(c));
+  const label = on.length === all.length ? 'All courses' : on.length === 0 ? 'No courses' : on.length <= 2 ? on.join(', ') : `${on.length} of ${all.length} courses`;
+  document.querySelectorAll('.cdrop').forEach(d => {
+    d.classList.toggle('open', openDrop === d.dataset.drop);
+    d.innerHTML = `<button class="cdrop-btn"><span class="dots">${on.map(c => `<i style="background:${COURSES[c].color}"></i>`).join('')}</span><span class="lbl">Courses</span>${label}
+      <svg class="chev" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 4.5l3 3 3-3"/></svg></button>
+      <div class="cdrop-panel">${Object.entries(COURSES).map(([c, v]) => `<button class="cpill ${courseOn.has(c) ? 'on' : ''}" data-c="${c}" style="--cc:${v.color}"><span class="cbox">${TICK}</span>${c}<span class="nm">${v.name}</span></button>`).join('')}
+      <div class="cdrop-foot"><button data-all="1">Select all</button><button data-all="0">Clear</button></div></div>`;
+  });
+}
+let openDrop = null;
+function renderChips() { renderPills(); }
+function cardHtml(x) {
+  const left = x.left ? `<span class="left ${x.lv}">${x.left}</span>` : '';
+  const when = x.d ? `<span>${x.d} · <span class="mono">${x.t}</span></span><span>·</span>` : '';
+  return `<div class="card ${x.done ? 'is-done' : ''}" data-id="${x.id}">
+    <div class="top">${codeTag(x.code)}<span class="kind ${x.kind === 'Quiz' ? 'quiz' : ''}">${x.kind}</span>${left}</div>
+    <div class="title">${esc(x.title)}</div>
+    <div class="bottom">${when}<span class="st ${x.done ? 'done' : 'todo'}">${x.done ? '✓ ' : ''}${x.st}</span></div>
+    <span class="go">Open ↗</span></div>`;
+}
+function renderBoard() {
+  const items = dueItems();
+  $('#board').innerHTML = COLS.map(c => {
+    const xs = items.filter(x => x.col === c.key);
+    return `<div class="col ${c.key}"><div class="col-head"><h2>${c.name}</h2><span class="range">${c.range}</span><span class="n">${xs.length}</span></div>
+      <div class="col-body">${xs.length ? xs.map(cardHtml).join('') : '<div class="col-empty">Nothing here</div>'}</div></div>`;
+  }).join('');
+}
+const barColor = x => x.done ? 'var(--border-medium)' : ({ late: 'var(--c-urgent)', soon: '#facc15' }[x.lv] || 'var(--border-strong)');
+function renderSplit() {
+  const items = dueItems();
+  if (!items.some(x => x.id === dueSel) && items.length) dueSel = items[0].id;
+  $('#split-list').innerHTML = COLS.map(c => {
+    const xs = items.filter(x => x.col === c.key);
+    if (!xs.length) return '';
+    return section('due:' + c.key, 'g-' + c.key, c.name, xs.length, xs.map(x => `
+      <div class="li ${x.id === dueSel ? 'sel' : ''}" data-id="${x.id}"><div class="bar" style="background:${barColor(x)}"></div>
+        <div><div class="d">${x.d ? x.d.replace(/ \w+$/, '') : '—'}</div><div class="t">${x.t || 'open'}</div></div>
+        <div style="min-width:0"><div class="ti">${esc(x.title)}</div><div class="sub">${codeTag(x.code)} · ${x.st}</div></div>
+        ${x.left ? `<span class="left ${x.lv}">${x.left}</span>` : ''}</div>`).join(''));
+  }).join('');
+  const x = DUE.find(y => y.id === dueSel);
+  $('#detail').innerHTML = !x ? '' : `
+    <div class="crumbs">${codeTag(x.code)}<span>${COURSES[x.code].name}</span><span>· OCC ${COURSES[x.code].occ}</span></div>
+    <h2>${esc(x.title)}</h2>
+    <div class="facts">
+      <div class="fact"><div class="k">Due</div><div class="v">${x.d ? `${x.d}, <span class="mono">${x.t}</span>` : 'No deadline'}</div></div>
+      <div class="fact"><div class="k">Time left</div><div class="v ${x.lv === 'soon' ? 'soon' : ''}">${x.left || '—'}</div></div>
+      <div class="fact"><div class="k">Status</div><div class="v" style="color:${x.done ? 'var(--c-ok)' : 'inherit'}">${x.st}</div></div>
+    </div>
+    <div class="body-text"><p>Submit your solutions as a single PDF. Show all working; answers without working get no marks.</p><p>Late submissions are accepted up to 24 hours after the deadline with a 10% penalty.</p></div>
+    <div class="files"><span class="file">📄 ${x.code}_${x.title.split(' ')[0]}_brief.pdf</span></div>
+    <div class="actions"><button class="btn primary">${x.kind === 'Quiz' ? 'Open quiz' : 'Submit on SPeCTRUM'} ↗</button><button class="btn">Hide from Due</button></div>`;
+}
+function renderDue() { renderChips(); renderBoard(); renderSplit(); }
+document.addEventListener('click', e => {
+  const d = e.target.closest('.cdrop');
+  if (!d) { if (openDrop) { openDrop = null; renderPills(); } return; }
+  if (e.target.closest('.cdrop-btn')) { openDrop = openDrop === d.dataset.drop ? null : d.dataset.drop; renderPills(); return; }
+  const b = e.target.closest('.cpill'), a = e.target.closest('[data-all]');
+  if (b) courseOn.has(b.dataset.c) ? courseOn.delete(b.dataset.c) : courseOn.add(b.dataset.c);
+  else if (a) Object.keys(COURSES).forEach(c => a.dataset.all === '1' ? courseOn.add(c) : courseOn.delete(c));
+  else return;
+  renderPills(); renderBoard(); renderSplit(); renderUpdList();
+});
+$('#due-layout').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  [...$('#due-layout').children].forEach(x => x.classList.toggle('on', x === b));
+  $('#board').classList.toggle('hidden', b.dataset.l !== 'board');
+  $('#split').classList.toggle('hidden', b.dataset.l !== 'split');
+});
+$('#board').addEventListener('click', e => {
+  const c = e.target.closest('.card'); if (!c) return;
+  dueSel = +c.dataset.id; $('#due-layout [data-l=split]').click(); renderSplit();
+});
+document.querySelectorAll('.split-list').forEach(el => el.addEventListener('click', e => {
+  const g = e.target.closest('.grp'); if (!g) return;
+  collapsed.has(g.dataset.sec) ? collapsed.delete(g.dataset.sec) : collapsed.add(g.dataset.sec);
+  g.parentElement.classList.toggle('closed');
+}));
+$('#split-list').addEventListener('click', e => { const l = e.target.closest('.li'); if (l) { dueSel = +l.dataset.id; renderSplit(); } });
+
+// ---------- UPDATES ----------
+let updGroup = 'date';
+function renderUpdList() {
+  const xs = UPD.filter(u => courseOn.has(u.code));
+  if (!xs.some(u => u.id === updSel)) updSel = xs[0] ? xs[0].id : null;
+  const groups = [];
+  xs.forEach(u => {
+    const key = u.starred ? 'Starred' : updGroup === 'date' ? (u.isNew ? 'New' : u.day.replace(/^\w+ /, '').replace(/^\d+ /, '')) : u.code;
+    let g = groups.find(x => x.key === key);
+    if (!g) groups.push(g = { key, items: [] });
+    g.items.push(u);
+  });
+  groups.sort((a, b) => (b.key === 'Starred') - (a.key === 'Starred'));
+  $('#upd-list').innerHTML = groups.map(g => {
+    const label = g.key === 'Starred' ? 'Starred' : updGroup === 'course' ? `${g.key} · ${COURSES[g.key].name}` : g.key === 'New' ? 'New since last visit' : g.key;
+    return section('upd:' + updGroup + ':' + g.key, g.key === 'New' ? 'blue' : g.key === 'Starred' ? 'g-star' : 'g-plain', label, g.items.length, g.items.map(u => `
+      <div class="li ${u.id === updSel ? 'sel' : ''} ${u.isNew ? 'unread' : ''}" data-id="${u.id}"><div class="bar" style="background:${u.isNew ? 'var(--c-notice)' : 'var(--border-strong)'}"></div>
+        <div><div class="d">${u.day === 'Today' ? 'Today' : u.day.replace(/ \w+$/, '')}</div><div class="t">${u.tm}</div></div>
+        <div style="min-width:0"><div class="ti">${esc(u.title)}</div><div class="sub">${updGroup === 'date' || u.starred ? `${codeTag(u.code)} · ` : ''}${esc(u.body.join(' '))}</div></div>
+        ${starBtn(u)}</div>`).join(''));
+  }).join('') || '<div class="col-empty">No announcements for this course</div>';
+  const u = UPD.find(x => x.id === updSel);
+  $('#upd-detail').innerHTML = !u ? '' : `
+    <div class="crumbs">${codeTag(u.code)}<span>${COURSES[u.code].name}</span><span>· OCC ${COURSES[u.code].occ}</span></div>
+    <div class="title-row"><h2>${esc(u.title)}</h2>${starBtn(u, true)}</div>
+    <div class="facts">
+      <div class="fact"><div class="k">From</div><div class="v">${u.by}</div></div>
+      <div class="fact"><div class="k">Posted</div><div class="v">${u.day}, <span class="mono">${u.tm}</span></div></div>
+      <div class="fact"><div class="k">For</div><div class="v">${u.scope}</div></div>
+    </div>
+    <div class="body-text">${u.body.map(p => `<p>${esc(p)}</p>`).join('')}</div>
+    ${u.files.length ? `<div class="files">${u.files.map(f => `<span class="file">📄 ${f}</span>`).join('')}</div>` : ''}
+    <div class="actions"><button class="btn primary">Open on SPeCTRUM ↗</button></div>`;
+}
+$('#upd-group').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  [...$('#upd-group').children].forEach(x => x.classList.toggle('on', x === b));
+  updGroup = b.dataset.g; renderUpdList();
+});
+const STAR = '<svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z"/></svg>';
+function starBtn(u, big) { return `<button class="star ${u.starred ? 'on' : ''} ${big ? 'big' : ''}" data-star="${u.id}" title="${u.starred ? 'Unstar' : 'Star it so you do not miss it'}">${STAR}${big ? (u.starred ? 'Starred' : 'Star') : ''}</button>`; }
+document.addEventListener('click', e => {
+  const st = e.target.closest('[data-star]'); if (!st) return;
+  e.stopPropagation(); const u = UPD.find(x => x.id === +st.dataset.star); u.starred = !u.starred; renderUpdList();
+}, true);
+$('#upd-list').addEventListener('click', e => { const l = e.target.closest('.li'); if (l) { updSel = +l.dataset.id; UPD.find(x => x.id === updSel).seen = true; renderUpdList(); } });
+
+function renderUpdates() { renderUpdList(); }
+
+// ---------- shell ----------
+document.querySelectorAll('.rail-btn[data-page]').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('.rail-btn').forEach(x => x.classList.toggle('active', x === b));
+  document.querySelectorAll('.page').forEach(p => p.classList.toggle('show', p.id === 'page-' + b.dataset.page));
+  $('#hd-title').textContent = b.dataset.page.toUpperCase();
+}));
+renderDue(); renderUpdates();
+const h = location.hash.slice(1);
+if (h === 'updates') document.querySelector('[data-page=updates]').click();
+if (h === 'split') $('#due-layout [data-l=split]').click();
+</script>
+</body>
+</html>

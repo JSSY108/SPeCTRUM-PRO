@@ -177,6 +177,10 @@
             console.warn('[SPeCTRUM Pro] Early timeline header update note:', e);
           }
         }
+      } else if (currentFullTabMode === 'due') {
+        monthHeading.textContent = t('headers', 'dueTitle');
+      } else if (currentFullTabMode === 'updates') {
+        monthHeading.textContent = t('headers', 'updatesTitle');
       } else if (currentFullTabMode === 'list') {
         monthHeading.textContent = (fullListGroupingMode === 'course')
           ? t('headers', 'byCourseFeed')

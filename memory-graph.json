@@ -127,6 +127,11 @@
       "summary": "Materials tab UI: course tree, previews, download and filters"
     },
     {
+      "id": "spectrum_extension/frontend/due-updates/",
+      "kind": "folder",
+      "summary": "Full-tab Due and Updates views: shared course filter, collapsible sections, countdowns, saved view state and rail badges, plus the Due and Updates renderers."
+    },
+    {
       "id": "spectrum_extension/frontend/content/",
       "kind": "folder",
       "summary": "Content script + css on spectrum.um.edu.my: floating capsule and iframe panel hosting popup.html?mode=floating, Present pre-selection on attendance forms, module-hash deep links. Handles OPEN_FLOATING_PANEL / TOGGLE_FLOATING_PANEL."
@@ -172,6 +177,7 @@
     { "from": "spectrum_extension/popup/popup.html", "to": "spectrum_extension/frontend/activities/", "type": "includes", "detail": "popup feature files" },
     { "from": "spectrum_extension/popup/popup.html", "to": "spectrum_extension/frontend/calendar/", "type": "includes", "detail": "popup feature files" },
     { "from": "spectrum_extension/popup/popup.html", "to": "spectrum_extension/frontend/surfaces/", "type": "includes", "detail": "popup feature files" },
+    { "from": "spectrum_extension/popup/popup.html", "to": "spectrum_extension/frontend/due-updates/", "type": "includes", "detail": "popup feature files" },
     { "from": "spectrum_extension/popup/popup.html", "to": "spectrum_extension/frontend/preferences/", "type": "includes", "detail": "popup feature files; glass-tuner.js loads last, after popup.js" },
     { "from": "spectrum_extension/popup/popup.html", "to": "spectrum_extension/frontend/modals/", "type": "includes", "detail": "popup feature files" },
     { "from": "spectrum_extension/popup/popup.html", "to": "spectrum_extension/backend/sync/", "type": "includes", "detail": "popup feature files" },
@@ -200,6 +206,8 @@
     { "from": "spectrum_extension/backend/sync/", "to": "spectrum_extension/backend/background/", "type": "storage", "detail": "shared keys: cachedAttendances, autoAttendanceEnabled/Interval, autoAttendanceLogs, nextAttendanceCheckAt, lastAttendanceCheckTime" },
     { "from": "spectrum_extension/backend/sync/", "to": "spectrum_extension/frontend/materials/", "type": "storage", "detail": "shared cachedCoursesData + cachedCoursesTime; materials keeps its own materialsDefaultSettings, which can drift from popup defaultSettings" },
     { "from": "spectrum_extension/popup/modules/timetable.js", "to": "spectrum_extension/backend/sync/", "type": "storage", "detail": "cross-window live sync via storage.onChanged, guarded by window._hasTimetableStorageListener" },
-    { "from": "spectrum_extension/popup/theme-init.js", "to": "spectrum_extension/frontend/core/", "type": "storage", "detail": "reads localStorage spectrum_theme written by setAppTheme; spectrum_custom_bg written by liquid-glass.js" }
+    { "from": "spectrum_extension/popup/theme-init.js", "to": "spectrum_extension/frontend/core/", "type": "storage", "detail": "reads localStorage spectrum_theme written by setAppTheme; spectrum_custom_bg written by liquid-glass.js" },
+    { "from": "spectrum_extension/frontend/surfaces/", "to": "spectrum_extension/frontend/due-updates/", "type": "calls", "detail": "setFullTabMode calls renderDueView / renderUpdatesView" },
+    { "from": "spectrum_extension/frontend/due-updates/", "to": "spectrum_extension/frontend/activities/", "type": "storage", "detail": "reads hiddenAssignmentIds through isAssignmentHidden; owns dueLayout, updatesGrouping, dueUpdatesHiddenCourses, dueUpdatesCollapsed, starredAnnouncementIds, updatesLastSeenAt, updatesSeenIds" }
   ]
 }

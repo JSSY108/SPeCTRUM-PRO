@@ -62,7 +62,7 @@ function surfaceScenarios() {
 // left-rail #rail-mode-* buttons (setFullTabMode in frontend/surfaces/modes-and-windows.js).
 const POPUP_TABS = ['tab-activities', 'tab-timetable', 'tab-materials', 'tab-filters', 'tab-support'];
 const ACTIVITY_SUBTABS = ['sub-announcements', 'sub-assignments', 'sub-tests', 'sub-attendance'];
-const FULLTAB_MODES = ['calendar', 'timeline', 'list', 'timetable'];
+const FULLTAB_MODES = ['calendar', 'due', 'updates', 'timetable'];
 
 function interactionScenarios() {
   const out = [];
@@ -222,6 +222,8 @@ async function runScenario(context, fixture, scenario, outDir) {
         testsCards: document.querySelectorAll('#tests-list .spectrum-card').length,
         attendanceCards: document.querySelectorAll('#attendance-list .spectrum-card').length,
         timelineNodes: document.querySelectorAll('#timeline-track > *').length,
+        dueRows: document.querySelectorAll('#due-section .du-row').length,
+        updatesRows: document.querySelectorAll('#updates-section .du-row').length,
         calDayCells: document.querySelectorAll('#cal-grid .cal-grid-cell').length,
         dateFilteredCards: document.querySelectorAll('#date-filtered-activities-list .spectrum-card').length,
         timetableSessionCards: document.querySelectorAll('#timetable-grid .tt-session-card').length,

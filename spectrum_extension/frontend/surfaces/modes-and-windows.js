@@ -223,7 +223,8 @@
   }
 
   function setFullTabMode(mode) {
-    const validModes = ['calendar', 'timeline', 'list', 'timetable', 'materials', 'preferences'];
+    if (typeof duNormalizeFullTabMode === 'function') mode = duNormalizeFullTabMode(mode);
+    const validModes = ['calendar', 'due', 'updates', 'timetable', 'materials', 'preferences'];
     if (!mode || !validModes.includes(mode)) mode = 'calendar';
 
     if (currentFullTabMode === 'preferences' && mode !== 'preferences' && hasUnsavedPreferences) {
@@ -262,17 +263,24 @@
     const matSec = document.getElementById('tab-materials');
     const prefSec = document.getElementById('tab-filters');
     const suppSec = document.getElementById('tab-support');
+    const dueSec = document.getElementById('due-section');
+    const updSec = document.getElementById('updates-section');
 
     // Reset active states on rail
     if (railBtnPref) railBtnPref.classList.remove('active');
     if (railBtnMat) railBtnMat.classList.remove('active');
-    [railModeTimeline, railModeCalendar, railModeList, railModeTimetable].forEach(b => {
+    [railModeDue, railModeCalendar, railModeUpdates, railModeTimetable].forEach(b => {
       if (b) b.classList.toggle('active', b.dataset.mode === mode);
     });
+
+    if (typeof duStopDueTicker === 'function') duStopDueTicker();
+    if (typeof duCloseCourseDropdowns === 'function') duCloseCourseDropdowns();
 
     if (calSec) calSec.style.display = 'none';
     if (tlSec) tlSec.style.display = 'none';
     if (listSec) listSec.style.display = 'none';
+    if (dueSec) dueSec.style.display = 'none';
+    if (updSec) updSec.style.display = 'none';
     if (ttSec) { ttSec.style.display = 'none'; ttSec.classList.remove('active'); }
     if (matSec) { matSec.style.display = 'none'; matSec.classList.remove('active'); }
     if (prefSec) { prefSec.style.display = 'none'; prefSec.classList.remove('active'); }
@@ -282,6 +290,8 @@
     document.body.classList.toggle('mode-materials', mode === 'materials');
     document.body.classList.toggle('mode-preferences', mode === 'preferences');
     document.body.classList.toggle('mode-calendar', mode === 'calendar');
+    document.body.classList.toggle('mode-due', mode === 'due');
+    document.body.classList.toggle('mode-updates', mode === 'updates');
     document.body.classList.toggle('mode-timeline', mode === 'timeline');
     document.body.classList.toggle('mode-list', mode === 'list');
     document.body.classList.toggle('mode-timetable', mode === 'timetable');
@@ -292,30 +302,24 @@
     const calTodayBtn = document.getElementById('btn-cal-today');
     const weekPill = document.getElementById('fulltab-week-pill');
 
-    const isNonCalendar = (mode === 'materials' || mode === 'preferences' || mode === 'timetable');
+    const isNonCalendar = ['materials', 'preferences', 'timetable', 'due', 'updates'].includes(mode);
     const isListMode = (mode === 'list');
     if (calPrevBtn) calPrevBtn.style.display = (isNonCalendar || isListMode) ? 'none' : '';
     if (calNextBtn) calNextBtn.style.display = (isNonCalendar || isListMode) ? 'none' : '';
     if (calTodayBtn) calTodayBtn.style.display = isNonCalendar ? 'none' : '';
     if (weekPill) weekPill.style.display = isNonCalendar ? 'none' : '';
 
-    if (mode === 'timeline') {
-      if (tlSec) tlSec.style.display = 'flex';
-      if (monthHeading) {
-        monthHeading.textContent = formatMonthYearHeading(new Date());
-      }
-      renderTimelineVisualizer();
+    if (mode === 'due') {
+      if (dueSec) dueSec.style.display = 'flex';
+      if (monthHeading) monthHeading.textContent = t('headers', 'dueTitle');
+      renderDueView();
     } else if (mode === 'calendar') {
       if (calSec) calSec.style.display = 'flex';
       renderCalendarView(calCurrentYear, calCurrentMonth);
-    } else if (mode === 'list') {
-      if (listSec) listSec.style.display = 'flex';
-      fullListGroupingMode = 'course';
-      fullListCurrentDate = new Date();
-      if (monthHeading) {
-        monthHeading.textContent = t('headers', 'byCourseFeed');
-      }
-      renderFullListMode(fullListCurrentDate, 1);
+    } else if (mode === 'updates') {
+      if (updSec) updSec.style.display = 'flex';
+      if (monthHeading) monthHeading.textContent = t('headers', 'updatesTitle');
+      renderUpdatesView();
     } else if (mode === 'timetable') {
       if (ttSec) {
         ttSec.style.display = 'flex';
@@ -349,4 +353,6 @@
       popupRenderHiddenAssignmentSettings();
       if (typeof updatePreferencesStorageStats === 'function') updatePreferencesStorageStats();
     }
+
+    if (typeof duLoadState === 'function') duLoadState().then(() => duUpdateRailBadges());
   }

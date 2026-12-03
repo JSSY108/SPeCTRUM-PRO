@@ -6,7 +6,10 @@ Refer to an entry by its ID (for example "change **M4**") when asking for UI wor
 Screenshots were taken on 2026-12-01 from this repo's code, rendered offline in Chrome with the smoke
 harness stub (`dev/smoke/chrome-stub.js`) and its fixture data (3 courses, clock frozen at
 14 Oct 2026 09:30 MYT). No real SPeCTRUM data or login was used. Recreate them with
-[capture-screenshots.js](capture-screenshots.js) (instructions at the end).
+[capture-screenshots.js](capture-screenshots.js) (instructions at the end). The full-tab shots, M2 and M8
+were retaken on 2026-12-02 after UI v2 part one.
+
+**UI v2 redesign:** before and after screenshots for each part are in [ui-v2/](ui-v2/README.md).
 
 All surfaces except the content-script ones (C1–C4) and the PPTX reader (X1) are the same page,
 `popup/popup.html`, opened in one of three modes:
@@ -80,16 +83,35 @@ Month grid with per-day category chips and a day-detail sidebar. `#rail-mode-cal
 |---|---|
 | ![](screenshots/full-calendar-dark.png) | ![](screenshots/full-calendar-glass.png) |
 
-### F2 · Timeline view
-Horizontal day columns (kanban style) with scroll arrows. `#rail-mode-timeline`.
+### F2 · Due
+Open assignments and quizzes in collapsible groups (Overdue, This week, Later, No deadline, then a
+collapsed Done section), with a detail pane on the right. Course dropdown filter, and a Board /
+List + detail switch. `#rail-mode-due`; code `frontend/due-updates/due-view.js`.
 
-![](screenshots/full-timeline.png)
+![](screenshots/full-due.png)
 
-### F3 · List view (by course)
-Course list on the left, dated card feed on the right, Newest/Oldest sort. `#rail-mode-list`.
-The date/course grouping toggle in the markup (`#fulllist-grouping-toggle`) is not visible.
+| Dark | Glass |
+|---|---|
+| ![](screenshots/full-due-dark.png) | ![](screenshots/full-due-glass.png) |
 
-![](screenshots/full-list.png)
+| Board | Course dropdown |
+|---|---|
+| ![](screenshots/full-due-board.png) | ![](screenshots/full-due-course-dropdown.png) |
+
+### F3 · Updates
+Announcements grouped into Starred, New since last visit, then by month or by course. Rows star on
+hover; the detail pane loads the full text and lists attachments. By date / By course switch and
+Mark all read. `#rail-mode-updates`; code `frontend/due-updates/updates-view.js`.
+
+![](screenshots/full-updates.png)
+
+| Dark | Glass |
+|---|---|
+| ![](screenshots/full-updates-dark.png) | ![](screenshots/full-updates-glass.png) |
+
+| By course | Starred |
+|---|---|
+| ![](screenshots/full-updates-by-course.png) | ![](screenshots/full-updates-starred.png) |
 
 ### F4 · Weekly timetable
 Same component as P3 at full width. `#rail-mode-timetable`.
@@ -153,8 +175,9 @@ Code `frontend/surfaces/auth-banners-and-tooltips.js` (`.attendance-rate-popover
 | M11 | Set OCC numbers (dormant) | nothing: `openOccSetupModal` in `frontend/modals/occ-setup.js` returns immediately | `#occ-setup-modal` |
 
 M3–M6, M9 and M11 were force-displayed for the screenshot, so their dynamic text is the markup
-default (M11's course list is empty because its filler code never runs). M1, M2, M7, M8 and M10
-were opened through their real buttons.
+default (M11's course list is empty because its filler code never runs). M1, M7, M8 and M10
+were opened through their real buttons. M2 was opened by calling `openAnnouncementModal` with a
+fixture announcement.
 
 ### M1 · About
 ![](screenshots/modal-about.png)
