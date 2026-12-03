@@ -424,8 +424,8 @@
   opacity: 0.55;
 }
 
-/* Cells under 130px wide (content box 114px) give the label the room: no time, no chip icon. */
-@container calcell (max-width: 113.99px) {
+/* Cells under 156px wide (content box 139.99px) give the label the room: no time, no chip icon. */
+@container calcell (max-width: 139.99px) {
   .cm-tm,
   .cm-chip svg {
     display: none;
