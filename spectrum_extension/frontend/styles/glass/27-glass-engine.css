@@ -53,7 +53,6 @@ body.has-custom-bg .fulllist-side-date-pane,
 body.has-custom-bg .fulllist-side-course-pane,
 body.has-custom-bg .fulllist-card-feed,
 body.has-custom-bg .calendar-view-wrapper,
-body.has-custom-bg .cal-main-pane,
 body.has-custom-bg .tab-content,
 body.has-custom-bg .timetable-pane,
 body.has-custom-bg .timetable-workspace-layout,
@@ -110,9 +109,7 @@ body.has-custom-bg .hero-card,
 body.has-custom-bg .hero-next-class-card,
 body.has-custom-bg .unified-card,
 body.has-custom-bg .fulllist-card,
-body.has-custom-bg .calendar-card,
 body.has-custom-bg .session-card,
-body.has-custom-bg .tt-session-card,
 body.has-custom-bg .attendance-card,
 body.has-custom-bg .pref-card,
 body.has-custom-bg .sticky-date-card,
@@ -139,9 +136,7 @@ body.has-custom-bg .cal-detail-sidebar {
 [data-theme="light"] body.has-custom-bg .hero-next-class-card,
 [data-theme="light"] body.has-custom-bg .unified-card,
 [data-theme="light"] body.has-custom-bg .fulllist-card,
-[data-theme="light"] body.has-custom-bg .calendar-card,
 [data-theme="light"] body.has-custom-bg .session-card,
-[data-theme="light"] body.has-custom-bg .tt-session-card,
 [data-theme="light"] body.has-custom-bg .attendance-card,
 [data-theme="light"] body.has-custom-bg .pref-card,
 [data-theme="light"] body.has-custom-bg .sticky-date-card,
@@ -163,8 +158,7 @@ body.has-custom-bg .cal-detail-sidebar {
 body.has-custom-bg .spectrum-card:hover,
 body.has-custom-bg .scoped-card:hover,
 body.has-custom-bg .fulllist-card:hover,
-body.has-custom-bg .session-card:hover,
-body.has-custom-bg .tt-session-card:hover {
+body.has-custom-bg .session-card:hover {
   background: rgba(255, 255, 255, 0.12) !important;
   border-color: rgba(255, 255, 255, 0.35) !important;
   box-shadow: 0 12px 36px 0 rgba(0, 0, 0, 0.42), inset 0 1px 1px 0 rgba(255, 255, 255, 0.30) !important;
@@ -173,8 +167,7 @@ body.has-custom-bg .tt-session-card:hover {
 [data-theme="light"] body.has-custom-bg .spectrum-card:hover,
 [data-theme="light"] body.has-custom-bg .scoped-card:hover,
 [data-theme="light"] body.has-custom-bg .fulllist-card:hover,
-[data-theme="light"] body.has-custom-bg .session-card:hover,
-[data-theme="light"] body.has-custom-bg .tt-session-card:hover {
+[data-theme="light"] body.has-custom-bg .session-card:hover {
   background: rgba(255, 255, 255, 0.52) !important;
   border-color: rgba(255, 255, 255, 0.85) !important;
   box-shadow: 0 12px 36px 0 rgba(0, 0, 0, 0.12), inset 0 1.5px 1.5px 0 rgba(255, 255, 255, 0.90) !important;
@@ -355,125 +348,6 @@ body.has-custom-bg .timeline-floating-nav-btn {
   color: #0f172a !important;
 }
 
-/* Month Calendar Grid & Weekday Headers */
-body.has-custom-bg .cal-cells-grid {
-  background: rgba(255, 255, 255, 0.08) !important;
-  gap: 1px !important;
-}
-
-[data-theme="light"] body.has-custom-bg .cal-cells-grid {
-  background: rgba(0, 0, 0, 0.08) !important;
-  gap: 1px !important;
-}
-
-body.has-custom-bg .cal-weekdays-row {
-  background: rgba(15, 23, 42, 0.35) !important;
-  backdrop-filter: blur(16px) saturate(180%);
-  -webkit-backdrop-filter: blur(16px) saturate(180%);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.12) !important;
-}
-
-[data-theme="light"] body.has-custom-bg .cal-weekdays-row {
-  background: rgba(255, 255, 255, 0.45) !important;
-  backdrop-filter: blur(16px) saturate(180%);
-  -webkit-backdrop-filter: blur(16px) saturate(180%);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.50) !important;
-}
-
-body.has-custom-bg .cal-weekday-cell {
-  background: transparent !important;
-  border-right: 1px solid rgba(255, 255, 255, 0.08) !important;
-  color: var(--text-secondary) !important;
-}
-
-[data-theme="light"] body.has-custom-bg .cal-weekday-cell {
-  border-right: 1px solid rgba(0, 0, 0, 0.06) !important;
-}
-
-/* Calendar Cells: Current Month (Translucent Frosted Glass Panes) */
-body.has-custom-bg .cal-grid-cell {
-  background: rgba(15, 23, 42, var(--glass-tint-op, 0.28)) !important;
-  backdrop-filter: blur(var(--glass-blur, 16px)) saturate(180%);
-  -webkit-backdrop-filter: blur(var(--glass-blur, 16px)) saturate(180%);
-  border: 1px solid rgba(255, 255, 255, 0.10) !important;
-  transition: background 0.18s ease, border-color 0.18s ease, opacity 0.18s ease;
-}
-
-[data-theme="light"] body.has-custom-bg .cal-grid-cell {
-  background: rgba(255, 255, 255, var(--glass-tint-op, 0.35)) !important;
-  border: 1px solid rgba(255, 255, 255, 0.50) !important;
-}
-
-body.has-custom-bg .cal-grid-cell:hover {
-  background: rgba(255, 255, 255, 0.12) !important;
-  border-color: rgba(255, 255, 255, 0.28) !important;
-}
-
-[data-theme="light"] body.has-custom-bg .cal-grid-cell:hover {
-  background: rgba(255, 255, 255, 0.60) !important;
-  border-color: rgba(255, 255, 255, 0.85) !important;
-}
-
-/* Calendar Cells: Other Month (Differentiated by Higher Transparency & Dimmed Tone) */
-body.has-custom-bg .cal-grid-cell.other-month {
-  background: rgba(15, 23, 42, 0.08) !important;
-  opacity: 0.38 !important;
-  border-color: rgba(255, 255, 255, 0.04) !important;
-}
-
-[data-theme="light"] body.has-custom-bg .cal-grid-cell.other-month {
-  background: rgba(255, 255, 255, 0.12) !important;
-  opacity: 0.45 !important;
-  border-color: rgba(255, 255, 255, 0.20) !important;
-}
-
-body.has-custom-bg .cal-grid-cell.other-month:hover {
-  opacity: 0.75 !important;
-  background: rgba(255, 255, 255, 0.25) !important;
-}
-
-/* Selected Calendar Day Cell */
-body.has-custom-bg .cal-grid-cell.is-selected {
-  background: rgba(255, 255, 255, 0.18) !important;
-  outline: 2px solid rgba(255, 255, 255, 0.65) !important;
-  outline-offset: -2px;
-  box-shadow: 0 0 20px rgba(0, 0, 0, 0.35) !important;
-  z-index: 5;
-}
-
-[data-theme="light"] body.has-custom-bg .cal-grid-cell.is-selected {
-  background: rgba(255, 255, 255, 0.70) !important;
-  outline: 2px solid #0f172a !important;
-  outline-offset: -2px;
-  box-shadow: 0 0 16px rgba(0, 0, 0, 0.12) !important;
-}
-
-/* Calendar Right Detail Sidebar & Header */
-body.has-custom-bg .cal-sidebar-header {
-  background: transparent !important;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.12) !important;
-}
-
-[data-theme="light"] body.has-custom-bg .cal-sidebar-header {
-  border-bottom: 1px solid rgba(255, 255, 255, 0.45) !important;
-}
-
-body.has-custom-bg .cal-sidebar-content {
-  background: transparent !important;
-}
-
-body.has-custom-bg .cal-sidebar-count-pill {
-  background: rgba(255, 255, 255, 0.10) !important;
-  border: 1px solid rgba(255, 255, 255, 0.16) !important;
-  color: inherit !important;
-}
-
-[data-theme="light"] body.has-custom-bg .cal-sidebar-count-pill {
-  background: rgba(0, 0, 0, 0.06) !important;
-  border: 1px solid rgba(0, 0, 0, 0.12) !important;
-  color: inherit !important;
-}
-
 /* Header Week Pill (SEM I · WK 07) */
 body.has-custom-bg .header-week-pill {
   background: rgba(255, 255, 255, 0.08) !important;
@@ -506,12 +380,14 @@ body.has-custom-bg .timetable-export-toolbar {
   background: rgba(15, 23, 42, 0.45) !important;
   backdrop-filter: blur(20px) saturate(180%);
   -webkit-backdrop-filter: blur(20px) saturate(180%);
-  border-top: 1px solid rgba(255, 255, 255, 0.12) !important;
+  border-top: none !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12) !important;
 }
 
 [data-theme="light"] body.has-custom-bg .timetable-export-toolbar {
   background: rgba(255, 255, 255, 0.55) !important;
-  border-top: 1px solid rgba(255, 255, 255, 0.45) !important;
+  border-top: none !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.45) !important;
 }
 
 /* Preferences Row Box */

@@ -142,6 +142,11 @@
       "summary": "All popup CSS as NN-name.css files in feature subfolders (base, surfaces, activities, modals, materials, preferences, timetable, glass). The NN prefix is the load order in popup.html; glass/ loads last and overrides earlier rules on purpose."
     },
     {
+      "id": "spectrum_extension/frontend/styles/calendar/",
+      "kind": "folder",
+      "summary": "Stylesheet for the full-tab calendar month view: toolbar, rounded day cells, event lines and the always-open day panel layout"
+    },
+    {
       "id": "spectrum_extension/frontend/styles/base/fonts/",
       "kind": "asset",
       "summary": "6 self-hosted woff2 fonts used by base/01-fonts.css"
@@ -163,6 +168,7 @@
     { "from": "spectrum_extension/manifest.json", "to": "spectrum_extension/frontend/content/", "type": "includes", "detail": "content_scripts js + css, document_idle" },
     { "from": "spectrum_extension/popup/popup.html", "to": "spectrum_extension/popup/theme-init.js", "type": "includes", "detail": "first, in <head>, before CSS" },
     { "from": "spectrum_extension/popup/popup.html", "to": "spectrum_extension/frontend/styles/", "type": "includes", "detail": "35 stylesheet links in NN order" },
+    { "from": "spectrum_extension/popup/popup.html", "to": "spectrum_extension/frontend/styles/calendar/", "type": "includes", "detail": "37-calendar-month.css, after the due-updates sheet" },
     { "from": "spectrum_extension/popup/popup.html", "to": "spectrum_extension/libs/", "type": "includes", "detail": "jszip, pdf.js before app scripts" },
     { "from": "spectrum_extension/popup/popup.html", "to": "spectrum_extension/popup/modules/utils.js", "type": "includes", "detail": "first app script" },
     { "from": "spectrum_extension/popup/popup.html", "to": "spectrum_extension/backend/timetable/", "type": "includes", "detail": "after frontend/core/timetable-globals.js" },
@@ -186,6 +192,7 @@
     { "from": "spectrum_extension/popup/popup.html", "to": "spectrum_extension/popup/popup.js", "type": "includes", "detail": "after the boot files; awaits them" },
     { "from": "spectrum_extension/popup/pptx_viewer.html", "to": "spectrum_extension/libs/", "type": "includes", "detail": "pptx-vanilla-viewer bundle + styles" },
     { "from": "spectrum_extension/popup/pptx_viewer.html", "to": "spectrum_extension/frontend/styles/", "type": "includes", "detail": "same stylesheet links as popup.html" },
+    { "from": "spectrum_extension/popup/pptx_viewer.html", "to": "spectrum_extension/frontend/styles/calendar/", "type": "includes", "detail": "same calendar stylesheet link as popup.html" },
     { "from": "spectrum_extension/popup/pptx_viewer.html", "to": "spectrum_extension/popup/pptx_viewer.js", "type": "includes", "detail": "page controller" },
     { "from": "spectrum_extension/frontend/styles/", "to": "spectrum_extension/frontend/styles/base/fonts/", "type": "includes", "detail": "@font-face in base/01-fonts.css" },
     { "from": "spectrum_extension/frontend/materials/", "to": "spectrum_extension/popup/pptx_viewer.html", "type": "calls", "detail": "opens pptx_viewer.html?url=...&title=..." },

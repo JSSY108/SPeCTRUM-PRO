@@ -292,9 +292,7 @@
     }
     const fulltabHeading = document.getElementById('fulltab-month-heading');
     if (fulltabHeading && currentFullTabMode === 'calendar') {
-      fulltabHeading.textContent = (currentLang === 'zh')
-        ? `${calCurrentYear}年 ${monthNames[calCurrentMonth]}`
-        : `${monthNames[calCurrentMonth].toUpperCase()} ${calCurrentYear}`;
+      fulltabHeading.textContent = t('headers', 'calendarTitle');
     }
     const calTargetDate = new Date(calCurrentYear, calCurrentMonth, 1);
     const calUmInfo = popupGetUmAcademicInfo(calTargetDate);
@@ -483,129 +481,17 @@
     const weekdaysHeader = document.getElementById('cal-weekdays-header');
     if (weekdaysHeader) weekdaysHeader.style.setProperty('--cal-col-template', 'repeat(7, minmax(0, 1fr))');
 
-    // Build Monthly Grid Days (Monday through Sunday)
-    const firstDay = new Date(calCurrentYear, calCurrentMonth, 1);
-    const lastDate = new Date(calCurrentYear, calCurrentMonth + 1, 0).getDate();
-    const startingDay = (firstDay.getDay() + 6) % 7;
-    const prevMonthLastDate = new Date(calCurrentYear, calCurrentMonth, 0).getDate();
-
-    let gridHtml = '';
-    const nowKey = formatDateKey(new Date());
-
-    // Previous month padding days
-    for (let i = startingDay - 1; i >= 0; i--) {
-      const pDay = prevMonthLastDate - i;
-      const pDate = new Date(calCurrentYear, calCurrentMonth - 1, pDay);
-      const pKey = formatDateKey(pDate);
-      const pEvents = eventsByDate.get(pKey) || [];
-      gridHtml += renderCalCellHtml(pDate, pKey, pEvents, true, nowKey, false);
-    }
-
-    // Current month days
-    for (let day = 1; day <= lastDate; day++) {
-      const cDate = new Date(calCurrentYear, calCurrentMonth, day);
-      const cKey = formatDateKey(cDate);
-      const cEvents = eventsByDate.get(cKey) || [];
-      gridHtml += renderCalCellHtml(cDate, cKey, cEvents, false, nowKey, false);
-    }
-
-    // Next month padding days to complete grid
-    const totalRendered = startingDay + lastDate;
-    const remaining = (7 - (totalRendered % 7)) % 7;
-    for (let n = 1; n <= remaining; n++) {
-      const nDate = new Date(calCurrentYear, calCurrentMonth + 1, n);
-      const nKey = formatDateKey(nDate);
-      const nEvents = eventsByDate.get(nKey) || [];
-      gridHtml += renderCalCellHtml(nDate, nKey, nEvents, true, nowKey, false);
-    }
-
-    calGrid.innerHTML = gridHtml;
-
-    // Attach click events to cells -> shrinks to 65% width and opens 35% right details sidebar
-    calGrid.querySelectorAll('.cal-grid-cell').forEach(cell => {
-      cell.addEventListener('click', () => {
-        const key = cell.dataset.dateKey;
-        calSelectedDateKey = key;
-        calGrid.querySelectorAll('.cal-grid-cell').forEach(c => c.classList.remove('is-selected'));
-        cell.classList.add('is-selected');
-        showDayAgenda(key, eventsByDate.get(key) || []);
-      });
-    });
-
-    if (calSelectedDateKey) {
-      showDayAgenda(calSelectedDateKey, eventsByDate.get(calSelectedDateKey) || []);
-    }
+    // Toolbar, grid, overflow fit and the selected day's panel live in frontend/calendar/calendar-month.js
+    if (!calSelectedDateKey) calSelectedDateKey = formatDateKey(new Date());
+    calMonthRender(eventsByDate, calCurrentYear, calCurrentMonth, calUmInfo, monthNames);
 
     renderOccBanners();
-  }
-
-  function renderCalCellHtml(date, dateKey, events, isOtherMonth, nowKey, isCompressed = false) {
-    const isToday = dateKey === nowKey;
-    const isSelected = dateKey === calSelectedDateKey;
-
-    const taskCount = events.filter(e => e.type === 'task').length;
-    const testCount = events.filter(e => e.type === 'test').length;
-    const attCount = events.filter(e => e.type === 'att').length;
-    const annCount = events.filter(e => e.type === 'ann').length;
-
-    const labelNotice = currentLang === 'zh' ? '通知' : (currentLang === 'bm' ? 'Notis' : 'Notice');
-    const labelAssign = currentLang === 'zh' ? '作业' : (currentLang === 'bm' ? 'Tugasan' : 'Tutorial');
-    const labelTest = currentLang === 'zh' ? '测验' : (currentLang === 'bm' ? 'Ujian' : 'Test');
-    const labelAtt = currentLang === 'zh' ? '签到' : (currentLang === 'bm' ? 'Kehadiran' : 'Attendance');
-
-    let pillsHtml = '';
-    if (annCount > 0) {
-      pillsHtml += `
-        <div class="cal-count-pill pill-notice">
-          <span class="pill-left">${MINI_ICONS.notice} ${labelNotice}</span>
-          <span class="pill-count">${annCount}</span>
-        </div>
-      `;
-    }
-    if (taskCount > 0) {
-      pillsHtml += `
-        <div class="cal-count-pill pill-assignment">
-          <span class="pill-left">${MINI_ICONS.assignment} ${labelAssign}</span>
-          <span class="pill-count">${taskCount}</span>
-        </div>
-      `;
-    }
-    if (testCount > 0) {
-      pillsHtml += `
-        <div class="cal-count-pill pill-test">
-          <span class="pill-left">${MINI_ICONS.test} ${labelTest}</span>
-          <span class="pill-count">${testCount}</span>
-        </div>
-      `;
-    }
-    if (attCount > 0) {
-      pillsHtml += `
-        <div class="cal-count-pill pill-attendance">
-          <span class="pill-left">${MINI_ICONS.attendance} ${labelAtt}</span>
-          <span class="pill-count">${attCount}</span>
-        </div>
-      `;
-    }
-
-    return `
-      <div class="cal-grid-cell ${isOtherMonth ? 'other-month' : ''} ${isToday ? 'is-today' : ''} ${isSelected ? 'is-selected' : ''} ${isCompressed ? 'is-compressed' : ''}" data-date-key="${dateKey}">
-        <div class="cal-cell-header">
-          <span class="cal-cell-num">${date.getDate()}</span>
-          ${isToday ? '<span class="cal-cell-today-dot"></span>' : ''}
-        </div>
-        <div class="cal-pills-stack">
-          ${pillsHtml}
-        </div>
-      </div>
-    `;
   }
 
   function showDayAgenda(dateKey, events = []) {
     // 1. Full-Tab 35% Right Details Sidebar (Spec 4.1 Master-Detail)
     const sidebar = document.getElementById('cal-detail-sidebar');
     const calSection = document.getElementById('calendar-section');
-    const sidebarTitle = document.getElementById('cal-sidebar-date-title');
-    const sidebarCount = document.getElementById('cal-sidebar-item-count');
     const sidebarList = document.getElementById('cal-sidebar-cards-list');
 
     // Strict deduplication of items for this date (prevents duplicate attendance cards and inflated counts)
@@ -682,22 +568,11 @@
         ? `${uniqueEvents.length} item`
         : `${uniqueEvents.length} item${uniqueEvents.length === 1 ? '' : 's'}`);
 
-    if (sidebar && sidebarTitle && sidebarList) {
+    if (sidebar && sidebarList) {
       if (calSection) calSection.classList.add('has-sidebar');
       sidebar.style.display = 'flex';
-      sidebarTitle.textContent = formattedDate;
-      if (sidebarCount) sidebarCount.textContent = countLabel;
-
-      if (uniqueEvents.length === 0) {
-        sidebarList.innerHTML = `<div style="text-align:center;padding:24px 12px;color:var(--text-muted);font-size:12px;">${t('cards', 'noActToday')}</div>`;
-      } else {
-        sidebarList.innerHTML = uniqueEvents.map(ev => {
-          if (ev.type === 'task' || ev.type === 'assignment' || ev.type === 'test') return renderAssignmentCardHtml(ev.obj || ev);
-          if (ev.type === 'att' || ev.type === 'attendance') return renderTimelineAttendanceCardHtml(ev, dateKey);
-          return renderAnnouncementCardHtml(ev.obj || ev);
-        }).join('');
-        attachAttendanceActions(sidebarList);
-      }
+      // Header and grouped rows live in frontend/calendar/calendar-month.js
+      calMonthRenderDayPanel(dateKey, uniqueEvents);
     }
 
     // 2. Compatibility with existing calDayAgenda drawer

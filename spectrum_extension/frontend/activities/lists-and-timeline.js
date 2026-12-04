@@ -933,7 +933,7 @@
 
       // Update top header month to reflect timeline view
       const topMonthHeading = document.getElementById('fulltab-month-heading');
-      if (topMonthHeading) {
+      if (topMonthHeading && currentFullTabMode === 'timeline') {
         const topDay = populatedDays.find(d => d.isToday) || populatedDays[0];
         if (topDay) {
           const dObj = topDay.date instanceof Date ? topDay.date : new Date(topDay.date);
