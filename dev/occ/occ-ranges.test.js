@@ -163,16 +163,17 @@ test('subsectionModulesNamingOccsAreMarkers', () => {
     mod(5, 'Task 69', { section: 'OCC/Group 69 | Dr. B', sectionId: 10, itemId: 501 }),
     mod(6, 'Final essay', { section: 'Assessment', sectionId: 11 }),
   ]);
+  // Web: a subsection's range ends with the subsection (Android lets it run on into the next section).
   assert.deepStrictEqual(
     e,
     [
-      Item(1), Marker('OCC/Group 13 | Dr. A'), Item(3),
-      Marker('OCC/Group 69 | Dr. B'), Item(5), Item(6),
+      Item(1), Marker('OCC/Group 13 | Dr. A'), Item(3), End,
+      Marker('OCC/Group 69 | Dr. B'), Item(5), End, Item(6),
     ],
   );
-  assert.deepStrictEqual(OccRanges.hidden(e, 13), set(5, 6));
+  assert.deepStrictEqual(OccRanges.hidden(e, 13), set(5));
   assert.deepStrictEqual(OccRanges.hidden(e, 69), set(3));
-  assert.deepStrictEqual(OccRanges.hidden(e, 5), set(3, 5, 6));
+  assert.deepStrictEqual(OccRanges.hidden(e, 5), set(3, 5));
 });
 
 test('topLevelSectionTitlesAreMarkers', () => {
@@ -576,5 +577,85 @@ describe('web extensions', () => {
     assert.deepStrictEqual(order(strings), order(numeric));
     assert.deepStrictEqual(order(numeric), [1, 2, 4, 3]);
     assert.deepStrictEqual(OccRanges.entries(strings), OccRanges.entries(numeric));
+  });
+
+  test('a subsection marker ends where its subsection ends', () => {
+    const mods = [
+      mod(1, 'Dr A (OCC 2,3)', 'subsection', { section: 'Lecturers', sectionId: 10, instance: 1 }),
+      mod(11, 'A notes', { section: 'Dr A (OCC 2,3)', sectionId: 20, itemId: 1 }),
+      mod(2, 'Dr B', 'subsection', { section: 'Lecturers', sectionId: 10, instance: 2 }),
+      mod(12, 'B notes', { section: 'Dr B', sectionId: 21, itemId: 2 }),
+      mod(13, 'After', { section: 'Lecturers', sectionId: 10 }),
+    ];
+    assert.deepStrictEqual(OccRanges.hidden(OccRanges.entries(mods), 1), set(11));
+    assert.deepStrictEqual(OccRanges.hidden(OccRanges.entries(mods), 2), set());
+  });
+
+  test('a plain subsection nested inside a subsection marker stays in its range', () => {
+    const mods = [
+      mod(1, 'OCC 4', 'subsection', { section: 'Topic 1', sectionId: 10, instance: 1 }),
+      mod(7, 'Tutorials', 'subsection', { section: 'OCC 4', sectionId: 20, instance: 7, itemId: 1 }),
+      mod(9, 'Tut 1', { section: 'Tutorials', sectionId: 30, itemId: 7 }),
+      mod(14, 'Next', { section: 'Topic 1', sectionId: 10 }),
+    ];
+    assert.deepStrictEqual(OccRanges.hidden(OccRanges.entries(mods), 1), set(7, 9));
+    assert.deepStrictEqual(OccRanges.hidden(OccRanges.entries(mods), 4), set());
+  });
+
+  test('a section title marker still covers its plain subsections', () => {
+    const mods = [
+      mod(1, 'Lab', 'subsection', { section: 'OCC 5', sectionId: 10, instance: 1 }),
+      mod(11, 'Lab 1', { section: 'Lab', sectionId: 20, itemId: 1 }),
+      mod(12, 'Quiz', { section: 'OCC 5', sectionId: 10 }),
+    ];
+    assert.deepStrictEqual(OccRanges.hidden(OccRanges.entries(mods), 1), set(1, 11, 12));
+  });
+
+
+  test('items after a section title marker in a later plain section are spilled', () => {
+    const mods = [
+      mod(1, 'Lab A', { section: 'Dr P (Occ 10, 11, 12 ONLY)', sectionId: 10 }),
+      mod(2, 'Lab notes', { section: 'Lab Material', sectionId: 11 }),
+    ];
+    assert.deepStrictEqual(OccRanges.entries(mods), [Marker('Dr P (Occ 10, 11, 12 ONLY)'), Item(1), Item(2)]);
+    assert.deepStrictEqual(OccRanges.spilled(mods), set(2));
+  });
+
+  test('an empty header section spills into the section after it', () => {
+    const mods = [empty(2, 'Dr M OCC 11'), mod(3, 'Quiz 1', { section: 'Quizzes', sectionId: 3 })];
+    assert.deepStrictEqual(OccRanges.spilled(mods), set(3));
+  });
+
+  test('subsection descendants and same-section items are not spilled', () => {
+    const mods = [
+      mod(1, 'Dr A (OCC 2,3)', 'subsection', { section: 'Lecturers', sectionId: 10, instance: 1 }),
+      mod(11, 'A notes', { section: 'Dr A (OCC 2,3)', sectionId: 20, itemId: 1 }),
+      mod(5, 'OCC 1', 'label', { section: 'Topic 1', sectionId: 30 }),
+      mod(6, 'Lab', { section: 'Topic 1', sectionId: 30 }),
+      mod(7, 'Lab 2', { section: 'Topic 2', sectionId: 31 }),
+    ];
+    assert.deepStrictEqual(OccRanges.spilled(mods), set(7));
+  });
+
+  test('a label marker inside a subsection does not cancel the subsection END', () => {
+    const mods = [
+      mod(1, 'Dr A (OCC 2,3)', 'subsection', { section: 'Lecturers', sectionId: 10, instance: 1 }),
+      mod(11, 'OCC 2 & 3 only', 'label', { section: 'Dr A (OCC 2,3)', sectionId: 20, itemId: 1 }),
+      mod(12, 'A task', { section: 'Dr A (OCC 2,3)', sectionId: 20, itemId: 1 }),
+      mod(2, 'Dr B', 'subsection', { section: 'Lecturers', sectionId: 10, instance: 2 }),
+      mod(13, 'B task', { section: 'Dr B', sectionId: 21, itemId: 2 }),
+    ];
+    assert.deepStrictEqual(OccRanges.hidden(OccRanges.entries(mods), 1), set(12));
+  });
+
+  test('a subsection range end restores the range that enclosed it', () => {
+    const mods = [
+      mod(1, 'Quiz A', { section: 'OCC 5', sectionId: 10 }),
+      mod(2, 'OCC 6 Lab', 'subsection', { section: 'OCC 5', sectionId: 10, instance: 2 }),
+      mod(21, 'Lab 6 task', { section: 'OCC 6 Lab', sectionId: 20, itemId: 2 }),
+      mod(3, 'Quiz B', { section: 'OCC 5', sectionId: 10 }),
+    ];
+    assert.deepStrictEqual(OccRanges.hidden(OccRanges.entries(mods), 6), set(1, 3));
+    assert.deepStrictEqual(OccRanges.hidden(OccRanges.entries(mods), 5), set(21));
   });
 });

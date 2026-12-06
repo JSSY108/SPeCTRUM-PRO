@@ -286,6 +286,7 @@
 
     // 3. Scan announcementsData
     announcementsData.forEach(ann => {
+      if (typeof isOtherOccAnnouncement === 'function' && isOtherOccAnnouncement(ann)) return;
       const cid = String(ann.courseId || 'general');
       if (cid !== 'general') {
         const item = registerCourse(cid, ann.courseCode, ann.courseName, null);

@@ -221,6 +221,10 @@
     { "from": "spectrum_extension/popup/modules/timetable.js", "to": "spectrum_extension/backend/sync/", "type": "storage", "detail": "cross-window live sync via storage.onChanged, guarded by window._hasTimetableStorageListener" },
     { "from": "spectrum_extension/popup/theme-init.js", "to": "spectrum_extension/frontend/core/", "type": "storage", "detail": "reads localStorage spectrum_theme written by setAppTheme; spectrum_custom_bg written by liquid-glass.js" },
     { "from": "spectrum_extension/frontend/surfaces/", "to": "spectrum_extension/frontend/due-updates/", "type": "calls", "detail": "setFullTabMode calls renderDueView / renderUpdatesView" },
-    { "from": "spectrum_extension/frontend/due-updates/", "to": "spectrum_extension/frontend/activities/", "type": "storage", "detail": "reads hiddenAssignmentIds through isAssignmentHidden; owns dueLayout, updatesGrouping, dueUpdatesHiddenCourses, dueUpdatesCollapsed, starredAnnouncementIds, updatesLastSeenAt, updatesSeenIds" }
+    { "from": "spectrum_extension/frontend/due-updates/", "to": "spectrum_extension/frontend/activities/", "type": "storage", "detail": "reads hiddenAssignmentIds through isAssignmentHidden; owns dueLayout, updatesGrouping, dueUpdatesHiddenCourses, dueUpdatesCollapsed, starredAnnouncementIds, updatesLastSeenAt, updatesSeenIds" },
+    { "from": "spectrum_extension/backend/fetchers/", "to": "spectrum_extension/backend/occ/", "type": "calls", "detail": "assignments.js calls OccRanges.sections / spilled and SectionOcc.paths on the modules readCoursePageModules reads from a course page" },
+    { "from": "spectrum_extension/frontend/boot/", "to": "spectrum_extension/backend/sync/", "type": "calls", "detail": "Auto-Detect and boot OCC detection call OccTrust.clearGuessed for each detected OCC" },
+    { "from": "spectrum_extension/frontend/modals/", "to": "spectrum_extension/backend/sync/", "type": "calls", "detail": "OCC steppers and input in about-search-misc.js call OccTrust.clearGuessed when the user edits a course OCC; occ-trust.js stores guesses under courseOccGuessed and courseOccGuessMigrated" },
+    { "from": "spectrum_extension/frontend/activities/", "to": "spectrum_extension/backend/sync/", "type": "calls", "detail": "isOtherOccAssignment / isOtherOccAnnouncement read the trusted OCC through OccTrust.occFor" }
   ]
 }

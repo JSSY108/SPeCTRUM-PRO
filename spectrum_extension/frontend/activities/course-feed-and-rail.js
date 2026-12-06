@@ -50,7 +50,7 @@
     const showTests = isActivityActive('test');
     const showAtt = isActivityActive('attendance');
 
-    const matchedAnns = showNotice ? announcementsData.filter(a => isActivityForCourse(a, cInfo)) : [];
+    const matchedAnns = showNotice ? announcementsData.filter(a => isActivityForCourse(a, cInfo) && !(typeof isOtherOccAnnouncement === 'function' && isOtherOccAnnouncement(a))) : [];
     const matchedAssigns = assignmentsData.filter(a => {
       if (typeof isAssignmentHidden === 'function' && isAssignmentHidden(a)) return false;
       if (!isActivityForCourse(a, cInfo)) return false;
@@ -461,6 +461,7 @@
       const targetDateKey = activeDateFilter || miniCalSelectedDateKey || formatDateKey(new Date());
 
       let dAnns = showNotice && (typeof announcementsData !== 'undefined') ? announcementsData.filter(a => {
+        if (typeof isOtherOccAnnouncement === 'function' && isOtherOccAnnouncement(a)) return false;
         const d = a.timestamp instanceof Date ? a.timestamp : new Date(a.timestamp || 0);
         return !isNaN(d.getTime()) && formatDateKey(d) === targetDateKey;
       }) : [];
@@ -516,7 +517,7 @@
       }
     } else {
       // ── Courses Mode: count across the whole semester ──
-      let allAnns = showNotice && (typeof announcementsData !== 'undefined') ? announcementsData : [];
+      let allAnns = showNotice && (typeof announcementsData !== 'undefined') ? announcementsData.filter(a => !(typeof isOtherOccAnnouncement === 'function' && isOtherOccAnnouncement(a))) : [];
       let allAssigns = (typeof assignmentsData !== 'undefined') ? assignmentsData.filter(a => {
         if (typeof isAssignmentHidden === 'function' && isAssignmentHidden(a)) return false;
         const isTest = isTestActivity(a);
@@ -994,6 +995,7 @@
     ) : null;
 
     announcementsData.forEach(ann => {
+      if (typeof isOtherOccAnnouncement === 'function' && isOtherOccAnnouncement(ann)) return;
       if (activeCourse && !isActivityForCourse(ann, activeCourse)) return;
       if (ann.timestamp) {
         const d = (ann.timestamp instanceof Date) ? ann.timestamp : new Date(ann.timestamp);
@@ -1241,6 +1243,7 @@
 
       // 1. Notices for this date
       let allAnns = showNotice ? announcementsData.filter(a => {
+        if (typeof isOtherOccAnnouncement === 'function' && isOtherOccAnnouncement(a)) return false;
         const d = a.timestamp instanceof Date ? a.timestamp : new Date(a.timestamp || 0);
         return !isNaN(d.getTime()) && formatDateKey(d) === dateKey;
       }) : [];
@@ -1465,7 +1468,7 @@
     let attCount = 0;
 
     if (popupSidebarMode === 'courses' && activeCourse) {
-      annCount = (typeof announcementsData !== 'undefined') ? announcementsData.filter(a => isActivityForCourse(a, activeCourse)).length : 0;
+      annCount = (typeof announcementsData !== 'undefined') ? announcementsData.filter(a => isActivityForCourse(a, activeCourse) && !(typeof isOtherOccAnnouncement === 'function' && isOtherOccAnnouncement(a))).length : 0;
       const cAssigns = (typeof assignmentsData !== 'undefined') ? assignmentsData.filter(a => {
         if (!isActivityForCourse(a, activeCourse)) return false;
         return (typeof isAssignmentMatchingOcc === 'function') ? isAssignmentMatchingOcc(a, activeCourse.userOcc) : true;
@@ -1481,6 +1484,7 @@
       const targetDateKey = activeDateFilter || miniCalSelectedDateKey || formatDateKey(new Date());
       const isTargetToday = (targetDateKey === formatDateKey(new Date()));
       let dAnns = (typeof announcementsData !== 'undefined') ? announcementsData.filter(a => {
+        if (typeof isOtherOccAnnouncement === 'function' && isOtherOccAnnouncement(a)) return false;
         const d = a.timestamp instanceof Date ? a.timestamp : new Date(a.timestamp || 0);
         return !isNaN(d.getTime()) && formatDateKey(d) === targetDateKey;
       }) : [];
@@ -1527,7 +1531,7 @@
       testCount = dAssigns.filter(a => isTestActivity(a)).length;
       attCount = seenRailAttSigs.size;
     } else {
-      annCount = (typeof announcementsData !== 'undefined') ? announcementsData.length : 0;
+      annCount = (typeof announcementsData !== 'undefined') ? announcementsData.filter(a => !(typeof isOtherOccAnnouncement === 'function' && isOtherOccAnnouncement(a))).length : 0;
       const allActive = (typeof assignmentsData !== 'undefined') ? assignmentsData.filter(a => !isAssignmentHidden(a)) : [];
       assignCount = allActive.filter(a => !isTestActivity(a)).length;
       testCount = allActive.filter(a => isTestActivity(a)).length;

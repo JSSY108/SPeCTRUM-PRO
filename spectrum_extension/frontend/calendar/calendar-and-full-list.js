@@ -455,6 +455,7 @@
     // 3. Announcements
     if (showAnn) {
       announcementsData.forEach(ann => {
+        if (typeof isOtherOccAnnouncement === 'function' && isOtherOccAnnouncement(ann)) return;
         if (ann.timestamp) {
           const d = (ann.timestamp instanceof Date) ? ann.timestamp : new Date(ann.timestamp);
           if (!isNaN(d.getTime())) {
@@ -682,6 +683,7 @@
 
     if (showAnn) {
       announcementsData.forEach(ann => {
+        if (typeof isOtherOccAnnouncement === 'function' && isOtherOccAnnouncement(ann)) return;
         if (ann.timestamp) {
           const d = (ann.timestamp instanceof Date) ? ann.timestamp : new Date(ann.timestamp);
           if (d && !isNaN(d.getTime())) dateSet.add(formatDateKey(d));
@@ -864,6 +866,7 @@
     // 3. Announcements
     if (showAnn) {
       announcementsData.forEach(ann => {
+        if (typeof isOtherOccAnnouncement === 'function' && isOtherOccAnnouncement(ann)) return;
         if (ann.timestamp) {
           const rawD = ann.timestamp;
           const d = (rawD instanceof Date) ? rawD : (rawD ? new Date(rawD) : null);
@@ -948,7 +951,7 @@
       let totalAllActivities = 0;
 
       courses.forEach(c => {
-        const cAnns = announcementsData.filter(a => isActivityForCourse(a, c)).length;
+        const cAnns = announcementsData.filter(a => isActivityForCourse(a, c) && !(typeof isOtherOccAnnouncement === 'function' && isOtherOccAnnouncement(a))).length;
         const cAssigns = assignmentsData.filter(a => !isAssignmentHidden(a) && isActivityForCourse(a, c) && ((typeof isAssignmentMatchingOcc === 'function') ? isAssignmentMatchingOcc(a, c.userOcc) : true)).length;
         const cAtt = attendancesData.filter(a => (typeof isAttendanceHidden !== 'function' || !isAttendanceHidden(a)) && isActivityForCourse(a, c)).length;
         const count = cAnns + cAssigns + cAtt;
@@ -1019,7 +1022,7 @@
       const showTasks = isActivityActive('tutorial');
       const showAtt = isActivityActive('attendance');
 
-      const matchedAnns = showNotice ? announcementsData.filter(a => isActivityForCourse(a, cInfo)) : [];
+      const matchedAnns = showNotice ? announcementsData.filter(a => isActivityForCourse(a, cInfo) && !(typeof isOtherOccAnnouncement === 'function' && isOtherOccAnnouncement(a))) : [];
       const matchedAssigns = showTasks ? assignmentsData.filter(a => {
         if (typeof isAssignmentHidden === 'function' && isAssignmentHidden(a)) return false;
         if (!isActivityForCourse(a, cInfo)) return false;

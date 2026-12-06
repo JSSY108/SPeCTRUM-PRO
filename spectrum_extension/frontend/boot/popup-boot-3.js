@@ -277,6 +277,7 @@ function popupBoot3() {
         Object.keys(detected).forEach(cid => {
           if (detected[cid]) {
             courseOccs[cid] = String(detected[cid]);
+            if (typeof OccTrust !== 'undefined') OccTrust.clearGuessed(cid);
             count++;
           }
         });

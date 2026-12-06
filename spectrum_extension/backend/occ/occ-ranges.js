@@ -128,7 +128,7 @@ const OccRanges = (() => {
   // section name) is common: its item goes first and the running range is left alone, unless its own
   // section title is a marker. A SECTION_MARK placeholder only lets an empty section's title act as a
   // marker or an end.
-  function entries(modules) {
+  function build(modules) {
     const steps = walk(modules);
     const titleKeyword = (name) => OccMatcher.mentions(name).size > 0 || keywordLabel(name);
     const keyworded = steps.some((s) => {
@@ -146,7 +146,14 @@ const OccRanges = (() => {
       qualifies(name);
     const front = [];
     const out = [];
+    const outKeys = [];
+    const push = (entry, k) => {
+      out.push(entry);
+      outKeys.push(k);
+    };
     let lastKey = null;
+    const subStack = [];
+    let cur = null; // cur = { text, key } of the open marker, or null
     for (const s of steps) {
       const m = s.module;
       const title = text(m.section).trim();
@@ -155,23 +162,56 @@ const OccRanges = (() => {
         if (m.modname !== 'label' && m.modname !== SECTION_MARK) front.push(item(num(m.cmid)));
         continue;
       }
+      while (subStack.length > 0 && s.depth <= subStack[subStack.length - 1].depth) {
+        const top = subStack.pop();
+        if (top.outer) { push(marker(top.outer.text), top.outer.key); cur = top.outer; }
+        else { push(END, s.key); cur = null; }
+      }
       if (s.key !== lastKey) {
-        if (titleMarker) out.push(marker(title));
-        else if (weekTitle.test(title) || (OccMatcher.excluded(title).size > 0 && OccMatcher.mentions(title).size === 0)) out.push(END);
+        if (titleMarker) { push(marker(title), s.key); cur = { text: title, key: s.key }; }
+        else if (weekTitle.test(title) || (OccMatcher.excluded(title).size > 0 && OccMatcher.mentions(title).size === 0)) { push(END, s.key); cur = null; }
       }
       lastKey = s.key;
       const name = text(m.name).trim();
       if (m.modname === SECTION_MARK) {
         // Only the section title above counts.
       } else if (m.modname === 'label') {
-        if (qualifies(name)) out.push(marker(name));
+        if (qualifies(name)) {
+          push(marker(name), s.key);
+          cur = { text: name, key: s.key };
+        }
       } else if (m.modname === 'subsection') {
-        out.push(qualifiesTitle(name) ? marker(name) : item(num(m.cmid)));
+        if (qualifiesTitle(name)) {
+          subStack.push({ depth: s.depth, outer: cur });
+          push(marker(name), s.key);
+          cur = { text: name, key: s.key };
+        } else {
+          push(item(num(m.cmid)), s.key);
+        }
       } else {
-        out.push(item(num(m.cmid)));
+        push(item(num(m.cmid)), s.key);
       }
     }
-    return front.concat(out);
+    return { list: front.concat(out), keys: front.map(() => null).concat(outKeys) };
+  }
+
+  function entries(modules) {
+    return build(modules).list;
+  }
+
+  // Item ids whose owning marker was pushed in a different top-level section than the item:
+  // the range ran on past its own section, so the item may or may not belong to those OCCs.
+  function spilled(modules) {
+    const { list, keys } = build(modules);
+    const out = new Set();
+    let markerKey = null;
+    for (let i = 0; i < list.length; i++) {
+      const e = list[i];
+      if (e.kind === 'marker') markerKey = keys[i];
+      else if (e.kind === 'end') markerKey = null;
+      else if (markerKey !== null && keys[i] !== markerKey) out.add(e.id);
+    }
+    return out;
   }
 
   function sectionKey(m) {
@@ -196,7 +236,7 @@ const OccRanges = (() => {
       const cmid = num(m.cmid);
       if (emitted.has(cmid)) return;
       emitted.add(cmid);
-      out.push({ module: m, key, placed: placed && text(m.section).trim() !== '' });
+      out.push({ module: m, key, placed: placed && text(m.section).trim() !== '', depth });
       if (m.modname === 'subsection' && num(m.instance) > 0 && depth < MAX_DEPTH && !entered.has(num(m.instance))) {
         entered.add(num(m.instance));
         for (const child of children.get(num(m.instance)) || []) emit(child, key, placed, depth + 1);
@@ -209,5 +249,5 @@ const OccRanges = (() => {
     return out;
   }
 
-  return Object.freeze({ owners, hidden, pathLabel, sectionPath, sections, pageOrder, entries, SECTION_MARK });
+  return Object.freeze({ owners, hidden, pathLabel, sectionPath, sections, pageOrder, entries, spilled, SECTION_MARK });
 })();

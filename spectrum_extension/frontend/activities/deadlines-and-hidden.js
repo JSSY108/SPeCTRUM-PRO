@@ -36,6 +36,7 @@
   function isAssignmentHidden(assign) {
     if (!assign) return false;
     if (assign._hidden || assign.isDeleted) return true;
+    if (isOtherOccAssignment(assign)) return true;
     if (!Array.isArray(hiddenAssignmentIds) || hiddenAssignmentIds.length === 0) return false;
     const id = String(assign.id || '');
     if (id && hiddenAssignmentIds.includes(id)) return true;
@@ -47,6 +48,52 @@
       if (hiddenAssignmentIds.some(hid => String(hid).includes(cmid))) return true;
     }
     return false;
+  }
+
+  // An assignment, quiz or label test notice that belongs to another OCC (class occurrence).
+  // Only a trusted OCC (user-set or detected, never a guessed fallback) hides anything; an unknown
+  // OCC hides nothing, and verdicts are computed at render time so changing the OCC re-renders.
+  function isOtherOccAssignment(assign) {
+    try {
+      if (!assign || typeof OccTrust === 'undefined' || typeof SectionOcc === 'undefined' || typeof OccMatcher === 'undefined') return false;
+      const occ = OccTrust.occFor(assign.courseId);
+      if (occ === null || occ === undefined) return false;
+      if (assign.occSpill) return SectionOcc.verdict(String(assign.title || ''), '', occ) === OccMatcher.Verdict.OTHER;
+      return SectionOcc.verdict(String(assign.title || ''), String(assign.occSection || ''), occ) === OccMatcher.Verdict.OTHER;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  // True when the item sits after another OCC's section and may not apply to this user.
+  // Such items stay visible; the UI tags them instead of hiding them.
+  function isMaybeOtherOccAssignment(assign) {
+    try {
+      if (!assign || !assign.occSpill || typeof OccTrust === 'undefined' || typeof SectionOcc === 'undefined' || typeof OccMatcher === 'undefined') return false;
+      const occ = OccTrust.occFor(assign.courseId);
+      if (occ === null || occ === undefined) return false;
+      if (OccMatcher.mentions(String(assign.title || '')).size > 0 || OccMatcher.excluded(String(assign.title || '')).size > 0) return false;
+      return SectionOcc.verdict(String(assign.title || ''), String(assign.occSection || ''), occ) === OccMatcher.Verdict.OTHER;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function isOtherOccAnnouncement(ann) {
+    try {
+      if (!ann || typeof OccTrust === 'undefined' || typeof OccMatcher === 'undefined') return false;
+      const occ = OccTrust.occFor(ann.courseId);
+      if (occ === null || occ === undefined) return false;
+      return OccMatcher.classify(String(ann.title || ''), '', occ) === OccMatcher.Verdict.OTHER;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  // Callers pass a possibly guessed OCC; the verdict is decided by OccTrust alone, so the second
+  // parameter is ignored on purpose.
+  function isAssignmentMatchingOcc(assign, _occ) {
+    return !isOtherOccAssignment(assign);
   }
 
   function isAttendanceHidden(att) {

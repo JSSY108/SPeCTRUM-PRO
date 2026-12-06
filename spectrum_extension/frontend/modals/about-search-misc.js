@@ -167,6 +167,7 @@
         else cur -= 1;
         inp.value = cur;
         courseOccs[cid] = String(cur);
+        if (typeof OccTrust !== 'undefined') OccTrust.clearGuessed(cid);
       });
     });
 
@@ -181,6 +182,7 @@
         else cur += 1;
         inp.value = cur;
         courseOccs[cid] = String(cur);
+        if (typeof OccTrust !== 'undefined') OccTrust.clearGuessed(cid);
       });
     });
 
@@ -188,8 +190,12 @@
       inp.addEventListener('input', () => {
         const cid = inp.dataset.courseId;
         const v = inp.value.trim();
-        if (v) courseOccs[cid] = v;
-        else delete courseOccs[cid];
+        if (v) {
+          courseOccs[cid] = v;
+          if (typeof OccTrust !== 'undefined') OccTrust.clearGuessed(cid);
+        } else {
+          delete courseOccs[cid];
+        }
       });
     });
   }
