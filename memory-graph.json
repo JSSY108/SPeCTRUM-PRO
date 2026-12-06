@@ -82,6 +82,11 @@
       "summary": "Moodle file resolution and file helpers for the materials explorer"
     },
     {
+      "id": "spectrum_extension/backend/occ/",
+      "kind": "folder",
+      "summary": "OCC matching: reads OCC numbers from text, works out course-page OCC ranges, cuts other OCCs' parts out of posts."
+    },
+    {
       "id": "spectrum_extension/frontend/core/",
       "kind": "folder",
       "summary": "Shared popup state and setup: CSP DOMParser patch and diagnostics, global data state with window live bindings, i18n (en/bm/zh) and t(), theme, helpers, and the *-globals.js files that hold the top-level lets for popup, timetable and materials"
@@ -177,6 +182,7 @@
     { "from": "spectrum_extension/popup/popup.html", "to": "spectrum_extension/backend/fetchers/", "type": "includes", "detail": "after timetable, before materials" },
     { "from": "spectrum_extension/popup/popup.html", "to": "spectrum_extension/frontend/materials/", "type": "includes", "detail": "after frontend/core/materials-globals.js" },
     { "from": "spectrum_extension/popup/popup.html", "to": "spectrum_extension/backend/materials/", "type": "includes", "detail": "interleaved with frontend/materials/" },
+    { "from": "spectrum_extension/popup/popup.html", "to": "spectrum_extension/backend/occ/", "type": "includes", "detail": "before backend/fetchers/" },
     { "from": "spectrum_extension/popup/popup.html", "to": "spectrum_extension/popup/modules/materials.js", "type": "includes", "detail": "after its feature files" },
     { "from": "spectrum_extension/popup/popup.html", "to": "spectrum_extension/popup/modules/liquid-glass.js", "type": "includes", "detail": "after materials" },
     { "from": "spectrum_extension/popup/popup.html", "to": "spectrum_extension/frontend/core/", "type": "includes", "detail": "csp-diagnostics, state, i18n, theme, helpers, popup-globals before the feature files" },

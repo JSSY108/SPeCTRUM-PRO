@@ -17,7 +17,7 @@ Output is deterministic (sorted, no timestamps).
 
 | metric | count |
 |---|---|
-| files indexed | 70 |
+| files indexed | 74 |
 | functions listed | 527 |
 | window.* exports listed | 139 |
 | parse errors | 0 |
@@ -182,6 +182,38 @@ Lines: 185
 | materialsSubmitOidcFormIfPresent | 5 | top-level |
 | persistCoursesCache | 174 | top-level |
 | updateSidebarFileBadge | 163 | top-level |
+
+### backend/occ/occ-matcher.js
+
+Lines: 209
+
+| name | line | where |
+|---|---|---|
+| (none found) | - | - |
+
+### backend/occ/occ-ranges.js
+
+Lines: 213
+
+| name | line | where |
+|---|---|---|
+| (none found) | - | - |
+
+### backend/occ/occ-split.js
+
+Lines: 187
+
+| name | line | where |
+|---|---|---|
+| (none found) | - | - |
+
+### backend/occ/section-occ.js
+
+Lines: 100
+
+| name | line | where |
+|---|---|---|
+| (none found) | - | - |
 
 ### backend/sync/cache-boot.js
 

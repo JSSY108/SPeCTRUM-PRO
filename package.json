@@ -6,6 +6,7 @@
     "test": "node -e \"console.log('Testing PPTX engine...'); const p = require('pptx-vanilla-viewer'); console.log('pptx-vanilla-viewer loaded:', Boolean(p.createPptxViewer));\"",
     "check": "node dev/check-structure.js && node dev/function-index.js --check",
     "index": "node dev/function-index.js",
+    "test:occ": "node --test \"dev/occ/*.test.js\"",
     "prepare": "git config core.hooksPath .githooks || exit 0"
   },
   "dependencies": {
