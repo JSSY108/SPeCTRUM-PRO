@@ -16,9 +16,7 @@
 [data-theme="glass"] .hero-next-class-card,
 [data-theme="glass"] .fulllist-card,
 [data-theme="glass"] .session-card,
-[data-theme="glass"] .tt-session-card,
 [data-theme="glass"] .attendance-card,
-[data-theme="glass"] .calendar-card,
 [data-theme="glass"] .sticky-date-card,
 [data-theme="glass"] .fulllist-main-date-card,
 [data-theme="glass"] .cal-detail-sidebar,
@@ -35,9 +33,7 @@ body.has-custom-bg .hero-card,
 body.has-custom-bg .hero-next-class-card,
 body.has-custom-bg .fulllist-card,
 body.has-custom-bg .session-card,
-body.has-custom-bg .tt-session-card,
 body.has-custom-bg .attendance-card,
-body.has-custom-bg .calendar-card,
 body.has-custom-bg .sticky-date-card,
 body.has-custom-bg .fulllist-main-date-card,
 body.has-custom-bg .cal-detail-sidebar,
@@ -53,12 +49,10 @@ body.has-custom-bg .pref-card {
 [data-theme="glass"] .scoped-card:hover,
 [data-theme="glass"] .fulllist-card:hover,
 [data-theme="glass"] .session-card:hover,
-[data-theme="glass"] .tt-session-card:hover,
 body.has-custom-bg .spectrum-card:hover,
 body.has-custom-bg .scoped-card:hover,
 body.has-custom-bg .fulllist-card:hover,
-body.has-custom-bg .session-card:hover,
-body.has-custom-bg .tt-session-card:hover {
+body.has-custom-bg .session-card:hover {
   background: rgba(15, 23, 42, calc(var(--glass-tint-op, 0.28) + 0.08)) !important;
   border-color: rgba(255, 255, 255, 0.32) !important;
   box-shadow: inset 0 1px 1.5px rgba(255, 255, 255, 0.65), 0 12px 36px rgba(0, 0, 0, 0.35) !important;

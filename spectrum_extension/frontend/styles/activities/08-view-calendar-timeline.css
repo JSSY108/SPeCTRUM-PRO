@@ -19,32 +19,10 @@
   background: var(--bg-canvas);
 }
 
-.calendar-view-wrapper.has-sidebar .cal-main-pane {
-  flex: 0 0 65%;
-  max-width: 65%;
-}
-
-.cal-header-bar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 12px 20px;
-  background: var(--bg-surface);
-  border-bottom: 1px solid var(--border-hairline);
-  flex-shrink: 0;
-}
-
 .cal-nav-controls {
   display: flex;
   align-items: center;
   gap: 8px;
-}
-
-.cal-month-title {
-  font-size: 16px;
-  font-weight: 800;
-  color: var(--text-primary);
-  min-width: 150px;
 }
 
 /* 7-Column Grid (Mon-Sun) */
@@ -81,191 +59,14 @@
   gap: 1px;
 }
 
-.cal-grid-cell {
-  background: var(--bg-surface);
-  padding: 8px;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  cursor: pointer;
-  min-height: 80px;
-  position: relative;
-  transition: background 0.15s ease;
-}
-
-.cal-grid-cell:hover {
-  background: var(--bg-card-hover);
-}
-
-.cal-grid-cell.is-selected {
-  outline: 2px solid var(--border-strong);
-  outline-offset: -2px;
-  z-index: 2;
-}
-
-[data-theme="dark"] .cal-grid-cell.is-selected {
-  background: #232832 !important;
-  outline: 1px solid rgba(255, 255, 255, 0.28) !important;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3) !important;
-}
-
-.cal-grid-cell.other-month {
-  background: var(--bg-canvas);
-  opacity: 0.55;
-}
-
-.cal-grid-cell.is-compressed {
-  padding: 8px 4px;
-}
-
-.cal-cell-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.cal-cell-num {
-  font-size: 13px;
-  font-weight: 700;
-  color: var(--text-primary);
-}
-
-.cal-cell-today-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background-color: var(--border-strong);
-}
-
-.cal-pills-stack {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  margin-top: 2px;
-}
-
-/* Stacked Semantic Count Pills (Matching User Spec Image) */
-.cal-count-pill {
-  border: 1px solid transparent;
-  border-radius: var(--radius-xs);
-  padding: 3px 6px;
-  font-size: 10px;
-  font-weight: 600;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 6px;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  cursor: pointer;
-  line-height: 1.2;
-  transition: opacity 0.15s ease;
-}
-
-.cal-count-pill .pill-left {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  font-family: var(--font-mono);
-  font-size: 10px;
-}
-
-.cal-count-pill .pill-left .icon-svg {
-  width: 12px;
-  height: 12px;
-}
-
-.cal-count-pill .pill-count {
-  font-family: var(--font-mono);
-  font-weight: 700;
-  font-size: 10.5px;
-}
-
-.cal-count-pill.pill-notice {
-  background: var(--signal-notice-bg);
-  border-color: var(--signal-notice-border);
-  color: var(--signal-notice);
-}
-
-.cal-count-pill.pill-assignment {
-  background: var(--signal-assignment-bg);
-  border-color: var(--signal-assignment-border);
-  color: var(--signal-assignment);
-}
-
-.cal-count-pill.pill-test {
-  background: var(--signal-test-bg);
-  border-color: var(--signal-test-border);
-  color: var(--signal-test);
-}
-
-.cal-count-pill.pill-attendance {
-  background: var(--signal-attendance-bg);
-  border-color: var(--signal-attendance-border);
-  color: var(--signal-attendance);
-}
-
-/* Right Details Master-Detail Sidebar (35% width) */
+/* Day panel (always open; size, border and radius are set in calendar/37-calendar-month.css) */
 .cal-detail-sidebar {
-  flex: 0 0 35%;
-  max-width: 35%;
-  width: 35%;
   background: var(--bg-surface);
-  border-left: 1px solid var(--border-strong);
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  height: 100% !important;
-  max-height: 100% !important;
-  min-height: 0 !important;
+  min-height: 0;
   box-sizing: border-box;
-}
-
-.cal-sidebar-header {
-  padding: 14px 18px;
-  border-bottom: 1px solid var(--border-hairline);
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-shrink: 0;
-  background: var(--bg-surface);
-}
-
-.cal-sidebar-header-top,
-.cal-sidebar-eyebrow,
-#btn-close-cal-sidebar,
-.cal-sidebar-close-btn {
-  display: none !important;
-}
-
-.cal-sidebar-date-title {
-  margin: 0;
-  font-family: 'Hanken Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  font-size: 14.5px;
-  font-weight: 700;
-  color: var(--text-primary);
-  letter-spacing: -0.2px;
-  line-height: 1.2;
-}
-
-.cal-sidebar-count-pill {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 11px;
-  font-weight: 600;
-  color: var(--text-secondary);
-  background: var(--bg-hover);
-  padding: 3px 9px;
-  border-radius: 9999px;
-  border: 1px solid var(--border-hairline);
-  letter-spacing: 0.2px;
-  white-space: nowrap;
-}
-
-.cal-sidebar-title {
-  font-size: 14px;
-  font-weight: 800;
-  color: var(--text-primary);
 }
 
 .cal-sidebar-content {

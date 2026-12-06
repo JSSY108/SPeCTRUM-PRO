@@ -22,23 +22,26 @@
     }
   }
 
-  function flashExportButtonSuccess(btn) {
-    if (!btn) return;
+  function flashExportButtonSuccess() {
+    // The three export buttons live in a closed menu, so the visible Export trigger shows the confirmation.
+    const btn = document.getElementById('btn-tt-export');
+    if (!btn || btn._isFlashingExport) return;
+    btn._isFlashingExport = true;
     const origContent = btn.innerHTML;
     const lang = getTimetableLang();
     const expText = (lang === 'zh') ? '已导出' : ((lang === 'bm') ? 'Telah Dieksport' : 'Exported');
     btn.innerHTML = `
-      <svg class="icon-svg" viewBox="0 0 24 24" style="stroke:#FFFFFF;width:14px;height:14px;"><polyline points="20 6 9 17 4 12"/></svg>
-      <span style="color:#FFFFFF;font-weight:700;">${expText}</span>
+      <svg class="icon-svg" viewBox="0 0 24 24" style="stroke:currentColor;width:14px;height:14px;"><polyline points="20 6 9 17 4 12"/></svg>
+      <span style="color:currentColor;font-weight:700;">${expText}</span>
     `;
     btn.disabled = true;
     setTimeout(() => {
+      btn.innerHTML = origContent;
+      btn.disabled = false;
+      btn._isFlashingExport = false;
       if (typeof window !== 'undefined' && typeof window.updateTimetableTranslations === 'function') {
         window.updateTimetableTranslations();
-      } else {
-        btn.innerHTML = origContent;
       }
-      btn.disabled = false;
     }, 2000);
   }
 
@@ -297,518 +300,12 @@
     ctx.restore();
   }
 
-  function renderHorizontalTimetableToCanvas(theme, bgData) {
-    if (!theme) {
-      const mode = getActiveTimetableExportTheme();
-      theme = CANVAS_THEMES[mode] || CANVAS_THEMES.light;
-    }
-
-    const sessions = timetableExtractWeeklyTimetableSessions();
-    const DAY_NAMES = getTimetableDayNames();
-    // Always include Monday to Saturday (days 1..6)
-    const activeDayIndices = [1, 2, 3, 4, 5, 6];
-    if (sessions.some(s => s.dayIndex === 0)) activeDayIndices.push(0);
-
-    const todayDayIndex = new Date().getDay();
-
-    let minHour = 8;
-    let maxHour = 18;
-    sessions.forEach(s => {
-      if (!s) return;
-      if (typeof s.startHour === 'number' && !isNaN(s.startHour) && s.startHour < minHour) minHour = s.startHour;
-      if (typeof s.endHour === 'number' && !isNaN(s.endHour) && s.endHour > maxHour) maxHour = s.endHour;
-      if (s.endMin > 0 && typeof s.endHour === 'number' && !isNaN(s.endHour) && s.endHour >= maxHour) maxHour = s.endHour + 1;
-    });
-    const totalCols = maxHour - minHour;
-    const totalDays = activeDayIndices.length;
-
-    // ── 1. Calculate Proportional Layout Matching the 1-Page Sweet Spot ──
-    const width = 2200;
-    const gridX = 60;
-    const gridY = 145;
-    const gridW = width - 120; // 2080px
-    const cornerW = 160;
-    const headerH = 48;
-
-    // Optimal Export Geometry Configured via Tuner Studio
-    const exportConfig = {
-      unitRowH: 160,
-      emptyDayRatio: 0.42,
-      emptyHourRatio: 0.45,
-      cardMarginX: 8,
-      cardMarginY: 6,
-      cardRadius: 10,
-      codeFontSize: 18,
-      headerYOffset: 22,
-      tagFontSize: 15,
-      tagYOffset: 10,
-      occFontSize: 16,
-      occYOffset: 47,
-      titleFontSize: 18,
-      titleLineH: 20,
-      titleYOffset: 73,
-      venueFontSize: 17,
-      footerBottomInset: 14
-    };
-
-    // Empty days take half row height (weight 0.42)
-    const hasDaySession = dIdx => sessions.some(s => s.dayIndex === dIdx);
-    const isDayHalf = dIdx => !hasDaySession(dIdx);
-
-    // Empty hours take half column width (weight 0.45)
-    const isHourHalf = h => !sessions.some(s => {
-      if (!s) return false;
-      const sStart = (typeof s.startHour === 'number') ? s.startHour + (s.startMin || 0) / 60 : 0;
-      const sEnd = (typeof s.endHour === 'number') ? s.endHour + (s.endMin || 0) / 60 : 0;
-      return sStart < (h + 1) && sEnd > h;
-    });
-
-    const hourColWeights = [];
-    for (let h = minHour; h < maxHour; h++) {
-      hourColWeights.push(isHourHalf(h) ? exportConfig.emptyHourRatio : 1.0);
-    }
-    const totalHourColWeight = hourColWeights.reduce((a, b) => a + b, 0);
-    const availableHourW = gridW - cornerW; // 1920px
-    const unitHourW = availableHourW / totalHourColWeight;
-
-    // Proportional row height configured via Tuner Studio
-    const unitRowH = exportConfig.unitRowH;
-
-    const dayRows = [];
-    let curRowY = gridY + headerH;
-    activeDayIndices.forEach(dIdx => {
-      const isHalf = isDayHalf(dIdx);
-      const rH = isHalf ? Math.round(unitRowH * exportConfig.emptyDayRatio) : unitRowH;
-      dayRows.push({ dIdx, y: curRowY, h: rH, isHalf });
-      curRowY += rH;
-    });
-
-    const gridH = curRowY - gridY;
-    const height = curRowY + 55; // Fitted canvas height
-
-    const canvas = document.createElement('canvas');
-    canvas.width = width;
-    canvas.height = height;
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return null;
-
-    // Fill Canvas Background matching active theme
-    ctx.fillStyle = (theme.mode === 'glass') ? '#090D16' : theme.canvasBg;
-    ctx.fillRect(0, 0, width, height);
-
-    if (theme.mode === 'glass') {
-      if (bgData && bgData.type === 'image' && bgData.img) {
-        const img = bgData.img;
-        const imgW = img.naturalWidth || img.width || 1920;
-        const imgH = img.naturalHeight || img.height || 1080;
-        const scale = Math.max(width / imgW, height / imgH);
-        const drawW = imgW * scale;
-        const drawH = imgH * scale;
-        const drawX = (width - drawW) / 2;
-        const drawY = (height - drawH) / 2;
-        ctx.drawImage(img, drawX, drawY, drawW, drawH);
-        // Ambient glass tint overlay
-        ctx.fillStyle = 'rgba(10, 15, 26, 0.42)';
-        ctx.fillRect(0, 0, width, height);
-      } else if (bgData && bgData.type === 'gradient') {
-        drawCanvasGradient(ctx, width, height, bgData.value);
-      } else {
-        drawCanvasGradient(ctx, width, height, 'aurora');
-      }
-    }
-
-    // ── 1. SPeCTRUM PRO Brand Mark (Icon Square) ──
-    const iconSize = 74;
-    const iconX = 60;
-    const iconY = 46;
-    drawCanvasPrismLogo(ctx, iconX, iconY, iconSize, theme);
-
-    // ── 2. Elevated Brand & Title Typography ──
-    const titleLeftX = iconX + iconSize + 20; // 154px
-    ctx.fillStyle = theme.headerTextPrimary;
-    ctx.font = '800 17px "JetBrains Mono", monospace';
-    if ('letterSpacing' in ctx) ctx.letterSpacing = '1.5px';
-    ctx.fillText('SPECTRUM PRO', titleLeftX, 70);
-    if ('letterSpacing' in ctx) ctx.letterSpacing = '0px';
-
-    ctx.font = '800 42px "Hanken Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
-    const mainTitleH = getTimetableText('timetable', 'mainTitle', 'ACADEMIC TIMETABLE');
-    ctx.fillText(mainTitleH, titleLeftX, 114);
-
-    // ── 3. Right-Aligned Tabular Metadata Pill (TERM: Year / SEM) ──
-    let academicYear = '2026/2027';
-    let semType = 'SEM I';
-    const termInfoH = (typeof window.detectActualAcademicTerm === 'function')
-      ? window.detectActualAcademicTerm(new Date())
-      : ((typeof window.getUmAcademicInfo === 'function') ? window.getUmAcademicInfo(new Date()) : null);
-    if (termInfoH) {
-      if (termInfoH.academicYear) academicYear = termInfoH.academicYear;
-      if (termInfoH.semType) semType = termInfoH.semType;
-    }
-
-    const badgeW = 270;
-    const badgeH = 74;
-    const badgeX = width - 60 - badgeW;
-    const badgeY = 46;
-
-    ctx.fillStyle = theme.badgeBg;
-    ctx.beginPath();
-    if (typeof ctx.roundRect === 'function') {
-      ctx.roundRect(badgeX, badgeY, badgeW, badgeH, 8);
-    } else {
-      ctx.rect(badgeX, badgeY, badgeW, badgeH);
-    }
-    ctx.fill();
-    if (theme.badgeBorder) {
-      ctx.strokeStyle = theme.badgeBorder;
-      ctx.lineWidth = 1.5;
-      ctx.stroke();
-    }
-
-    ctx.fillStyle = theme.badgeLabel;
-    ctx.font = '700 18px "JetBrains Mono", monospace';
-    ctx.fillText('TERM:', badgeX + 24, badgeY + 44);
-
-    ctx.fillStyle = theme.badgeVal;
-    ctx.font = '800 21px "JetBrains Mono", monospace';
-    ctx.fillText(academicYear, badgeX + 96, badgeY + 35);
-    ctx.fillText(semType, badgeX + 96, badgeY + 61);
-
-    // ── 4. Calculate Hour Columns ──
-    const hourCols = [];
-    let curColX = gridX + cornerW;
-    for (let c = 0; c < totalCols; c++) {
-      const h = minHour + c;
-      const cW = hourColWeights[c] * unitHourW;
-      hourCols.push({ h, x: curColX, w: cW, isHalf: hourColWeights[c] === 0.45 });
-      curColX += cW;
-    }
-
-    function getCanvasHorizontalX(h, m) {
-      let x = gridX + cornerW;
-      for (let hr = minHour; hr < h && hr < maxHour; hr++) {
-        const idx = hr - minHour;
-        x += hourCols[idx].w;
-      }
-      if (h < maxHour) {
-        const idx = h - minHour;
-        const fraction = Math.min(60, Math.max(0, m || 0)) / 60;
-        x += fraction * hourCols[idx].w;
-      }
-      return x;
-    }
-
-    // Outer Grid Border & Background
-    ctx.fillStyle = theme.gridBg;
-    ctx.fillRect(gridX, gridY, gridW, gridH);
-    ctx.strokeStyle = theme.gridBorder;
-    ctx.lineWidth = 2;
-    ctx.strokeRect(gridX, gridY, gridW, gridH);
-
-    // Header Row Background
-    ctx.fillStyle = theme.headerBg;
-    ctx.fillRect(gridX, gridY, gridW, headerH);
-    ctx.beginPath();
-    ctx.moveTo(gridX, gridY + headerH);
-    ctx.lineTo(gridX + gridW, gridY + headerH);
-    ctx.strokeStyle = theme.headerBorder;
-    ctx.lineWidth = 1.5;
-    ctx.stroke();
-
-    // Corner Header Cell (ACADEMIC WK / TIME (MYT))
-    ctx.fillStyle = theme.headerTextPrimary;
-    ctx.font = '800 13px "JetBrains Mono", monospace';
-    ctx.textAlign = 'center';
-    const acadWkText = (mainTitleH === 'JADUAL WAKTU AKADEMIK') ? 'MINGGU AKADEMIK' : 'ACADEMIC WK';
-    ctx.fillText(acadWkText, gridX + cornerW / 2, gridY + 22);
-    ctx.fillStyle = theme.headerTextSecondary;
-    ctx.font = '600 11px "JetBrains Mono", monospace';
-    ctx.fillText('TIME (MYT)', gridX + cornerW / 2, gridY + 38);
-
-    ctx.beginPath();
-    ctx.moveTo(gridX + cornerW, gridY);
-    ctx.lineTo(gridX + cornerW, gridY + gridH);
-    ctx.strokeStyle = theme.headerBorder;
-    ctx.lineWidth = 1.5;
-    ctx.stroke();
-
-    const pad = n => String(n).padStart(2, '0');
-
-    // Time Slot Columns (Col 2..N)
-    for (let c = 0; c < totalCols; c++) {
-      const colInfo = hourCols[c];
-      const h = colInfo.h;
-      const colX = colInfo.x;
-      const colW = colInfo.w;
-      const isHalf = colInfo.isHalf;
-
-      ctx.beginPath();
-      ctx.moveTo(colX, gridY);
-      ctx.lineTo(colX, gridY + gridH);
-      ctx.strokeStyle = theme.gridBorder;
-      ctx.lineWidth = 1;
-      ctx.stroke();
-
-      ctx.fillStyle = theme.headerTextPrimary;
-      ctx.font = `800 ${isHalf ? 12 : 15}px "JetBrains Mono", monospace`;
-      ctx.textAlign = 'center';
-      ctx.fillText(`${pad(h)}:00`, colX + colW / 2, gridY + 22);
-
-      ctx.fillStyle = theme.headerTextSecondary;
-      ctx.font = `600 ${isHalf ? 9.5 : 11}px "JetBrains Mono", monospace`;
-      ctx.fillText(`${pad(h + 1)}:00`, colX + colW / 2, gridY + 38);
-    }
-    ctx.textAlign = 'left';
-
-    // Day Rows
-    dayRows.forEach(rowInfo => {
-      const { dIdx, y, h: rowH, isHalf } = rowInfo;
-      const dayName = DAY_NAMES[dIdx];
-      const daySess = sessions.filter(s => s.dayIndex === dIdx);
-
-      // Horizontal Row Divider
-      ctx.beginPath();
-      ctx.moveTo(gridX, y);
-      ctx.lineTo(gridX + gridW, y);
-      ctx.strokeStyle = theme.gridBorder;
-      ctx.lineWidth = 1.5;
-      ctx.stroke();
-
-      // Day Label Cell (Col 1)
-      ctx.fillStyle = theme.dayLabelText;
-      const dFontSz = isHalf ? 12.5 : 15;
-      ctx.font = `800 ${dFontSz}px "Hanken Grotesk", sans-serif`;
-      ctx.fillText(dayName, gridX + 18, y + rowH / 2 + 5);
-
-      if (daySess.length === 0) {
-        // Empty Day Banner
-        ctx.fillStyle = theme.emptyBannerBg;
-        ctx.fillRect(gridX + cornerW + 2, y + 2, gridW - cornerW - 4, rowH - 4);
-      } else {
-        const occupied = new Array(totalCols).fill(false);
-
-        daySess.forEach(s => {
-          const startIdx = Math.max(0, s.startHour - minHour);
-          const endIdx = Math.min(totalCols, (s.endHour - minHour) + (s.endMin > 0 ? 1 : 0));
-          for (let i = startIdx; i < endIdx; i++) occupied[i] = true;
-
-          const startX = getCanvasHorizontalX(s.startHour, s.startMin);
-          const endX = getCanvasHorizontalX(s.endHour, s.endMin);
-
-          // Card Geometry
-          const cardMarginX = exportConfig.cardMarginX;
-          const cardMarginY = exportConfig.cardMarginY;
-          const cardX = startX + cardMarginX;
-          const cardY = y + cardMarginY;
-          const cardW = Math.max(60, endX - startX - cardMarginX * 2);
-          const cardH = rowH - cardMarginY * 2;
-
-          // Card Background & Border
-          if (theme.mode === 'glass') {
-            ctx.save();
-            ctx.beginPath();
-            if (typeof ctx.roundRect === 'function') {
-              ctx.roundRect(cardX, cardY, cardW, cardH, exportConfig.cardRadius);
-            } else {
-              ctx.rect(cardX, cardY, cardW, cardH);
-            }
-            ctx.fillStyle = theme.cardBg;
-            ctx.fill();
-            const cardGrad = ctx.createLinearGradient(cardX, cardY, cardX, cardY + cardH);
-            cardGrad.addColorStop(0, 'rgba(255, 255, 255, 0.16)');
-            cardGrad.addColorStop(0.35, 'rgba(255, 255, 255, 0.05)');
-            cardGrad.addColorStop(1, 'rgba(255, 255, 255, 0.02)');
-            ctx.fillStyle = cardGrad;
-            ctx.fill();
-            ctx.strokeStyle = theme.cardBorder;
-            ctx.lineWidth = 1.5;
-            ctx.stroke();
-            ctx.restore();
-          } else {
-            ctx.fillStyle = theme.cardBg;
-            ctx.beginPath();
-            if (typeof ctx.roundRect === 'function') {
-              ctx.roundRect(cardX, cardY, cardW, cardH, exportConfig.cardRadius);
-            } else {
-              ctx.rect(cardX, cardY, cardW, cardH);
-            }
-            ctx.fill();
-            ctx.strokeStyle = theme.cardBorder;
-            ctx.lineWidth = 1.5;
-            ctx.stroke();
-          }
-
-          // Left Accent Stripe
-          let accentColor = theme.cardAccent;
-          if (theme.mode !== 'light') {
-            if (s.typeLabel === 'LEC') accentColor = '#34D399';
-            else if (s.typeLabel === 'TUT') accentColor = '#FBBF24';
-            else if (s.typeLabel === 'LAB') accentColor = '#C084FC';
-            else accentColor = '#38BDF8';
-          }
-          ctx.fillStyle = accentColor;
-          ctx.fillRect(cardX, cardY, 5, cardH);
-
-          // 1. Header Line: Code + Acronym + Type Tag
-          const sessAcronym = getSessionAcronym(s.courseName, s.courseCode);
-          const rawDisplayCode = sessAcronym
-            ? `${timetableCleanSingleCourseCode(s.courseCode)} · ${sessAcronym}`
-            : timetableCleanSingleCourseCode(s.courseCode);
-
-          // Tag dimensions
-          ctx.font = `700 ${exportConfig.tagFontSize}px "JetBrains Mono", monospace`;
-          const tagW = Math.max(34, ctx.measureText(s.typeLabel).width + 14);
-          const tagH = Math.max(16, Math.round(exportConfig.tagFontSize * 1.55));
-          let tagX = cardX + cardW - tagW - 12;
-
-          // Code text with collision avoidance against tag badge
-          ctx.font = `800 ${exportConfig.codeFontSize}px "JetBrains Mono", monospace`;
-          let displayCodeText = rawDisplayCode;
-          const maxCodeW = tagX - cardX - 20;
-          if (ctx.measureText(displayCodeText).width > maxCodeW) {
-            const bareCode = timetableCleanSingleCourseCode(s.courseCode);
-            if (ctx.measureText(bareCode).width <= maxCodeW) {
-              displayCodeText = bareCode;
-            } else {
-              while (displayCodeText.length > 4 && ctx.measureText(displayCodeText + '…').width > maxCodeW) {
-                displayCodeText = displayCodeText.slice(0, -1);
-              }
-              displayCodeText += '…';
-            }
-          }
-
-          const headerY = cardY + exportConfig.headerYOffset;
-          ctx.fillStyle = theme.codeText;
-          ctx.fillText(displayCodeText, cardX + 14, headerY);
-
-          // Type Tag Pill
-          const tagY = cardY + exportConfig.tagYOffset;
-          ctx.fillStyle = theme.tagBg;
-          ctx.beginPath();
-          if (typeof ctx.roundRect === 'function') {
-            ctx.roundRect(tagX, tagY, tagW, tagH, 3);
-          } else {
-            ctx.rect(tagX, tagY, tagW, tagH);
-          }
-          ctx.fill();
-          ctx.strokeStyle = theme.tagBorder;
-          ctx.lineWidth = 1;
-          ctx.stroke();
-
-          ctx.fillStyle = theme.tagText;
-          ctx.font = `700 ${exportConfig.tagFontSize}px "JetBrains Mono", monospace`;
-          ctx.textAlign = 'center';
-          const tagTextY = tagY + Math.round(tagH * 0.72);
-          ctx.fillText(s.typeLabel, tagX + tagW / 2, tagTextY);
-          ctx.textAlign = 'left';
-
-          // 2. Subtitle: OCC
-          ctx.fillStyle = theme.occText;
-          ctx.font = `700 ${exportConfig.occFontSize}px "JetBrains Mono", monospace`;
-          const occY = cardY + exportConfig.occYOffset;
-          ctx.fillText(s.occ, cardX + 14, occY);
-
-          // 4. Footer: Anchor Venue left, Duration badge right
-          const footerY = cardY + cardH - exportConfig.footerBottomInset;
-
-          // 3. Course Title (Multi-line wrap, dynamically fitted so it never collides with footer)
-          ctx.fillStyle = theme.titleText;
-          ctx.font = `800 ${exportConfig.titleFontSize}px "Hanken Grotesk", sans-serif`;
-          const maxTitleW = cardW - 28;
-          const titleLineH = exportConfig.titleLineH;
-          let maxAllowedLines = (cardH >= 95) ? 2 : 1;
-          let titleLines = wrapCanvasTitle(str => ctx.measureText(str).width, s.courseName, maxTitleW, maxAllowedLines);
-          let startTitleY = cardY + exportConfig.titleYOffset;
-
-          // Guarantee zero collision against footer
-          if (startTitleY + (titleLines.length - 1) * titleLineH > footerY - 18) {
-            titleLines = [titleLines[0]];
-            startTitleY = Math.min(startTitleY, footerY - 20);
-          }
-
-          titleLines.forEach((tLine, tIdx) => {
-            ctx.fillText(tLine, cardX + 14, startTitleY + tIdx * titleLineH);
-          });
-
-          // Venue (Left) & Duration (Right)
-          ctx.fillStyle = theme.venueText;
-          ctx.font = `600 ${exportConfig.venueFontSize}px "JetBrains Mono", monospace`;
-          if (s.venue && s.venue.trim().length > 0) {
-            let vText = `${s.venue}`;
-            const durW = s.durText ? ctx.measureText(s.durText).width + 16 : 0;
-            const maxVenueW = cardW - durW - 32;
-            if (ctx.measureText(vText).width > maxVenueW) {
-              while (vText.length > 4 && ctx.measureText(vText + '…').width > maxVenueW) {
-                vText = vText.slice(0, -1);
-              }
-              vText += '…';
-            }
-            ctx.fillText(vText, cardX + 14, footerY);
-          }
-
-          if (s.durText) {
-            ctx.fillStyle = theme.durText;
-            ctx.textAlign = 'right';
-            ctx.fillText(s.durText, cardX + cardW - 14, footerY);
-            ctx.textAlign = 'left';
-          }
-        });
-
-        // Fill Gaps
-        let gapStart = null;
-        for (let i = 0; i <= totalCols; i++) {
-          if (i < totalCols && !occupied[i]) {
-            if (gapStart === null) gapStart = i;
-          } else {
-            if (gapStart !== null) {
-              const gapX = getCanvasHorizontalX(gapStart + minHour, 0) + 3;
-              const gapY = y + 4;
-              const gapEndColX = getCanvasHorizontalX(i + minHour, 0);
-              const gapW = Math.max(16, (gapEndColX - gapX) - 6);
-              const gapH = rowH - 8;
-
-              ctx.fillStyle = theme.gapCellBg;
-              ctx.fillRect(gapX, gapY, gapW, gapH);
-              ctx.strokeStyle = theme.gapCellBorder;
-              ctx.lineWidth = 1;
-              ctx.strokeRect(gapX, gapY, gapW, gapH);
-
-              const gStartH = gapStart + minHour;
-              const gEndH = i + minHour;
-              const label = getEditorialGapLabel(gStartH, gEndH);
-
-              ctx.fillStyle = theme.gapCellText;
-              ctx.font = '600 11px "JetBrains Mono", monospace';
-              ctx.textAlign = 'center';
-              if (gapW > 100) {
-                ctx.fillText(label, gapX + gapW / 2, gapY + gapH / 2 + 4);
-              }
-              ctx.textAlign = 'left';
-
-              gapStart = null;
-            }
-          }
-        }
-      }
-    });
-
-    // Bottom Watermark
-    ctx.fillStyle = theme.watermarkText;
-    ctx.font = '600 13px "JetBrains Mono", monospace';
-    ctx.fillText('SPeCTRUM PRO · ACADEMIC SUITE · UNIVERSITI MALAYA', 60, height - 20);
-
-    return canvas;
-  }
-
   async function timetableRenderTimetableToCanvas() {
     const themeMode = getActiveTimetableExportTheme();
     const theme = CANVAS_THEMES[themeMode] || CANVAS_THEMES.light;
     let bgData = null;
     if (theme.mode === 'glass') {
       bgData = await loadActiveWallpaperData();
-    }
-    if (timetableCurrentTimetableLayout === 'horizontal') {
-      return renderHorizontalTimetableToCanvas(theme, bgData);
     }
     return renderVerticalTimetableToCanvas(theme, bgData);
   }
@@ -946,9 +443,7 @@
     const timeColW = 115;
     const availableW = gridW - timeColW;
 
-    const hasDaySession = dIdx => sessions.some(s => s.dayIndex === dIdx);
-    const isDayHalf = dIdx => !hasDaySession(dIdx);
-    const dayWeights = activeDayIndices.map(dIdx => isDayHalf(dIdx) ? 0.5 : 1.0);
+    const dayWeights = activeDayIndices.map(() => 1.0);
     const totalWeight = dayWeights.reduce((a, b) => a + b, 0);
     const unitW = availableW / totalWeight;
 
@@ -957,7 +452,7 @@
     let curColX = gridX + timeColW;
     activeDayIndices.forEach((dIdx, i) => {
       const colW = dayWeights[i] * unitW;
-      dayCols.push({ dIdx, x: curColX, w: colW, isHalf: dayWeights[i] === 0.5 });
+      dayCols.push({ dIdx, x: curColX, w: colW });
       curColX += colW;
     });
 
@@ -1036,7 +531,7 @@
 
     // Day Column Headers (Col 2..N)
     dayCols.forEach((colInfo, colOffset) => {
-      const { dIdx, x: colX, w: dayColW, isHalf } = colInfo;
+      const { dIdx, x: colX, w: dayColW } = colInfo;
       const dayName = DAY_NAMES[dIdx];
 
       if (colOffset > 0) {
@@ -1048,7 +543,7 @@
         ctx.stroke();
       }
 
-      const fontSz = isHalf ? 16 : 20;
+      const fontSz = 20;
       ctx.font = `800 ${fontSz}px "Hanken Grotesk", sans-serif`;
       ctx.textAlign = 'center';
       ctx.fillStyle = theme.dayLabelText;

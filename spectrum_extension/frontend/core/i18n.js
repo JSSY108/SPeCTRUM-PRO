@@ -17,6 +17,7 @@ const I18N = {
       timelineFeed: 'TIMELINE',
       dueTitle: 'DUE',
       updatesTitle: 'UPDATES',
+      calendarTitle: 'CALENDAR',
       byDate: 'Date',
       byCourse: 'Course',
       by: 'By:',
@@ -29,6 +30,41 @@ const I18N = {
       prevEvent: '⏮ Prev Event',
       nextEvent: 'Next Event ⏭',
       returnToToday: 'Return to Today'
+    },
+    calendarMonth: {
+      today: 'Today',
+      prevMonth: 'Previous month',
+      nextMonth: 'Next month',
+      eventsThisMonth: '{n} events this month',
+      eventThisMonth: '{n} event this month',
+      moreN: '+{n} more',
+      filterAssign: 'Tutorial',
+      filterTest: 'Test',
+      filterAtt: 'Attendance',
+      filterNotice: 'Notice',
+      noDeadline: 'No deadline',
+      noItems: 'no items',
+      itemsOne: '1 item',
+      itemsN: '{n} items',
+      selectedDay: 'Selected day',
+      tomorrow: 'Tomorrow',
+      yesterday: 'Yesterday',
+      nothingOnDay: 'Nothing on this day.',
+      classOne: '1 class',
+      classN: '{n} classes',
+      groupClasses: 'Classes',
+      groupTutorials: 'Tutorials',
+      groupTests: 'Tests',
+      groupNotices: 'Notices',
+      submit: 'Submit',
+      submitLate: 'Submit late',
+      submitted: 'Submitted',
+      details: 'Details',
+      view: 'View',
+      open: 'Open',
+      present: 'Present',
+      scheduled: 'Scheduled',
+      ended: 'Ended'
     },
     tooltips: {
       pref: 'Preferences',
@@ -241,11 +277,16 @@ const I18N = {
     timetable: {
       mainTitle: 'ACADEMIC TIMETABLE',
       term: 'TERM:',
-      contactSessions: '{n} Contact Sessions',
-      singleContactSession: '1 Contact Session',
-      vertical: 'Vertical',
-      horizontal: 'Horizontal',
-      onePage: '1 Page',
+      sem: 'SEM:',
+      semSpecial: 'Special',
+      contactSessions: '{n} classes',
+      singleContactSession: '1 class',
+      fit: 'Fit',
+      expand: 'Expand',
+      fitTitle: 'Fit the whole timetable on one screen',
+      expandTitle: 'Show the timetable at full size',
+      addEvent: 'Add event',
+      export: 'Export',
       addClass: 'Add Class',
       exportCsv: 'Export CSV',
       exportPng: 'Export PNG',
@@ -339,6 +380,7 @@ const I18N = {
       timelineFeed: 'GARIS MASA',
       dueTitle: 'TARIKH AKHIR',
       updatesTitle: 'KEMAS KINI',
+      calendarTitle: 'KALENDAR',
       byDate: 'Tarikh',
       byCourse: 'Kursus',
       by: 'Ikut:',
@@ -351,6 +393,41 @@ const I18N = {
       prevEvent: '⏮ Sebelum',
       nextEvent: 'Seterusnya ⏭',
       returnToToday: 'Kembali ke Hari Ini'
+    },
+    calendarMonth: {
+      today: 'Hari Ini',
+      prevMonth: 'Bulan sebelumnya',
+      nextMonth: 'Bulan seterusnya',
+      eventsThisMonth: '{n} acara bulan ini',
+      eventThisMonth: '{n} acara bulan ini',
+      moreN: '+{n} lagi',
+      filterAssign: 'Tugasan',
+      filterTest: 'Ujian',
+      filterAtt: 'Kehadiran',
+      filterNotice: 'Notis',
+      noDeadline: 'Tiada tarikh akhir',
+      noItems: 'tiada item',
+      itemsOne: '1 item',
+      itemsN: '{n} item',
+      selectedDay: 'Hari dipilih',
+      tomorrow: 'Esok',
+      yesterday: 'Semalam',
+      nothingOnDay: 'Tiada apa-apa pada hari ini.',
+      classOne: '1 kelas',
+      classN: '{n} kelas',
+      groupClasses: 'Kelas',
+      groupTutorials: 'Tugasan',
+      groupTests: 'Ujian',
+      groupNotices: 'Notis',
+      submit: 'Hantar',
+      submitLate: 'Hantar lewat',
+      submitted: 'Dihantar',
+      details: 'Butiran',
+      view: 'Lihat',
+      open: 'Buka',
+      present: 'Hadir',
+      scheduled: 'Dijadualkan',
+      ended: 'Tamat'
     },
     tooltips: {
       pref: 'Tetapan',
@@ -562,12 +639,17 @@ const I18N = {
     },
     timetable: {
       mainTitle: 'JADUAL WAKTU AKADEMIK',
-      term: 'SEMESTER:',
-      contactSessions: '{n} Sesi Kuliah',
-      singleContactSession: '1 Sesi Kuliah',
-      vertical: 'Menegak',
-      horizontal: 'Melintang',
-      onePage: '1 Halaman',
+      term: 'SESI:',
+      sem: 'SEM:',
+      semSpecial: 'Khas',
+      contactSessions: '{n} kelas',
+      singleContactSession: '1 kelas',
+      fit: 'Muat',
+      expand: 'Kembang',
+      fitTitle: 'Muatkan seluruh jadual dalam satu skrin',
+      expandTitle: 'Papar jadual pada saiz penuh',
+      addEvent: 'Tambah acara',
+      export: 'Eksport',
       addClass: 'Tambah Kelas',
       exportCsv: 'Eksport CSV',
       exportPng: 'Eksport PNG',
@@ -661,6 +743,7 @@ const I18N = {
       timelineFeed: '时间轴',
       dueTitle: '待办',
       updatesTitle: '更新',
+      calendarTitle: '日历',
       byDate: '日期',
       byCourse: '课程',
       by: '分组:',
@@ -673,6 +756,41 @@ const I18N = {
       prevEvent: '⏮ 上个活动',
       nextEvent: '下个活动 ⏭',
       returnToToday: '返回今天'
+    },
+    calendarMonth: {
+      today: '今天',
+      prevMonth: '上个月',
+      nextMonth: '下个月',
+      eventsThisMonth: '本月 {n} 项',
+      eventThisMonth: '本月 {n} 项',
+      moreN: '+{n} 更多',
+      filterAssign: '作业',
+      filterTest: '测验',
+      filterAtt: '签到',
+      filterNotice: '通知',
+      noDeadline: '无截止时间',
+      noItems: '无事项',
+      itemsOne: '1 项',
+      itemsN: '{n} 项',
+      selectedDay: '所选日期',
+      tomorrow: '明天',
+      yesterday: '昨天',
+      nothingOnDay: '这一天没有安排。',
+      classOne: '1 节课',
+      classN: '{n} 节课',
+      groupClasses: '课程',
+      groupTutorials: '作业',
+      groupTests: '测验',
+      groupNotices: '通知',
+      submit: '提交',
+      submitLate: '迟交',
+      submitted: '已提交',
+      details: '详情',
+      view: '查看',
+      open: '打开',
+      present: '已出勤',
+      scheduled: '已安排',
+      ended: '已结束'
     },
     tooltips: {
       pref: '设置',
@@ -884,12 +1002,17 @@ const I18N = {
     },
     timetable: {
       mainTitle: '课表',
-      term: '学期:',
+      term: '学年:',
+      sem: '学期:',
+      semSpecial: '特别',
       contactSessions: '{n} 节课',
       singleContactSession: '1 节课',
-      vertical: '纵向',
-      horizontal: '横向',
-      onePage: '单页',
+      fit: '适应',
+      expand: '展开',
+      fitTitle: '将整个课表适应一屏',
+      expandTitle: '以原始大小显示课表',
+      addEvent: '添加活动',
+      export: '导出',
       addClass: '添加课程',
       exportCsv: '导出 CSV',
       exportPng: '导出 PNG',
@@ -995,36 +1118,36 @@ function formatMonthYearHeading(d) {
   return dt.toLocaleDateString('en-US', { month: 'long', year: 'numeric' }).toUpperCase();
 }
 
-function updateTimetableTranslations() {
-  const mainTitle = document.querySelector('.timetable-main-title');
-  if (mainTitle) mainTitle.textContent = t('timetable', 'mainTitle');
+function formatTimetableSemValue(semType) {
+  const raw = String(semType || '').trim();
+  const key = raw.toUpperCase();
+  if (key === 'SEM I') return 'I';
+  if (key === 'SEM II') return 'II';
+  if (key === 'SPECIAL SEM') return t('timetable', 'semSpecial');
+  return raw;
+}
 
-  const termLabel = document.querySelector('.tt-term-label');
+function updateTimetableTranslations() {
+  const termLabel = document.getElementById('tt-term-label');
   if (termLabel) termLabel.textContent = t('timetable', 'term');
 
-  const btnVertical = document.getElementById('btn-tt-vertical');
-  if (btnVertical) {
-    const span = btnVertical.querySelector('span');
-    if (span) span.textContent = t('timetable', 'vertical');
-  }
+  const semLabel = document.getElementById('tt-sem-label');
+  if (semLabel) semLabel.textContent = t('timetable', 'sem');
 
-  const btnHorizontal = document.getElementById('btn-tt-horizontal');
-  if (btnHorizontal) {
-    const span = btnHorizontal.querySelector('span');
-    if (span) span.textContent = t('timetable', 'horizontal');
-  }
+  // Fit / Expand label, icon state and tooltip follow the current mode
+  if (typeof updateOnePageButtonUI === 'function') updateOnePageButtonUI();
 
-  const btnOnePage = document.getElementById('btn-tt-one-page');
-  if (btnOnePage) {
-    const span = document.getElementById('btn-tt-one-page-label') || btnOnePage.querySelector('span');
-    if (span) span.textContent = t('timetable', 'onePage');
-  }
+  const addEventLabel = t('timetable', 'addEvent');
+  const btnAddEvent = document.getElementById('btn-add-tt-session');
+  if (btnAddEvent) btnAddEvent.setAttribute('aria-label', addEventLabel);
+  const fabTip = document.getElementById('tt-fab-tip');
+  if (fabTip) fabTip.textContent = addEventLabel;
 
-  const btnAddClass = document.getElementById('btn-add-tt-session');
-  if (btnAddClass) {
-    const span = document.getElementById('btn-add-tt-session-label') || btnAddClass.querySelector('span');
-    if (span) span.textContent = t('timetable', 'addClass') || 'Add Class';
-  }
+  const emptyAddSpan = document.querySelector('#btn-empty-add-tt-session span');
+  if (emptyAddSpan) emptyAddSpan.textContent = '+ ' + addEventLabel;
+
+  const exportLabel = document.getElementById('btn-tt-export-label');
+  if (exportLabel) exportLabel.textContent = t('timetable', 'export');
 
   const btnCsv = document.getElementById('btn-export-timetable-csv');
   if (btnCsv) {
@@ -1054,18 +1177,14 @@ function updateTimetableTranslations() {
     : ((typeof window !== 'undefined' && typeof window.getUmAcademicInfo === 'function') ? window.getUmAcademicInfo : null);
   const termInfo = termFn ? termFn(new Date()) : (umFn ? umFn(new Date()) : { academicYear: '2026/2027', semType: 'SEM I' });
   if (acadYearEl && termInfo.academicYear) acadYearEl.textContent = termInfo.academicYear;
-  if (semTypeEl && termInfo.semType) semTypeEl.textContent = termInfo.semType;
+  if (semTypeEl && termInfo.semType) semTypeEl.textContent = formatTimetableSemValue(termInfo.semType);
 
   const countEl = document.getElementById('timetable-session-count');
   if (countEl && typeof extractWeeklyTimetableSessions === 'function') {
     const sessCount = extractWeeklyTimetableSessions().length;
-    if (currentLang === 'zh') {
-      countEl.textContent = `${sessCount} 节课`;
-    } else if (currentLang === 'bm') {
-      countEl.textContent = `${sessCount} Sesi Kuliah`;
-    } else {
-      countEl.textContent = `${sessCount} Contact Session${sessCount === 1 ? '' : 's'}`;
-    }
+    countEl.textContent = sessCount === 1
+      ? t('timetable', 'singleContactSession')
+      : t('timetable', 'contactSessions').replace('{n}', sessCount);
   }
 
   const btnDelLoc = document.getElementById('btn-delete-tt-location');

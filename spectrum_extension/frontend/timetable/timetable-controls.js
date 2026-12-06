@@ -147,18 +147,6 @@
       }
     }
 
-    const btnVert = document.getElementById('btn-tt-vertical');
-    const btnHoriz = document.getElementById('btn-tt-horizontal');
-    if (btnVert && !btnVert._hasSwitchListener) {
-      btnVert._hasSwitchListener = true;
-      btnVert.addEventListener('click', () => timetableSetTimetableLayout('vertical'));
-    }
-    if (btnHoriz && !btnHoriz._hasSwitchListener) {
-      btnHoriz._hasSwitchListener = true;
-      btnHoriz.addEventListener('click', () => timetableSetTimetableLayout('horizontal'));
-    }
-    updateLayoutSwitchUI();
-
     const btnOnePage = document.getElementById('btn-tt-one-page');
     if (btnOnePage && !btnOnePage._hasOnePageListener) {
       btnOnePage._hasOnePageListener = true;
@@ -173,30 +161,8 @@
       btnAddClass.addEventListener('click', () => timetableOpenManualSessionModal(null));
     }
 
-    // Import .ics Calendar File & Active Capsule Controls
-    const btnImportIcs = document.getElementById('btn-import-timetable-ics');
-    const inputImportIcs = document.getElementById('input-import-timetable-ics');
+    // Active .ics capsule: the only way out for a user whose earlier import still overrides the timetable
     const btnIcsDelete = document.getElementById('btn-ics-delete');
-    const btnIcsReplace = document.getElementById('btn-ics-replace');
-
-    if (btnImportIcs && inputImportIcs && !btnImportIcs._hasImportListener) {
-      btnImportIcs._hasImportListener = true;
-      btnImportIcs.addEventListener('click', () => {
-        inputImportIcs.value = '';
-        inputImportIcs.click();
-      });
-    }
-
-    if (btnIcsReplace && inputImportIcs && !btnIcsReplace._hasReplaceListener) {
-      btnIcsReplace._hasReplaceListener = true;
-      btnIcsReplace.addEventListener('click', (e) => {
-        e.stopPropagation();
-        e.preventDefault();
-        inputImportIcs.value = '';
-        inputImportIcs.click();
-      });
-    }
-
     if (btnIcsDelete && !btnIcsDelete._hasDeleteListener) {
       btnIcsDelete._hasDeleteListener = true;
       btnIcsDelete.addEventListener('click', async (e) => {
@@ -210,34 +176,6 @@
         await chrome.storage.local.remove(['activeIcsFilename', 'activeIcsSessions']);
         updateIcsCapsuleUI();
         timetableRenderTimetableMode();
-      });
-    }
-
-    if (inputImportIcs && !inputImportIcs._hasChangeListener) {
-      inputImportIcs._hasChangeListener = true;
-      inputImportIcs.addEventListener('change', async (e) => {
-        const file = e.target.files && e.target.files[0];
-        if (!file) return;
-        try {
-          const text = await file.text();
-          const parsed = parseICSCalendarData(text);
-          if (parsed.length === 0) {
-            alert('No valid class schedule events found in the selected .ics file. Please verify that the file contains VEVENT records.');
-            return;
-          }
-          activeIcsFilename = file.name;
-          activeIcsSessions = parsed;
-          await chrome.storage.local.set({
-            activeIcsFilename,
-            activeIcsSessions
-          });
-          updateIcsCapsuleUI();
-          timetableRenderTimetableMode();
-          alert(`✔ Successfully loaded ${parsed.length} class session(s) from "${file.name}"! SPeCTRUM timetable has been replaced with this schedule.`);
-        } catch (err) {
-          console.error('[SPeCTRUM Pro] .ics import error:', err);
-          alert('Failed to parse .ics file: ' + (err?.message || err));
-        }
       });
     }
 
@@ -437,7 +375,45 @@
       btnPdf.addEventListener('click', () => timetableExportTimetablePDF());
     }
 
+    setupTimetableExportMenu();
     setupTimetableDragScroll();
+  }
+
+  function setupTimetableExportMenu() {
+    const trigger = document.getElementById('btn-tt-export');
+    const menu = document.getElementById('tt-export-menu');
+    if (!trigger || !menu || trigger._hasExportMenuListener) return;
+    trigger._hasExportMenuListener = true;
+
+    const setOpen = (open) => {
+      menu.hidden = !open;
+      trigger.setAttribute('aria-expanded', open ? 'true' : 'false');
+    };
+
+    trigger.addEventListener('click', (e) => {
+      e.stopPropagation();
+      setOpen(menu.hidden);
+    });
+
+    // Choosing an item closes the menu; the item's own listener runs the export
+    menu.addEventListener('click', (e) => {
+      if (e.target.closest('button')) setOpen(false);
+    });
+
+    document.addEventListener('click', (e) => {
+      if (menu.hidden) return;
+      if (e.target.closest('.tt-export-wrap')) return;
+      setOpen(false);
+    });
+
+    // Capture phase so Escape closes only the menu instead of the whole extension popup
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape' || menu.hidden) return;
+      e.preventDefault();
+      e.stopPropagation();
+      setOpen(false);
+      trigger.focus();
+    }, true);
   }
 
   function setupTimetableDragScroll() {
@@ -483,11 +459,13 @@
       }
     });
 
-    // Horizontal wheel support when timetable has horizontal overflow
+    // Horizontal wheel support when timetable has horizontal overflow and nothing to scroll vertically
     frame.addEventListener('wheel', (e) => {
       if (frame.classList.contains('is-one-page-frame')) return;
       if (e.shiftKey || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
-      if (frame.scrollWidth > frame.clientWidth && e.deltaY !== 0) {
+      const hasHorizontalOverflow = frame.scrollWidth - frame.clientWidth > 2;
+      const hasVerticalOverflow = frame.scrollHeight - frame.clientHeight > 2;
+      if (hasHorizontalOverflow && !hasVerticalOverflow && e.deltaY !== 0) {
         e.preventDefault();
         frame.scrollLeft += e.deltaY * 1.8;
       }

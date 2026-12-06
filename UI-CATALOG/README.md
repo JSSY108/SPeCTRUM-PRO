@@ -40,8 +40,9 @@ Button `#btn-sidebar-mode-courses`; code `frontend/activities/course-feed-and-ra
 ![](screenshots/popup-activities-courses-rail.png)
 
 ### P3 · Timetable tab
-Weekly grid with a live "now" line, plus a toolbar: Vertical/Horizontal, 1 Page, Add Class,
-Import .ics, Export CSV / PNG / PDF. Markup `#tab-timetable`; code `frontend/timetable/*`.
+Weekly grid with a live "now" line and one pastel colour per course. The toolbar at the top has
+TERM, SEM and class-count cards, Fit/Expand and an Export menu (CSV / PNG / PDF). A round + button at
+the bottom right adds a class ("Add event"). Markup `#tab-timetable`; code `frontend/timetable/*`.
 
 ![](screenshots/popup-timetable.png)
 
@@ -75,7 +76,10 @@ Logs. Left rail: Preferences, Materials, language (En / BM / 中), category togg
 Code `frontend/surfaces/modes-and-windows.js` (`setFullTabMode`).
 
 ### F1 · Calendar view
-Month grid with per-day category chips and a day-detail sidebar. `#rail-mode-calendar`.
+Toolbar with month arrows, Today, week pill, event count and filter pills, then a month grid of rounded
+cells. Tests, tutorials and notices are tinted chips that lead with their title; classes are quiet lines
+with the course and class type. The selected day's items are grouped in the panel on the right.
+`#rail-mode-calendar`; code `frontend/calendar/calendar-month.js`.
 
 ![](screenshots/full-calendar.png)
 
@@ -117,6 +121,14 @@ Mark all read. `#rail-mode-updates`; code `frontend/due-updates/updates-view.js`
 Same component as P3 at full width. `#rail-mode-timetable`.
 
 ![](screenshots/full-timetable.png)
+
+| Dark | Glass |
+|---|---|
+| ![](screenshots/full-timetable-dark.png) | ![](screenshots/full-timetable-glass.png) |
+
+| Fit | Export menu | + button hover |
+|---|---|---|
+| ![](screenshots/full-timetable-fit.png) | ![](screenshots/full-timetable-export-menu.png) | ![](screenshots/full-timetable-add-hover.png) |
 
 ### F5 · Course materials
 Same component as P4, plus per-course "Download Course Pack (.zip)" and an Order dropdown.
@@ -168,7 +180,7 @@ Code `frontend/surfaces/auth-banners-and-tooltips.js` (`.attendance-rate-popover
 | M4 | SPeCTRUM login required | sync while logged out | `#auth-prompt-modal` |
 | M5 | Privacy & data disclosure | first run (consent) | `#privacy-consent-modal` |
 | M6 | Unsaved preferences | leaving Preferences with changes | `#unsaved-pref-modal` |
-| M7 | Add class to timetable | "Add Class" in timetable toolbar | `#tt-add-session-modal` |
+| M7 | Add class to timetable | round + button on the timetable | `#tt-add-session-modal` |
 | M8 | Edit class session | click a timetable session card | `#tt-location-modal` |
 | M9 | Sync progress overlay | Sync button | `#sync-cinematic-overlay` |
 | M10 | Glass Tuner panel | "Tune" button (glass theme only) | `#glass-studio-panel` |
@@ -259,8 +271,8 @@ looks like a layout issue worth checking.
 
 - Materials file inspector / preview card (`#insp-preview-card`): the fixture files sit inside
   folders and the scripted click didn't open one.
-- Simple `data-tooltip` hovers, the timetable horizontal orientation, and the BM / 中 language
-  variants of every screen.
+- Simple `data-tooltip` hovers and the BM / 中 language variants of every screen. (The timetable's
+  horizontal orientation was removed in UI v2 part two.)
 - Native Chrome notifications from the background worker.
 
 ## Recreating the screenshots

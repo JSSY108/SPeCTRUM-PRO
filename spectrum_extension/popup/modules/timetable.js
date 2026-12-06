@@ -18,12 +18,9 @@
   activeIcsSessions = [];
   customOverridesLoaded = false;
 
-  timetableCurrentTimetableLayout = 'vertical';
+  // The horizontal layout is gone; drop the saved choice so it can never come back
   try {
-    const saved = localStorage.getItem('spectrum_pro_timetable_layout');
-    if (saved === 'horizontal' || saved === 'vertical') {
-      timetableCurrentTimetableLayout = saved;
-    }
+    localStorage.removeItem('spectrum_pro_timetable_layout');
   } catch (e) { }
 
   timetableIsOnePageMode = false;
@@ -183,8 +180,6 @@
   window.applyOnePageScaling = timetableApplyOnePageScaling;
   window.isOnePageMode = () => timetableIsOnePageMode;
   window.renderTimetableToCanvas = timetableRenderTimetableToCanvas;
-  window.setTimetableLayout = timetableSetTimetableLayout;
-  window.currentTimetableLayout = () => timetableCurrentTimetableLayout;
   window.exportTimetableCSV = timetableExportTimetableCSV;
   window.exportTimetablePNG = timetableExportTimetablePNG;
   window.exportTimetablePDF = timetableExportTimetablePDF;
