@@ -596,11 +596,20 @@ function duBindDueDetailEvents(detailEl) {
       if (id) {
         const item = duDueItemsById.get(id);
         if (item && typeof OccTrust !== 'undefined') {
-          OccTrust.keep(occMaybeKeepKey(item.src));
-        }
-        renderDueView();
-        if (typeof renderAllActivities === 'function') {
-          try { renderAllActivities(); } catch (err) { /* next render picks it up */ }
+          const key = occMaybeKeepKey(item.src);
+          OccTrust.keep(key);
+          renderDueView();
+          if (typeof renderAllActivities === 'function') {
+            try { renderAllActivities(); } catch (err) { /* next render picks it up */ }
+          }
+          duShowToast(t('dueUpdates', 'keptToast'), async () => {
+            OccTrust.unkeep(key);
+          });
+        } else {
+          renderDueView();
+          if (typeof renderAllActivities === 'function') {
+            try { renderAllActivities(); } catch (err) { /* next render picks it up */ }
+          }
         }
       }
       return;
@@ -651,7 +660,7 @@ function duBindDueDetailEvents(detailEl) {
   });
 }
 
-function duShowHiddenToast(assignId) {
+function duShowToast(message, onUndo) {
   const host = document.getElementById('due-section') || document.body;
   if (!host) return;
   let toastEl = host.querySelector('.du-toast');
@@ -664,7 +673,7 @@ function duShowHiddenToast(assignId) {
   }
   toastEl.textContent = '';
   const msgEl = document.createElement('span');
-  msgEl.textContent = t('dueUpdates', 'hiddenToast');
+  msgEl.textContent = message;
   const undoBtn = document.createElement('button');
   undoBtn.type = 'button';
   undoBtn.className = 'du-toast-undo';
@@ -682,13 +691,8 @@ function duShowHiddenToast(assignId) {
       clearTimeout(duToastTimer);
       duToastTimer = null;
     }
-    try {
-      const details = (typeof hiddenAssignmentDetails === 'object' && hiddenAssignmentDetails) ? hiddenAssignmentDetails : {};
-      const entry = Object.values(details).find(d => d && Array.isArray(d.aliasIds) && d.aliasIds.map(String).includes(String(assignId)));
-      if (entry) await popupRestoreAssignmentActivity(entry.id, entry.aliasIds);
-      else await popupRestoreAssignmentActivity(assignId);
-    } catch (err) {
-      console.warn('[SPeCTRUM Pro] undo hide failed:', err);
+    try { await onUndo(); } catch (err) {
+      console.warn('[SPeCTRUM Pro] undo failed:', err);
     }
     renderDueView();
     if (typeof renderAllActivities === 'function') {
@@ -699,6 +703,15 @@ function duShowHiddenToast(assignId) {
     toastEl.classList.remove('show');
     duToastTimer = null;
   }, 6000);
+}
+
+function duShowHiddenToast(assignId) {
+  duShowToast(t('dueUpdates', 'hiddenToast'), async () => {
+    const details = (typeof hiddenAssignmentDetails === 'object' && hiddenAssignmentDetails) ? hiddenAssignmentDetails : {};
+    const entry = Object.values(details).find(d => d && Array.isArray(d.aliasIds) && d.aliasIds.map(String).includes(String(assignId)));
+    if (entry) await popupRestoreAssignmentActivity(entry.id, entry.aliasIds);
+    else await popupRestoreAssignmentActivity(assignId);
+  });
 }
 
 function duCaptureDueFocus(listEl, detailEl) {
