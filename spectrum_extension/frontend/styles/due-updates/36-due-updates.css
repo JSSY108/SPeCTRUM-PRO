@@ -1132,3 +1132,25 @@
   overflow: hidden;
   text-overflow: ellipsis;
 }
+
+/* "May not be your OCC" tag, callout and hide toast */
+.du-page .du-maybe { display: inline-flex; align-items: center; gap: 4px; margin-left: 6px; font-size: 11px; font-weight: 700; line-height: 1.4; color: #b45309; background: #fffbeb; border: 1px solid #fcd34d; border-radius: 999px; padding: 0 8px 0 6px; white-space: nowrap; vertical-align: middle; }
+.du-page .du-maybe svg { width: 12px; height: 12px; flex: none; }
+.du-page .du-maybe-callout { margin-top: 18px; border: 1px solid #fcd34d; background: #fffbeb; border-radius: 10px; padding: 14px 16px; color: #78350f; }
+.du-page .du-maybe-callout h3 { margin: 0 0 6px; font-size: 14px; display: flex; gap: 8px; align-items: center; color: inherit; }
+.du-page .du-maybe-callout h3 svg { width: 16px; height: 16px; flex: none; }
+.du-page .du-maybe-callout p { margin: 0 0 12px; font-size: 13px; line-height: 1.55; color: inherit; }
+.du-page .du-maybe-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+.du-page .du-btn.du-btn-amber { border-color: #fcd34d; color: #78350f; background: #fff; }
+.du-toast { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); z-index: 9999; display: none; gap: 14px; align-items: center; background: #111827; color: #fff; font-size: 13px; padding: 10px 14px; border-radius: 10px; box-shadow: 0 8px 24px rgba(0,0,0,.18); }
+.du-toast.show { display: flex; }
+.du-toast .du-toast-undo { font: inherit; font-weight: 700; color: #fcd34d; background: none; border: 0; cursor: pointer; padding: 0; }
+[data-theme="dark"] .du-page .du-maybe { color: #fcd34d; background: rgba(245,158,11,.14); border-color: rgba(252,211,77,.45); }
+[data-theme="dark"] .du-page .du-maybe-callout { color: #fde68a; background: rgba(245,158,11,.10); border-color: rgba(252,211,77,.40); }
+[data-theme="dark"] .du-page .du-btn.du-btn-amber { color: #fde68a; background: transparent; border-color: rgba(252,211,77,.45); }
+/* Maybe-OCC pill: never shrink, and no left margin when it leads the line. */
+.du-page .du-maybe { flex: none; }
+.du-page .du-row .du-sub .du-maybe { margin-left: 0; margin-right: 6px; }
+/* Amber "Hide it" button hover. */
+.du-page .du-btn.du-btn-amber:hover { background: #fef3c7; }
+[data-theme="dark"] .du-page .du-btn.du-btn-amber:hover { background: rgba(245,158,11,.18); }

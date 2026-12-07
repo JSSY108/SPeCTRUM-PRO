@@ -72,11 +72,31 @@
       if (!assign || !assign.occSpill || typeof OccTrust === 'undefined' || typeof SectionOcc === 'undefined' || typeof OccMatcher === 'undefined') return false;
       const occ = OccTrust.occFor(assign.courseId);
       if (occ === null || occ === undefined) return false;
+      if (typeof OccTrust.isKept === 'function' && OccTrust.isKept(occMaybeKeepKey(assign))) return false;
       if (OccMatcher.mentions(String(assign.title || '')).size > 0 || OccMatcher.excluded(String(assign.title || '')).size > 0) return false;
       return SectionOcc.verdict(String(assign.title || ''), String(assign.occSection || ''), occ) === OccMatcher.Verdict.OTHER;
     } catch (e) {
       return false;
     }
+  }
+
+  // Where a "may not be your OCC" item sits: its own section path and the OCC section it follows.
+  // occSection is "<own path> › <owner label>", the owner label always last.
+  function maybeOtherOccPlace(assign) {
+    const sep = (typeof SectionOcc !== 'undefined' && SectionOcc.SEP) ? SectionOcc.SEP : ' › ';
+    const parts = String((assign && assign.occSection) || '').split(sep).map(s => s.trim()).filter(Boolean);
+    if (parts.length === 0) return { section: '', owner: '' };
+    return { section: parts.slice(0, -1).join(sep), owner: parts[parts.length - 1] };
+  }
+
+  // The storage key for an item the user kept ("It's for me"): its id, else its link, else course and title.
+  function occMaybeKeepKey(assign) {
+    if (!assign) return '';
+    const id = (assign.id === null || assign.id === undefined) ? '' : String(assign.id).trim();
+    if (id) return id;
+    const link = String(assign.viewUrl || assign.url || '').trim();
+    if (link) return link;
+    return String(assign.courseId || '') + '|' + String(assign.title || '').trim();
   }
 
   function isOtherOccAnnouncement(ann) {
@@ -544,7 +564,7 @@
     });
   }
 
-  async function popupDeleteAssignmentActivity(assignId) {
+  async function popupDeleteAssignmentActivity(assignId, opts) {
     if (!assignId) return;
 
     // Find the assignment in assignmentsData
@@ -563,7 +583,7 @@
         ? 'Padam / sembunyikan tugasan ini?\n\n[{course}] {title}\n\nTugasan ini tidak akan dikira dalam peringatan penyerahan. Anda boleh memulihkannya pada bila-bila masa di Tetapan.'
         : 'Hide / delete this assignment?\n\n[{course}] {title}\n\nIt will no longer count towards pending submissions. You can restore it anytime in Preferences.');
     const confirmMsg = confirmTpl.replace('{course}', courseCode).replace('{title}', title);
-    if (!confirm(confirmMsg)) return;
+    if (!(opts && opts.skipConfirm) && !confirm(confirmMsg)) return false;
 
     const cmid = extractAssignmentCmid(assign?.url) || extractAssignmentCmid(assign?.viewUrl) || extractAssignmentCmid(assignId) || '';
     const canonicalKey = cmid ? `assign_${cmid}` : (fullId || String(assignId));
@@ -634,7 +654,9 @@
       : (currentLang === 'bm'
         ? '✔ Tugasan dipadam (boleh pulih di Tetapan)'
         : '✔ Assignment deleted (can restore in Preferences)');
-    if (typeof showOccNotification === 'function') showOccNotification('success', successMsg);
+    if (!(opts && opts.skipConfirm) && typeof showOccNotification === 'function') showOccNotification('success', successMsg);
+
+    return true;
   }
 
   async function popupRestoreAssignmentActivity(assignId, optionalAllIds) {

@@ -4,7 +4,14 @@ let duDueSelectedId = null;
 let duDueRenderSeq = 0;
 let duDueItemsById = new Map();
 let duDueLatestDetailEl = null;
+let duToastTimer = null;
 const duDueDescCache = new Map();
+
+const DU_MAYBE_ICON = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M8 1.8 15 14H1z"/><path d="M8 6.5v3.2M8 11.7v.1"/></svg>';
+
+function duMaybePillHtml() {
+  return '<span class="du-maybe">' + DU_MAYBE_ICON + duEsc(t('dueUpdates', 'maybeOcc')) + '</span>';
+}
 
 function duFormatDueDay(ms) {
   return new Date(ms).toLocaleDateString(undefined, {
@@ -117,6 +124,7 @@ function duDueItems(nowMs) {
       bucket,
       statusText,
       countdown,
+      maybeOcc: (typeof isMaybeOtherOccAssignment === 'function') && isMaybeOtherOccAssignment(a),
       src: a
     });
   }
@@ -157,7 +165,7 @@ function duDueRowHtml(item, isSelected) {
     `<button type="button" class="${rowCls}" data-du-id="${duEsc(item.id)}">` +
     `<span class="${barCls}"></span>` +
     `<span class="du-when"><span class="du-d">${whenDay}</span><span class="du-t du-mono">${whenTime}</span></span>` +
-    `<span class="du-main"><span class="du-ti">${duEsc(item.title)}</span><span class="du-sub">${subCode}${duEsc(item.statusText)}</span></span>` +
+    `<span class="du-main"><span class="du-ti">${duEsc(item.title)}</span><span class="du-sub">${item.maybeOcc ? duMaybePillHtml() + ' ' : ''}${subCode}${duEsc(item.statusText)}</span></span>` +
     leftHtml +
     `</button>`
   );
@@ -184,7 +192,7 @@ function duDueCardHtml(item) {
   const stPrefix = item.submitted ? '✓ ' : '';
 
   const inner =
-    `<div class="du-card-top">${codeHtml}<span class="${kindCls}">${duEsc(kindLabel)}</span>${leftHtml}</div>` +
+    `<div class="du-card-top">${codeHtml}<span class="${kindCls}">${duEsc(kindLabel)}</span>${leftHtml}${item.maybeOcc ? duMaybePillHtml() : ''}</div>` +
     `<div class="du-card-title">${duEsc(item.title)}</div>` +
     `<div class="du-card-bottom">${whenHtml}<span class="${stCls}">${stPrefix}${duEsc(item.statusText)}</span></div>`;
 
@@ -330,6 +338,21 @@ function duDueFactsInnerHtml(item) {
   );
 }
 
+function duDueMaybeCalloutHtml(item) {
+  if (!item || !item.maybeOcc) return '';
+  const src = item.src || {};
+  const occ = (typeof OccTrust !== 'undefined') ? OccTrust.occFor(src.courseId) : null;
+  const place = (typeof maybeOtherOccPlace === 'function') ? maybeOtherOccPlace(src) : { section: '', owner: '' };
+  const b = (s) => `<b>${duEsc(s)}</b>`;
+  const why = place.owner
+    ? (place.section ? t('dueUpdates', 'maybeOccWhy', { section: b(place.section), owner: b(place.owner) }) : t('dueUpdates', 'maybeOccWhyNoSection', { owner: b(place.owner) }))
+    : '';
+  return (
+    `<div class="du-maybe-callout" role="note"><h3>${DU_MAYBE_ICON}${duEsc(t('dueUpdates', 'maybeOccTitle', { occ: String(occ == null ? '' : occ) }))}</h3>${why ? `<p>${why}</p>` : ''}<div class="du-maybe-btns">` +
+    (duHasRealId(src) ? `<button type="button" class="du-btn du-btn-amber" data-du-maybe-hide="${duEsc(item.id)}">${duEsc(t('dueUpdates', 'hideIt'))}</button>` : '') +
+    `<button type="button" class="du-btn" data-du-maybe-keep="${duEsc(item.id)}">${duEsc(t('dueUpdates', 'itsForMe'))}</button></div></div>`
+  );
+}
 function duDueActionsInnerHtml(item) {
   const actionUrl = duResolveDueUrl(item.src);
   const primaryLabel = item.isQuiz ? t('dueUpdates', 'openQuiz') : t('dueUpdates', 'submitOnSpectrum');
@@ -357,6 +380,14 @@ function duUpdateDueDetailInPlace(detailEl, item) {
     const nextActionsHtml = duDueActionsInnerHtml(item);
     if (actionsEl.innerHTML !== nextActionsHtml) {
       actionsEl.innerHTML = nextActionsHtml;
+    }
+  }
+
+  const maybeEl = detailEl.querySelector('.du-maybe-slot');
+  if (maybeEl) {
+    const nextMaybeHtml = duDueMaybeCalloutHtml(item);
+    if (maybeEl.innerHTML !== nextMaybeHtml) {
+      maybeEl.innerHTML = nextMaybeHtml;
     }
   }
 
@@ -419,6 +450,7 @@ function duRenderDueDetail(detailEl, item, nowMs) {
     `<div class="du-crumbs">${duDueCrumbsInnerHtml(item)}</div>` +
     `<h2 class="du-detail-title">${duEsc(item.title)}</h2>` +
     `<div class="du-facts" data-du-detail-for="${duEsc(item.id)}">${duDueFactsInnerHtml(item)}</div>` +
+    `<div class="du-maybe-slot">${duDueMaybeCalloutHtml(item)}</div>` +
     `<div class="du-body-text">${bodyInnerHtml}</div>` +
     filesBlockHtml +
     `<div class="du-actions">${duDueActionsInnerHtml(item)}</div>`;
@@ -558,6 +590,48 @@ function duBindDueDetailEvents(detailEl) {
   detailEl.dataset.duDueDetailBound = '1';
 
   detailEl.addEventListener('click', async (e) => {
+    const keepBtn = e.target.closest('[data-du-maybe-keep]');
+    if (keepBtn && detailEl.contains(keepBtn)) {
+      const id = keepBtn.getAttribute('data-du-maybe-keep');
+      if (id) {
+        const item = duDueItemsById.get(id);
+        if (item && typeof OccTrust !== 'undefined') {
+          OccTrust.keep(occMaybeKeepKey(item.src));
+        }
+        renderDueView();
+        if (typeof renderAllActivities === 'function') {
+          try { renderAllActivities(); } catch (err) { /* next render picks it up */ }
+        }
+      }
+      return;
+    }
+
+    const maybeHideBtn = e.target.closest('[data-du-maybe-hide]');
+    if (maybeHideBtn && detailEl.contains(maybeHideBtn)) {
+      const id = maybeHideBtn.getAttribute('data-du-maybe-hide');
+      if (id) {
+        const item = duDueItemsById.get(id);
+        if (item && duHasRealId(item.src)) {
+          maybeHideBtn.disabled = true;
+          let ok = false;
+          try {
+            if (typeof popupDeleteAssignmentActivity === 'function') {
+              ok = await popupDeleteAssignmentActivity(item.src.id, { skipConfirm: true });
+            }
+          } catch (err) {
+            console.warn('[SPeCTRUM Pro] hide maybe-other-OCC item failed:', err);
+          } finally {
+            renderDueView();
+            if (typeof renderAllActivities === 'function') {
+              try { renderAllActivities(); } catch (err) { /* next render picks it up */ }
+            }
+          }
+          if (ok === true) duShowHiddenToast(item.src.id);
+        }
+      }
+      return;
+    }
+
     const hideBtn = e.target.closest('[data-du-hide]');
     if (!hideBtn || !detailEl.contains(hideBtn)) return;
     const id = hideBtn.getAttribute('data-du-hide');
@@ -575,6 +649,56 @@ function duBindDueDetailEvents(detailEl) {
       renderDueView();
     }
   });
+}
+
+function duShowHiddenToast(assignId) {
+  const host = document.getElementById('due-section') || document.body;
+  if (!host) return;
+  let toastEl = host.querySelector('.du-toast');
+  if (!toastEl) {
+    toastEl = document.createElement('div');
+    toastEl.className = 'du-toast';
+    toastEl.setAttribute('role', 'status');
+    toastEl.setAttribute('aria-live', 'polite');
+    host.appendChild(toastEl);
+  }
+  toastEl.textContent = '';
+  const msgEl = document.createElement('span');
+  msgEl.textContent = t('dueUpdates', 'hiddenToast');
+  const undoBtn = document.createElement('button');
+  undoBtn.type = 'button';
+  undoBtn.className = 'du-toast-undo';
+  undoBtn.textContent = t('dueUpdates', 'undo');
+  toastEl.appendChild(msgEl);
+  toastEl.appendChild(undoBtn);
+  if (duToastTimer) {
+    clearTimeout(duToastTimer);
+    duToastTimer = null;
+  }
+  toastEl.classList.add('show');
+  undoBtn.onclick = async () => {
+    toastEl.classList.remove('show');
+    if (duToastTimer) {
+      clearTimeout(duToastTimer);
+      duToastTimer = null;
+    }
+    try {
+      const details = (typeof hiddenAssignmentDetails === 'object' && hiddenAssignmentDetails) ? hiddenAssignmentDetails : {};
+      const entry = Object.values(details).find(d => d && Array.isArray(d.aliasIds) && d.aliasIds.map(String).includes(String(assignId)));
+      if (entry) await popupRestoreAssignmentActivity(entry.id, entry.aliasIds);
+      else await popupRestoreAssignmentActivity(assignId);
+    } catch (err) {
+      console.warn('[SPeCTRUM Pro] undo hide failed:', err);
+    }
+    renderDueView();
+    if (typeof renderAllActivities === 'function') {
+      try { renderAllActivities(); } catch (err) { /* next render picks it up */ }
+    }
+  };
+  duToastTimer = setTimeout(() => {
+    toastEl.classList.remove('show');
+    duToastTimer = null;
+  }, 6000);
 }
 
 function duCaptureDueFocus(listEl, detailEl) {
@@ -597,6 +721,9 @@ function duCaptureDueFocus(listEl, detailEl) {
   }
 
   if (detailEl && detailEl.contains(active)) {
+    if (active.closest('[data-du-maybe-keep],[data-du-maybe-hide]')) {
+      return { area: 'detail', kind: 'primary' };
+    }
     const hideBtn = active.closest('[data-du-hide]');
     if (hideBtn && detailEl.contains(hideBtn)) {
       const id = hideBtn.getAttribute('data-du-hide');
@@ -632,7 +759,7 @@ function duRestoreDueFocus(listEl, detailEl, saved) {
         (el) => el.getAttribute('data-du-hide') === saved.id
       ) || null;
     } else if (saved.kind === 'primary') {
-      target = detailEl.querySelector('.du-btn-primary');
+      target = detailEl.querySelector('.du-btn-primary') || detailEl.querySelector('[data-du-hide]') || detailEl.querySelector('[data-du-maybe-keep]');
     }
   }
 

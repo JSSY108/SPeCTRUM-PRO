@@ -538,7 +538,8 @@
       submitUrl,
       isTest,
       isNoticeLike,
-      hasTestDetails
+      hasTestDetails,
+      maybeOcc: (typeof isMaybeOtherOccAssignment === 'function') && isMaybeOtherOccAssignment(assign)
     };
   }
 
@@ -594,6 +595,7 @@
           </div>
           <div class="assign-row-title">
             <span class="assign-title-text" title="${popupEscapeHtml(vm.title)}">${popupEscapeHtml(vm.title)}</span>
+            ${vm.maybeOcc ? `<span class="occ-maybe-pill" title="${popupEscapeHtml(t('dueUpdates', 'maybeOcc'))}">⚠ ${popupEscapeHtml(t('dueUpdates', 'maybeOcc'))}</span>` : ''}
           </div>
           <div class="assign-row-footer">
             <div class="assign-footer-left">

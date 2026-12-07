@@ -225,6 +225,7 @@
     { "from": "spectrum_extension/backend/fetchers/", "to": "spectrum_extension/backend/occ/", "type": "calls", "detail": "assignments.js calls OccRanges.sections / spilled and SectionOcc.paths on the modules readCoursePageModules reads from a course page" },
     { "from": "spectrum_extension/frontend/boot/", "to": "spectrum_extension/backend/sync/", "type": "calls", "detail": "Auto-Detect and boot OCC detection call OccTrust.clearGuessed for each detected OCC" },
     { "from": "spectrum_extension/frontend/modals/", "to": "spectrum_extension/backend/sync/", "type": "calls", "detail": "OCC steppers and input in about-search-misc.js call OccTrust.clearGuessed when the user edits a course OCC; occ-trust.js stores guesses under courseOccGuessed and courseOccGuessMigrated" },
-    { "from": "spectrum_extension/frontend/activities/", "to": "spectrum_extension/backend/sync/", "type": "calls", "detail": "isOtherOccAssignment / isOtherOccAnnouncement read the trusted OCC through OccTrust.occFor" }
+    { "from": "spectrum_extension/frontend/activities/", "to": "spectrum_extension/backend/sync/", "type": "calls", "detail": "isOtherOccAssignment / isOtherOccAnnouncement read the trusted OCC through OccTrust.occFor; isMaybeOtherOccAssignment reads OccTrust.isKept" },
+    { "from": "spectrum_extension/frontend/due-updates/", "to": "spectrum_extension/backend/sync/", "type": "calls", "detail": "the Due detail's It's for me button calls OccTrust.keep; occ-trust.js stores kept items under occMaybeKept" }
   ]
 }

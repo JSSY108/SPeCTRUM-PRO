@@ -137,6 +137,14 @@ const I18N = {
       submitOnSpectrum: 'Submit on SPeCTRUM',
       openQuiz: 'Open quiz',
       hideFromDue: 'Hide from Due',
+      maybeOcc: 'May not be your OCC',
+      maybeOccTitle: 'This may not be for OCC {occ}',
+      maybeOccWhy: 'It sits in {section}, right after {owner}. It could be shared with everyone, or only for those groups.',
+      maybeOccWhyNoSection: 'It sits right after {owner}. It could be shared with everyone, or only for those groups.',
+      hideIt: 'Hide it',
+      itsForMe: "It's for me",
+      hiddenToast: 'Hidden from Due. You can restore it in Preferences.',
+      undo: 'Undo',
       loadingDescription: 'Loading description…',
       noDescription: 'No description on SPeCTRUM',
       signInToRead: 'Sign in to SPeCTRUM to read this',
@@ -500,6 +508,14 @@ const I18N = {
       submitOnSpectrum: 'Hantar di SPeCTRUM',
       openQuiz: 'Buka kuiz',
       hideFromDue: 'Sembunyikan daripada Tarikh Akhir',
+      maybeOcc: 'Mungkin bukan OCC anda',
+      maybeOccTitle: 'Ini mungkin bukan untuk OCC {occ}',
+      maybeOccWhy: 'Ia berada dalam {section}, selepas {owner}. Ia mungkin untuk semua, atau hanya untuk kumpulan tersebut.',
+      maybeOccWhyNoSection: 'Ia berada selepas {owner}. Ia mungkin untuk semua, atau hanya untuk kumpulan tersebut.',
+      hideIt: 'Sembunyikan',
+      itsForMe: 'Ini untuk saya',
+      hiddenToast: 'Disembunyikan daripada Tarikh Akhir. Anda boleh memulihkannya dalam Tetapan.',
+      undo: 'Buat asal',
       loadingDescription: 'Memuatkan penerangan…',
       noDescription: 'Tiada penerangan di SPeCTRUM',
       signInToRead: 'Log masuk ke SPeCTRUM untuk membaca ini',
@@ -863,6 +879,14 @@ const I18N = {
       submitOnSpectrum: '前往 SPeCTRUM 提交',
       openQuiz: '打开测验',
       hideFromDue: '从待办中隐藏',
+      maybeOcc: '可能不是你的 OCC',
+      maybeOccTitle: '这可能不是 OCC {occ} 的内容',
+      maybeOccWhy: '它位于 {section}，紧接在 {owner} 之后。它可能适用于所有人，也可能只适用于这些班级。',
+      maybeOccWhyNoSection: '它紧接在 {owner} 之后。它可能适用于所有人，也可能只适用于这些班级。',
+      hideIt: '隐藏',
+      itsForMe: '这是我的',
+      hiddenToast: '已从待办中隐藏。你可以在偏好设置中恢复。',
+      undo: '撤销',
       loadingDescription: '正在加载说明…',
       noDescription: 'SPeCTRUM 上暂无说明',
       signInToRead: '请登录 SPeCTRUM 查看此内容',
@@ -1100,7 +1124,7 @@ function t(section, key, params = {}) {
   const dict = I18N[currentLang] || I18N.en;
   let text = (dict[section] && dict[section][key]) || (I18N.en[section] && I18N.en[section][key]) || key;
   for (const [k, v] of Object.entries(params)) {
-    text = text.replace(new RegExp('\\{' + k + '\\}', 'g'), v);
+    text = text.replace(new RegExp('\\{' + k + '\\}', 'g'), () => String(v));
   }
   return text;
 }
