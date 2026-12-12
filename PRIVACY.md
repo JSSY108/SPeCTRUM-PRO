@@ -1,6 +1,6 @@
 # Privacy Policy — SPeCTRUM Pro
 
-**Last Updated:** November 14, 2026  
+**Last Updated:** November 24, 2026  
 **Extension Name:** SPeCTRUM Pro - UM Academic Companion  
 **Target Platform:** Universiti Malaya (UM) SPeCTRUM (`https://spectrum.um.edu.my`)
 
@@ -20,7 +20,7 @@ SPeCTRUM Pro accesses and collects only the minimum data strictly required to de
 2. **Academic & LMS Website Content (`https://spectrum.um.edu.my/*`):**
    - While signed in to SPeCTRUM, the extension reads your enrolled course titles, course codes, timetable slots, assignment deadlines, announcements, attendance records, and lecture file download links directly from `https://spectrum.um.edu.my`.
 3. **User Preferences & Inputs:**
-   - The extension stores preferences you explicitly set within the UI, such as tutorial/lab occurrence (OCC) selections, manual timetable entries/overrides, UI language (English, Bahasa Melayu, Chinese), UI theme (Light, Dark, Cyberpunk), and optional lecturer-provided attendance session PINs entered for check-in.
+   - The extension stores preferences you explicitly set within the UI, such as tutorial/lab occurrence (OCC) selections, manual timetable entries/overrides, UI language (English, Bahasa Melayu, Chinese), UI theme (Light, Dark, Liquid Glass), optional custom wallpaper settings and locally chosen images/slideshows (or optional user-supplied external image URLs loaded purely locally in the UI), and optional lecturer-provided attendance session PINs entered for check-in.
 4. **Active Tab Floating Companion (`activeTab` & `scripting`):**
    - Only when you explicitly press `Alt+S` or click "Pin Floating Window", temporary access is granted to mount the floating workstation overlay (`content.js` / `content.css`) on the active tab. No web history or browsing content from other websites is collected or logged.
 
@@ -75,6 +75,7 @@ In compliance with the Chrome Web Store User Data Policy regarding Prominent Dis
 | Permission | Technical Justification |
 | :--- | :--- |
 | **`storage`** | Stores enrolled courses, deadlines, timetable entries, OCC settings, and preferences locally via `chrome.storage.local`. |
+| **`unlimitedStorage`** | Allows local on-device storage of larger course material caches and user-selected custom wallpaper / slideshow images without truncation. |
 | **`cookies`** | Inspects the active `MoodleSession` cookie on `https://spectrum.um.edu.my` to verify authentication status without handling credentials. |
 | **`downloads`** | Saves lecture slides, assignments, and study materials directly to your device's Downloads directory upon request. |
 | **`activeTab`** | Provides temporary access only when you press `Alt+S` or click "Pin Floating Window" to mount the floating companion overlay. |

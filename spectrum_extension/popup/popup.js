@@ -855,22 +855,61 @@ function updateTimetableTranslations() {
     if (span) span.textContent = t('timetable', 'addClass') || 'Add Class';
   }
 
+  const DEFAULT_EXPORT_SVGS = {
+    'btn-export-timetable-csv': '<svg class="icon-svg" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>',
+    'btn-export-timetable-png': '<svg class="icon-svg" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>',
+    'btn-export-timetable-pdf': '<svg class="icon-svg" viewBox="0 0 24 24"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>'
+  };
+
   const btnCsv = document.getElementById('btn-export-timetable-csv');
   if (btnCsv) {
-    const span = btnCsv.querySelector('span');
-    if (span) span.textContent = t('timetable', 'exportCsv');
+    if (!btnCsv.classList.contains('is-export-success')) {
+      const svg = btnCsv.querySelector('svg');
+      if (svg && svg.querySelector('polyline[points="20 6 9 17 4 12"]')) {
+        svg.outerHTML = DEFAULT_EXPORT_SVGS['btn-export-timetable-csv'];
+      } else if (svg) {
+        svg.removeAttribute('style');
+      }
+      const span = btnCsv.querySelector('span');
+      if (span) {
+        span.textContent = t('timetable', 'exportCsv');
+        span.removeAttribute('style');
+      }
+    }
   }
 
   const btnPng = document.getElementById('btn-export-timetable-png');
   if (btnPng) {
-    const span = btnPng.querySelector('span');
-    if (span) span.textContent = t('timetable', 'exportPng');
+    if (!btnPng.classList.contains('is-export-success')) {
+      const svg = btnPng.querySelector('svg');
+      if (svg && svg.querySelector('polyline[points="20 6 9 17 4 12"]')) {
+        svg.outerHTML = DEFAULT_EXPORT_SVGS['btn-export-timetable-png'];
+      } else if (svg) {
+        svg.removeAttribute('style');
+      }
+      const span = btnPng.querySelector('span');
+      if (span) {
+        span.textContent = t('timetable', 'exportPng');
+        span.removeAttribute('style');
+      }
+    }
   }
 
   const btnPdf = document.getElementById('btn-export-timetable-pdf');
   if (btnPdf) {
-    const span = btnPdf.querySelector('span');
-    if (span) span.textContent = t('timetable', 'exportPdf');
+    if (!btnPdf.classList.contains('is-export-success')) {
+      const svg = btnPdf.querySelector('svg');
+      if (svg && svg.querySelector('polyline[points="20 6 9 17 4 12"]')) {
+        svg.outerHTML = DEFAULT_EXPORT_SVGS['btn-export-timetable-pdf'];
+      } else if (svg) {
+        svg.removeAttribute('style');
+      }
+      const span = btnPdf.querySelector('span');
+      if (span) {
+        span.textContent = t('timetable', 'exportPdf');
+        span.removeAttribute('style');
+      }
+    }
   }
 
   const acadYearEl = document.getElementById('tt-header-acad-year');
@@ -1081,13 +1120,6 @@ function updatePreferencesTranslations() {
     if (btnApply) btnApply.textContent = t('settings', 'btnApplyUrl');
     const urlInput = document.getElementById('input-custom-bg-url');
     if (urlInput) urlInput.placeholder = t('settings', 'urlPlaceholder');
-    const glassStyleTitle = wallpaperCard.querySelector('#pref-glass-tuner-row .pref-row-title');
-    if (glassStyleTitle) glassStyleTitle.textContent = t('settings', 'glassStyleTitle');
-    const selStyle = document.getElementById('sel-glass-effect-style');
-    if (selStyle && selStyle.options) {
-      if (selStyle.options[0]) selStyle.options[0].textContent = t('settings', 'optLiquidGlass');
-      if (selStyle.options[1]) selStyle.options[1].textContent = t('settings', 'optFrostedAcrylic');
-    }
   }
 
   const btnClearCache = document.getElementById('btn-clear-cache');
@@ -1470,25 +1502,44 @@ function setAppTheme(theme, broadcast = true) {
       savedBg = localStorage.getItem('spectrum_custom_bg');
     } catch (e) {}
 
-    if (!savedBg && typeof chrome !== 'undefined' && chrome.storage && chrome.storage.local) {
-      chrome.storage.local.get(['customBgImage'], (res) => {
-        if (res && res.customBgImage) {
-          savedBg = res.customBgImage;
-        }
-        if (!savedBg && window.LiquidGlass && typeof window.LiquidGlass.applyCustomWallpaper === 'function') {
+    const applyBgPreview = (bgVal) => {
+      if (!bgVal) return;
+      const thumbVal = bgVal.startsWith('linear-gradient') || bgVal.startsWith('radial-gradient') ? bgVal : `url("${bgVal}")`;
+      document.documentElement.style.setProperty('--glass-thumb-bg', thumbVal);
+      document.documentElement.style.setProperty('--custom-bg-image', thumbVal);
+      if (bgLayer) {
+        bgLayer.style.display = '';
+      }
+      try {
+        localStorage.setItem('spectrum_custom_bg', bgVal);
+        localStorage.setItem('spectrum_glass_enabled', 'true');
+      } catch (e) {}
+    };
+
+    if (savedBg) {
+      applyBgPreview(savedBg);
+    }
+
+    if (typeof chrome !== 'undefined' && chrome.storage && chrome.storage.local) {
+      chrome.storage.local.get(['customBgImage', 'customBgFit', 'customBgRotate'], (res) => {
+        if (currentTheme !== 'glass') return;
+        const storageBg = res && res.customBgImage;
+        if (storageBg) {
+          if (storageBg !== savedBg) {
+            applyBgPreview(storageBg);
+          }
+          if (window.LiquidGlass && typeof window.LiquidGlass.applyWallpaperFit === 'function' && res.customBgFit) {
+            window.LiquidGlass.applyWallpaperFit(res.customBgFit, false);
+          }
+          if (window.LiquidGlass && typeof window.LiquidGlass.applyWallpaperRotation === 'function' && res.customBgRotate !== undefined) {
+            window.LiquidGlass.applyWallpaperRotation(res.customBgRotate, false);
+          }
+        } else if (!savedBg && window.LiquidGlass && typeof window.LiquidGlass.applyCustomWallpaper === 'function') {
           window.LiquidGlass.applyCustomWallpaper('linear-gradient(135deg, #090d16 0%, #1e1b4b 35%, #064e3b 70%, #090d16 100%)', { save: true, activateTheme: false });
-        } else if (savedBg) {
-          const thumbVal = savedBg.startsWith('linear-gradient') || savedBg.startsWith('radial-gradient') ? savedBg : `url("${savedBg}")`;
-          document.documentElement.style.setProperty('--glass-thumb-bg', thumbVal);
-          if (bgLayer) bgLayer.style.backgroundImage = thumbVal;
         }
       });
     } else if (!savedBg && window.LiquidGlass && typeof window.LiquidGlass.applyCustomWallpaper === 'function') {
       window.LiquidGlass.applyCustomWallpaper('linear-gradient(135deg, #090d16 0%, #1e1b4b 35%, #064e3b 70%, #090d16 100%)', { save: true, activateTheme: false });
-    } else if (savedBg) {
-      const thumbVal = savedBg.startsWith('linear-gradient') || savedBg.startsWith('radial-gradient') ? savedBg : `url("${savedBg}")`;
-      document.documentElement.style.setProperty('--glass-thumb-bg', thumbVal);
-      if (bgLayer) bgLayer.style.backgroundImage = thumbVal;
     }
   } else {
     document.documentElement.classList.remove('has-custom-bg');
@@ -1533,6 +1584,11 @@ function setAppTheme(theme, broadcast = true) {
       window.onThemeChange(theme);
     } catch (e) {}
   }
+  if (typeof updateTimetableTranslations === 'function') {
+    try {
+      updateTimetableTranslations();
+    } catch (e) {}
+  }
 }
 
 if (typeof chrome !== 'undefined' && chrome.runtime && chrome.runtime.onMessage) {
@@ -1542,6 +1598,12 @@ if (typeof chrome !== 'undefined' && chrome.runtime && chrome.runtime.onMessage)
     }
   });
 }
+
+window.addEventListener('storage', (e) => {
+  if (e.key === 'spectrum_theme' && e.newValue && e.newValue !== currentTheme) {
+    setAppTheme(e.newValue, false);
+  }
+});
 
 
 
@@ -6262,7 +6324,6 @@ document.addEventListener('DOMContentLoaded', async () => {
           data-course-code="${escapeHtml(c.courseCode)}" 
           data-acronym="${escapeHtml(acronym)}"
           data-tooltip="${escapeHtml(titleText)}"
-          title="${escapeHtml(titleText)}" 
           aria-label="${escapeHtml(titleText)}">
           ${escapeHtml(acronym)}
         </button>
@@ -6282,22 +6343,38 @@ document.addEventListener('DOMContentLoaded', async () => {
         if (stream) scrollSpineToToday(stream, true);
       });
 
-      // Floating tooltip on hover (using #rail-tooltip-overlay)
+      // Floating tooltip on hover (always placed to the right of the monogram so full text is never clipped)
       btn.addEventListener('mouseenter', () => {
-        const overlay = document.getElementById('rail-tooltip-overlay');
-        const tooltipText = btn.dataset.tooltip || btn.title;
+        let overlay = document.getElementById('rail-tooltip-overlay');
+        if (!overlay) {
+          overlay = document.createElement('div');
+          overlay.id = 'rail-tooltip-overlay';
+          document.body.appendChild(overlay);
+        }
+        const tooltipText = btn.dataset.tooltip || btn.getAttribute('aria-label') || btn.title;
         if (overlay && tooltipText) {
           overlay.textContent = tooltipText;
           const rect = btn.getBoundingClientRect();
-          overlay.style.left = `${rect.right + 8}px`;
-          overlay.style.top = `${rect.top + (rect.height / 2) - 12}px`;
-          overlay.classList.add('visible');
+          const availW = Math.max(220, Math.floor(window.innerWidth - rect.right - 20));
+          overlay.style.maxWidth = availW + 'px';
+          overlay.style.whiteSpace = 'nowrap';
+          overlay.style.left = Math.round(rect.right + 10) + 'px';
+          overlay.style.top = Math.round(rect.top + (rect.height / 2)) + 'px';
+          overlay.style.transform = 'translateY(-50%) scale(0.95)';
+          requestAnimationFrame(() => {
+            overlay.classList.add('visible');
+            overlay.style.transform = 'translateY(-50%) scale(1)';
+          });
         }
       });
 
       btn.addEventListener('mouseleave', () => {
         const overlay = document.getElementById('rail-tooltip-overlay');
-        if (overlay) overlay.classList.remove('visible');
+        if (overlay) {
+          overlay.classList.remove('visible');
+          overlay.style.whiteSpace = '';
+          overlay.style.maxWidth = '';
+        }
       });
     });
   }
@@ -9251,6 +9328,9 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
     if (changes.nextAttendanceCheckAt || changes.nextAttendanceCheckReason) {
       renderNextCheckLabel();
+    }
+    if (changes.appTheme && changes.appTheme.newValue && changes.appTheme.newValue !== currentTheme) {
+      setAppTheme(changes.appTheme.newValue, false);
     }
 
     if (shouldRerender) {
@@ -14817,7 +14897,42 @@ document.addEventListener('DOMContentLoaded', async () => {
       btn._matchingAtt = matchingAtt || null;
     }
 
+    if (typeof syncHeroCardCollapseState === 'function') {
+      syncHeroCardCollapseState();
+    }
+
     card.style.display = 'flex';
+  }
+
+  // Collapse / Expand state for Up Next hero card
+  function syncHeroCardCollapseState(explicitCollapsed) {
+    const heroCard = document.getElementById('hero-next-class-card');
+    const collapseBtn = document.getElementById('btn-hero-collapse');
+    if (!heroCard || !collapseBtn) return;
+    let isCollapsed;
+    if (typeof explicitCollapsed === 'boolean') {
+      isCollapsed = explicitCollapsed;
+      try { localStorage.setItem('spectrum_hero_card_collapsed', isCollapsed ? '1' : '0'); } catch (_) {}
+    } else {
+      try { isCollapsed = localStorage.getItem('spectrum_hero_card_collapsed') === '1'; } catch (_) { isCollapsed = false; }
+    }
+    heroCard.classList.toggle('is-collapsed', isCollapsed);
+    collapseBtn.setAttribute('aria-expanded', isCollapsed ? 'false' : 'true');
+    const label = isCollapsed ? 'Expand Up Next card' : 'Collapse Up Next card';
+    collapseBtn.setAttribute('title', label);
+    collapseBtn.setAttribute('aria-label', label);
+  }
+
+  const btnHeroCollapse = document.getElementById('btn-hero-collapse');
+  if (btnHeroCollapse && !btnHeroCollapse._hasCollapseListener) {
+    btnHeroCollapse._hasCollapseListener = true;
+    btnHeroCollapse.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const heroCard = document.getElementById('hero-next-class-card');
+      const next = !(heroCard && heroCard.classList.contains('is-collapsed'));
+      syncHeroCardCollapseState(next);
+    });
+    syncHeroCardCollapseState();
   }
 
   // Hook Hero attendance button click
@@ -16374,10 +16489,204 @@ document.addEventListener('DOMContentLoaded', async () => {
           if (r3) r3.setAttribute('points', calcBeam(savedData.sExitTop.x + 1.5, savedData.sExitTop.y + 8.0, savedData.ray3Tip.x, savedData.ray3Tip.y, savedData.r3W1 || 3.0, savedData.r3W2 || 0.9));
         }
       });
+      if (typeof updateHeaderLogoCutouts === 'function') {
+        requestAnimationFrame(updateHeaderLogoCutouts);
+      }
     }
+
+    function updateHeaderLogoCutouts() {
+      const isGlass =
+        document.documentElement.getAttribute('data-theme') === 'glass' ||
+        (document.body && document.body.classList.contains('has-custom-bg'));
+
+      const pairs = [
+        { headerSelector: 'header.popup-header', svgSelector: '#popup-header-brand-svg' },
+        { headerSelector: 'header.fulltab-top-header', svgSelector: '#fulltab-header-brand-svg' },
+        { headerSelector: '#sync-cinematic-overlay', svgSelector: '#sync-hud-prism-svg' },
+        { headerSelector: '#sync-cinematic-overlay .sync-cinematic-card', svgSelector: '#sync-hud-prism-svg' }
+      ];
+
+      pairs.forEach(({ headerSelector, svgSelector }) => {
+        const header = document.querySelector(headerSelector);
+        if (!header) return;
+        if (!isGlass) {
+          header.style.removeProperty('--logo-tri-cutout');
+          header.style.removeProperty('--logo-s-cutout');
+          return;
+        }
+
+        const svg = document.querySelector(svgSelector);
+        const tri = svg ? svg.querySelector('.art-tri') : null;
+        if (!svg || !tri || typeof tri.getScreenCTM !== 'function') return;
+
+        const headerRect = header.getBoundingClientRect();
+        if (headerRect.width <= 0 || headerRect.height <= 0) return;
+
+        const ctm = tri.getScreenCTM();
+        if (!ctm) return;
+
+        const offsetX = headerRect.left + (header.clientLeft || 0);
+        const offsetY = headerRect.top + (header.clientTop || 0);
+
+        const mapPts = (polyEl, fallbackPts) => {
+          const ptsAttr = ((polyEl && polyEl.getAttribute('points')) || fallbackPts).trim();
+          const coords = ptsAttr
+            .split(/\s+/)
+            .map(p => p.split(',').map(Number))
+            .filter(pair => pair.length === 2 && !isNaN(pair[0]) && !isNaN(pair[1]));
+          if (coords.length < 3) return [];
+          return coords.map(([x, y]) => {
+            const pt = new DOMPoint(x, y).matrixTransform(ctm);
+            return [
+              +(pt.x - offsetX).toFixed(2),
+              +(pt.y - offsetY).toFixed(2)
+            ];
+          });
+        };
+
+        const triPts = mapPts(tri, '100,36.4 32.7,149.5 167.3,149.5');
+        if (triPts.length < 3) return;
+        const [T, L, R] = triPts;
+
+        const sPoly = svg.querySelector('.art-score-poly');
+        const sPts = mapPts(sPoly, '50.1,120.7 100.7,105.4 75.6,87.4 122.4,71.1 123.7,78.2 98.6,91.1 129.9,111.6 50.1,123.9');
+
+        const w = +(headerRect.width + 2).toFixed(2);
+        const h = +(headerRect.height + 2).toFixed(2);
+        // Single simple polygon with zero-width vertical bridge at apex T[0] (avoids Chromium path(evenodd) + backdrop-filter seam artifacts)
+        const triCutoutVal = 'polygon(-2px -2px, ' + T[0] + 'px -2px, ' + T[0] + 'px ' + T[1] + 'px, ' + L[0] + 'px ' + L[1] + 'px, ' + R[0] + 'px ' + R[1] + 'px, ' + T[0] + 'px ' + T[1] + 'px, ' + T[0] + 'px -2px, ' + w + 'px -2px, ' + w + 'px ' + h + 'px, -2px ' + h + 'px)';
+        header.style.setProperty('--logo-tri-cutout', triCutoutVal);
+        if (sPts.length >= 3) {
+          const sCutoutVal = 'polygon(' + sPts.map(p => p[0] + 'px ' + p[1] + 'px').join(', ') + ')';
+          header.style.setProperty('--logo-s-cutout', sCutoutVal);
+        }
+      });
+    }
+
+    if (typeof window !== 'undefined') {
+      window.updateHeaderLogoCutouts = updateHeaderLogoCutouts;
+    }
+
+    // Recompute triangle cutout when headers or sync HUD resize/show or theme toggles
+    if (typeof ResizeObserver !== 'undefined') {
+      const ro = new ResizeObserver(() => updateHeaderLogoCutouts());
+      document.querySelectorAll('header.popup-header, header.fulltab-top-header, #sync-cinematic-overlay, #sync-cinematic-overlay .sync-cinematic-card').forEach(h => ro.observe(h));
+    }
+    if (typeof MutationObserver !== 'undefined') {
+      const mo = new MutationObserver(() => requestAnimationFrame(updateHeaderLogoCutouts));
+      mo.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'class'] });
+      if (document.body) {
+        mo.observe(document.body, { attributes: true, attributeFilter: ['data-theme', 'class'] });
+      }
+      const syncHudOverlay = document.getElementById('sync-cinematic-overlay');
+      if (syncHudOverlay) {
+        mo.observe(syncHudOverlay, { attributes: true, attributeFilter: ['style', 'class'] });
+      }
+    }
+    window.addEventListener('resize', updateHeaderLogoCutouts);
+
+    // Travelling Gaussian Light Wave Driver for Glass Mode (.brand-logo-container.anim-fetching)
+    (function initLogoLightPropagation() {
+      const STOP_MAP = [
+        { sel: '#incident-conduction-grad .inc-stop-0', pos: 0.00, base: () => parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--logo-inc-start')) || 0.12 },
+        { sel: '#incident-conduction-grad .inc-stop-50', pos: 0.12, base: () => 0.42 },
+        { sel: '#incident-conduction-grad .inc-stop-100', pos: 0.24, base: () => parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--logo-inc-end')) || 0.85 },
+        { sel: '#s-backlight-conduction .s-stop-0', pos: 0.26, base: () => parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--logo-s-start')) || 0.90 },
+        { sel: '#s-backlight-conduction .s-stop-25', pos: 0.35, base: () => 0.62 },
+        { sel: '#s-backlight-conduction .s-stop-50', pos: 0.44, base: () => parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--logo-s-mid')) || 0.42 },
+        { sel: '#s-backlight-conduction .s-stop-75', pos: 0.53, base: () => 0.24 },
+        { sel: '#s-backlight-conduction .s-stop-100', pos: 0.62, base: () => parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--logo-s-end')) || 0.10 },
+        { sel: '#rays-conduction-grad .ray-stop-0', pos: 0.64, base: () => parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--logo-rays-start')) || 0.78 },
+        { sel: '#rays-conduction-grad .ray-stop-33', pos: 0.75, base: () => 0.52 },
+        { sel: '#rays-conduction-grad .ray-stop-66', pos: 0.86, base: () => parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--logo-rays-mid')) || 0.38 },
+        { sel: '#rays-conduction-grad .ray-stop-100', pos: 0.96, base: () => parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--logo-rays-end')) || 0.06 }
+      ];
+
+      let rafId = null;
+      let startTime = 0;
+
+      function clearInlineStops() {
+        STOP_MAP.forEach(item => {
+          const el = document.querySelector(item.sel);
+          if (el) el.style.removeProperty('stop-opacity');
+        });
+      }
+
+      function isHudVisible() {
+        const overlay = document.getElementById('sync-cinematic-overlay');
+        return Boolean(overlay && overlay.style.display !== 'none' && overlay.classList.contains('active'));
+      }
+
+      function step(now) {
+        const isFetching = Boolean(document.querySelector('.brand-logo-container.anim-fetching')) || isHudVisible();
+        const isGlass =
+          document.documentElement.getAttribute('data-theme') === 'glass' ||
+          (document.body && document.body.classList.contains('has-custom-bg'));
+
+        if (!isFetching || !isGlass) {
+          rafId = null;
+          clearInlineStops();
+          return;
+        }
+
+        if (!startTime) startTime = now;
+        const durSec = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--logo-anim-duration')) || 1.8;
+        const durMs = Math.max(400, durSec * 1000);
+        const t = ((now - startTime) % durMs) / durMs;
+        // Sweep center smoothly from -0.18 to 1.18 so at t=0s S & rays start with 0 backlight for max contrast
+        const waveCenter = -0.18 + t * 1.36;
+        const sigma = 0.11;
+
+        STOP_MAP.forEach(item => {
+          const el = document.querySelector(item.sel);
+          if (!el) return;
+          const d = (item.pos - waveCenter) / sigma;
+          const pulse = Math.exp(-d * d);
+          // Zero baseline during propagation wave so light arrives from 0 -> 1.00 cleanly
+          const val = Math.min(1, pulse);
+          el.style.stopOpacity = val.toFixed(3);
+        });
+
+        rafId = requestAnimationFrame(step);
+      }
+
+      function checkFetchingState() {
+        const isFetching = Boolean(document.querySelector('.brand-logo-container.anim-fetching')) || isHudVisible();
+        const isGlass =
+          document.documentElement.getAttribute('data-theme') === 'glass' ||
+          (document.body && document.body.classList.contains('has-custom-bg'));
+        if (isFetching && isGlass) {
+          if (!rafId) {
+            startTime = 0;
+            rafId = requestAnimationFrame(step);
+          }
+        } else if (rafId) {
+          cancelAnimationFrame(rafId);
+          rafId = null;
+          clearInlineStops();
+        }
+      }
+
+      if (typeof MutationObserver !== 'undefined') {
+        const logoObs = new MutationObserver(checkFetchingState);
+        document.querySelectorAll('.brand-logo-container').forEach(c => {
+          logoObs.observe(c, { attributes: true, attributeFilter: ['class'] });
+        });
+        logoObs.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'class'] });
+        if (document.body) {
+          logoObs.observe(document.body, { attributes: true, attributeFilter: ['data-theme', 'class'] });
+        }
+        const syncHudOverlay = document.getElementById('sync-cinematic-overlay');
+        if (syncHudOverlay) {
+          logoObs.observe(syncHudOverlay, { attributes: true, attributeFilter: ['style', 'class'] });
+        }
+      }
+      checkFetchingState();
+    })();
 
     // Apply tuned geometry by default immediately
     applySyncedLogoGeometry(DEFAULT_LOGO_GEOMETRY);
+    requestAnimationFrame(updateHeaderLogoCutouts);
 
     function isLegacyOldGeometry(obj) {
       if (!obj) return false;
@@ -16676,8 +16985,8 @@ document.addEventListener('DOMContentLoaded', async () => {
         return;
       }
 
-      // 2. General Simple Tooltips (Course title, etc.)
-      const target = e.target.closest('[data-tooltip]:not(.has-rail-tooltip):not(.matrix-monogram-btn):not(.att-rate-badge):not(.course-att-rate-badge)');
+      // 2. General Simple Tooltips (Course title, etc.) — exclude rail monograms handled cleanly to their right
+      const target = e.target.closest('[data-tooltip]:not(.has-rail-tooltip):not(.rail-monogram-btn):not(.matrix-monogram-btn):not(.att-rate-badge):not(.course-att-rate-badge)');
       if (!target) return;
       if (activeGeneralTarget === target) return;
 
@@ -16764,7 +17073,192 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   initHeaderBrandLogo();
   initCardTooltips();
+  initPreferencesGlassSelects();
 });
+
+// ==========================================================================
+// CUSTOM GLASSMORPHIC DROPDOWNS FOR PREFERENCES
+// ==========================================================================
+function initPreferencesGlassSelects() {
+  const selects = document.querySelectorAll('#tab-settings select, .preferences-pane select');
+  if (!selects.length) return;
+
+  const valueDescriptor = Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, 'value');
+  let activeMenu = null;
+  let activeTrigger = null;
+
+  function closeActiveMenu() {
+    if (activeMenu && activeMenu.parentNode) {
+      activeMenu.parentNode.removeChild(activeMenu);
+    }
+    if (activeTrigger) {
+      activeTrigger.classList.remove('is-open');
+      activeTrigger.setAttribute('aria-expanded', 'false');
+    }
+    activeMenu = null;
+    activeTrigger = null;
+  }
+
+  document.addEventListener('click', (e) => {
+    if (!activeMenu) return;
+    if (activeMenu.contains(e.target) || (activeTrigger && activeTrigger.contains(e.target))) return;
+    closeActiveMenu();
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && activeMenu) closeActiveMenu();
+  });
+
+  window.addEventListener('resize', closeActiveMenu);
+  document.querySelectorAll('.preferences-pane, .tab-content').forEach(el => {
+    el.addEventListener('scroll', closeActiveMenu, { passive: true });
+  });
+
+  const updaters = [];
+
+  selects.forEach(sel => {
+    if (sel.dataset.glassEnhanced === '1') return;
+    sel.dataset.glassEnhanced = '1';
+
+    const wrap = document.createElement('div');
+    wrap.className = 'glass-select-wrap';
+    if (sel.style.minWidth) wrap.style.minWidth = sel.style.minWidth;
+
+    const trigger = document.createElement('button');
+    trigger.type = 'button';
+    trigger.className = 'glass-select-trigger';
+    trigger.setAttribute('aria-haspopup', 'listbox');
+    trigger.setAttribute('aria-expanded', 'false');
+
+    const labelSpan = document.createElement('span');
+    labelSpan.className = 'glass-select-label';
+    labelSpan.style.overflow = 'hidden';
+    labelSpan.style.textOverflow = 'ellipsis';
+    labelSpan.style.whiteSpace = 'nowrap';
+
+    const chevron = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    chevron.setAttribute('viewBox', '0 0 24 24');
+    chevron.setAttribute('fill', 'none');
+    chevron.setAttribute('stroke', 'currentColor');
+    chevron.setAttribute('stroke-width', '2.4');
+    chevron.setAttribute('stroke-linecap', 'round');
+    chevron.setAttribute('stroke-linejoin', 'round');
+    chevron.classList.add('glass-select-chevron');
+    chevron.innerHTML = '<polyline points="6 9 12 15 18 9"></polyline>';
+
+    trigger.appendChild(labelSpan);
+    trigger.appendChild(chevron);
+
+    sel.parentNode.insertBefore(wrap, sel);
+    wrap.appendChild(sel);
+    wrap.appendChild(trigger);
+    sel.classList.add('glass-select-native');
+    sel.tabIndex = -1;
+
+    function syncLabel() {
+      const opt = sel.options[sel.selectedIndex] || sel.options[0];
+      labelSpan.textContent = opt ? opt.textContent.trim() : '';
+    }
+    updaters.push(syncLabel);
+
+    // Keep custom trigger synced whenever JS assigns select.value programmatically
+    if (valueDescriptor && valueDescriptor.get && valueDescriptor.set) {
+      Object.defineProperty(sel, 'value', {
+        configurable: true,
+        get() {
+          return valueDescriptor.get.call(this);
+        },
+        set(val) {
+          valueDescriptor.set.call(this, val);
+          syncLabel();
+        }
+      });
+    }
+
+    sel.addEventListener('change', syncLabel);
+
+    if (typeof MutationObserver !== 'undefined') {
+      const mo = new MutationObserver(syncLabel);
+      mo.observe(sel, { childList: true, characterData: true, subtree: true });
+    }
+
+    trigger.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const wasOpen = activeTrigger === trigger;
+      closeActiveMenu();
+      if (wasOpen) return;
+
+      const menu = document.createElement('div');
+      menu.className = 'glass-select-menu';
+      menu.setAttribute('role', 'listbox');
+
+      Array.from(sel.options).forEach((opt) => {
+        const item = document.createElement('button');
+        item.type = 'button';
+        item.className = 'glass-select-option' + (opt.value === sel.value ? ' is-selected' : '');
+        item.setAttribute('role', 'option');
+        item.setAttribute('aria-selected', opt.value === sel.value ? 'true' : 'false');
+
+        const textSpan = document.createElement('span');
+        textSpan.textContent = opt.textContent.trim();
+        item.appendChild(textSpan);
+
+        if (opt.value === sel.value) {
+          const chk = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+          chk.setAttribute('viewBox', '0 0 24 24');
+          chk.setAttribute('width', '12');
+          chk.setAttribute('height', '12');
+          chk.setAttribute('fill', 'none');
+          chk.setAttribute('stroke', 'currentColor');
+          chk.setAttribute('stroke-width', '2.6');
+          chk.setAttribute('stroke-linecap', 'round');
+          chk.setAttribute('stroke-linejoin', 'round');
+          chk.innerHTML = '<polyline points="20 6 9 17 4 12"></polyline>';
+          item.appendChild(chk);
+        }
+
+        item.addEventListener('click', (ev) => {
+          ev.stopPropagation();
+          const changed = sel.value !== opt.value;
+          sel.value = opt.value;
+          syncLabel();
+          closeActiveMenu();
+          if (changed) {
+            sel.dispatchEvent(new Event('change', { bubbles: true }));
+          }
+        });
+
+        menu.appendChild(item);
+      });
+
+      document.body.appendChild(menu);
+      const tRect = trigger.getBoundingClientRect();
+      menu.style.minWidth = Math.max(tRect.width, 130) + 'px';
+      menu.style.left = Math.round(tRect.left) + 'px';
+
+      const menuRect = menu.getBoundingClientRect();
+      const spaceBelow = window.innerHeight - tRect.bottom - 8;
+      if (spaceBelow < menuRect.height && tRect.top > menuRect.height + 12) {
+        menu.style.top = Math.round(tRect.top - menuRect.height - 4) + 'px';
+      } else {
+        menu.style.top = Math.round(tRect.bottom + 4) + 'px';
+      }
+
+      if (tRect.left + menuRect.width > window.innerWidth - 8) {
+        menu.style.left = Math.max(8, Math.round(window.innerWidth - menuRect.width - 8)) + 'px';
+      }
+
+      trigger.classList.add('is-open');
+      trigger.setAttribute('aria-expanded', 'true');
+      activeMenu = menu;
+      activeTrigger = trigger;
+    });
+
+    syncLabel();
+  });
+
+  window.refreshPreferencesGlassSelects = () => updaters.forEach(fn => fn());
+}
 
 // Direct Extension Fetchers (Manifest V3 with Host Permissions)
 // Modularized into ./modules/fetchers.js (loaded via popup.html)
@@ -16790,7 +17284,7 @@ const GLASS_TUNER_I18N = {
     backlightSize: 'Spread Size',
     groupGlobal: 'Glass Surface',
     sec4Title: '4. Base Tint & Blur',
-    tintOp: 'Tint Darkness',
+    tintOp: 'Surface Darkness',
     blur: 'Frosted Blur',
     btnReset: 'Reset to Default'
   },
@@ -16890,8 +17384,8 @@ function initGlassTuner() {
     iconGlow: 0.22,
     backlightOp: 0.24,
     backlightSize: 330,
-    tintOp: 0.44,
-    blur: 8
+    tintOp: 0.40,
+    blur: 9
   };
 
   let currentVals = { ...DEFAULT_GLASS_VALS };
@@ -16953,6 +17447,7 @@ function initGlassTuner() {
     }
 
     // Sync UI elements in tuner panel
+
     const chkEdge = document.getElementById('chk-glass-show-edge');
     const slEdgeWidth = document.getElementById('slider-glass-edge-width');
     const valEdgeWidth = document.getElementById('val-glass-edge-width');
@@ -17013,6 +17508,24 @@ function initGlassTuner() {
   // Initial apply and translations
   applyGlassValues(currentVals, false);
   updateGlassTunerTranslations();
+
+  if (typeof chrome !== 'undefined' && chrome.storage && chrome.storage.onChanged) {
+    chrome.storage.onChanged.addListener((changes, areaName) => {
+      if (areaName !== 'local') return;
+      const incoming = (changes.glassTuneSettings_v2 && changes.glassTuneSettings_v2.newValue)
+        || (changes.glassTuneSettings && changes.glassTuneSettings.newValue);
+      if (incoming && typeof incoming === 'object') {
+        applyGlassValues(Object.assign({}, DEFAULT_GLASS_VALS, incoming), false);
+      }
+    });
+  }
+  window.addEventListener('storage', (e) => {
+    if (e.key === 'spectrum_glass_tune_v2' && e.newValue) {
+      try {
+        applyGlassValues(Object.assign({}, DEFAULT_GLASS_VALS, JSON.parse(e.newValue)), false);
+      } catch (err) {}
+    }
+  });
 
   // Toggle button handlers
   function toggleStudio() {

@@ -20,6 +20,29 @@
         <feBlend in="displaced_sat" in2="SourceGraphic" mode="normal" />
       </filter>
     </defs>
+    <defs id="prism-glass-static-defs">
+      <!-- S-Channel Backlight Conduction: Light source at left of S (50.1, 122.3) propagating to right of S (123, 74.6) -->
+      <radialGradient id="s-backlight-conduction" gradientUnits="userSpaceOnUse" cx="50.1" cy="122.3" r="94" fx="50.1" fy="122.3">
+        <stop class="s-stop-0" offset="0%" stop-color="#FFFFFF" />
+        <stop class="s-stop-25" offset="25%" stop-color="#FFFFFF" />
+        <stop class="s-stop-50" offset="50%" stop-color="#FFFFFF" />
+        <stop class="s-stop-75" offset="75%" stop-color="#FFFFFF" />
+        <stop class="s-stop-100" offset="100%" stop-color="#FFFFFF" />
+      </radialGradient>
+      <!-- 3 Dispersion Rays exiting right side of S/triangle (122.4, 74.6 -> 200, 51.3) -->
+      <linearGradient id="rays-conduction-grad" gradientUnits="userSpaceOnUse" x1="122" y1="75" x2="200" y2="51">
+        <stop class="ray-stop-0" offset="0%" stop-color="#FFFFFF" />
+        <stop class="ray-stop-33" offset="33%" stop-color="#FFFFFF" />
+        <stop class="ray-stop-66" offset="66%" stop-color="#FFFFFF" />
+        <stop class="ray-stop-100" offset="100%" stop-color="#FFFFFF" />
+      </linearGradient>
+      <!-- Incident Beam entering left side of S (0, 140.8 -> 50.1, 122.3) -->
+      <linearGradient id="incident-conduction-grad" gradientUnits="userSpaceOnUse" x1="0" y1="140.8" x2="50.1" y2="122.3">
+        <stop class="inc-stop-0" offset="0%" stop-color="#FFFFFF" />
+        <stop class="inc-stop-50" offset="50%" stop-color="#FFFFFF" />
+        <stop class="inc-stop-100" offset="100%" stop-color="#FFFFFF" />
+      </linearGradient>
+    </defs>
   </svg>
 
   <!-- Global Shared Floating Tooltip & Popover Overlays (Active in both Popup and Full-Tab) -->
@@ -354,6 +377,16 @@
                 <button type="button" id="btn-hero-attendance" class="btn-hero-take-attendance" title="Take attendance now or open session">
                   <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
                   <span id="btn-hero-attendance-text">Take Attendance</span>
+                </button>
+                <button type="button" id="btn-hero-collapse" class="btn-hero-collapse" title="Collapse Up Next card" aria-label="Collapse Up Next card" aria-expanded="true">
+                  <svg class="icon-svg hero-collapse-icon-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="17 11 12 6 7 11"></polyline>
+                    <polyline points="17 18 12 13 7 18"></polyline>
+                  </svg>
+                  <svg class="icon-svg hero-collapse-icon-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="7 13 12 18 17 13"></polyline>
+                    <polyline points="7 6 12 11 17 6"></polyline>
+                  </svg>
                 </button>
               </div>
             </div>
@@ -866,65 +899,188 @@
           <div class="pref-card-header">
             <div class="pref-card-title-wrap">
               <span class="pref-bullet pref-bullet-black">●</span>
-              <h3 class="pref-card-title">CUSTOM WALLPAPER & LIQUID GLASS</h3>
+              <h3 class="pref-card-title">PERSONALIZATION & BACKGROUND</h3>
             </div>
             <span class="pref-badge pref-badge-subtle" id="pref-wallpaper-badge">SOLID (OFF)</span>
           </div>
-          <p class="pref-card-desc">Personalize your academic companion with custom wallpaper and refractive liquid glass. Switch seamlessly between Swiss Light, Obsidian Dark, and Liquid Glass in the header.</p>
 
-          <div class="pref-row-box" style="flex-direction:column;gap:12px;align-items:stretch;">
-            <div style="display:flex;justify-content:space-between;align-items:center;">
-              <span class="pref-row-title">Background Image</span>
-              <div style="display:flex;gap:8px;">
-                <label for="input-custom-bg-file" class="pref-wireframe-btn" style="cursor:pointer;margin:0;">
-                  📁 Upload Photo
+          <!-- Windows 11 Desktop Monitor Live Preview -->
+          <div id="wallpaper-preview-wrap" class="win11-desktop-preview" style="display:none;">
+            <div class="win11-preview-screen" id="win11-preview-screen">
+              <div class="win11-preview-window">
+                <div class="win11-preview-win-header">
+                  <span class="win11-preview-win-dot"></span>
+                  <span class="win11-preview-win-dot"></span>
+                  <span class="win11-preview-win-dot"></span>
+                </div>
+                <div class="win11-preview-win-body">
+                  <div class="win11-preview-line line-lg"></div>
+                  <div class="win11-preview-line line-md"></div>
+                  <div class="win11-preview-line line-sm"></div>
+                  <div class="win11-preview-btn-pill"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Rotate background image -->
+          <div id="win11-rotate-row" class="pref-row-box win11-setting-row win11-rotate-row" style="margin-top: 10px;">
+            <div class="win11-setting-col">
+              <div class="win11-setting-title-wrap">
+                <svg viewBox="0 0 24 24" class="icon-svg win11-setting-icon" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 12a9 9 0 1 1-3-6.7L21 8"></path>
+                  <polyline points="21 3 21 8 16 8"></polyline>
+                </svg>
+                <span class="win11-row-label" id="lbl-wallpaper-rotate">Rotate your desktop image</span>
+              </div>
+            </div>
+            <div class="win11-rotate-controls">
+              <button type="button" id="btn-bg-rotate-left" class="pref-wireframe-btn win11-rotate-btn" title="Rotate left 90°" aria-label="Rotate background left 90 degrees">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path>
+                  <polyline points="3 3 3 8 8 8"></polyline>
+                </svg>
+                <span>-90°</span>
+              </button>
+              <span id="bg-rotate-angle-badge" class="pref-badge win11-rotate-badge" title="Current rotation angle">0°</span>
+              <button type="button" id="btn-bg-rotate-right" class="pref-wireframe-btn win11-rotate-btn" title="Rotate right 90°" aria-label="Rotate background right 90 degrees">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 12a9 9 0 1 1-3-6.7L21 8"></path>
+                  <polyline points="21 3 21 8 16 8"></polyline>
+                </svg>
+                <span>+90°</span>
+              </button>
+              <button type="button" id="btn-bg-rotate-reset" class="pref-wireframe-btn win11-rotate-btn win11-rotate-reset-btn" title="Reset rotation to 0°" style="display:none;">Reset</button>
+            </div>
+          </div>
+
+          <!-- Personalize your background (Mode Select) -->
+          <div class="pref-row-box win11-setting-row" style="margin-top: 8px;">
+            <div class="win11-setting-col">
+              <div class="win11-setting-title-wrap">
+                <svg viewBox="0 0 24 24" class="icon-svg win11-setting-icon" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                  <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                  <polyline points="21 15 16 10 5 21"></polyline>
+                </svg>
+                <span class="pref-row-title">Personalize your background</span>
+              </div>
+              <p class="win11-setting-subtext">A picture background applies to your current view. Slideshow backgrounds rotate through your photos.</p>
+            </div>
+            <select id="sel-bg-personalize-mode" class="pref-select win11-select" style="min-width: 120px; cursor: pointer;">
+              <option value="picture" selected>Picture</option>
+              <option value="slideshow">Slideshow</option>
+            </select>
+          </div>
+
+          <!-- Mode A: PICTURE SETTINGS -->
+          <div id="win11-picture-panel" class="win11-mode-panel">
+            <!-- Recent Images (Direct Photos, No Words/Icons) -->
+            <div class="win11-recent-section">
+              <div class="win11-section-label">Recent images</div>
+              <div id="recent-wallpapers-grid" class="win11-thumb-grid">
+                <!-- Dynamically rendered photo tiles: 5 thumbnails with active ring -->
+              </div>
+            </div>
+
+            <!-- Choose a photo -->
+            <div class="pref-row-box win11-setting-row" style="margin-top: 6px;">
+              <span class="win11-row-label">Choose a photo</span>
+              <div style="display:flex; gap: 8px; align-items: center;">
+                <label for="input-custom-bg-file" class="pref-wireframe-btn win11-browse-btn" style="cursor:pointer;margin:0;">
+                  Browse photos
                 </label>
                 <input type="file" id="input-custom-bg-file" accept="image/*" style="display:none;">
                 <button type="button" id="btn-remove-custom-bg" class="pref-wireframe-btn" style="display:none;color:#EF4444;">✕ Remove</button>
               </div>
             </div>
 
-            <div style="display:flex;gap:8px;align-items:center;">
-              <input type="url" id="input-custom-bg-url" class="pref-select" placeholder="Or paste image URL (https://...)" style="flex:1;">
-              <button type="button" id="btn-apply-bg-url" class="pref-wireframe-btn">Apply</button>
+            <!-- Optional Image URL -->
+            <div class="win11-url-row" style="display:flex;gap:8px;align-items:center;margin-top:6px;">
+              <input type="url" id="input-custom-bg-url" class="pref-select" placeholder="Or paste image URL (https://...)" style="flex:1;font-size:11px;">
+              <button type="button" id="btn-apply-bg-url" class="pref-wireframe-btn" style="font-size:11px;">Apply</button>
             </div>
 
-            <div id="wallpaper-preview-wrap" style="display:none;position:relative;height:70px;border-radius:8px;overflow:hidden;border:1px solid rgba(255,255,255,0.15);background-size:cover;background-position:center;">
-              <div style="position:absolute;inset:0;background:rgba(0,0,0,0.3);display:flex;align-items:center;justify-content:center;">
-                <div style="background:rgba(255,255,255,0.2);backdrop-filter:blur(8px);padding:4px 12px;border-radius:12px;border:1px solid rgba(255,255,255,0.3);font-size:11px;font-weight:700;color:#fff;">
-                  Liquid Glass Preview
+            <!-- Choose a fit -->
+            <div class="pref-row-box win11-setting-row" style="margin-top: 6px;">
+              <span class="win11-row-label">Choose a fit for your desktop image</span>
+              <select id="sel-wallpaper-fit" class="pref-select win11-select" style="min-width: 120px; cursor: pointer;">
+                <option value="cover" selected>Fill</option>
+                <option value="contain">Fit</option>
+                <option value="100% 100%">Stretch</option>
+                <option value="repeat">Tile</option>
+                <option value="center no-repeat">Center</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Mode B: SLIDESHOW SETTINGS -->
+          <div id="win11-slideshow-panel" class="win11-mode-panel" style="display: none;">
+            <!-- Choose picture album -->
+            <div class="pref-row-box win11-setting-row" style="margin-top: 6px;">
+              <div class="win11-setting-col">
+                <span class="win11-row-label">Choose a picture album for a slideshow</span>
+                <div id="slideshow-album-status" class="win11-album-status" style="margin-top: 4px; display: flex; align-items: center; gap: 6px;">
+                  <span id="slideshow-album-icon" style="font-size: 14px;">📁</span>
+                  <span id="slideshow-album-name" style="font-size: 11px; color: var(--text-secondary); font-weight: 600;">No album selected</span>
                 </div>
+              </div>
+              <div style="display: flex; gap: 6px; align-items: center;">
+                <label for="input-slideshow-folder" class="pref-wireframe-btn win11-browse-btn" title="Choose a folder of photos" style="cursor:pointer;margin:0;">
+                  Browse Folder
+                </label>
+                <input type="file" id="input-slideshow-folder" webkitdirectory directory multiple accept="image/*" style="display:none;">
+                <label for="input-slideshow-files" class="pref-wireframe-btn win11-browse-btn" title="Choose multiple photos" style="cursor:pointer;margin:0;">
+                  Browse Photos
+                </label>
+                <input type="file" id="input-slideshow-files" multiple accept="image/*" style="display:none;">
               </div>
             </div>
 
-            <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
-              <span class="pref-label-muted" style="font-size:11px;font-weight:600;white-space:nowrap;">Presets:</span>
-              <button type="button" class="pref-wireframe-btn pref-bg-preset-btn" data-preset="aurora">🌌 Aurora</button>
-              <button type="button" class="pref-wireframe-btn pref-bg-preset-btn" data-preset="sunset">🌅 Sunset</button>
-              <button type="button" class="pref-wireframe-btn pref-bg-preset-btn" data-preset="cyber">🌃 Cyber</button>
-              <button type="button" class="pref-wireframe-btn pref-bg-preset-btn" data-preset="minimal">🏔️ Minimal</button>
-            </div>
-          </div>
+            <!-- Slideshow album thumbnails strip -->
+            <div id="slideshow-thumbs-strip" class="win11-slideshow-strip" style="display: none;"></div>
 
-          <div class="pref-row-box" id="pref-glass-tuner-row" style="flex-direction:column;gap:12px;align-items:stretch;margin-top:10px;display:none;">
-            <div style="display:flex;justify-content:space-between;align-items:center;">
-              <span class="pref-row-title">Glass Effect Style</span>
-              <select id="sel-glass-effect-style" class="pref-select" style="min-width:160px;cursor:pointer;">
-                <option value="liquid">Liquid Glass (Refractive)</option>
-                <option value="frosted">Frosted Acrylic (Smooth)</option>
+            <!-- Change picture every -->
+            <div class="pref-row-box win11-setting-row" style="margin-top: 6px;">
+              <span class="win11-row-label">Change picture every</span>
+              <select id="sel-slideshow-interval" class="pref-select win11-select" style="min-width: 120px; cursor: pointer;">
+                <option value="1">1 minute</option>
+                <option value="10">10 minutes</option>
+                <option value="30" selected>30 minutes</option>
+                <option value="60">1 hour</option>
+                <option value="360">6 hours</option>
+                <option value="1440">1 day</option>
               </select>
             </div>
 
-            <div style="display:flex;justify-content:space-between;align-items:center;">
-              <span class="pref-label-muted" style="font-size:11.5px;font-weight:600;">Blur Intensity: <b id="val-glass-blur-label">18px</b></span>
-              <input type="range" id="slider-glass-blur" min="4" max="36" value="18" step="2" class="pref-slider" style="width:160px;">
+            <!-- Shuffle the picture order -->
+            <div class="pref-row-box win11-setting-row" style="margin-top: 6px;">
+              <span class="win11-row-label">Shuffle the picture order</span>
+              <label class="pref-switch win11-switch" style="margin: 0;">
+                <input type="checkbox" id="chk-slideshow-shuffle" checked>
+                <span class="pref-switch-slider"></span>
+              </label>
             </div>
 
-            <div style="display:flex;justify-content:space-between;align-items:center;">
-              <span class="pref-label-muted" style="font-size:11.5px;font-weight:600;">Glass Shading / Darkness: <b id="val-glass-tint-label">28%</b></span>
-              <input type="range" id="slider-glass-tint" min="10" max="80" value="28" step="2" class="pref-slider" style="width:160px;">
+            <!-- Choose a fit (Slideshow) -->
+            <div class="pref-row-box win11-setting-row" style="margin-top: 6px;">
+              <span class="win11-row-label">Choose a fit for your desktop image</span>
+              <select id="sel-wallpaper-fit-slideshow" class="pref-select win11-select" style="min-width: 120px; cursor: pointer;">
+                <option value="cover" selected>Fill</option>
+                <option value="contain">Fit</option>
+                <option value="100% 100%">Stretch</option>
+                <option value="center no-repeat">Center</option>
+              </select>
+            </div>
+
+            <!-- Slideshow playback controls -->
+            <div style="display: flex; justify-content: flex-end; gap: 8px; margin-top: 6px;">
+              <button type="button" id="btn-slideshow-prev" class="pref-wireframe-btn" style="font-size: 11px;">⏮ Prev Photo</button>
+              <button type="button" id="btn-slideshow-next" class="pref-wireframe-btn" style="font-size: 11px;">⏭ Next Photo</button>
             </div>
           </div>
+
+
         </div>
 
         <!-- CARD 3: ATTENDANCE AUTOMATION -->
@@ -1932,7 +2088,7 @@
           </div>
           <div>
             <h3 class="about-title">SPeCTRUM PRO</h3>
-            <span class="about-version-badge" id="about-version-badge">v1.0.5 · Production</span>
+            <span class="about-version-badge" id="about-version-badge">v1.0.9 · Production</span>
           </div>
         </div>
         <button type="button" id="btn-close-about-modal" class="modal-close-btn" title="Close" aria-label="Close">✕</button>
@@ -2133,16 +2289,16 @@
           <span id="txt-glass-sec4-title">4. Base Tint & Blur</span>
         </div>
         <div class="glass-studio-row">
-          <span class="glass-studio-label" id="txt-glass-tint-op">Tint Darkness</span>
-          <span class="glass-studio-val" id="val-glass-tint-op">44%</span>
+          <span class="glass-studio-label" id="txt-glass-tint-op">Surface Darkness</span>
+          <span class="glass-studio-val" id="val-glass-tint-op">40%</span>
         </div>
-        <input type="range" id="slider-glass-tint-op" min="10" max="60" value="44" step="2" class="glass-studio-slider">
+        <input type="range" id="slider-glass-tint-op" min="0" max="70" value="40" step="1" class="glass-studio-slider">
 
         <div class="glass-studio-row">
           <span class="glass-studio-label" id="txt-glass-blur">Frosted Blur</span>
-          <span class="glass-studio-val" id="val-glass-blur">8px</span>
+          <span class="glass-studio-val" id="val-glass-blur">9px</span>
         </div>
-        <input type="range" id="slider-glass-blur-panel" min="0" max="32" value="8" step="1" class="glass-studio-slider">
+        <input type="range" id="slider-glass-blur-panel" min="0" max="36" value="9" step="1" class="glass-studio-slider">
       </div>
     </div>
 

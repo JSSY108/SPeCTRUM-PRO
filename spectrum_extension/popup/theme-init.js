@@ -9,6 +9,16 @@
         ? customBg
         : 'url("' + customBg + '")';
       document.documentElement.style.setProperty('--glass-thumb-bg', thumbVal);
+      document.documentElement.style.setProperty('--custom-bg-image', thumbVal);
+    }
+    var savedRotate = parseFloat(localStorage.getItem('spectrum_custom_bg_rotate') || '0');
+    if (isFinite(savedRotate) && savedRotate !== 0) {
+      var normRot = ((savedRotate % 360) + 360) % 360;
+      document.documentElement.style.setProperty('--custom-bg-rotate', normRot + 'deg');
+      if (normRot === 90 || normRot === 270) {
+        document.documentElement.style.setProperty('--bg-rot-w', '100vh');
+        document.documentElement.style.setProperty('--bg-rot-h', '100vw');
+      }
     }
 
     if (savedTheme === 'glass' || (!savedTheme && customBg)) {

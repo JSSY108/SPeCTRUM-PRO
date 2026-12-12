@@ -2192,22 +2192,38 @@
 
   function flashExportButtonSuccess(btn) {
     if (!btn) return;
-    const origContent = btn.innerHTML;
+    if (btn._exportTimer) {
+      clearTimeout(btn._exportTimer);
+      btn._exportTimer = null;
+    }
+    const origContent = btn._origExportContent || btn.innerHTML;
+    btn._origExportContent = origContent;
+    const origDisabled = btn.hasAttribute('data-orig-disabled')
+      ? (btn.getAttribute('data-orig-disabled') === 'true')
+      : btn.disabled;
+    btn.setAttribute('data-orig-disabled', String(origDisabled));
+
     const lang = getTimetableLang();
     const expText = (lang === 'zh') ? '已导出' : ((lang === 'bm') ? 'Telah Dieksport' : 'Exported');
+
+    btn.classList.add('is-export-success');
     btn.innerHTML = `
-      <svg class="icon-svg" viewBox="0 0 24 24" style="stroke:#FFFFFF;width:14px;height:14px;"><polyline points="20 6 9 17 4 12"/></svg>
-      <span style="color:#FFFFFF;font-weight:700;">${expText}</span>
+      <svg class="icon-svg" viewBox="0 0 24 24" style="width:14px;height:14px;stroke-width:2.5;fill:none;stroke:currentColor;"><polyline points="20 6 9 17 4 12"/></svg>
+      <span style="font-weight:700;">${expText}</span>
     `;
     btn.disabled = true;
-    setTimeout(() => {
+
+    btn._exportTimer = setTimeout(() => {
+      btn._exportTimer = null;
+      btn.innerHTML = origContent;
+      delete btn._origExportContent;
+      btn.classList.remove('is-export-success');
+      btn.removeAttribute('data-orig-disabled');
+      btn.disabled = origDisabled;
       if (typeof window !== 'undefined' && typeof window.updateTimetableTranslations === 'function') {
         window.updateTimetableTranslations();
-      } else {
-        btn.innerHTML = origContent;
       }
-      btn.disabled = false;
-    }, 2000);
+    }, 1800);
   }
 
   function exportTimetableCSV() {
@@ -2276,6 +2292,7 @@
       titleText: '#18181B',
       venueText: '#71717A',
       durText: '#71717A',
+      timeText: '#71717A',
       tagBg: '#F4F4F5',
       tagBorder: '#E4E4E7',
       tagText: '#71717A',
@@ -2310,6 +2327,7 @@
       titleText: '#FFFFFF',
       venueText: '#CBD5E1',
       durText: '#94A3B8',
+      timeText: '#94A3B8',
       tagBg: 'rgba(255, 255, 255, 0.08)',
       tagBorder: 'rgba(255, 255, 255, 0.14)',
       tagText: '#E2E8F0',
@@ -2321,7 +2339,7 @@
     glass: {
       mode: 'glass',
       canvasBg: 'transparent',
-      gridBg: 'rgba(15, 23, 42, 0.05)',
+      gridBg: 'rgba(15, 23, 42, 0.20)',
       gridBorder: 'rgba(255, 255, 255, 0.22)',
       headerBg: 'rgba(15, 23, 42, 0.28)',
       headerBorder: 'rgba(255, 255, 255, 0.18)',
@@ -2348,6 +2366,7 @@
       titleText: '#FFFFFF',
       venueText: '#FFFFFF',
       durText: 'rgba(255, 255, 255, 0.82)',
+      timeText: 'rgba(255, 255, 255, 0.85)',
       tagBg: 'rgba(255, 255, 255, 0.22)',
       tagBorder: 'rgba(255, 255, 255, 0.45)',
       tagText: '#FFFFFF',
@@ -3005,7 +3024,7 @@
             ctx.restore();
           }
 
-          // 1. Header Line: Code + Acronym + Type Tag
+          // 1. Header Line: Code + Acronym + Type Tag + Time Slot
           const sessAcronym = getSessionAcronym(s.courseName, s.courseCode);
           const rawDisplayCode = sessAcronym
             ? `${cleanSingleCourseCode(s.courseCode)} · ${sessAcronym}`
@@ -3015,76 +3034,173 @@
           ctx.font = `700 ${exportConfig.tagFontSize}px "JetBrains Mono", monospace`;
           const tagW = Math.max(34, ctx.measureText(s.typeLabel).width + 14);
           const tagH = Math.max(16, Math.round(exportConfig.tagFontSize * 1.55));
-          let tagX = cardX + cardW - tagW - 12;
+          const tagY = cardY + exportConfig.tagYOffset;
 
-          // Code text with collision avoidance against tag badge
+          // Time slot string & dimensions
+          const timeTextStr = s.timeStr || (s.startHour !== undefined ? `${String(s.startHour).padStart(2, '0')}:${String(s.startMin || 0).padStart(2, '0')} - ${String(s.endHour).padStart(2, '0')}:${String(s.endMin || 0).padStart(2, '0')}` : '');
+          ctx.font = `600 ${exportConfig.tagFontSize}px "JetBrains Mono", monospace`;
+          const timeW = timeTextStr ? ctx.measureText(timeTextStr).width : 0;
+
+          // Measure display code width
           ctx.font = `800 ${exportConfig.codeFontSize}px "JetBrains Mono", monospace`;
           let displayCodeText = rawDisplayCode;
-          const maxCodeW = tagX - cardX - 20;
-          if (ctx.measureText(displayCodeText).width > maxCodeW) {
+          let codeW = ctx.measureText(displayCodeText).width;
+
+          // Check if there is enough space on upper right for timeTextStr:
+          // In DOM layout: Code + Tag on left, Time on far upper right
+          // Required row width = 14 (left pad) + codeW + 8 (gap) + tagW + 16 (gap) + timeW + 14 (right pad)
+          let hasUpperRightTime = false;
+          if (timeTextStr && (codeW + tagW + timeW + 52 <= cardW)) {
+            hasUpperRightTime = true;
+          } else if (timeTextStr) {
             const bareCode = cleanSingleCourseCode(s.courseCode);
-            if (ctx.measureText(bareCode).width <= maxCodeW) {
+            const bareCodeW = ctx.measureText(bareCode).width;
+            if (bareCodeW + tagW + timeW + 52 <= cardW) {
               displayCodeText = bareCode;
-            } else {
-              while (displayCodeText.length > 4 && ctx.measureText(displayCodeText + '…').width > maxCodeW) {
-                displayCodeText = displayCodeText.slice(0, -1);
-              }
-              displayCodeText += '…';
+              codeW = bareCodeW;
+              hasUpperRightTime = true;
             }
           }
 
           const headerY = cardY + exportConfig.headerYOffset;
-          ctx.fillStyle = theme.codeText;
-          ctx.fillText(displayCodeText, cardX + 14, headerY);
-
-          // Type Tag Pill
-          const tagY = cardY + exportConfig.tagYOffset;
-          ctx.fillStyle = theme.tagBg;
-          ctx.beginPath();
-          if (typeof ctx.roundRect === 'function') {
-            ctx.roundRect(tagX, tagY, tagW, tagH, 3);
-          } else {
-            ctx.rect(tagX, tagY, tagW, tagH);
-          }
-          ctx.fill();
-          ctx.strokeStyle = theme.tagBorder;
-          ctx.lineWidth = 1;
-          ctx.stroke();
-
-          ctx.fillStyle = theme.tagText;
-          ctx.font = `700 ${exportConfig.tagFontSize}px "JetBrains Mono", monospace`;
-          ctx.textAlign = 'center';
-          const tagTextY = tagY + Math.round(tagH * 0.72);
-          ctx.fillText(s.typeLabel, tagX + tagW / 2, tagTextY);
-          ctx.textAlign = 'left';
-
-          // 2. Subtitle: OCC
-          ctx.fillStyle = theme.occText;
-          ctx.font = `700 ${exportConfig.occFontSize}px "JetBrains Mono", monospace`;
-          const occY = cardY + exportConfig.occYOffset;
-          ctx.fillText(s.occ, cardX + 14, occY);
-
-          // 4. Footer: Anchor Venue left, Duration badge right
           const footerY = cardY + cardH - exportConfig.footerBottomInset;
+          const timeColor = theme.timeText || theme.durText || theme.occText || 'rgba(255, 255, 255, 0.85)';
 
-          // 3. Course Title (Multi-line wrap, dynamically fitted so it never collides with footer)
-          ctx.fillStyle = theme.titleText;
-          ctx.font = `800 ${exportConfig.titleFontSize}px "Hanken Grotesk", sans-serif`;
-          const maxTitleW = cardW - 28;
-          const titleLineH = exportConfig.titleLineH;
-          let maxAllowedLines = (cardH >= 95) ? 2 : 1;
-          let titleLines = wrapCanvasTitle(str => ctx.measureText(str).width, s.courseName, maxTitleW, maxAllowedLines);
-          let startTitleY = cardY + exportConfig.titleYOffset;
+          if (hasUpperRightTime) {
+            // ── Case A: Enough space on the upper right ──
+            // Code text on the left
+            ctx.fillStyle = theme.codeText;
+            ctx.font = `800 ${exportConfig.codeFontSize}px "JetBrains Mono", monospace`;
+            ctx.fillText(displayCodeText, cardX + 14, headerY);
 
-          // Guarantee zero collision against footer
-          if (startTitleY + (titleLines.length - 1) * titleLineH > footerY - 18) {
-            titleLines = [titleLines[0]];
-            startTitleY = Math.min(startTitleY, footerY - 20);
+            // Type Tag Pill immediately following code badge (matching DOM layout)
+            const tagX = cardX + 14 + codeW + 8;
+            ctx.fillStyle = theme.tagBg;
+            ctx.beginPath();
+            if (typeof ctx.roundRect === 'function') {
+              ctx.roundRect(tagX, tagY, tagW, tagH, 3);
+            } else {
+              ctx.rect(tagX, tagY, tagW, tagH);
+            }
+            ctx.fill();
+            ctx.strokeStyle = theme.tagBorder;
+            ctx.lineWidth = 1;
+            ctx.stroke();
+
+            ctx.fillStyle = theme.tagText;
+            ctx.font = `700 ${exportConfig.tagFontSize}px "JetBrains Mono", monospace`;
+            ctx.textAlign = 'center';
+            const tagTextY = tagY + Math.round(tagH * 0.72);
+            ctx.fillText(s.typeLabel, tagX + tagW / 2, tagTextY);
+            ctx.textAlign = 'left';
+
+            // Time Slot on Upper Right (Right-aligned)
+            ctx.fillStyle = timeColor;
+            ctx.font = `600 ${exportConfig.tagFontSize}px "JetBrains Mono", monospace`;
+            ctx.textAlign = 'right';
+            ctx.fillText(timeTextStr, cardX + cardW - 14, headerY);
+            ctx.textAlign = 'left';
+
+            // Subtitle: OCC
+            ctx.fillStyle = theme.occText;
+            ctx.font = `700 ${exportConfig.occFontSize}px "JetBrains Mono", monospace`;
+            const occY = cardY + exportConfig.occYOffset;
+            ctx.fillText(s.occ, cardX + 14, occY);
+
+            // Course Title
+            ctx.fillStyle = theme.titleText;
+            ctx.font = `800 ${exportConfig.titleFontSize}px "Hanken Grotesk", sans-serif`;
+            const maxTitleW = cardW - 28;
+            const titleLineH = exportConfig.titleLineH;
+            let maxAllowedLines = (cardH >= 95) ? 2 : 1;
+            let titleLines = wrapCanvasTitle(str => ctx.measureText(str).width, s.courseName, maxTitleW, maxAllowedLines);
+            let startTitleY = cardY + exportConfig.titleYOffset;
+
+            if (startTitleY + (titleLines.length - 1) * titleLineH > footerY - 18) {
+              titleLines = [titleLines[0]];
+              startTitleY = Math.min(startTitleY, footerY - 20);
+            }
+
+            titleLines.forEach((tLine, tIdx) => {
+              ctx.fillText(tLine, cardX + 14, startTitleY + tIdx * titleLineH);
+            });
+          } else {
+            // ── Case B: Not enough space on upper right -> wrap time slot below course header ──
+            // Tag Pill on far right of Line 1
+            const tagX = cardX + cardW - tagW - 12;
+
+            // Fit Code text on Line 1 before tag
+            ctx.font = `800 ${exportConfig.codeFontSize}px "JetBrains Mono", monospace`;
+            const maxCodeW = tagX - cardX - 16;
+            if (ctx.measureText(displayCodeText).width > maxCodeW) {
+              const bareCode = cleanSingleCourseCode(s.courseCode);
+              if (ctx.measureText(bareCode).width <= maxCodeW) {
+                displayCodeText = bareCode;
+              } else {
+                while (displayCodeText.length > 4 && ctx.measureText(displayCodeText + '…').width > maxCodeW) {
+                  displayCodeText = displayCodeText.slice(0, -1);
+                }
+                displayCodeText += '…';
+              }
+            }
+
+            // Draw Code
+            ctx.fillStyle = theme.codeText;
+            ctx.fillText(displayCodeText, cardX + 14, headerY);
+
+            // Draw Tag Pill
+            ctx.fillStyle = theme.tagBg;
+            ctx.beginPath();
+            if (typeof ctx.roundRect === 'function') {
+              ctx.roundRect(tagX, tagY, tagW, tagH, 3);
+            } else {
+              ctx.rect(tagX, tagY, tagW, tagH);
+            }
+            ctx.fill();
+            ctx.strokeStyle = theme.tagBorder;
+            ctx.lineWidth = 1;
+            ctx.stroke();
+
+            ctx.fillStyle = theme.tagText;
+            ctx.font = `700 ${exportConfig.tagFontSize}px "JetBrains Mono", monospace`;
+            ctx.textAlign = 'center';
+            const tagTextY = tagY + Math.round(tagH * 0.72);
+            ctx.fillText(s.typeLabel, tagX + tagW / 2, tagTextY);
+            ctx.textAlign = 'left';
+
+            // Line 2: Time Slot below course name / code (like live DOM timetable)
+            let curY = headerY + 19;
+            if (timeTextStr) {
+              ctx.fillStyle = timeColor;
+              ctx.font = `600 ${exportConfig.tagFontSize}px "JetBrains Mono", monospace`;
+              ctx.fillText(timeTextStr, cardX + 14, curY);
+              curY += 18;
+            }
+
+            // Line 3: Subtitle: OCC
+            ctx.fillStyle = theme.occText;
+            ctx.font = `700 ${exportConfig.occFontSize}px "JetBrains Mono", monospace`;
+            ctx.fillText(s.occ, cardX + 14, curY);
+            curY += 18;
+
+            // Line 4: Course Title
+            ctx.fillStyle = theme.titleText;
+            ctx.font = `800 ${exportConfig.titleFontSize}px "Hanken Grotesk", sans-serif`;
+            const maxTitleW = cardW - 28;
+            const titleLineH = exportConfig.titleLineH;
+            let maxAllowedLines = (cardH >= 115) ? 2 : 1;
+            let titleLines = wrapCanvasTitle(str => ctx.measureText(str).width, s.courseName, maxTitleW, maxAllowedLines);
+            let startTitleY = curY;
+
+            if (startTitleY + (titleLines.length - 1) * titleLineH > footerY - 18) {
+              titleLines = [titleLines[0]];
+              startTitleY = Math.min(startTitleY, footerY - 20);
+            }
+
+            titleLines.forEach((tLine, tIdx) => {
+              ctx.fillText(tLine, cardX + 14, startTitleY + tIdx * titleLineH);
+            });
           }
-
-          titleLines.forEach((tLine, tIdx) => {
-            ctx.fillText(tLine, cardX + 14, startTitleY + tIdx * titleLineH);
-          });
 
           // Venue (Left) & Duration (Right)
           ctx.fillStyle = theme.venueText;
@@ -3691,10 +3807,16 @@
               ctx.fillText(displayVenue, pinX + pinSize + pinGap, footerY);
             }
 
-            ctx.fillStyle = theme.durText;
+            ctx.fillStyle = theme.timeText || theme.durText;
             ctx.font = '600 15px "JetBrains Mono", monospace';
             ctx.textAlign = 'right';
             ctx.fillText(s.timeStr, cardX + cardW - 14, footerY);
+            ctx.textAlign = 'left';
+          } else if (s.timeStr) {
+            ctx.fillStyle = theme.timeText || theme.durText;
+            ctx.font = '600 13px "JetBrains Mono", monospace';
+            ctx.textAlign = 'right';
+            ctx.fillText(s.timeStr, cardX + cardW - 14, headerY);
             ctx.textAlign = 'left';
           }
         });

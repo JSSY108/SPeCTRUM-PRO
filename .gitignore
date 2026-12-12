@@ -12,10 +12,15 @@ CHROME_WEB_STORE_LISTING.md
 *SPEC*.md
 image/
 SPECTRUM PRO LOGO.png
+promo_remotion/
+sound effect/
 
 # Development test tools & scratch files
 test_*.html
 timetable_export_tuner.html
+logo_glass_tuner.html
+logo_backlight_tuner.html
+test_wallpapers/
 scratch/
 .agent/
 *temp*/

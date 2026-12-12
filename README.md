@@ -50,7 +50,7 @@ Tired of navigating nested folders and disjointed course pages? SPeCTRUM Pro uni
 - **Academic Week Calibration**: Calibrate the Semester Week 1 start date for accurate week numbering across timelines and timetables.
 - **System Course Exclusions**: Cleanly hide non-academic portal courses (e.g., LEAP, Turnitin, Co-curriculum).
 - **Multilingual Support**: Instant live interface translation across **English**, **Bahasa Melayu (BM)**, and **Chinese (中文)**.
-- **Theme Engine**: Toggle between **Light**, **Dark**, and **Cyberpunk** themes.
+- **Theme Engine**: Toggle between **Light**, **Dark**, and **Liquid Glass** themes (with custom wallpapers, slideshows, image rotation, and surface tuning).
 
 ---
 
@@ -92,7 +92,7 @@ Tired of navigating nested folders and disjointed course pages? SPeCTRUM Pro uni
 
 ## 📦 Production Package
 
-The latest production-ready extension package (v1.0.5) is generated at:
+The latest production-ready extension package (v1.0.9) is generated at:
 ```text
 c:\Users\jonat\Projects\Spectrum PRO\spectrum_extension.zip
 ```

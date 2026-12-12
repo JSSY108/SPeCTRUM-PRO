@@ -399,11 +399,35 @@ async function handleFetchFilePreview(fileUrl, retryCount = 0) {
       targetUrl += (targetUrl.includes('?') ? '&' : '?') + 'redirect=1';
     }
 
+    // 8-second safety timeout to avoid indefinite hanging on disconnected sessions
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 8000);
+
     const res = await fetch(targetUrl, {
       credentials: 'include',
-      redirect: 'follow'
+      redirect: 'follow',
+      signal: controller.signal
     });
+    clearTimeout(timeoutId);
+
+    // Check if redirected to login page
+    const finalUrl = res.url || targetUrl;
+    if (finalUrl.includes('/login/') || finalUrl.includes('login.microsoftonline.com')) {
+      return {
+        success: false,
+        isAuthRequired: true,
+        message: 'SPeCTRUM login required to preview this course material.'
+      };
+    }
+
     if (!res.ok) {
+      if (res.status === 401 || res.status === 403) {
+        return {
+          success: false,
+          isAuthRequired: true,
+          message: `SPeCTRUM login required (HTTP ${res.status}).`
+        };
+      }
       throw new Error(`HTTP ${res.status} ${res.statusText}`);
     }
     const contentType = (res.headers.get('content-type') || '').toLowerCase();
@@ -437,6 +461,22 @@ async function handleFetchFilePreview(fileUrl, retryCount = 0) {
         } catch (oidcErr) {
           console.warn('[SPeCTRUM Pro Background] OIDC auto-submit error:', oidcErr);
         }
+      }
+
+      // Check if this HTML is an unauthenticated SPeCTRUM / Microsoft login page
+      const isLoginHtml = textSnippet.includes('/login/index.php') ||
+                          textSnippet.includes('login.microsoftonline.com') ||
+                          textSnippet.includes('Log in to the site') ||
+                          textSnippet.includes('name="username"') ||
+                          textSnippet.includes('id="login"') ||
+                          textSnippet.includes('Sign in to your account') ||
+                          (textSnippet.includes('auth/oidc') && !textSnippet.includes('name="code"'));
+      if (isLoginHtml) {
+        return {
+          success: false,
+          isAuthRequired: true,
+          message: 'SPeCTRUM session expired or login required.'
+        };
       }
 
       // Check for Moodle resource link to pluginfile.php (Specifically matching /mod_resource/content/ or resource containers, NEVER course summary / CIF)
@@ -491,6 +531,22 @@ async function handleFetchFilePreview(fileUrl, retryCount = 0) {
       totalBytes: arrayBuffer.byteLength
     };
   } catch (err) {
+    let isAuth = false;
+    try {
+      if (typeof chrome !== 'undefined' && chrome.cookies) {
+        const cookie = await chrome.cookies.get({ url: 'https://spectrum.um.edu.my', name: 'MoodleSession' });
+        if (!cookie || !cookie.value) isAuth = true;
+      }
+    } catch (e) {}
+
+    if (isAuth || String(err).includes('Failed to fetch') || err?.name === 'AbortError') {
+      return {
+        success: false,
+        isAuthRequired: isAuth,
+        error: err.message || String(err),
+        message: isAuth ? 'SPeCTRUM login required.' : (err.message || String(err))
+      };
+    }
     return { success: false, error: err.message || String(err) };
   }
 }
