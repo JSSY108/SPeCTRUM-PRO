@@ -1,0 +1,120 @@
+/* ==========================================================================
+   GLOBAL DARK MODE POLISH & EXTENSIONS
+   ========================================================================== */
+[data-theme="dark"] input,
+[data-theme="dark"] select,
+[data-theme="dark"] textarea {
+  color-scheme: dark;
+  background: rgba(255, 255, 255, 0.06) !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  color: #f1f5f9 !important;
+}
+
+[data-theme="dark"] input:focus,
+[data-theme="dark"] select:focus,
+[data-theme="dark"] textarea:focus {
+  background: #181c22 !important;
+  border-color: rgba(255, 255, 255, 0.28) !important;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.28) !important;
+}
+
+[data-theme="dark"] .file-tree-item {
+  background: var(--bg-surface) !important;
+  border-bottom-color: var(--border-hairline) !important;
+}
+
+[data-theme="dark"] .file-tree-item:hover {
+  background: var(--bg-card-hover) !important;
+}
+
+[data-theme="dark"] .mat-search-input:focus {
+  background: var(--bg-surface) !important;
+  border-color: var(--border-strong) !important;
+  box-shadow: 0 0 0 1px var(--border-strong) !important;
+}
+
+[data-theme="dark"] .pref-stepper {
+  background: var(--bg-subtle) !important;
+  border-color: var(--border-hairline) !important;
+}
+
+[data-theme="dark"] .pref-course-card:hover {
+  background: var(--bg-card-hover) !important;
+}
+
+[data-theme="dark"] .pref-wireframe-btn {
+  background: var(--bg-subtle) !important;
+  color: var(--text-primary) !important;
+  border-color: var(--border-hairline) !important;
+}
+
+[data-theme="dark"] .pref-wireframe-btn:hover {
+  background: var(--bg-card-hover) !important;
+  border-color: var(--border-strong) !important;
+}
+
+[data-theme="dark"] .pref-square-chk {
+  background: var(--bg-subtle) !important;
+  border-color: var(--border-hairline) !important;
+}
+
+[data-theme="dark"] .rail-btn-icon.active {
+  background: var(--bg-primary-cta) !important;
+  color: var(--text-on-dark) !important;
+}
+
+[data-theme="dark"] .rail-btn-icon.active svg {
+  stroke: var(--text-on-dark) !important;
+}
+
+[data-theme="dark"] .mat-ext-pill.active {
+  background: var(--bg-primary-cta) !important;
+  color: var(--text-on-dark) !important;
+  border-color: var(--bg-primary-cta) !important;
+}
+
+[data-theme="dark"] .pref-mime-pill.active {
+  background: var(--bg-primary-cta) !important;
+  color: var(--text-on-dark) !important;
+  border-color: var(--bg-primary-cta) !important;
+}
+
+[data-theme="dark"] .radio-pill-btn.active {
+  background: var(--bg-primary-cta) !important;
+  color: var(--text-on-dark) !important;
+  border-color: var(--bg-primary-cta) !important;
+}
+
+[data-theme="dark"] .seg-btn.active {
+  background: #232832 !important;
+  color: #f1f5f9 !important;
+  border: 1px solid rgba(255, 255, 255, 0.20) !important;
+}
+
+[data-theme="dark"] .insp-preview-canvas {
+  background: #121214 !important;
+}
+
+[data-theme="dark"] .course-tree-item.is-selected {
+  background: rgba(255, 255, 255, 0.05) !important;
+}
+
+[data-theme="dark"] .popup-lang-switcher,
+[data-theme="dark"] .rail-lang-switcher {
+  background: var(--bg-surface);
+  border-color: var(--border-hairline);
+}
+
+[data-theme="dark"] .popup-lang-btn.active,
+[data-theme="dark"] .rail-lang-btn.active {
+  background: #f8fafc !important;
+  color: #0f172a !important;
+}
+
+[data-theme="dark"] .tipjar-qr {
+  background: #FFFFFF;
+  padding: 8px;
+  box-sizing: content-box;
+}
+
+

@@ -1,0 +1,7 @@
+#!/bin/sh
+# Pre-commit hook: runs the structure checker. Enabled by `npm install` (core.hooksPath).
+# CHECK_STAGED=1 makes the checker read the git index, so it checks what is being committed.
+if ! CHECK_STAGED=1 npm run --silent check; then
+  echo "Commit blocked by npm run check. Fix the FAIL lines above (rules: AGENTS.md). Do not use --no-verify."
+  exit 1
+fi

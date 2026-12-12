@@ -1,0 +1,378 @@
+/* ==========================================================================
+   6. GLASS THEME: ENTIRE ACADEMIC TIMETABLE & TOP TOOLBAR
+   - 6.1 Timetable Workspace, Scroll Frame & Grid Container (transparent; the header and
+         day columns carry the glass)
+   - 6.2 Timetable Header Cells, Corner Cells, Time Labels & Day Columns (Pure White Typography)
+   - 6.3 Timetable Session Cards: the same pastel as light and dark (set in 18-timetable.css),
+         so only the live tracker and venue icon are touched here
+   - 6.4 Timetable Top Toolbar: Term and Sem Badges, Class Count Pill, Fit and Export Capsules,
+         Export Menu, Add Event Button
+   ========================================================================== */
+
+/* 6.1 TIMETABLE WORKSPACE, SCROLL FRAME & GRID */
+[data-theme="glass"] #tab-timetable.timetable-pane,
+[data-theme="glass"] .timetable-workspace-layout,
+[data-theme="glass"] .timetable-scroll-frame,
+[data-theme="glass"] .timetable-scaler,
+body.has-custom-bg #tab-timetable.timetable-pane,
+body.has-custom-bg .timetable-workspace-layout,
+body.has-custom-bg .timetable-scroll-frame,
+body.has-custom-bg .timetable-scaler {
+  background: transparent !important;
+}
+
+[data-theme="glass"] .timetable-grid,
+[data-theme="glass"] .timetable-vertical-grid,
+body.has-custom-bg .timetable-grid,
+body.has-custom-bg .timetable-vertical-grid {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  overflow: visible !important;
+}
+
+[data-theme="glass"] .timetable-grid > .tt-empty-state,
+body.has-custom-bg .timetable-grid > .tt-empty-state {
+  background: rgba(15, 23, 42, var(--glass-card-op, 0.28)) !important;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+  backdrop-filter: blur(var(--glass-blur, 18px)) saturate(160%) !important;
+  -webkit-backdrop-filter: blur(var(--glass-blur, 18px)) saturate(160%) !important;
+}
+
+/* 6.2 TIMETABLE HEADER CELLS, CORNER CELLS, TIME LABELS & DAY COLUMNS */
+[data-theme="glass"] .tt-header-cell,
+[data-theme="glass"] .tt-corner-cell,
+[data-theme="glass"] .tt-day-header-cell,
+body.has-custom-bg .tt-header-cell,
+body.has-custom-bg .tt-corner-cell,
+body.has-custom-bg .tt-day-header-cell {
+  background: rgba(15, 23, 42, 0.32) !important;
+  border-color: rgba(255, 255, 255, 0.14) !important;
+  backdrop-filter: blur(var(--glass-blur, 18px)) saturate(160%) !important;
+  -webkit-backdrop-filter: blur(var(--glass-blur, 18px)) saturate(160%) !important;
+}
+
+[data-theme="glass"] .tt-day-column,
+body.has-custom-bg .tt-day-column {
+  background: rgba(15, 23, 42, 0.32) !important;
+  border-color: rgba(255, 255, 255, 0.14) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14) !important;
+  backdrop-filter: blur(var(--glass-blur, 18px)) saturate(160%) !important;
+  -webkit-backdrop-filter: blur(var(--glass-blur, 18px)) saturate(160%) !important;
+}
+
+/* The time labels float on the wallpaper, no box behind them */
+[data-theme="glass"] .tt-time-track,
+[data-theme="glass"] .tt-time-cell,
+body.has-custom-bg .tt-time-track,
+body.has-custom-bg .tt-time-cell {
+  background: transparent !important;
+  border-color: transparent !important;
+}
+
+/* Corner Cell Typography (TIME MYT / UTC+8) */
+[data-theme="glass"] .tt-corner-cell,
+[data-theme="glass"] .tt-corner-cell *,
+[data-theme="glass"] .tt-corner-tz,
+[data-theme="glass"] .tt-corner-label,
+body.has-custom-bg .tt-corner-cell,
+body.has-custom-bg .tt-corner-cell *,
+body.has-custom-bg .tt-corner-tz,
+body.has-custom-bg .tt-corner-label {
+  color: #FFFFFF !important;
+  font-weight: 800 !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85) !important;
+}
+
+[data-theme="glass"] .tt-corner-label,
+body.has-custom-bg .tt-corner-label {
+  color: rgba(255, 255, 255, 0.85) !important;
+  font-weight: 700 !important;
+}
+
+/* Time labels (08:00, 09:00, 10:00, etc.) */
+[data-theme="glass"] .tt-time-text,
+body.has-custom-bg .tt-time-text {
+  color: #FFFFFF !important;
+  font-weight: 700 !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85) !important;
+}
+
+/* Day Column Headers (MONDAY, TUESDAY, WEDNESDAY, etc.) */
+[data-theme="glass"] .tt-day-header-cell,
+body.has-custom-bg .tt-day-header-cell {
+  color: #FFFFFF !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.6px !important;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9) !important;
+}
+
+/* Today Day Header Highlight */
+[data-theme="glass"] .tt-day-header-cell.is-today,
+body.has-custom-bg .tt-day-header-cell.is-today {
+  background: rgba(99, 102, 241, 0.32) !important;
+  border-color: rgba(129, 140, 248, 0.65) !important;
+  color: #FFFFFF !important;
+}
+
+[data-theme="glass"] .tt-today-indicator,
+body.has-custom-bg .tt-today-indicator {
+  color: #38BDF8 !important;
+  filter: drop-shadow(0 0 6px #38BDF8) !important;
+}
+
+/* Hour lines inside the day columns */
+[data-theme="glass"] .tt-grid-hour-line,
+body.has-custom-bg .tt-grid-hour-line {
+  background: transparent !important;
+  border-color: rgba(255, 255, 255, 0.12) !important;
+}
+
+/* 6.3 SESSION CARDS keep the shared pastel; only the live tracker is themed here */
+[data-theme="glass"] .tt-tracker-line,
+body.has-custom-bg .tt-tracker-line {
+  background: #38BDF8 !important;
+  box-shadow: 0 0 10px #38BDF8 !important;
+}
+
+[data-theme="glass"] .tt-tracker-pulse-dot,
+body.has-custom-bg .tt-tracker-pulse-dot {
+  background: #38BDF8 !important;
+  box-shadow: 0 0 12px #38BDF8 !important;
+}
+
+[data-theme="glass"] .tt-tracker-badge,
+body.has-custom-bg .tt-tracker-badge {
+  background: rgba(15, 23, 42, 0.88) !important;
+  border: 1px solid rgba(56, 189, 248, 0.7) !important;
+  color: #FFFFFF !important;
+  font-weight: 800 !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85) !important;
+}
+
+/* Type tag in the location modal (the cards style their own tag) */
+[data-theme="glass"] #tt-location-course-type,
+body.has-custom-bg #tt-location-course-type {
+  background: rgba(255, 255, 255, 0.22) !important;
+  border: 1px solid rgba(255, 255, 255, 0.38) !important;
+  border-radius: 4px !important;
+  color: #FFFFFF !important;
+  font-weight: 800 !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85) !important;
+}
+
+/* 6.4 TIMETABLE TOP TOOLBAR */
+[data-theme="glass"] .timetable-top-toolbar,
+[data-theme="glass"] .timetable-export-toolbar,
+body.has-custom-bg .timetable-top-toolbar,
+body.has-custom-bg .timetable-export-toolbar {
+  background: rgba(15, 23, 42, var(--glass-tint-op, 0.28)) !important;
+  backdrop-filter: blur(var(--glass-blur, 18px)) saturate(160%) !important;
+  -webkit-backdrop-filter: blur(var(--glass-blur, 18px)) saturate(160%) !important;
+  border-top: none !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.18) !important;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25) !important;
+}
+
+/* Term and Sem Badge Capsules */
+[data-theme="glass"] .timetable-term-badge,
+body.has-custom-bg .timetable-term-badge {
+  background: rgba(255, 255, 255, 0.14) !important;
+  border: 1px solid rgba(255, 255, 255, 0.28) !important;
+  border-radius: 9999px !important;
+  backdrop-filter: blur(10px) !important;
+  -webkit-backdrop-filter: blur(10px) !important;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2), inset 0 1px 1px rgba(255, 255, 255, 0.3) !important;
+}
+
+[data-theme="glass"] .tt-term-label,
+body.has-custom-bg .tt-term-label {
+  color: rgba(255, 255, 255, 0.75) !important;
+  font-weight: 700 !important;
+}
+
+[data-theme="glass"] .tt-term-year,
+[data-theme="glass"] .tt-term-sem,
+body.has-custom-bg .tt-term-year,
+body.has-custom-bg .tt-term-sem {
+  color: #FFFFFF !important;
+  font-weight: 800 !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85) !important;
+}
+
+/* Class Count Capsule */
+[data-theme="glass"] .timetable-badge-pill,
+[data-theme="glass"] #timetable-session-count,
+body.has-custom-bg .timetable-badge-pill,
+body.has-custom-bg #timetable-session-count {
+  background: rgba(255, 255, 255, 0.14) !important;
+  border: 1px solid rgba(255, 255, 255, 0.28) !important;
+  border-radius: 9999px !important;
+  color: #FFFFFF !important;
+  font-weight: 700 !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85) !important;
+  backdrop-filter: blur(10px) !important;
+  -webkit-backdrop-filter: blur(10px) !important;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2), inset 0 1px 1px rgba(255, 255, 255, 0.3) !important;
+}
+
+/* Fit and Export Button Capsules */
+[data-theme="glass"] .btn-timetable-export,
+body.has-custom-bg .btn-timetable-export {
+  background: rgba(255, 255, 255, 0.14) !important;
+  border: 1px solid rgba(255, 255, 255, 0.32) !important;
+  border-radius: 9999px !important;
+  color: #FFFFFF !important;
+  font-weight: 700 !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85) !important;
+  backdrop-filter: blur(10px) !important;
+  -webkit-backdrop-filter: blur(10px) !important;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.22), inset 0 1px 1px rgba(255, 255, 255, 0.3) !important;
+  transition: all 0.18s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+}
+
+[data-theme="glass"] .btn-timetable-export svg,
+body.has-custom-bg .btn-timetable-export svg {
+  stroke: #FFFFFF !important;
+  color: #FFFFFF !important;
+}
+
+[data-theme="glass"] .btn-timetable-export:hover,
+body.has-custom-bg .btn-timetable-export:hover {
+  background: rgba(255, 255, 255, 0.26) !important;
+  border-color: rgba(255, 255, 255, 0.6) !important;
+  color: #FFFFFF !important;
+  transform: translateY(-1px) scale(1.02) !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.32), inset 0 1px 1.5px rgba(255, 255, 255, 0.5) !important;
+}
+
+/* Export trigger (Synced with Frosted Glass Toolbar Capsule - No Blue Backlight) */
+[data-theme="glass"] .btn-timetable-export.btn-export-primary,
+body.has-custom-bg .btn-timetable-export.btn-export-primary {
+  background: rgba(255, 255, 255, 0.14) !important;
+  border: 1px solid rgba(255, 255, 255, 0.32) !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.22), inset 0 1px 1px rgba(255, 255, 255, 0.3) !important;
+}
+
+[data-theme="glass"] .btn-timetable-export.btn-export-primary:hover,
+body.has-custom-bg .btn-timetable-export.btn-export-primary:hover {
+  background: rgba(255, 255, 255, 0.26) !important;
+  border-color: rgba(255, 255, 255, 0.6) !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.32), inset 0 1px 1.5px rgba(255, 255, 255, 0.5) !important;
+}
+
+/* Export menu: solid enough to read over any wallpaper */
+[data-theme="glass"] .tt-export-menu,
+body.has-custom-bg .tt-export-menu {
+  background: rgba(15, 23, 42, 0.94) !important;
+  border: 1px solid rgba(255, 255, 255, 0.28) !important;
+  backdrop-filter: blur(var(--glass-blur, 18px)) saturate(160%) !important;
+  -webkit-backdrop-filter: blur(var(--glass-blur, 18px)) saturate(160%) !important;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5) !important;
+}
+
+[data-theme="glass"] .tt-export-menu .tt-export-item,
+body.has-custom-bg .tt-export-menu .tt-export-item {
+  background: transparent !important;
+  border-color: transparent !important;
+  border-radius: 6px !important;
+  box-shadow: none !important;
+  transform: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+[data-theme="glass"] .tt-export-menu .tt-export-item:hover,
+body.has-custom-bg .tt-export-menu .tt-export-item:hover {
+  background: rgba(255, 255, 255, 0.18) !important;
+  border-color: transparent !important;
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+/* Add event button: same frosted capsule treatment as the Export button */
+[data-theme="glass"] .tt-fab,
+body.has-custom-bg .tt-fab {
+  background: rgba(255, 255, 255, 0.14) !important;
+  border: 1px solid rgba(255, 255, 255, 0.32) !important;
+  color: #FFFFFF !important;
+  backdrop-filter: blur(10px) !important;
+  -webkit-backdrop-filter: blur(10px) !important;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4), inset 0 1px 1px rgba(255, 255, 255, 0.3) !important;
+}
+
+[data-theme="glass"] .tt-fab:hover,
+body.has-custom-bg .tt-fab:hover {
+  background: rgba(255, 255, 255, 0.26) !important;
+  border-color: rgba(255, 255, 255, 0.6) !important;
+}
+
+[data-theme="glass"] .tt-fab-tip,
+body.has-custom-bg .tt-fab-tip {
+  background: rgba(15, 23, 42, 0.94) !important;
+  border: 1px solid rgba(255, 255, 255, 0.28) !important;
+  color: #FFFFFF !important;
+}
+
+/* Active Imported ICS Pill (Translucent Glass with Crisp White Icons) */
+[data-theme="glass"] .ics-active-capsule,
+body.has-custom-bg .ics-active-capsule {
+  background: rgba(15, 23, 42, var(--glass-tint-op, 0.44)) !important;
+  border: var(--glass-edge-width, 0.5px) solid rgba(255, 255, 255, var(--glass-edge-op, 0.25)) !important;
+  border-radius: 9999px !important;
+  color: #FFFFFF !important;
+  backdrop-filter: blur(var(--glass-blur, 8px)) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(var(--glass-blur, 8px)) saturate(180%) !important;
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.45), 0 4px 14px rgba(0, 0, 0, 0.28) !important;
+}
+
+[data-theme="glass"] .ics-capsule-filename,
+[data-theme="glass"] .ics-capsule-file-icon,
+body.has-custom-bg .ics-capsule-filename,
+body.has-custom-bg .ics-capsule-file-icon {
+  color: #FFFFFF !important;
+  stroke: #FFFFFF !important;
+  font-weight: 700 !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85) !important;
+}
+
+[data-theme="glass"] .ics-capsule-btn,
+body.has-custom-bg .ics-capsule-btn {
+  background: transparent !important;
+  color: #FFFFFF !important;
+  border: none !important;
+}
+
+[data-theme="glass"] .ics-capsule-btn svg,
+body.has-custom-bg .ics-capsule-btn svg {
+  stroke: #FFFFFF !important;
+  color: #FFFFFF !important;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.85)) !important;
+}
+
+[data-theme="glass"] .ics-capsule-btn:hover,
+body.has-custom-bg .ics-capsule-btn:hover {
+  background: rgba(255, 255, 255, 0.22) !important;
+  color: #FFFFFF !important;
+}
+
+[data-theme="glass"] .ics-btn-delete:hover,
+body.has-custom-bg .ics-btn-delete:hover {
+  background: rgba(239, 68, 68, 0.38) !important;
+  color: #FFFFFF !important;
+}
+
+/* Timetable Venue Icons (small line icon, takes the card's secondary text colour) */
+.tt-venue-icon {
+  width: 11px;
+  height: 11px;
+  stroke: currentColor;
+  display: inline-block;
+  vertical-align: -1.5px;
+  margin-right: 3px;
+  flex-shrink: 0;
+}

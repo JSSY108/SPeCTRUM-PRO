@@ -47,16 +47,16 @@
         "https://spectrum.um.edu.my/*"
       ],
       "js": [
-        "scripts/content.js"
+        "frontend/content/content.js"
       ],
       "css": [
-        "scripts/content.css"
+        "frontend/content/content.css"
       ],
       "run_at": "document_idle"
     }
   ],
   "background": {
-    "service_worker": "scripts/background.js"
+    "service_worker": "backend/background/background.js"
   },
   "web_accessible_resources": [
     {

@@ -1,0 +1,1058 @@
+/* ==========================================================================
+   ACADEMIC WEEKLY TIMETABLE MODE & EXPORT SYSTEM (Spec 5.0)
+   - Visual parity with Editorial Master Timetable
+   - Pure day-of-week slots, no specific calendar dates
+   - Zero-dependency PDF, PNG, and CSV exporters
+   ========================================================================== */
+.timetable-pane,
+.timetable-workspace-layout {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--bg-canvas);
+  box-sizing: border-box;
+}
+
+.timetable-workspace-layout {
+  position: relative;
+}
+
+/* Toolbar sits at the top. z-index keeps the open export menu above cards and the add button. */
+.timetable-export-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 20px;
+  background: var(--bg-surface);
+  border-top: none;
+  border-bottom: 1px solid var(--border-hairline);
+  flex-shrink: 0;
+  gap: 12px;
+  flex-wrap: nowrap;
+  position: relative;
+  z-index: 70;
+}
+
+.timetable-toolbar-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.timetable-term-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 10px;
+  background: var(--bg-hover);
+  border: 1px solid var(--border-hairline);
+  border-radius: 6px;
+  margin-left: 2px;
+}
+
+.tt-term-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.tt-term-values {
+  display: flex;
+  flex-direction: column;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10.5px;
+  font-weight: 800;
+  line-height: 1.15;
+  color: var(--text-primary);
+}
+
+.timetable-badge-pill {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 10px;
+  background: var(--bg-hover);
+  border: 1px solid var(--border-hairline);
+  border-radius: 999px;
+  color: var(--text-secondary);
+}
+
+.timetable-toolbar-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.btn-timetable-export {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 13px;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: 6px;
+  border: 1px solid var(--border-hairline);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+  user-select: none;
+  white-space: nowrap;
+}
+
+.btn-timetable-export svg {
+  width: 14px;
+  height: 14px;
+  stroke: currentColor;
+  stroke-width: 2;
+  fill: none;
+}
+
+.btn-timetable-export:hover {
+  background: var(--bg-hover);
+  border-color: var(--border-strong);
+  transform: translateY(-1px);
+}
+
+.btn-timetable-export:active {
+  transform: translateY(0);
+}
+
+.btn-timetable-export.btn-export-primary {
+  background: var(--bg-primary-cta);
+  color: var(--text-on-dark);
+  border-color: var(--bg-primary-cta);
+}
+
+.btn-timetable-export.btn-export-primary:hover {
+  background: #1e293b;
+  border-color: #1e293b;
+}
+
+/* ==========================================================================
+   ACTIVE .ICS PILL (only while an earlier import still overrides the timetable)
+   ========================================================================== */
+.ics-active-capsule {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  max-width: 220px;
+  box-sizing: border-box;
+  padding: 0 4px 0 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong, #18181B);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 600;
+  user-select: none;
+}
+
+.ics-capsule-file-icon {
+  width: 12px;
+  height: 12px;
+  stroke: currentColor;
+  stroke-width: 2;
+  flex-shrink: 0;
+}
+
+.ics-capsule-filename {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.ics-capsule-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  transition: background 0.12s ease;
+}
+
+.ics-capsule-btn svg {
+  width: 12px;
+  height: 12px;
+  stroke: currentColor;
+  stroke-width: 2.4;
+}
+
+.ics-capsule-btn:hover {
+  background: var(--bg-hover);
+}
+
+/* ==========================================================================
+   FIT / EXPAND BUTTON AND EXPORT DROPDOWN
+   ========================================================================== */
+.btn-tt-one-page .tt-icon-expand {
+  display: none;
+}
+
+.btn-tt-one-page.is-fitted .tt-icon-fit {
+  display: none;
+}
+
+.btn-tt-one-page.is-fitted .tt-icon-expand {
+  display: inline-block;
+}
+
+.tt-export-wrap {
+  position: relative;
+}
+
+.tt-export-chevron {
+  transition: transform 0.15s ease;
+}
+
+#btn-tt-export[aria-expanded="true"] .tt-export-chevron {
+  transform: rotate(180deg);
+}
+
+.tt-export-menu {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 6px);
+  z-index: 80;
+  min-width: 160px;
+  padding: 5px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  box-sizing: border-box;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-medium);
+  border-radius: 8px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
+}
+
+.tt-export-menu[hidden] {
+  display: none;
+}
+
+.tt-export-menu .tt-export-item {
+  width: 100%;
+  justify-content: flex-start;
+  border-color: transparent;
+  background: transparent;
+  color: var(--text-primary);
+  box-shadow: none;
+  transform: none;
+}
+
+.tt-export-menu .tt-export-item:hover {
+  background: var(--bg-interactive);
+  border-color: transparent;
+  transform: none;
+}
+
+/* ==========================================================================
+   ADD EVENT BUTTON (round, bottom right) AND ITS HOVER NOTICE
+   ========================================================================== */
+.tt-fab-wrap {
+  position: absolute;
+  right: 28px;
+  bottom: 24px;
+  z-index: 65;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  pointer-events: none;
+}
+
+.tt-fab {
+  pointer-events: auto;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid var(--border-medium);
+  background: var(--bg-primary-cta);
+  color: var(--text-on-dark);
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.tt-fab svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+}
+
+.tt-fab:hover {
+  transform: scale(1.06);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.36);
+}
+
+.tt-fab:focus-visible {
+  outline: 2px solid var(--text-primary);
+  outline-offset: 2px;
+}
+
+.tt-fab-tip {
+  order: -1;
+  padding: 5px 10px;
+  border-radius: 6px;
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  border: 1px solid var(--border-medium);
+  font-family: 'Hanken Grotesk', -apple-system, sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.12s ease;
+}
+
+.tt-fab:hover + .tt-fab-tip,
+.tt-fab:focus-visible + .tt-fab-tip {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tt-fab,
+  .tt-fab-tip,
+  .tt-export-chevron {
+    transition: none;
+  }
+
+  .tt-fab:hover {
+    transform: none;
+  }
+}
+
+/* ==========================================================================
+   EXTENSION (POPUP / FLOATING) TIMETABLE COMPACT TOOLBAR
+   ========================================================================== */
+body:not(.is-full-tab) .timetable-top-toolbar {
+  padding: 6px 10px;
+  gap: 6px 8px;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+
+body:not(.is-full-tab) .timetable-top-toolbar .timetable-toolbar-left {
+  gap: 5px;
+  flex-shrink: 1;
+  min-width: 0;
+}
+
+body:not(.is-full-tab) .timetable-top-toolbar .timetable-toolbar-right {
+  gap: 5px;
+  margin-left: auto;
+}
+
+body:not(.is-full-tab) .timetable-top-toolbar .timetable-term-badge {
+  padding: 2px 7px;
+  gap: 5px;
+  margin-left: 0;
+  border-radius: 5px;
+}
+
+body:not(.is-full-tab) .timetable-top-toolbar .tt-term-label {
+  font-size: 9.5px;
+}
+
+body:not(.is-full-tab) .timetable-top-toolbar .tt-term-values {
+  font-size: 10px;
+}
+
+body:not(.is-full-tab) .timetable-top-toolbar .timetable-badge-pill {
+  font-size: 10px;
+  padding: 3px 8px;
+  white-space: nowrap;
+}
+
+body:not(.is-full-tab) .timetable-top-toolbar .btn-timetable-export {
+  font-size: 11px;
+  padding: 4px 9px;
+  gap: 4px;
+  border-radius: 5px;
+  line-height: 1.2;
+}
+
+body:not(.is-full-tab) .timetable-top-toolbar .btn-timetable-export svg {
+  width: 12px;
+  height: 12px;
+}
+
+body:not(.is-full-tab) .timetable-top-toolbar .ics-active-capsule {
+  height: 24px;
+  max-width: 150px;
+  font-size: 10px;
+}
+
+body:not(.is-full-tab) .timetable-top-toolbar .ics-capsule-btn {
+  width: 18px;
+  height: 18px;
+}
+
+body:not(.is-full-tab) .timetable-scroll-frame:not(.is-one-page-frame) {
+  padding: 8px 10px 64px 10px;
+}
+
+body:not(.is-full-tab) .tt-fab-wrap {
+  right: 20px;
+  bottom: 16px;
+}
+
+body:not(.is-full-tab) .tt-fab {
+  width: 44px;
+  height: 44px;
+}
+
+body:not(.is-full-tab) .tt-fab svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* ==========================================================================
+   TIMETABLE 1-PAGE FIT MODE (PROPORTIONAL SCALING)
+   ========================================================================== */
+.timetable-scaler {
+  width: 100%;
+  position: relative;
+}
+
+.timetable-scroll-frame.is-one-page-frame {
+  overflow: hidden !important;
+  display: flex !important;
+  justify-content: center !important;
+  align-items: flex-start !important;
+  /* bottom padding keeps the last day column clear of the add button (52px + 24px + 8px) */
+  padding: 8px 12px 84px !important;
+  box-sizing: border-box !important;
+}
+
+body:not(.is-full-tab) .timetable-scroll-frame.is-one-page-frame {
+  padding: 8px 12px 68px !important;
+}
+
+.timetable-scroll-frame.is-one-page-frame .timetable-scaler {
+  flex-shrink: 0;
+  overflow: visible;
+  transition: width 0.18s cubic-bezier(0.2, 0, 0, 1), height 0.18s cubic-bezier(0.2, 0, 0, 1);
+}
+
+.timetable-grid.is-one-page-grid {
+  transform-origin: top left;
+  transition: transform 0.18s cubic-bezier(0.2, 0, 0, 1);
+  will-change: transform;
+}
+
+/* Popup / floating only: bigger card type in fit mode so the scaled-down text stays readable */
+body:not(.is-full-tab) .timetable-grid.is-one-page-grid .tt-session-card {
+  --tt-font-code: 14px;
+  --tt-font-type: 11px;
+  --tt-font-meta: 14px;
+  --tt-meta-lh: 16px;
+}
+
+body:not(.is-full-tab) .timetable-grid.is-one-page-grid .tt-session-card.is-narrow {
+  --tt-font-code: 11px;
+  --tt-font-type: 11px;
+  --tt-font-meta: 12px;
+  --tt-meta-lh: 14px;
+}
+
+body:not(.is-full-tab) .timetable-grid.is-one-page-grid .tt-session-card.is-compact .tt-card-title {
+  display: none;
+}
+
+.timetable-scroll-frame {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: 16px 20px 88px 20px;
+  background: var(--bg-canvas);
+  box-sizing: border-box;
+}
+
+.timetable-grid,
+.timetable-vertical-grid {
+  display: grid;
+  position: relative;
+  width: 100%;
+  min-width: 915px;
+  row-gap: 12px;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  overflow: visible;
+}
+
+.timetable-grid > .tt-empty-state {
+  background: var(--bg-panel);
+  border: 1px solid var(--border-medium);
+  border-radius: 12px;
+}
+
+/* Header: one rounded card above the body */
+.tt-header-cell {
+  box-sizing: border-box;
+  min-height: 46px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-medium);
+  border-left-width: 0;
+  border-right-width: 0;
+}
+
+.tt-corner-cell {
+  border-left-width: 1px;
+  border-radius: 12px 0 0 12px;
+  padding: 6px 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+}
+
+.tt-corner-tz {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--text-primary);
+  letter-spacing: 0.5px;
+}
+
+.tt-corner-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 8.5px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.tt-day-header-cell {
+  padding: 12px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-family: 'Hanken Grotesk', -apple-system, sans-serif;
+  font-size: 13.5px;
+  font-weight: 800;
+  letter-spacing: 0.6px;
+  color: var(--text-primary);
+  text-transform: uppercase;
+}
+
+.tt-day-header-cell.is-last-day {
+  border-right-width: 1px;
+  border-radius: 0 12px 12px 0;
+}
+
+/* Today highlight in Day Header */
+.tt-day-header-cell.is-today {
+  background: #E4E4E7;
+  color: #18181B;
+}
+
+.tt-today-indicator {
+  color: #18181B;
+  font-size: 10px;
+  line-height: 1;
+}
+
+.tt-today-tag {
+  font-size: 11px;
+  font-weight: 700;
+  color: #52525B;
+}
+
+/* Time track: labels sit on their hour line (the first one on the top edge) */
+.tt-time-track {
+  position: relative;
+  box-sizing: border-box;
+  background: transparent;
+  border: none;
+}
+
+.tt-time-cell {
+  box-sizing: border-box;
+  border: none;
+  padding: 0 10px 0 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-end;
+}
+
+.tt-time-text {
+  height: 15px;
+  line-height: 15px;
+  transform: translateY(-50%);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+/* Day Column Body: every column is the same width */
+.tt-day-column {
+  position: relative;
+  box-sizing: border-box;
+  background: var(--bg-panel);
+  border-left: 1px solid var(--border-medium);
+  border-right: none;
+  box-shadow: inset 0 1px 0 var(--border-medium);
+}
+
+.tt-day-column.is-last-day {
+  border-right: 1px solid var(--border-medium);
+}
+
+.tt-grid-hour-line {
+  border-bottom: 1px solid var(--border-hairline);
+  box-sizing: border-box;
+  width: 100%;
+}
+
+/* Vertical Watermark for empty day */
+.tt-vertical-watermark {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(180deg);
+  writing-mode: vertical-rl;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  color: #A1A1AA;
+  text-transform: uppercase;
+  pointer-events: none;
+  user-select: none;
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+   TIMETABLE GRID TUNING
+   Distance between hourly lines. 72px fits a 1-hour card (code line plus title and one
+   details line) and keeps a 30-minute card readable.
+   Recommended: 60px - 90px (Default: 72px)
+   ========================================================================== */
+:root {
+  --tt-hour-row-height: 72px;
+}
+
+/* ==========================================================================
+   SESSION CARDS: pastel fill and same-hue outline, one hue per course.
+   The same pastel and the same dark text are used in light, dark and glass.
+   ========================================================================== */
+.tt-session-card {
+  --cf: #fde3dc;
+  --cb: #cf5f3f;
+  --ct: #14181f;
+  --cs: #3d4552;
+  --tt-font-code: 12.5px;
+  --tt-font-type: 10px;
+  --tt-font-title: 12.5px;
+  --tt-font-meta: 11.5px;
+  --tt-meta-lh: 15px;
+
+  position: absolute;
+  z-index: 2;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 1px;
+  padding: 3px 9px;
+  overflow: hidden;
+  text-align: center;
+  cursor: pointer;
+  user-select: none;
+  color: var(--ct);
+  background: var(--cf);
+  border: 1.5px solid var(--cb);
+  border-radius: 8px;
+  box-shadow: none;
+  transition: box-shadow 0.15s ease, filter 0.15s ease;
+}
+
+.tt-session-card > * {
+  flex: none;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.tt-session-card.tt-color-0 { --cf: #fde3dc; --cb: #cf5f3f; }
+.tt-session-card.tt-color-1 { --cf: #e6f3ea; --cb: #5ba777; }
+.tt-session-card.tt-color-2 { --cf: #ece1f3; --cb: #8e57ac; }
+.tt-session-card.tt-color-3 { --cf: #fbe9ec; --cb: #dc9a98; }
+.tt-session-card.tt-color-4 { --cf: #e6e6e6; --cb: #777777; }
+.tt-session-card.tt-color-5 { --cf: #e0ecfa; --cb: #4f86c6; }
+.tt-session-card.tt-color-6 { --cf: #fbf0d3; --cb: #c2922e; }
+.tt-session-card.tt-color-7 { --cf: #dcf1f0; --cb: #3f9c98; }
+
+/* Hover stays visible without moving the card */
+.tt-session-card:hover {
+  z-index: 60;
+  filter: brightness(0.97);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.22);
+}
+
+.tt-card-header {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 1px 7px;
+  line-height: calc(var(--tt-font-code) + 3px);
+}
+
+.tt-card-code-badge {
+  display: block;
+  flex: none;
+  max-width: 100%;
+  white-space: nowrap;
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.tt-code,
+.tt-code-dot,
+.tt-code-acronym {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: var(--tt-font-code);
+  font-weight: 800;
+  letter-spacing: 0.2px;
+  color: var(--ct);
+}
+
+.tt-code,
+.tt-code-acronym {
+  white-space: nowrap;
+}
+
+.tt-code-dot {
+  margin: 0 4px;
+  line-height: 1;
+  user-select: none;
+}
+
+.tt-type-tag {
+  flex: none;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: var(--tt-font-type, 10px);
+  font-weight: 700;
+  line-height: 14px;
+  padding: 0 5px;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--text-secondary);
+  border: 1px solid var(--border-hairline);
+}
+
+.tt-session-card .tt-type-tag {
+  color: var(--cs);
+  background: transparent;
+  border: 1px solid var(--cb);
+}
+
+.tt-card-title {
+  font-family: 'Hanken Grotesk', -apple-system, sans-serif;
+  font-size: var(--tt-font-title);
+  font-weight: 700;
+  color: var(--ct);
+  line-height: 1.25;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+}
+
+.tt-session-card.is-tall .tt-card-title {
+  -webkit-line-clamp: 2;
+}
+
+.tt-time-range,
+.tt-venue,
+.tt-card-subtitle,
+.tt-card-meta {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: var(--tt-font-meta);
+  font-weight: 600;
+  line-height: var(--tt-meta-lh);
+  color: var(--cs);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tt-venue {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+
+.tt-venue .tt-venue-text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tt-venue .tt-venue-icon {
+  flex: none;
+  margin: 0;
+  stroke: var(--cs);
+}
+
+/* Header states chosen by timetableFitCardHeaders() from measured width */
+.tt-session-card.hdr-no-acr .tt-code-dot,
+.tt-session-card.hdr-no-acr .tt-code-acronym,
+.tt-session-card.hdr-no-tag .tt-type-tag,
+.tt-session-card.hdr-no-pill .tt-live-pill {
+  display: none;
+}
+
+.tt-session-card.hdr-wrap .tt-card-header {
+  flex-wrap: wrap;
+}
+
+/* Side-by-side cards (overlapping sessions): full code, tag stacked under it, time may wrap */
+.tt-session-card.is-narrow {
+  --tt-font-code: 11px;
+  padding-left: 4px;
+  padding-right: 4px;
+}
+
+.tt-session-card.is-narrow .tt-card-header {
+  column-gap: 4px;
+}
+
+.tt-session-card.is-narrow .tt-time-range {
+  white-space: normal;
+  overflow: visible;
+  line-height: 1.2;
+}
+
+.tt-session-card.is-narrow .tt-card-title {
+  -webkit-line-clamp: 1;
+}
+
+.tt-session-card.is-narrow.is-compact .tt-type-tag,
+.tt-session-card.is-narrow.is-short .tt-type-tag,
+.tt-session-card.is-narrow.is-compact .tt-live-pill,
+.tt-session-card.is-narrow.is-short .tt-live-pill {
+  display: none;
+}
+
+/* Three or more side-by-side cards: code only, small, allowed to break across lines */
+.tt-session-card.is-very-narrow {
+  --tt-font-code: 9px;
+  --tt-font-meta: 10px;
+  --tt-meta-lh: 13px;
+  padding-left: 2px;
+  padding-right: 2px;
+}
+
+.tt-session-card.is-very-narrow .tt-card-code-badge {
+  white-space: normal;
+}
+
+.tt-session-card.is-very-narrow .tt-code {
+  white-space: normal;
+  word-break: break-all;
+}
+
+.tt-session-card.is-very-narrow .tt-code-dot,
+.tt-session-card.is-very-narrow .tt-code-acronym,
+.tt-session-card.is-very-narrow .tt-type-tag,
+.tt-session-card.is-very-narrow .tt-live-pill {
+  display: none;
+}
+
+body:not(.is-full-tab) .timetable-grid.is-one-page-grid .tt-session-card.is-very-narrow {
+  --tt-font-code: 9px;
+  --tt-font-meta: 10px;
+  --tt-meta-lh: 13px;
+}
+
+/* Cards shorter than 40 minutes: header only, centred in the slot */
+.tt-session-card.is-short {
+  justify-content: center;
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+.btn-loc-quick {
+  font-size: 10px;
+  font-family: 'JetBrains Mono', monospace;
+  padding: 3px 7px;
+  border-radius: 4px;
+  background: var(--bg-hover);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-hairline);
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.btn-loc-quick:hover {
+  background: var(--border-hairline);
+  color: var(--text-primary);
+}
+
+.btn-dur-quick {
+  font-size: 10px;
+  font-family: 'JetBrains Mono', monospace;
+  padding: 2px 7px;
+  border-radius: 4px;
+  background: var(--bg-hover);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-hairline);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.btn-dur-quick:hover {
+  background: var(--primary-accent);
+  color: #fff;
+  border-color: var(--primary-accent);
+}
+
+/* Dark Mode Support for Timetable (Design Tokens Spec) */
+[data-theme="dark"] .tt-day-header-cell.is-today {
+  background: var(--bg-selected, #232832);
+  color: var(--text-primary, #f1f5f9);
+}
+
+[data-theme="dark"] .tt-day-header-cell.is-today .tt-today-indicator {
+  color: var(--text-primary, #f1f5f9);
+}
+
+[data-theme="dark"] .tt-day-header-cell.is-today .tt-today-tag {
+  color: var(--text-secondary, #94a3b8);
+}
+
+[data-theme="dark"] .tt-vertical-watermark {
+  color: var(--text-muted, #64748b);
+}
+
+[data-theme="dark"] .btn-timetable-export.btn-export-primary {
+  background: #f8fafc;
+  color: #0f172a;
+  border-color: #f8fafc;
+  font-weight: 700;
+}
+
+[data-theme="dark"] .btn-timetable-export.btn-export-primary:hover {
+  background: #ffffff;
+  color: #000000;
+  border-color: #ffffff;
+  box-shadow: 0 2px 10px rgba(255, 255, 255, 0.2);
+}
+
+/* Manual session modal chips */
+.btn-tt-type-chip.is-selected,
+.btn-tt-course-chip.is-selected {
+  background: #18181B;
+  color: #FFFFFF;
+  border-color: #18181B;
+}
+
+[data-theme="dark"] .btn-tt-type-chip.is-selected,
+[data-theme="dark"] .btn-tt-course-chip.is-selected {
+  background: #FAFAFA;
+  color: #18181B;
+  border-color: #FAFAFA;
+}
+
+.tt-manual-tag {
+  display: none !important;
+}
+
+.tt-empty-add-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 14px;
+  padding: 8px 16px;
+  border-radius: 7px;
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* Timetable Print to PDF Stylesheet */
+@media print {
+  @page {
+    size: landscape;
+    margin: 8mm;
+  }
+
+  body * {
+    visibility: hidden !important;
+  }
+
+  #tab-timetable,
+  #tab-timetable * {
+    visibility: visible !important;
+  }
+
+  #tab-timetable {
+    position: absolute !important;
+    left: 0 !important;
+    top: 0 !important;
+    width: 100% !important;
+    height: auto !important;
+    display: block !important;
+    background: #FFFFFF !important;
+  }
+
+  .timetable-export-toolbar,
+  .tt-fab-wrap {
+    display: none !important;
+  }
+
+  .timetable-scaler {
+    width: 100% !important;
+    height: auto !important;
+    transform: none !important;
+  }
+
+  .timetable-scroll-frame {
+    padding: 0 !important;
+    overflow: visible !important;
+  }
+
+  .timetable-grid {
+    width: 100% !important;
+    min-width: 0 !important;
+    box-shadow: none !important;
+  }
+
+  .tt-session-card {
+    box-shadow: none !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
+

@@ -5,7 +5,43 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>SPeCTRUM PRO — Course, Activities & Attendance Hub</title>
   <script src="theme-init.js"></script>
-  <link rel="stylesheet" href="popup.css">
+  <link rel="stylesheet" href="../frontend/styles/base/01-fonts.css">
+  <link rel="stylesheet" href="../frontend/styles/base/02-tokens.css">
+  <link rel="stylesheet" href="../frontend/styles/surfaces/03-popup-surface.css">
+  <link rel="stylesheet" href="../frontend/styles/surfaces/04-mini-calendar-rail.css">
+  <link rel="stylesheet" href="../frontend/styles/activities/05-cards-shared.css">
+  <link rel="stylesheet" href="../frontend/styles/surfaces/06-fulltab-surface.css">
+  <link rel="stylesheet" href="../frontend/styles/surfaces/07-theme-switch.css">
+  <link rel="stylesheet" href="../frontend/styles/activities/08-view-calendar-timeline.css">
+  <link rel="stylesheet" href="../frontend/styles/activities/09-view-list.css">
+  <link rel="stylesheet" href="../frontend/styles/modals/10-modals-base.css">
+  <link rel="stylesheet" href="../frontend/styles/materials/11-materials-explorer.css">
+  <link rel="stylesheet" href="../frontend/styles/materials/12-materials-preview.css">
+  <link rel="stylesheet" href="../frontend/styles/preferences/13-preferences.css">
+  <link rel="stylesheet" href="../frontend/styles/surfaces/14-logo-sync-overlay.css">
+  <link rel="stylesheet" href="../frontend/styles/activities/15-attendance-cards.css">
+  <link rel="stylesheet" href="../frontend/styles/activities/16-assignment-notice-cards.css">
+  <link rel="stylesheet" href="../frontend/styles/activities/17-spine.css">
+  <link rel="stylesheet" href="../frontend/styles/timetable/18-timetable.css">
+  <link rel="stylesheet" href="../frontend/styles/timetable/19-timetable-tracker.css">
+  <link rel="stylesheet" href="../frontend/styles/surfaces/20-fulltab-bycourse.css">
+  <link rel="stylesheet" href="../frontend/styles/base/21-dark-polish.css">
+  <link rel="stylesheet" href="../frontend/styles/materials/22-pptx-inspector.css">
+  <link rel="stylesheet" href="../frontend/styles/modals/23-auth-consent.css">
+  <link rel="stylesheet" href="../frontend/styles/surfaces/24-sync-button.css">
+  <link rel="stylesheet" href="../frontend/styles/surfaces/25-floating-window.css">
+  <link rel="stylesheet" href="../frontend/styles/activities/26-hero-card.css">
+  <link rel="stylesheet" href="../frontend/styles/glass/27-glass-engine.css">
+  <link rel="stylesheet" href="../frontend/styles/glass/28-glass-color-optics.css">
+  <link rel="stylesheet" href="../frontend/styles/glass/29-glass-cards.css">
+  <link rel="stylesheet" href="../frontend/styles/glass/30-glass-tuner.css">
+  <link rel="stylesheet" href="../frontend/styles/glass/31-glass-header.css">
+  <link rel="stylesheet" href="../frontend/styles/glass/32-glass-timeline-list.css">
+  <link rel="stylesheet" href="../frontend/styles/glass/33-glass-timetable.css">
+  <link rel="stylesheet" href="../frontend/styles/glass/34-glass-prefs-materials.css">
+  <link rel="stylesheet" href="../frontend/styles/glass/35-glass-modals.css">
+  <link rel="stylesheet" href="../frontend/styles/due-updates/36-due-updates.css">
+  <link rel="stylesheet" href="../frontend/styles/calendar/37-calendar-month.css">
 </head>
 <body>
   <!-- Fixed Custom Wallpaper Layer -->
@@ -494,7 +530,66 @@
       <!-- TAB: Academic Weekly Timetable (Constructed from Attendance Sessions) -->
       <section id="tab-timetable" class="tab-content timetable-pane" style="display:none;width:100%;height:100%;flex-direction:column;overflow:hidden;">
         <div class="timetable-workspace-layout">
-          <!-- Timetable Scroll Track & Grid Container (Positioned at Top to Maximize Viewing Area) -->
+          <!-- Timetable Top Toolbar: term, semester, class count, fit and export -->
+          <div class="timetable-export-toolbar timetable-top-toolbar">
+            <div class="timetable-toolbar-left">
+              <div class="timetable-term-badge">
+                <span class="tt-term-label" id="tt-term-label">TERM:</span>
+                <div class="tt-term-values">
+                  <span class="tt-term-year" id="tt-header-acad-year">2026/2027</span>
+                </div>
+              </div>
+              <div class="timetable-term-badge">
+                <span class="tt-term-label" id="tt-sem-label">SEM:</span>
+                <div class="tt-term-values">
+                  <span class="tt-term-sem" id="tt-header-sem-type">I</span>
+                </div>
+              </div>
+              <span class="timetable-badge-pill" id="timetable-session-count">0 classes</span>
+            </div>
+            <div class="timetable-toolbar-right">
+              <!-- Active ICS Capsule (shown only while a previously imported .ics schedule overrides the timetable) -->
+              <div id="ics-active-capsule" class="ics-active-capsule" style="display:none;" title="Imported .ics schedule is replacing your SPeCTRUM timetable. Use x to remove it.">
+                <svg class="icon-svg ics-capsule-file-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                <span class="ics-capsule-filename" id="ics-capsule-filename-text">schedule.ics</span>
+                <button type="button" id="btn-ics-delete" class="ics-capsule-btn ics-btn-delete" title="Remove .ics & restore SPeCTRUM schedule" aria-label="Delete imported .ics">
+                  <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                </button>
+              </div>
+
+              <!-- Fit / Expand: the label names what the next click does -->
+              <button type="button" id="btn-tt-one-page" class="btn-timetable-export btn-tt-one-page" title="Fit the whole timetable on one screen" aria-label="Fit">
+                <svg class="icon-svg tt-icon-fit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3v3a2 2 0 0 1-2 2H3m18 0h-3a2 2 0 0 1-2-2V3m0 18v-3a2 2 0 0 1 2-2h3M3 16h3a2 2 0 0 1 2 2v3"/></svg>
+                <svg class="icon-svg tt-icon-expand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+                <span id="btn-tt-one-page-label">Fit</span>
+              </button>
+
+              <!-- Export dropdown: CSV / PNG / PDF -->
+              <div class="tt-export-wrap">
+                <button type="button" id="btn-tt-export" class="btn-timetable-export btn-export-primary" aria-haspopup="true" aria-expanded="false" aria-controls="tt-export-menu">
+                  <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg>
+                  <span id="btn-tt-export-label">Export</span>
+                  <svg class="icon-svg tt-export-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+                </button>
+                <div id="tt-export-menu" class="tt-export-menu" hidden>
+                  <button type="button" id="btn-export-timetable-csv" class="btn-timetable-export tt-export-item" title="Export as CSV spreadsheet (Excel, Notion, Google Calendar)">
+                    <svg class="icon-svg" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+                    <span>Export CSV</span>
+                  </button>
+                  <button type="button" id="btn-export-timetable-png" class="btn-timetable-export tt-export-item" title="Export as High-Resolution PNG Graphic">
+                    <svg class="icon-svg" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                    <span>Export PNG</span>
+                  </button>
+                  <button type="button" id="btn-export-timetable-pdf" class="btn-timetable-export tt-export-item" title="Export or Print as PDF Document">
+                    <svg class="icon-svg" viewBox="0 0 24 24"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+                    <span>Export PDF</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Timetable Scroll Track & Grid Container -->
           <div class="timetable-scroll-frame" id="timetable-scroll-frame">
             <div class="timetable-scaler" id="timetable-scaler">
               <div class="timetable-grid" id="timetable-grid">
@@ -503,100 +598,12 @@
             </div>
           </div>
 
-          <!-- Timetable Bottom Action Bar (Footer with Settings, Orientation & Export Controls) -->
-          <div class="timetable-export-toolbar timetable-footer-toolbar">
-            <div class="timetable-toolbar-left">
-              <div class="timetable-brand-icon">
-                <svg class="tt-prism-svg" viewBox="0 0 200 200">
-                  <rect width="200" height="200" rx="36" fill="#18181B"/>
-                  <polygon class="art-tri" points="100,36.4 32.7,149.5 167.3,149.5" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-miterlimit="10"/>
-                  <line class="art-subline" x1="35.7" y1="145.9" x2="164.3" y2="145.9" stroke="#FFFFFF" stroke-width="2.2"/>
-                  <polygon class="art-beam art-beam-incident" points="0.2,141.4 50.9,124.6 49.3,120.0 -0.2,140.2" fill="#FFFFFF"/>
-                  <polygon class="art-poly art-score-poly" points="50.1,120.7 100.7,105.4 75.6,87.4 122.4,71.1 123.7,78.2 98.6,91.1 129.9,111.6 50.1,123.9" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/>
-                  <polygon class="art-beam art-beam-ray1" points="122.8,72.1 200.1,39.8 199.9,39.2 122.0,70.1" fill="#FFFFFF"/>
-                  <polygon class="art-beam art-beam-ray2" points="123.1,75.9 200.1,51.7 199.9,50.9 122.7,74.3" fill="#FFFFFF"/>
-                  <polygon class="art-beam art-beam-ray3" points="124.1,79.9 200.1,64.4 199.9,63.6 123.7,78.3" fill="#FFFFFF"/>
-                </svg>
-              </div>
-              <div class="timetable-title-group">
-                <span class="timetable-brand-kicker">SPECTRUM PRO</span>
-                <h2 class="timetable-main-title">ACADEMIC TIMETABLE</h2>
-              </div>
-              <div class="timetable-term-badge">
-                <span class="tt-term-label">TERM:</span>
-                <div class="tt-term-values">
-                  <span class="tt-term-year" id="tt-header-acad-year">2026/2027</span>
-                  <span class="tt-term-sem" id="tt-header-sem-type">SEM I</span>
-                </div>
-              </div>
-              <span class="timetable-badge-pill" id="timetable-session-count">0 Contact Sessions</span>
-            </div>
-            <div class="timetable-toolbar-right">
-              <!-- Timetable Orientation Mode Switch: Vertical (default) vs Horizontal -->
-              <div class="timetable-view-switch" id="timetable-view-switch" role="group" aria-label="Timetable Orientation">
-                <button type="button" class="btn-tt-switch active" id="btn-tt-vertical" data-layout="vertical" title="Vertical Layout (Days as columns, time as rows)">
-                  <svg class="icon-svg" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="18" rx="1"/><rect x="14" y="3" width="7" height="18" rx="1"/></svg>
-                  <span>Vertical</span>
-                </button>
-                <button type="button" class="btn-tt-switch" id="btn-tt-horizontal" data-layout="horizontal" title="Horizontal Layout (Days as rows, time as columns)">
-                  <svg class="icon-svg" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="7" rx="1"/><rect x="3" y="14" width="18" height="7" rx="1"/></svg>
-                  <span>Horizontal</span>
-                </button>
-              </div>
-
-              <!-- 1-Page Fit Mode Toggle Button -->
-              <button type="button" id="btn-tt-one-page" class="btn-timetable-export btn-tt-one-page" title="Toggle 1-Page Fit (Show entire timetable without scrolling)">
-                <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
-                <span id="btn-tt-one-page-label">1 Page</span>
-              </button>
-
-              <!-- Add Manual Class Button -->
-              <button type="button" id="btn-add-tt-session" class="btn-timetable-export btn-tt-add-class" title="Manually add a recurring weekly class (useful for courses without online attendance)">
-                <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-                <span id="btn-add-tt-session-label">Add Class</span>
-              </button>
-
-              <!-- Import .ics Calendar File / Active File Capsule -->
-              <div class="timetable-ics-control-wrap" id="timetable-ics-control-wrap">
-                <button type="button" id="btn-import-timetable-ics" class="btn-timetable-export" title="Import classes from .ics calendar file (Google Calendar, Maya, Apple Calendar)">
-                  <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
-                  <span id="btn-import-timetable-ics-label">Import .ics</span>
-                </button>
-
-                <!-- Active ICS Capsule (Shown when an .ics schedule is actively overriding timetable) -->
-                <div id="ics-active-capsule" class="ics-active-capsule" style="display:none;" title="Active schedule calendar. Hover to delete or replace.">
-                  <div class="ics-capsule-idle" id="ics-capsule-idle">
-                    <svg class="icon-svg ics-capsule-file-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-                    <span class="ics-capsule-filename" id="ics-capsule-filename-text">schedule.ics</span>
-                  </div>
-                  <div class="ics-capsule-hover-actions" id="ics-capsule-hover-actions">
-                    <button type="button" id="btn-ics-delete" class="ics-capsule-btn ics-btn-delete" title="Remove .ics & restore SPeCTRUM schedule" aria-label="Delete imported .ics">
-                      <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-                    </button>
-                    <div class="ics-capsule-divider"></div>
-                    <button type="button" id="btn-ics-replace" class="ics-capsule-btn ics-btn-replace" title="Replace with another .ics file" aria-label="Replace .ics">
-                      <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 2v6h-6"/><path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M3 22v-6h6"/><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/></svg>
-                    </button>
-                  </div>
-                </div>
-              </div>
-              <input type="file" id="input-import-timetable-ics" accept=".ics,text/calendar" style="display:none;">
-
-              <div class="timetable-toolbar-divider"></div>
-
-              <button type="button" id="btn-export-timetable-csv" class="btn-timetable-export" title="Export as CSV spreadsheet (Excel, Notion, Google Calendar)">
-                <svg class="icon-svg" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
-                <span>Export CSV</span>
-              </button>
-              <button type="button" id="btn-export-timetable-png" class="btn-timetable-export" title="Export as High-Resolution PNG Graphic">
-                <svg class="icon-svg" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
-                <span>Export PNG</span>
-              </button>
-              <button type="button" id="btn-export-timetable-pdf" class="btn-timetable-export btn-export-primary" title="Export or Print as PDF Document">
-                <svg class="icon-svg" viewBox="0 0 24 24"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
-                <span>Export PDF</span>
-              </button>
-            </div>
+          <!-- Add event: round button, bottom right -->
+          <div class="tt-fab-wrap">
+            <button type="button" id="btn-add-tt-session" class="tt-fab" aria-label="Add event">
+              <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            </button>
+            <span class="tt-fab-tip" id="tt-fab-tip">Add event</span>
           </div>
         </div>
       </section>
@@ -1453,17 +1460,19 @@
         <!-- Bottom Mode Switcher Stadium (Matching User Spec Image) -->
         <div class="rail-mode-switcher">
           <div class="rail-mode-menu">
-            <button id="rail-mode-timeline" class="rail-mode-item" data-mode="timeline" aria-label="Timeline Mode">
-              <svg class="icon-svg" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/><path d="M15 9h6"/><path d="M15 15h6"/><path d="M3 9h6"/></svg>
-              <span class="rail-expand-label">Timeline</span>
+            <button id="rail-mode-due" class="rail-mode-item" data-mode="due" aria-label="Due">
+              <svg class="icon-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>
+              <span class="rail-expand-label">Due</span>
+              <span class="du-rail-badge du-badge-due" id="rail-badge-due" hidden></span>
+            </button>
+            <button id="rail-mode-updates" class="rail-mode-item" data-mode="updates" aria-label="Updates">
+              <svg class="icon-svg" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+              <span class="rail-expand-label">Updates</span>
+              <span class="du-rail-badge du-badge-updates" id="rail-badge-updates" hidden></span>
             </button>
             <button id="rail-mode-calendar" class="rail-mode-item active" data-mode="calendar" aria-label="Calendar Mode">
               <svg class="icon-svg" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M3 15h18"/><path d="M9 3v18"/><path d="M15 3v18"/></svg>
               <span class="rail-expand-label">Calendar</span>
-            </button>
-            <button id="rail-mode-list" class="rail-mode-item" data-mode="list" aria-label="List View Mode">
-              <svg class="icon-svg" viewBox="0 0 24 24"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><circle cx="3.5" cy="6" r="1.5" fill="currentColor"/><circle cx="3.5" cy="12" r="1.5" fill="currentColor"/><circle cx="3.5" cy="18" r="1.5" fill="currentColor"/></svg>
-              <span class="rail-expand-label">List View</span>
             </button>
             <button id="rail-mode-timetable" class="rail-mode-item" data-mode="timetable" aria-label="Timetable Mode">
               <svg class="icon-svg" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="8" y1="4" x2="8" y2="20"/><line x1="14" y1="4" x2="14" y2="20"/></svg>
@@ -1479,30 +1488,36 @@
 
         <!-- VIEW 1: Calendar Grid & Master-Detail (Spec 4.1) -->
         <div id="calendar-section" class="calendar-view-wrapper" style="display:flex;">
-          <div class="cal-main-pane">
-            <!-- 7-Column Grid Header -->
-            <div class="cal-weekdays-row" id="cal-weekdays-header">
-              <div class="cal-weekday-cell" data-day-col="0">Mon</div>
-              <div class="cal-weekday-cell" data-day-col="1">Tue</div>
-              <div class="cal-weekday-cell" data-day-col="2">Wed</div>
-              <div class="cal-weekday-cell" data-day-col="3">Thu</div>
-              <div class="cal-weekday-cell" data-day-col="4">Fri</div>
-              <div class="cal-weekday-cell" data-day-col="5">Sat</div>
-              <div class="cal-weekday-cell" data-day-col="6">Sun</div>
+          <!-- Toolbar (filled by calMonthEnsureToolbar in frontend/calendar/calendar-month.js) -->
+          <div class="cm-toolbar" id="cm-toolbar"></div>
+
+          <div class="cm-body">
+            <div class="cal-main-pane">
+              <!-- 7-Column Grid Header -->
+              <div class="cal-weekdays-row" id="cal-weekdays-header">
+                <div class="cal-weekday-cell" data-day-col="0">Mon</div>
+                <div class="cal-weekday-cell" data-day-col="1">Tue</div>
+                <div class="cal-weekday-cell" data-day-col="2">Wed</div>
+                <div class="cal-weekday-cell" data-day-col="3">Thu</div>
+                <div class="cal-weekday-cell" data-day-col="4">Fri</div>
+                <div class="cal-weekday-cell" data-day-col="5">Sat</div>
+                <div class="cal-weekday-cell" data-day-col="6">Sun</div>
+              </div>
+
+              <!-- Calendar Cells -->
+              <div id="cal-grid" class="cal-cells-grid"></div>
             </div>
 
-            <!-- Calendar Cells -->
-            <div id="cal-grid" class="cal-cells-grid"></div>
+            <!-- Day panel, always open (Spec 4.1 Master-Detail) -->
+            <aside class="cal-detail-sidebar" id="cal-detail-sidebar">
+              <div class="cm-panel-head">
+                <div class="cm-pl" id="cal-sidebar-label">Selected day</div>
+                <div class="cm-ph" id="cal-sidebar-date-title">Date</div>
+                <div class="cm-ps" id="cal-sidebar-item-count"></div>
+              </div>
+              <div class="cal-sidebar-content" id="cal-sidebar-cards-list"></div>
+            </aside>
           </div>
-
-          <!-- Master-Detail Right Details Sidebar (Spec 4.1 Redesign) -->
-          <aside class="cal-detail-sidebar" id="cal-detail-sidebar" style="display:none;">
-            <div class="cal-sidebar-header">
-              <h3 class="cal-sidebar-date-title" id="cal-sidebar-date-title">Date</h3>
-              <span class="cal-sidebar-count-pill" id="cal-sidebar-item-count">0 Activities</span>
-            </div>
-            <div class="cal-sidebar-content" id="cal-sidebar-cards-list"></div>
-          </aside>
         </div>
 
         <!-- VIEW 2: Timeline Kanban (Horizontal Scroll Board) -->
@@ -1590,6 +1605,46 @@
             </div>
           </div>
         </div>
+
+        <!-- VIEW 5: Due (full-tab) -->
+        <section id="due-section" class="du-page" style="display:none;">
+          <div class="du-toolbar">
+            <h1 class="du-title" id="due-title">Due</h1>
+            <span class="du-summary" id="due-summary"></span>
+            <span class="du-grow"></span>
+            <div class="du-cdrop" id="due-course-drop"></div>
+            <div class="du-seg" id="due-layout-switch" role="group">
+              <button type="button" data-layout="board">Board</button>
+              <button type="button" data-layout="split">List + detail</button>
+            </div>
+            <button type="button" class="du-icon-btn" id="due-refresh" aria-label="Refresh"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg></button>
+          </div>
+          <div class="du-board" id="due-board" style="display:none;"></div>
+          <div class="du-split" id="due-split">
+            <div class="du-list-col"><div class="du-list" id="due-list"></div></div>
+            <div class="du-detail" id="due-detail"></div>
+          </div>
+        </section>
+
+        <!-- VIEW 6: Updates (full-tab) -->
+        <section id="updates-section" class="du-page" style="display:none;">
+          <div class="du-toolbar">
+            <h1 class="du-title" id="updates-title">Updates</h1>
+            <span class="du-summary" id="updates-summary"></span>
+            <span class="du-grow"></span>
+            <div class="du-cdrop" id="updates-course-drop"></div>
+            <div class="du-seg" id="updates-group-switch" role="group">
+              <button type="button" data-grouping="date">By date</button>
+              <button type="button" data-grouping="course">By course</button>
+            </div>
+            <button type="button" class="du-icon-btn" id="updates-mark-read" aria-label="Mark all read"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12l5 5L18 6M12 17l1 1L22 9"/></svg></button>
+            <button type="button" class="du-icon-btn" id="updates-refresh" aria-label="Refresh"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg></button>
+          </div>
+          <div class="du-split" id="updates-split">
+            <div class="du-list-col"><div class="du-list" id="updates-list"></div></div>
+            <div class="du-detail" id="updates-detail"></div>
+          </div>
+        </section>
       </main>
     </div>
   </div>
@@ -2189,11 +2244,71 @@
   <script src="../libs/jszip.min.js"></script>
   <script src="../libs/pdf.min.js"></script>
   <script src="modules/utils.js"></script>
+  <script src="../frontend/core/timetable-globals.js"></script>
+  <script src="../backend/timetable/timetable-data.js"></script>
+  <script src="../frontend/timetable/timetable-grid.js"></script>
+  <script src="../frontend/timetable/timetable-mode-and-modals.js"></script>
+  <script src="../frontend/timetable/timetable-export.js"></script>
+  <script src="../frontend/timetable/timetable-controls.js"></script>
   <script src="modules/timetable.js"></script>
-  <script src="modules/fetchers.js"></script>
+  <script src="../backend/fetchers/courses.js"></script>
+  <script src="../backend/fetchers/materials.js"></script>
+  <script src="../backend/fetchers/announcements.js"></script>
+  <script src="../backend/fetchers/assignments.js"></script>
+  <script src="../backend/fetchers/date-parsing.js"></script>
+  <script src="../backend/fetchers/attendance.js"></script>
+  <script src="../backend/fetchers/exports.js"></script>
+  <script src="../frontend/core/materials-globals.js"></script>
+  <script src="../frontend/materials/materials-tree.js"></script>
+  <script src="../backend/materials/moodle-files.js"></script>
+  <script src="../frontend/materials/materials-preview.js"></script>
+  <script src="../frontend/materials/materials-download-and-filters.js"></script>
+  <script src="../backend/materials/file-utils.js"></script>
   <script src="modules/materials.js"></script>
   <script src="modules/liquid-glass.js"></script>
+  <script src="../frontend/core/csp-diagnostics.js"></script>
+  <script src="../frontend/core/state.js"></script>
+  <script src="../frontend/core/i18n.js"></script>
+  <script src="../frontend/core/theme-and-bindings.js"></script>
+  <script src="../frontend/core/helpers.js"></script>
+  <script src="../frontend/core/popup-globals.js"></script>
+  <script src="../frontend/core/diagnostics-and-rescan.js"></script>
+  <script src="../frontend/activities/deadlines-and-hidden.js"></script>
+  <script src="../frontend/calendar/academic-semester.js"></script>
+  <script src="../frontend/surfaces/modes-and-windows.js"></script>
+  <script src="../frontend/activities/card-views.js"></script>
+  <script src="../frontend/activities/attendance-cards.js"></script>
+  <script src="../frontend/activities/timeline-spine.js"></script>
+  <script src="../frontend/activities/course-feed-and-rail.js"></script>
+  <script src="../frontend/activities/tabs-sort-and-date-range.js"></script>
+  <script src="../frontend/preferences/auto-attendance-ui.js"></script>
+  <script src="../frontend/preferences/preferences-and-consent.js"></script>
+  <script src="../backend/sync/cache-boot.js"></script>
+  <script src="../frontend/activities/lists-and-timeline.js"></script>
+  <script src="../frontend/activities/lists-and-timeline-2.js"></script>
+  <script src="../frontend/calendar/calendar-and-full-list.js"></script>
+  <script src="../frontend/calendar/calendar-month.js"></script>
+  <script src="../backend/sync/login-helpers.js"></script>
+  <script src="../backend/sync/login-watcher-and-progress.js"></script>
+  <script src="../backend/sync/refresh.js"></script>
+  <script src="../backend/attendance/live-probe.js"></script>
+  <script src="../backend/attendance/auto-take-and-submit.js"></script>
+  <script src="../frontend/modals/occ-setup.js"></script>
+  <script src="../frontend/modals/announcements-and-tests.js"></script>
+  <script src="../frontend/modals/about-search-misc.js"></script>
+  <script src="../frontend/surfaces/header-logo.js"></script>
+  <script src="../frontend/surfaces/auth-banners-and-tooltips.js"></script>
+  <script src="../frontend/due-updates/shared-list.js"></script>
+  <script src="../frontend/due-updates/due-view.js"></script>
+  <script src="../frontend/due-updates/updates-view.js"></script>
+  <script src="../frontend/boot/popup-boot-1.js"></script>
+  <script src="../frontend/boot/popup-boot-2.js"></script>
+  <script src="../frontend/boot/popup-boot-3.js"></script>
+  <script src="../frontend/boot/popup-boot-4.js"></script>
+  <script src="../frontend/boot/popup-boot-5.js"></script>
+  <script src="../frontend/boot/popup-boot-6.js"></script>
   <script src="popup.js"></script>
+  <script src="../frontend/preferences/glass-tuner.js"></script>
 
   <!-- Floating Glass Studio Tuner Panel (Live Tuner) -->
   <aside id="glass-studio-panel" class="glass-studio-panel" role="region" aria-label="Glassmorphism Live Tuner">

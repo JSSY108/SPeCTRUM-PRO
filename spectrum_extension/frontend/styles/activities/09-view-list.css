@@ -1,0 +1,545 @@
+/* ==========================================================================
+   VIEW 3: FULL-TAB LIST MODE (Centered 960px)
+   ========================================================================== */
+.fulllist-wrapper {
+  flex: 1;
+  width: 100%;
+  height: 100%;
+  max-height: 100%;
+  min-height: 0;
+  overflow: hidden; /* Two-pane split: children scroll independently */
+  display: flex;
+  justify-content: center;
+  padding: 20px 24px;
+  box-sizing: border-box;
+}
+
+.fulllist-centered-container {
+  width: 100%;
+  max-width: 1000px;
+  height: 100%;
+  max-height: 100%;
+  min-height: 0;
+  display: flex;
+  gap: 24px;
+  align-items: stretch; /* Both left panel and right feed stretch full height */
+  box-sizing: border-box;
+}
+
+.fulllist-sticky-date-col {
+  width: 220px;
+  flex-shrink: 0;
+  height: 100%;
+  max-height: 100%;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  border-right: 1px solid var(--border-hairline); /* Clean vertical divider line */
+  padding-right: 20px;
+  box-sizing: border-box;
+}
+
+.fulllist-side-date-pane {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  height: 100%;
+  max-height: 100%;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.fulllist-side-course-pane {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  height: 100%;
+  max-height: 100%;
+  min-height: 0;
+}
+
+.fulllist-course-jump-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding-right: 4px;
+  box-sizing: border-box;
+}
+
+.fulllist-course-jump-list::-webkit-scrollbar,
+.fulllist-side-date-pane::-webkit-scrollbar {
+  width: 5px;
+}
+.fulllist-course-jump-list::-webkit-scrollbar-track,
+.fulllist-side-date-pane::-webkit-scrollbar-track {
+  background: transparent;
+}
+.fulllist-course-jump-list::-webkit-scrollbar-thumb,
+.fulllist-side-date-pane::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.16);
+  border-radius: 999px;
+}
+.fulllist-course-jump-list::-webkit-scrollbar-thumb:hover,
+.fulllist-side-date-pane::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.32);
+}
+[data-theme="dark"] .fulllist-course-jump-list::-webkit-scrollbar-thumb,
+[data-theme="dark"] .fulllist-side-date-pane::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+}
+[data-theme="dark"] .fulllist-course-jump-list::-webkit-scrollbar-thumb:hover,
+[data-theme="dark"] .fulllist-side-date-pane::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.35);
+}
+
+.fulllist-main-date-card {
+  padding: 16px 12px;
+  border-radius: 12px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+  transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+}
+
+.fulllist-main-date-card .sticky-date-day {
+  font-size: 34px;
+  font-weight: 900;
+  letter-spacing: -1.5px;
+}
+
+.fulllist-main-date-card .sticky-date-month {
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.fulllist-main-date-card .sticky-date-weekday {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.fulllist-main-date-card .sticky-date-semweek {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--text-muted);
+  border-top: 1px dashed var(--border-hairline);
+  padding-top: 6px;
+  margin-top: 8px;
+  width: 85%;
+  text-align: center;
+}
+
+/* ========================================================================
+   DATE CARD JUMP ANIMATION SETTINGS:
+   Adjust the jump height, scale, and duration below to control the bounce.
+   - Jump height: change translateY(-4px) at 35% (e.g. -2px for tiny lift, 0px for no jump)
+   - Scale: change scale(1.015) at 35% (e.g. 1 for no scale enlargement)
+   - Duration: change 0.3s in .sticky-date-card.animate-date-jump
+   ======================================================================== */
+@keyframes dateJumpBounce {
+  0% {
+    transform: translateY(0) scale(1);
+  }
+  35% {
+    /* ADJUST JUMP HEIGHT & SCALE HERE (previously -22px and 1.08) */
+    transform: translateY(-4px) scale(1.015);
+    box-shadow: 0 6px 18px rgba(37, 99, 235, 0.14);
+    border-color: #60a5fa;
+  }
+  70% {
+    /* Subtle counter-cushion (previously +5px) */
+    transform: translateY(1px) scale(0.995);
+  }
+  100% {
+    transform: translateY(0) scale(1);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+    border-color: var(--border-color);
+  }
+}
+
+.sticky-date-card.animate-date-jump {
+  /* ADJUST ANIMATION DURATION HERE (previously 0.58s) */
+  animation: dateJumpBounce 0.3s cubic-bezier(0.25, 1, 0.5, 1) both;
+}
+
+@keyframes dateNumberPop {
+  0% {
+    opacity: 0.5;
+    /* ADJUST TEXT DRIFT HERE (previously 10px and scale 0.8) */
+    transform: translateY(3px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.sticky-date-card.animate-date-jump .sticky-date-day {
+  /* ADJUST NUMBER POP DURATION HERE (previously 0.45s) */
+  animation: dateNumberPop 0.22s ease-out both;
+}
+
+.sticky-date-card.animate-date-jump .sticky-date-month,
+.sticky-date-card.animate-date-jump .sticky-date-weekday {
+  animation: dateNumberPop 0.22s ease-out both;
+}
+
+/* Side Navigation Controls */
+.fulllist-side-nav {
+  display: flex;
+  gap: 6px;
+  width: 100%;
+}
+
+.fulllist-side-btn {
+  flex: 1;
+  padding: 7px 4px;
+  font-size: 11px;
+  font-weight: 600;
+  border-radius: 6px;
+  border: 1px solid var(--border-hairline);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  transition: all 0.18s ease;
+  user-select: none;
+}
+
+.fulllist-side-btn:hover {
+  background: var(--primary-accent);
+  color: #fff;
+  border-color: var(--primary-accent);
+  transform: translateY(-1px);
+}
+
+.fulllist-side-btn.btn-today {
+  font-weight: 700;
+  color: var(--primary-accent);
+  border-color: rgba(37, 99, 235, 0.35);
+  background: rgba(37, 99, 235, 0.05);
+}
+
+.fulllist-side-btn.btn-today:hover {
+  background: var(--primary-accent);
+  color: #fff;
+}
+
+.fulllist-side-events-nav {
+  display: flex;
+  gap: 6px;
+  width: 100%;
+}
+
+.fulllist-jump-act-btn {
+  flex: 1;
+  padding: 5px 4px;
+  font-size: 10px;
+  font-weight: 600;
+  border-radius: 5px;
+  border: 1px dashed var(--border-hairline);
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+  text-align: center;
+  transition: all 0.18s ease;
+  user-select: none;
+}
+
+.fulllist-jump-act-btn:hover:not(:disabled) {
+  border-style: solid;
+  border-color: var(--primary-accent);
+  color: var(--primary-accent);
+  background: var(--bg-surface);
+}
+
+.fulllist-jump-act-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+/* Card Feed & Day Pagination Header */
+.fulllist-card-feed {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  max-height: 100%;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-right: 8px;
+  padding-bottom: 32px;
+  scroll-behavior: smooth;
+  box-sizing: border-box;
+  position: relative;
+}
+
+.fulllist-card-feed::-webkit-scrollbar {
+  width: 6px;
+}
+.fulllist-card-feed::-webkit-scrollbar-track {
+  background: transparent;
+}
+.fulllist-card-feed::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.18);
+  border-radius: 999px;
+}
+.fulllist-card-feed::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.35);
+}
+[data-theme="dark"] .fulllist-card-feed::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+}
+[data-theme="dark"] .fulllist-card-feed::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.35);
+}
+
+.fulllist-day-header-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 18px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+}
+
+.day-header-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.day-header-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: -0.2px;
+}
+
+.day-header-today-pill {
+  font-size: 10px;
+  font-weight: 800;
+  background: #3b82f6;
+  color: #fff;
+  padding: 2px 8px;
+  border-radius: 999px;
+  letter-spacing: 0.5px;
+}
+
+.day-header-count-pill {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-muted);
+  background: var(--bg-canvas);
+  padding: 3px 8px;
+  border-radius: 6px;
+  border: 1px solid var(--border-hairline);
+}
+
+.day-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.fulllist-header-nav-btn {
+  padding: 5px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: 6px;
+  border: 1px solid var(--border-hairline);
+  background: var(--bg-canvas);
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: all 0.18s;
+  user-select: none;
+}
+
+.fulllist-header-nav-btn:hover {
+  border-color: var(--primary-accent);
+  color: var(--primary-accent);
+  background: var(--bg-surface);
+}
+
+/* Cards Page Container & Entrance Animation */
+.fulllist-cards-page {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+}
+
+/* Page Transition Animation Settings (Adjust translateY to change feed slide jump) */
+@keyframes pageSlideInNext {
+  0% {
+    opacity: 0;
+    /* ADJUST FEED SLIDE DISTANCE (previously 28px) */
+    transform: translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pageSlideInPrev {
+  0% {
+    opacity: 0;
+    /* ADJUST FEED SLIDE DISTANCE (previously -28px) */
+    transform: translateY(-10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fulllist-cards-page.slide-next {
+  animation: pageSlideInNext 0.25s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.fulllist-cards-page.slide-prev {
+  animation: pageSlideInPrev 0.25s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes cardEntranceFade {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fulllist-cards-page .spectrum-card {
+  animation: cardEntranceFade 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.fulllist-cards-page .spectrum-card:nth-child(1) { animation-delay: 0.02s; }
+.fulllist-cards-page .spectrum-card:nth-child(2) { animation-delay: 0.05s; }
+.fulllist-cards-page .spectrum-card:nth-child(3) { animation-delay: 0.08s; }
+.fulllist-cards-page .spectrum-card:nth-child(4) { animation-delay: 0.11s; }
+.fulllist-cards-page .spectrum-card:nth-child(5) { animation-delay: 0.14s; }
+.fulllist-cards-page .spectrum-card:nth-child(6) { animation-delay: 0.17s; }
+
+/* Empty Day State Card */
+.fulllist-empty-day-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 44px 24px;
+  text-align: center;
+  background: var(--bg-surface);
+  border: 1.5px dashed var(--border-hairline);
+  border-radius: 12px;
+  margin: 8px 0;
+  animation: cardEntranceFade 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.empty-day-icon {
+  font-size: 38px;
+  margin-bottom: 12px;
+}
+
+.empty-day-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 6px;
+}
+
+.empty-day-sub {
+  font-size: 13px;
+  color: var(--text-secondary);
+  max-width: 420px;
+  line-height: 1.5;
+  margin-bottom: 18px;
+}
+
+.empty-day-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.empty-day-btn {
+  padding: 7px 16px;
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: 8px;
+  border: 1px solid var(--border-hairline);
+  background: var(--bg-canvas);
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.empty-day-btn:hover {
+  background: var(--bg-surface);
+  border-color: var(--border-color);
+}
+
+.empty-day-btn.primary {
+  background: var(--primary-accent);
+  color: #fff;
+  border-color: var(--primary-accent);
+}
+
+.empty-day-btn.primary:hover {
+  opacity: 0.92;
+  transform: translateY(-1px);
+}
+
+/* Bottom Step Button */
+.day-page-footer {
+  display: flex;
+  justify-content: center;
+  padding: 16px 0 8px;
+  width: 100%;
+}
+
+.btn-page-step {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 24px;
+  font-size: 13px;
+  font-weight: 600;
+  border-radius: 999px;
+  border: 1px solid var(--border-hairline);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  transition: all 0.22s ease;
+  user-select: none;
+}
+
+.btn-page-step:hover {
+  border-color: var(--primary-accent);
+  color: var(--primary-accent);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(37, 99, 235, 0.18);
+}
+

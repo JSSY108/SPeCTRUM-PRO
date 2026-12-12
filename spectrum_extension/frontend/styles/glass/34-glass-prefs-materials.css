@@ -1,0 +1,1699 @@
+/* ==========================================================================
+   7. GLASS THEME: PREFERENCES TAB & COURSE MATERIALS TAB
+   - 7.1 Preferences Pane: Pure White Typography, Frosted OCC Course Rows,
+         No Solid Capsules, Frosted Dropdowns, Steppers & Settings Boxes
+   - 7.2 Course Materials Pane: Frosted Canvas, Glass Filter Toolbar,
+         Frosted Course Tree Accordions, Monograms, Files Rows & Bottom Action Bar
+   ========================================================================== */
+
+/* 7.1 PREFERENCES TAB (ABSOLUTE ALL-WHITE TYPOGRAPHY, ZERO GREY, ZERO BLACK) */
+[data-theme="glass"] #tab-filters.preferences-pane,
+[data-theme="glass"] .preferences-pane,
+body.has-custom-bg #tab-filters.preferences-pane,
+body.has-custom-bg .preferences-pane {
+  background: transparent !important;
+  color: #FFFFFF !important;
+}
+
+/* Preference Cards (Sleek Frosted Glass Slabs) */
+[data-theme="glass"] .pref-card,
+body.has-custom-bg .pref-card {
+  background: rgba(15, 23, 42, var(--glass-tint-op, 0.28)) !important;
+  backdrop-filter: blur(var(--glass-blur, 18px)) saturate(160%) !important;
+  -webkit-backdrop-filter: blur(var(--glass-blur, 18px)) saturate(160%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.28), inset 0 1px 1.5px rgba(255, 255, 255, 0.3) !important;
+  color: #FFFFFF !important;
+}
+
+/* Card Titles, Headers, Subheads & Bullet Dots */
+[data-theme="glass"] .pref-card-title,
+[data-theme="glass"] .pref-subhead-title,
+body.has-custom-bg .pref-card-title,
+body.has-custom-bg .pref-subhead-title {
+  color: #FFFFFF !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.6px !important;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9) !important;
+}
+
+[data-theme="glass"] .pref-bullet,
+[data-theme="glass"] .pref-bullet-black,
+body.has-custom-bg .pref-bullet,
+body.has-custom-bg .pref-bullet-black {
+  color: #FFFFFF !important;
+  filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.8)) !important;
+}
+
+/* Card Subtitle Descriptions & Explanatory Prose (including Personalization subtext & album text) */
+[data-theme="glass"] .pref-card-desc,
+[data-theme="glass"] .pref-row-subtitle,
+[data-theme="glass"] .pref-row-desc,
+[data-theme="glass"] .win11-setting-subtext,
+[data-theme="glass"] .win11-album-status span,
+[data-theme="glass"] #slideshow-album-name,
+[data-theme="glass"] .pref-interval-note,
+[data-theme="glass"] #pref-sem-start-desc,
+[data-theme="glass"] #pref-capsule-style-desc,
+[data-theme="glass"] #pref-auto-att-sub,
+body.has-custom-bg .pref-card-desc,
+body.has-custom-bg .pref-row-subtitle,
+body.has-custom-bg .pref-row-desc,
+body.has-custom-bg .win11-setting-subtext,
+body.has-custom-bg .win11-album-status span,
+body.has-custom-bg #slideshow-album-name,
+body.has-custom-bg .pref-interval-note,
+body.has-custom-bg #pref-sem-start-desc,
+body.has-custom-bg #pref-capsule-style-desc,
+body.has-custom-bg #pref-auto-att-sub {
+  color: rgba(255, 255, 255, 0.92) !important;
+  font-weight: 600 !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85) !important;
+}
+
+[data-theme="glass"] .win11-section-label,
+[data-theme="glass"] .win11-row-label,
+[data-theme="glass"] .win11-setting-icon,
+[data-theme="glass"] .pref-interval-label,
+body.has-custom-bg .win11-section-label,
+body.has-custom-bg .win11-row-label,
+body.has-custom-bg .win11-setting-icon,
+body.has-custom-bg .pref-interval-label {
+  color: #FFFFFF !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85) !important;
+}
+
+/* Preference Row Titles, Labels, Spans & Strong/Bold Values */
+[data-theme="glass"] .pref-row-title,
+[data-theme="glass"] .pref-label-primary,
+[data-theme="glass"] .pref-label-muted,
+[data-theme="glass"] .pref-row-box span,
+[data-theme="glass"] .pref-row-box b,
+[data-theme="glass"] #val-glass-blur-label,
+[data-theme="glass"] #val-glass-tint-label,
+[data-theme="glass"] #pref-spine-focal-label,
+body.has-custom-bg .pref-row-title,
+body.has-custom-bg .pref-label-primary,
+body.has-custom-bg .pref-label-muted,
+body.has-custom-bg .pref-row-box span,
+body.has-custom-bg .pref-row-box b,
+body.has-custom-bg #val-glass-blur-label,
+body.has-custom-bg #val-glass-tint-label,
+body.has-custom-bg #pref-spine-focal-label {
+  color: #FFFFFF !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85) !important;
+}
+
+/* Preference Micro Badges (CALIBRATION, CODE, ACTIVE, REDUNDANCY, CUSTOM OCC, etc.) */
+[data-theme="glass"] .pref-badge,
+[data-theme="glass"] .pref-badge-subtle,
+[data-theme="glass"] .pref-badge-active,
+[data-theme="glass"] .pref-badge-ok,
+body.has-custom-bg .pref-badge,
+body.has-custom-bg .pref-badge-subtle,
+body.has-custom-bg .pref-badge-active,
+body.has-custom-bg .pref-badge-ok {
+  background: rgba(255, 255, 255, 0.16) !important;
+  border: 1px solid rgba(255, 255, 255, 0.32) !important;
+  border-radius: 6px !important;
+  color: #FFFFFF !important;
+  font-weight: 800 !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85) !important;
+}
+
+/* Preference Row Boxes & Fluent Rows (Inner settings containers follow Surface Darkness) */
+[data-theme="glass"] .pref-row-box,
+[data-theme="glass"] .win11-setting-row,
+[data-theme="glass"] .win11-slideshow-strip,
+body.has-custom-bg .pref-row-box,
+body.has-custom-bg .win11-setting-row,
+body.has-custom-bg .win11-slideshow-strip {
+  background: rgba(15, 23, 42, calc(var(--glass-tint-op, 0.28) * 0.45)) !important;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+  border-radius: 8px !important;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15), inset 0 1px 1px rgba(255, 255, 255, 0.2) !important;
+}
+
+/* Enrolled Course OCC Rows in Preferences */
+[data-theme="glass"] .pref-course-card,
+body.has-custom-bg .pref-course-card {
+  background: rgba(15, 23, 42, calc(var(--glass-tint-op, 0.28) * 0.70)) !important;
+  backdrop-filter: blur(var(--glass-blur, 12px)) saturate(160%) !important;
+  -webkit-backdrop-filter: blur(var(--glass-blur, 12px)) saturate(160%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.24) !important;
+  border-radius: 8px !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2), inset 0 1px 1px rgba(255, 255, 255, 0.25) !important;
+  color: #FFFFFF !important;
+  transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+}
+
+[data-theme="glass"] .pref-course-card:hover,
+body.has-custom-bg .pref-course-card:hover {
+  background: rgba(15, 23, 42, calc(var(--glass-tint-op, 0.28) * 0.90 + 0.06)) !important;
+  border-color: rgba(255, 255, 255, 0.5) !important;
+  transform: translateY(-1px) scale(1.01) !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28), inset 0 1px 1.5px rgba(255, 255, 255, 0.4) !important;
+}
+
+[data-theme="glass"] .pref-course-code,
+body.has-custom-bg .pref-course-code {
+  color: #FFFFFF !important;
+  font-weight: 800 !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85) !important;
+}
+
+[data-theme="glass"] .pref-course-title,
+body.has-custom-bg .pref-course-title {
+  color: rgba(255, 255, 255, 0.92) !important;
+  font-weight: 600 !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85) !important;
+}
+
+[data-theme="glass"] .pref-occ-label,
+body.has-custom-bg .pref-occ-label {
+  color: #FFFFFF !important;
+  font-weight: 700 !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85) !important;
+}
+
+/* Stepper Controls inside OCC Rows */
+[data-theme="glass"] .pref-stepper,
+body.has-custom-bg .pref-stepper {
+  background: rgba(255, 255, 255, 0.14) !important;
+  border: 1px solid rgba(255, 255, 255, 0.32) !important;
+  border-radius: 6px !important;
+  overflow: hidden !important;
+}
+
+[data-theme="glass"] .pref-stepper .stepper-btn,
+body.has-custom-bg .pref-stepper .stepper-btn {
+  background: transparent !important;
+  border: none !important;
+  color: #FFFFFF !important;
+  font-weight: 800 !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85) !important;
+  transition: all 0.15s ease !important;
+}
+
+[data-theme="glass"] .pref-stepper .stepper-btn:hover,
+body.has-custom-bg .pref-stepper .stepper-btn:hover {
+  background: rgba(255, 255, 255, 0.25) !important;
+  color: #FFFFFF !important;
+}
+
+[data-theme="glass"] .pref-stepper .stepper-input,
+[data-theme="glass"] .occ-table-input,
+body.has-custom-bg .pref-stepper .stepper-input,
+body.has-custom-bg .occ-table-input {
+  background: transparent !important;
+  border: none !important;
+  border-left: 1px solid rgba(255, 255, 255, 0.25) !important;
+  border-right: 1px solid rgba(255, 255, 255, 0.25) !important;
+  color: #FFFFFF !important;
+  font-weight: 800 !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85) !important;
+}
+
+/* Preference Select Dropdowns & All Text/Date/URL Inputs */
+[data-theme="glass"] .pref-select,
+[data-theme="glass"] select.pref-select,
+[data-theme="glass"] input.pref-select,
+[data-theme="glass"] input[type="date"].pref-select,
+[data-theme="glass"] input[type="text"].pref-select,
+[data-theme="glass"] input[type="url"].pref-select,
+[data-theme="glass"] #input-custom-bg-url,
+[data-theme="glass"] #sel-course-capsule-style,
+[data-theme="glass"] #sel-attendance-interval,
+[data-theme="glass"] #pref-sem-start-input,
+body.has-custom-bg .pref-select,
+body.has-custom-bg select.pref-select,
+body.has-custom-bg input.pref-select,
+body.has-custom-bg input[type="date"].pref-select,
+body.has-custom-bg input[type="text"].pref-select,
+body.has-custom-bg input[type="url"].pref-select,
+body.has-custom-bg #input-custom-bg-url,
+body.has-custom-bg #sel-course-capsule-style,
+body.has-custom-bg #sel-attendance-interval,
+body.has-custom-bg #pref-sem-start-input {
+  background: rgba(15, 23, 42, var(--glass-tint-op, 0.40)) !important;
+  border: 1px solid rgba(255, 255, 255, 0.32) !important;
+  border-radius: 6px !important;
+  color: #FFFFFF !important;
+  font-weight: 700 !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85) !important;
+  backdrop-filter: blur(var(--glass-blur, 10px)) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(var(--glass-blur, 10px)) saturate(180%) !important;
+}
+
+/* Custom Glassmorphic Select Dropdown Wrapper & Floating Options Menu (Replaces OS Native Select Menu) */
+.glass-select-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.glass-select-native {
+  position: absolute !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  width: 0 !important;
+  height: 0 !important;
+  overflow: hidden !important;
+}
+
+.glass-select-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  min-height: 30px;
+  padding: 5px 10px;
+  border-radius: 7px;
+  border: 1px solid var(--border-hairline, #E4E4E7);
+  background: var(--bg-surface, #FFFFFF);
+  color: var(--text-primary, #18181B);
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.16s ease;
+  text-align: left;
+  font-family: inherit;
+}
+
+[data-theme="dark"]:not(.has-custom-bg) .glass-select-trigger {
+  background: #27272A;
+  border-color: #3F3F46;
+  color: #FAFAFA;
+}
+
+.glass-select-chevron {
+  width: 13px;
+  height: 13px;
+  flex-shrink: 0;
+  opacity: 0.78;
+  transition: transform 0.18s ease;
+}
+
+.glass-select-trigger.is-open .glass-select-chevron {
+  transform: rotate(180deg);
+}
+
+.glass-select-menu {
+  position: fixed;
+  z-index: 100080;
+  padding: 4px;
+  border-radius: 10px;
+  background: #FFFFFF;
+  border: 1px solid var(--border-hairline, #E4E4E7);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.18);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  max-height: 240px;
+  overflow-y: auto;
+  animation: glassMenuPop 0.14s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+[data-theme="dark"]:not(.has-custom-bg) .glass-select-menu {
+  background: #18181B;
+  border-color: #3F3F46;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+}
+
+@keyframes glassMenuPop {
+  from { opacity: 0; transform: translateY(-4px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.glass-select-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  padding: 6px 10px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--text-primary, #18181B);
+  font-size: 11.5px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.12s ease, border-color 0.12s ease;
+  font-family: inherit;
+}
+
+.glass-select-option:hover {
+  background: rgba(0, 0, 0, 0.06);
+}
+
+.glass-select-option.is-selected {
+  background: rgba(59, 130, 246, 0.12);
+  color: #1D4ED8;
+  font-weight: 700;
+}
+
+[data-theme="dark"]:not(.has-custom-bg) .glass-select-option {
+  color: #F4F4F5;
+}
+
+[data-theme="dark"]:not(.has-custom-bg) .glass-select-option:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+[data-theme="dark"]:not(.has-custom-bg) .glass-select-option.is-selected {
+  background: rgba(255, 255, 255, 0.14);
+  color: #FFFFFF;
+}
+
+/* Glass Mode Overrides for Custom Dropdown Trigger & Floating Options Menu */
+[data-theme="glass"] .glass-select-trigger,
+body.has-custom-bg .glass-select-trigger {
+  background: rgba(15, 23, 42, var(--glass-tint-op, 0.40)) !important;
+  backdrop-filter: blur(var(--glass-blur, 10px)) saturate(170%) !important;
+  -webkit-backdrop-filter: blur(var(--glass-blur, 10px)) saturate(170%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.30) !important;
+  color: #FFFFFF !important;
+  font-weight: 700 !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85) !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18), inset 0 1px 1px rgba(255, 255, 255, 0.25) !important;
+}
+
+[data-theme="glass"] .glass-select-trigger:hover,
+[data-theme="glass"] .glass-select-trigger.is-open,
+body.has-custom-bg .glass-select-trigger:hover,
+body.has-custom-bg .glass-select-trigger.is-open {
+  background: rgba(255, 255, 255, 0.20) !important;
+  border-color: rgba(255, 255, 255, 0.55) !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28), inset 0 1px 1.5px rgba(255, 255, 255, 0.45) !important;
+}
+
+[data-theme="glass"] .glass-select-menu,
+body.has-custom-bg .glass-select-menu {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.14) 0%, rgba(15, 23, 42, var(--glass-tint-op, 0.48)) 100%) !important;
+  backdrop-filter: blur(var(--glass-blur, 14px)) saturate(180%) brightness(106%) !important;
+  -webkit-backdrop-filter: blur(var(--glass-blur, 14px)) saturate(180%) brightness(106%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.30) !important;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.48), inset 0 1.5px 2px rgba(255, 255, 255, 0.35) !important;
+}
+
+[data-theme="glass"] .glass-select-option,
+body.has-custom-bg .glass-select-option {
+  color: rgba(255, 255, 255, 0.90) !important;
+  font-weight: 600 !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85) !important;
+}
+
+[data-theme="glass"] .glass-select-option:hover,
+body.has-custom-bg .glass-select-option:hover {
+  background: rgba(255, 255, 255, 0.18) !important;
+  border-color: rgba(255, 255, 255, 0.28) !important;
+  color: #FFFFFF !important;
+}
+
+[data-theme="glass"] .glass-select-option.is-selected,
+body.has-custom-bg .glass-select-option.is-selected {
+  background: rgba(255, 255, 255, 0.26) !important;
+  border-color: rgba(255, 255, 255, 0.50) !important;
+  color: #FFFFFF !important;
+  font-weight: 800 !important;
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.40) !important;
+}
+
+/* Placeholders inside preferences inputs (Crisp Light White, Never Muddy Grey) */
+[data-theme="glass"] .preferences-pane input::placeholder,
+[data-theme="glass"] #input-custom-bg-url::placeholder,
+[data-theme="glass"] .occ-table-input::placeholder,
+body.has-custom-bg .preferences-pane input::placeholder,
+body.has-custom-bg #input-custom-bg-url::placeholder,
+body.has-custom-bg .occ-table-input::placeholder {
+  color: rgba(255, 255, 255, 0.72) !important;
+  -webkit-text-fill-color: rgba(255, 255, 255, 0.72) !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85) !important;
+}
+
+[data-theme="glass"] .pref-select option,
+body.has-custom-bg .pref-select option {
+  background: #0F172A !important;
+  color: #FFFFFF !important;
+}
+
+/* Preference Action Buttons (Auto-Detect, Reset All, Upload Photo, Remove, Apply, Presets) */
+[data-theme="glass"] .pref-wireframe-btn,
+[data-theme="glass"] .btn-pref-reset,
+[data-theme="glass"] #btn-reset-all-occ,
+[data-theme="glass"] #btn-reset-sem-start,
+[data-theme="glass"] #btn-apply-bg-url,
+[data-theme="glass"] #btn-apply-custom-bg-url,
+[data-theme="glass"] .pref-bg-preset-btn,
+[data-theme="glass"] .btn-focal-preset,
+[data-theme="glass"] #btn-restore-all-att,
+[data-theme="glass"] #btn-restore-all-assign,
+body.has-custom-bg .pref-wireframe-btn,
+body.has-custom-bg .btn-pref-reset,
+body.has-custom-bg #btn-reset-all-occ,
+body.has-custom-bg #btn-reset-sem-start,
+body.has-custom-bg #btn-apply-bg-url,
+body.has-custom-bg #btn-apply-custom-bg-url,
+body.has-custom-bg .pref-bg-preset-btn,
+body.has-custom-bg .btn-focal-preset,
+body.has-custom-bg #btn-restore-all-att,
+body.has-custom-bg #btn-restore-all-assign {
+  background: rgba(255, 255, 255, 0.14) !important;
+  border: 1px solid rgba(255, 255, 255, 0.32) !important;
+  border-radius: 6px !important;
+  color: #FFFFFF !important;
+  font-weight: 700 !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85) !important;
+  transition: all 0.18s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+}
+
+[data-theme="glass"] .pref-wireframe-btn:hover,
+[data-theme="glass"] .btn-pref-reset:hover,
+[data-theme="glass"] #btn-reset-all-occ:hover,
+[data-theme="glass"] #btn-reset-sem-start:hover,
+[data-theme="glass"] #btn-apply-bg-url:hover,
+[data-theme="glass"] #btn-apply-custom-bg-url:hover,
+[data-theme="glass"] .pref-bg-preset-btn:hover,
+[data-theme="glass"] .btn-focal-preset:hover,
+[data-theme="glass"] #btn-restore-all-att:hover,
+[data-theme="glass"] #btn-restore-all-assign:hover,
+body.has-custom-bg .pref-wireframe-btn:hover,
+body.has-custom-bg .btn-pref-reset:hover,
+body.has-custom-bg #btn-reset-all-occ:hover,
+body.has-custom-bg #btn-reset-sem-start:hover,
+body.has-custom-bg #btn-apply-bg-url:hover,
+body.has-custom-bg #btn-apply-custom-bg-url:hover,
+body.has-custom-bg .pref-bg-preset-btn:hover,
+body.has-custom-bg .btn-focal-preset:hover,
+body.has-custom-bg #btn-restore-all-att:hover,
+body.has-custom-bg #btn-restore-all-assign:hover {
+  background: rgba(255, 255, 255, 0.26) !important;
+  border-color: rgba(255, 255, 255, 0.6) !important;
+  color: #FFFFFF !important;
+  transform: translateY(-1px) scale(1.02) !important;
+}
+
+/* Remove Photo Button (Luminous Coral Glass) */
+[data-theme="glass"] #btn-remove-custom-bg,
+body.has-custom-bg #btn-remove-custom-bg {
+  background: rgba(239, 68, 68, 0.16) !important;
+  border: 1px solid rgba(248, 113, 113, 0.45) !important;
+  color: #F87171 !important;
+  font-weight: 700 !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85) !important;
+}
+
+[data-theme="glass"] #btn-remove-custom-bg:hover,
+body.has-custom-bg #btn-remove-custom-bg:hover {
+  background: rgba(239, 68, 68, 0.32) !important;
+  border-color: rgba(248, 113, 113, 0.8) !important;
+  color: #FFFFFF !important;
+}
+
+/* Auto-Detect Occurrences Button */
+[data-theme="glass"] .btn-pref-autodetect,
+[data-theme="glass"] #btn-autodetect-all-occ,
+body.has-custom-bg .btn-pref-autodetect,
+body.has-custom-bg #btn-autodetect-all-occ {
+  background: rgba(249, 115, 22, 0.32) !important;
+  border: 1px solid rgba(251, 146, 60, 0.7) !important;
+  border-radius: 6px !important;
+  color: #FFFFFF !important;
+  font-weight: 800 !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85) !important;
+  box-shadow: 0 0 10px rgba(249, 115, 22, 0.35) !important;
+  transition: all 0.18s ease !important;
+}
+
+[data-theme="glass"] .btn-pref-autodetect:hover,
+[data-theme="glass"] #btn-autodetect-all-occ:hover,
+body.has-custom-bg .btn-pref-autodetect:hover,
+body.has-custom-bg #btn-autodetect-all-occ:hover {
+  background: rgba(249, 115, 22, 0.48) !important;
+  border-color: rgba(251, 146, 60, 0.9) !important;
+  box-shadow: 0 0 16px rgba(249, 115, 22, 0.55) !important;
+}
+
+/* Attendance Automation Interval & Next Check Note */
+[data-theme="glass"] .pref-interval-label,
+body.has-custom-bg .pref-interval-label {
+  color: rgba(255, 255, 255, 0.9) !important;
+  font-weight: 700 !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85) !important;
+}
+
+[data-theme="glass"] .pref-interval-note,
+[data-theme="glass"] #pref-next-check-label,
+body.has-custom-bg .pref-interval-note,
+body.has-custom-bg #pref-next-check-label {
+  color: #34D399 !important;
+  font-weight: 800 !important;
+  text-shadow: 0 0 10px rgba(16, 185, 129, 0.6) !important;
+}
+
+/* Hidden Activities & Excluded Assignments Lists */
+[data-theme="glass"] .pref-mono-title,
+[data-theme="glass"] #pref-hidden-count,
+[data-theme="glass"] #pref-hidden-assign-count,
+body.has-custom-bg .pref-mono-title,
+body.has-custom-bg #pref-hidden-count,
+body.has-custom-bg #pref-hidden-assign-count {
+  color: #FFFFFF !important;
+  font-weight: 800 !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85) !important;
+}
+
+[data-theme="glass"] .pref-hidden-empty,
+body.has-custom-bg .pref-hidden-empty {
+  color: rgba(255, 255, 255, 0.9) !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  background: rgba(15, 23, 42, calc(var(--glass-tint-op, 0.28) * 0.40)) !important;
+  border-radius: 8px !important;
+  backdrop-filter: blur(var(--glass-blur, 8px)) !important;
+  -webkit-backdrop-filter: blur(var(--glass-blur, 8px)) !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85) !important;
+}
+
+[data-theme="glass"] .pref-hidden-empty span,
+body.has-custom-bg .pref-hidden-empty span {
+  color: rgba(255, 255, 255, 0.9) !important;
+  border: none !important;
+  outline: none !important;
+  background: transparent !important;
+  padding: 0 !important;
+  box-shadow: none !important;
+}
+
+[data-theme="glass"] .pref-hidden-card,
+body.has-custom-bg .pref-hidden-card {
+  background: rgba(15, 23, 42, calc(var(--glass-tint-op, 0.28) * 0.65)) !important;
+  border: 1px solid rgba(255, 255, 255, 0.24) !important;
+  border-radius: 8px !important;
+  backdrop-filter: blur(var(--glass-blur, 8px)) !important;
+  -webkit-backdrop-filter: blur(var(--glass-blur, 8px)) !important;
+}
+
+[data-theme="glass"] .pref-hidden-title-mono,
+body.has-custom-bg .pref-hidden-title-mono {
+  color: #FFFFFF !important;
+  font-weight: 700 !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85) !important;
+}
+
+[data-theme="glass"] .pref-hidden-time-mono,
+body.has-custom-bg .pref-hidden-time-mono {
+  color: rgba(255, 255, 255, 0.85) !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85) !important;
+}
+
+/* Info Guide Box */
+[data-theme="glass"] .pref-info-btn,
+body.has-custom-bg .pref-info-btn {
+  color: #FFFFFF !important;
+  border-color: rgba(255, 255, 255, 0.4) !important;
+  background: rgba(255, 255, 255, 0.12) !important;
+}
+
+[data-theme="glass"] .pref-info-box,
+body.has-custom-bg .pref-info-box {
+  background: rgba(15, 23, 42, var(--glass-tint-op, 0.45)) !important;
+  border: 1px solid rgba(255, 255, 255, 0.22) !important;
+  backdrop-filter: blur(var(--glass-blur, 12px)) !important;
+  -webkit-backdrop-filter: blur(var(--glass-blur, 12px)) !important;
+}
+
+[data-theme="glass"] .pref-info-header,
+body.has-custom-bg .pref-info-header {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2) !important;
+}
+
+[data-theme="glass"] .pref-info-title,
+[data-theme="glass"] .pref-info-close,
+body.has-custom-bg .pref-info-title,
+body.has-custom-bg .pref-info-close {
+  color: #FFFFFF !important;
+  font-weight: 800 !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85) !important;
+}
+
+[data-theme="glass"] .pref-info-step-text,
+body.has-custom-bg .pref-info-step-text {
+  color: rgba(255, 255, 255, 0.9) !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85) !important;
+}
+
+[data-theme="glass"] .pref-info-step-text strong,
+body.has-custom-bg .pref-info-step-text strong {
+  color: #FFFFFF !important;
+  font-weight: 700 !important;
+}
+
+/* ==========================================================================
+   GLASS CYLINDER / TUBE RANGE SLIDERS (NO SOLID FILLS, TRANSLUCENT 3D GLASS TUBE)
+   ========================================================================== */
+[data-theme="glass"] .pref-slider,
+[data-theme="glass"] input[type="range"].pref-slider,
+[data-theme="glass"] .glass-studio-slider,
+body.has-custom-bg .pref-slider,
+body.has-custom-bg input[type="range"].pref-slider,
+body.has-custom-bg .glass-studio-slider {
+  -webkit-appearance: none !important;
+  appearance: none !important;
+  background: transparent !important;
+  height: 22px !important;
+  cursor: pointer !important;
+  outline: none !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+/* 3D Glass Cylinder Tube Track */
+[data-theme="glass"] .pref-slider::-webkit-slider-runnable-track,
+[data-theme="glass"] input[type="range"].pref-slider::-webkit-slider-runnable-track,
+[data-theme="glass"] .glass-studio-slider::-webkit-slider-runnable-track,
+body.has-custom-bg .pref-slider::-webkit-slider-runnable-track,
+body.has-custom-bg input[type="range"].pref-slider::-webkit-slider-runnable-track,
+body.has-custom-bg .glass-studio-slider::-webkit-slider-runnable-track {
+  height: 7px !important;
+  border-radius: 999px !important;
+  background: linear-gradient(90deg, 
+                rgba(56, 189, 248, 0.40) 0%, 
+                rgba(56, 189, 248, 0.26) var(--fill-pct, 50%), 
+                rgba(255, 255, 255, 0.08) var(--fill-pct, 50%), 
+                rgba(255, 255, 255, 0.03) 100%),
+              linear-gradient(180deg, 
+                rgba(255, 255, 255, 0.50) 0%, 
+                rgba(255, 255, 255, 0.08) 45%, 
+                rgba(0, 0, 0, 0.35) 100%) !important;
+  backdrop-filter: blur(8px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(8px) saturate(180%) !important;
+  border: 0.5px solid rgba(255, 255, 255, 0.35) !important;
+  box-shadow: inset 0 1px 0.5px rgba(255, 255, 255, 0.75),
+              inset 0 -1px 0.5px rgba(0, 0, 0, 0.35),
+              0 2px 8px rgba(0, 0, 0, 0.30) !important;
+  transition: background 0.1s ease !important;
+}
+
+/* Translucent Glass Marble Bead / Gem Thumb */
+[data-theme="glass"] .pref-slider::-webkit-slider-thumb,
+[data-theme="glass"] input[type="range"].pref-slider::-webkit-slider-thumb,
+[data-theme="glass"] .glass-studio-slider::-webkit-slider-thumb,
+body.has-custom-bg .pref-slider::-webkit-slider-thumb,
+body.has-custom-bg input[type="range"].pref-slider::-webkit-slider-thumb,
+body.has-custom-bg .glass-studio-slider::-webkit-slider-thumb {
+  -webkit-appearance: none !important;
+  appearance: none !important;
+  width: 18px !important;
+  height: 18px !important;
+  border-radius: 50% !important;
+  margin-top: -5.5px !important;
+  background: radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.95) 0%, rgba(56, 189, 248, 0.55) 45%, rgba(14, 165, 233, 0.75) 100%) !important;
+  backdrop-filter: blur(4px) !important;
+  -webkit-backdrop-filter: blur(4px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.90) !important;
+  box-shadow: inset 0 1.5px 2px rgba(255, 255, 255, 0.95),
+              0 0 14px 2px rgba(56, 189, 248, 0.65),
+              0 3px 10px rgba(0, 0, 0, 0.40) !important;
+  cursor: grab !important;
+  transition: transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.15s ease !important;
+}
+
+[data-theme="glass"] .pref-slider::-webkit-slider-thumb:hover,
+[data-theme="glass"] input[type="range"].pref-slider::-webkit-slider-thumb:hover,
+[data-theme="glass"] .glass-studio-slider::-webkit-slider-thumb:hover,
+body.has-custom-bg .pref-slider::-webkit-slider-thumb:hover,
+body.has-custom-bg input[type="range"].pref-slider::-webkit-slider-thumb:hover,
+body.has-custom-bg .glass-studio-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.15) !important;
+  box-shadow: inset 0 1.5px 2px #FFFFFF,
+              0 0 20px 4px rgba(56, 189, 248, 0.85),
+              0 4px 12px rgba(0, 0, 0, 0.45) !important;
+}
+
+[data-theme="glass"] .pref-slider::-webkit-slider-thumb:active,
+[data-theme="glass"] input[type="range"].pref-slider::-webkit-slider-thumb:active,
+[data-theme="glass"] .glass-studio-slider::-webkit-slider-thumb:active,
+body.has-custom-bg .pref-slider::-webkit-slider-thumb:active,
+body.has-custom-bg input[type="range"].pref-slider::-webkit-slider-thumb:active,
+body.has-custom-bg .glass-studio-slider::-webkit-slider-thumb:active {
+  cursor: grabbing !important;
+  transform: scale(1.08) !important;
+  box-shadow: inset 0 1.5px 2px #FFFFFF,
+              0 0 24px 6px rgba(56, 189, 248, 0.95),
+              0 4px 14px rgba(0, 0, 0, 0.50) !important;
+}
+
+/* Sticky Action Footer Bar */
+[data-theme="glass"] .pref-sticky-footer,
+body.has-custom-bg .pref-sticky-footer {
+  background: rgba(15, 23, 42, var(--glass-tint-op, 0.45)) !important;
+  backdrop-filter: blur(var(--glass-blur, 16px)) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(var(--glass-blur, 16px)) saturate(180%) !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.22) !important;
+}
+
+[data-theme="glass"] .pref-storage-size,
+body.has-custom-bg .pref-storage-size {
+  color: rgba(255, 255, 255, 0.88) !important;
+  font-weight: 700 !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85) !important;
+}
+
+[data-theme="glass"] .pref-btn-clear,
+body.has-custom-bg .pref-btn-clear {
+  background: rgba(239, 68, 68, 0.18) !important;
+  border: 1px solid rgba(248, 113, 113, 0.5) !important;
+  color: #FFFFFF !important;
+  font-weight: 700 !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85) !important;
+  backdrop-filter: blur(8px) !important;
+}
+
+[data-theme="glass"] .pref-btn-clear:hover,
+body.has-custom-bg .pref-btn-clear:hover {
+  background: rgba(239, 68, 68, 0.32) !important;
+  border-color: rgba(248, 113, 113, 0.8) !important;
+  color: #FFFFFF !important;
+}
+
+[data-theme="glass"] .pref-btn-save,
+body.has-custom-bg .pref-btn-save {
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.45), rgba(5, 150, 105, 0.55)) !important;
+  border: 1px solid rgba(52, 211, 153, 0.7) !important;
+  color: #FFFFFF !important;
+  font-weight: 800 !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6) !important;
+  box-shadow: 0 0 18px rgba(16, 185, 129, 0.5), inset 0 1px 1px rgba(255, 255, 255, 0.5) !important;
+}
+
+[data-theme="glass"] .pref-btn-save:hover,
+body.has-custom-bg .pref-btn-save:hover {
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.65), rgba(5, 150, 105, 0.75)) !important;
+  border-color: rgba(52, 211, 153, 0.95) !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 0 24px rgba(16, 185, 129, 0.75), inset 0 1px 1.5px rgba(255, 255, 255, 0.7) !important;
+}
+
+
+/* 7.2 ENTIRE COURSE MATERIALS PAGE */
+[data-theme="glass"] #tab-materials.materials-pane,
+[data-theme="glass"] .materials-workspace-layout,
+[data-theme="glass"] .materials-explorer-pane,
+[data-theme="glass"] .course-tree-container,
+body.has-custom-bg #tab-materials.materials-pane,
+body.has-custom-bg .materials-workspace-layout,
+body.has-custom-bg .materials-explorer-pane,
+body.has-custom-bg .course-tree-container {
+  background: transparent !important;
+}
+
+/* Materials Top Filter Toolbar (Frosted Glass Slab) */
+[data-theme="glass"] .mat-filter-toolbar,
+body.has-custom-bg .mat-filter-toolbar {
+  background: rgba(15, 23, 42, var(--glass-tint-op, 0.28)) !important;
+  backdrop-filter: blur(var(--glass-blur, 18px)) saturate(160%) !important;
+  -webkit-backdrop-filter: blur(var(--glass-blur, 18px)) saturate(160%) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.18) !important;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25) !important;
+}
+
+/* Search Bar in Materials Toolbar */
+[data-theme="glass"] .mat-search-input,
+[data-theme="glass"] #filter-search-input,
+body.has-custom-bg .mat-search-input,
+body.has-custom-bg #filter-search-input {
+  background: rgba(255, 255, 255, 0.14) !important;
+  border: 1px solid rgba(255, 255, 255, 0.3) !important;
+  border-radius: 6px !important;
+  color: #FFFFFF !important;
+  font-weight: 600 !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85) !important;
+  backdrop-filter: blur(8px) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
+}
+
+[data-theme="glass"] .mat-search-icon,
+body.has-custom-bg .mat-search-icon {
+  stroke: #FFFFFF !important;
+  color: #FFFFFF !important;
+}
+
+/* Extension Filter Pills (.PDF, .PPTX, .ZIP, etc.) */
+[data-theme="glass"] .mat-ext-pill,
+body.has-custom-bg .mat-ext-pill {
+  background: rgba(255, 255, 255, 0.13) !important;
+  border: 1px solid rgba(255, 255, 255, 0.28) !important;
+  border-radius: 9999px !important;
+  color: rgba(255, 255, 255, 0.75) !important;
+  font-weight: 700 !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85) !important;
+  transition: all 0.18s ease !important;
+}
+
+[data-theme="glass"] .mat-ext-pill:hover,
+body.has-custom-bg .mat-ext-pill:hover {
+  background: rgba(255, 255, 255, 0.24) !important;
+  color: #FFFFFF !important;
+  border-color: rgba(255, 255, 255, 0.5) !important;
+}
+
+[data-theme="glass"] .mat-ext-pill.active,
+body.has-custom-bg .mat-ext-pill.active {
+  background: rgba(255, 255, 255, 0.32) !important;
+  border: 1px solid rgba(255, 255, 255, 0.65) !important;
+  color: #FFFFFF !important;
+  font-weight: 800 !important;
+  box-shadow: 0 0 12px rgba(255, 255, 255, 0.35) !important;
+}
+
+/* Order Dropdown in Materials Toolbar */
+[data-theme="glass"] #mat-sort-select,
+[data-theme="glass"] .mat-sort-select,
+body.has-custom-bg #mat-sort-select,
+body.has-custom-bg .mat-sort-select {
+  background: rgba(15, 23, 42, var(--glass-tint-op, 0.40)) !important;
+  border: 1px solid rgba(255, 255, 255, 0.3) !important;
+  border-radius: 6px !important;
+  color: #FFFFFF !important;
+  font-weight: 700 !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85) !important;
+  backdrop-filter: blur(var(--glass-blur, 8px)) !important;
+  -webkit-backdrop-filter: blur(var(--glass-blur, 8px)) !important;
+}
+
+[data-theme="glass"] .mat-sort-select option,
+body.has-custom-bg .mat-sort-select option {
+  background: #0F172A !important;
+  color: #FFFFFF !important;
+}
+
+/* Materials Action Buttons (Select All, Expand All, Rescan) */
+[data-theme="glass"] .mat-select-all-btn,
+[data-theme="glass"] .mat-expand-btn,
+[data-theme="glass"] .mat-rescan-btn,
+body.has-custom-bg .mat-select-all-btn,
+body.has-custom-bg .mat-expand-btn,
+body.has-custom-bg .mat-rescan-btn {
+  background: rgba(255, 255, 255, 0.14) !important;
+  border: 1px solid rgba(255, 255, 255, 0.32) !important;
+  border-radius: 6px !important;
+  color: #FFFFFF !important;
+  font-weight: 700 !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85) !important;
+  transition: all 0.18s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+}
+
+[data-theme="glass"] .mat-select-all-btn .icon-svg,
+[data-theme="glass"] .mat-expand-btn .icon-svg,
+[data-theme="glass"] .mat-rescan-btn .icon-svg,
+body.has-custom-bg .mat-select-all-btn .icon-svg,
+body.has-custom-bg .mat-expand-btn .icon-svg,
+body.has-custom-bg .mat-rescan-btn .icon-svg {
+  stroke: #FFFFFF !important;
+  color: #FFFFFF !important;
+}
+
+[data-theme="glass"] .mat-select-all-btn:hover,
+[data-theme="glass"] .mat-expand-btn:hover,
+[data-theme="glass"] .mat-rescan-btn:hover,
+body.has-custom-bg .mat-select-all-btn:hover,
+body.has-custom-bg .mat-expand-btn:hover,
+body.has-custom-bg .mat-rescan-btn:hover {
+  background: rgba(255, 255, 255, 0.26) !important;
+  border-color: rgba(255, 255, 255, 0.6) !important;
+  color: #FFFFFF !important;
+  transform: translateY(-1px) scale(1.02) !important;
+}
+
+/* Course Accordion Item (Frosted Glass Card in Course Tree) */
+[data-theme="glass"] .course-tree-item,
+body.has-custom-bg .course-tree-item {
+  background: rgba(15, 23, 42, var(--glass-tint-op, 0.28)) !important;
+  backdrop-filter: blur(var(--glass-blur, 16px)) saturate(160%) !important;
+  -webkit-backdrop-filter: blur(var(--glass-blur, 16px)) saturate(160%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.20) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.24), inset 0 1px 1px rgba(255, 255, 255, 0.25) !important;
+  margin: 0 16px 12px 16px !important;
+  overflow: hidden !important;
+  transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+}
+
+[data-theme="glass"] .course-tree-header,
+body.has-custom-bg .course-tree-header {
+  background: transparent !important;
+  padding: 12px 18px !important;
+  color: #FFFFFF !important;
+  transition: background 0.15s ease !important;
+}
+
+[data-theme="glass"] .course-tree-header:hover,
+body.has-custom-bg .course-tree-header:hover {
+  background: rgba(255, 255, 255, 0.10) !important;
+}
+
+/* Chevron & Monogram Badge */
+[data-theme="glass"] .tree-chevron,
+body.has-custom-bg .tree-chevron {
+  stroke: #FFFFFF !important;
+  color: #FFFFFF !important;
+}
+
+[data-theme="glass"] .course-dept-badge,
+body.has-custom-bg .course-dept-badge {
+  background: rgba(255, 255, 255, 0.22) !important;
+  border: 1px solid rgba(255, 255, 255, 0.38) !important;
+  border-radius: 6px !important;
+  color: #FFFFFF !important;
+  font-weight: 800 !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85) !important;
+}
+
+/* Course Code, Title & Sub-meta */
+[data-theme="glass"] .course-code-txt,
+[data-theme="glass"] .course-sep,
+[data-theme="glass"] .course-title-txt,
+body.has-custom-bg .course-code-txt,
+body.has-custom-bg .course-sep,
+body.has-custom-bg .course-title-txt {
+  color: #FFFFFF !important;
+  font-weight: 800 !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85) !important;
+}
+
+[data-theme="glass"] .course-sub-meta,
+body.has-custom-bg .course-sub-meta {
+  color: rgba(255, 255, 255, 0.82) !important;
+  font-weight: 600 !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85) !important;
+}
+
+/* Download Course Pack Button */
+[data-theme="glass"] .btn-download-pack,
+body.has-custom-bg .btn-download-pack {
+  background: rgba(255, 255, 255, 0.14) !important;
+  border: 1px solid rgba(255, 255, 255, 0.32) !important;
+  border-radius: 8px !important;
+  color: #FFFFFF !important;
+  font-weight: 700 !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85) !important;
+  transition: all 0.18s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+}
+
+[data-theme="glass"] .btn-download-pack:hover,
+body.has-custom-bg .btn-download-pack:hover {
+  background: rgba(255, 255, 255, 0.26) !important;
+  border-color: rgba(255, 255, 255, 0.6) !important;
+  color: #FFFFFF !important;
+  transform: translateY(-1px) scale(1.02) !important;
+}
+
+/* Sticky header of an expanded course card in Glass Mode */
+[data-theme="glass"] .course-tree-item.expanded > .course-tree-header,
+body.has-custom-bg .course-tree-item.expanded > .course-tree-header {
+  background: rgba(15, 23, 42, var(--glass-tint-op, 0.40)) !important;
+  backdrop-filter: blur(var(--glass-blur, 14px)) saturate(160%) !important;
+  -webkit-backdrop-filter: blur(var(--glass-blur, 14px)) saturate(160%) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.16) !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25) !important;
+}
+
+/* Children container of expanded course - ELIMINATES SOLID #F8FAFC WHITE BOX */
+[data-theme="glass"] .course-tree-children,
+body.has-custom-bg .course-tree-children {
+  background: rgba(15, 23, 42, calc(var(--glass-tint-op, 0.28) * 0.45)) !important;
+  backdrop-filter: blur(var(--glass-blur, 8px)) saturate(140%) !important;
+  -webkit-backdrop-filter: blur(var(--glass-blur, 8px)) saturate(140%) !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.14) !important;
+  padding: 10px 4px 16px !important;
+}
+
+[data-theme="glass"] .course-tree-children .settings-desc,
+body.has-custom-bg .course-tree-children .settings-desc {
+  color: rgba(255, 255, 255, 0.82) !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85) !important;
+}
+
+/* Section Tree Items (Frosted Glass Folder Capsules) - Follow Surface Darkness & Blur */
+[data-theme="glass"] .section-tree-item,
+body.has-custom-bg .section-tree-item {
+  background: rgba(15, 23, 42, calc(var(--glass-tint-op, 0.28) * 0.70)) !important;
+  backdrop-filter: blur(var(--glass-blur, 14px)) saturate(160%) !important;
+  -webkit-backdrop-filter: blur(var(--glass-blur, 14px)) saturate(160%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.24) !important;
+  border-radius: 9px !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18), inset 0 1px 1px rgba(255, 255, 255, 0.35) !important;
+  margin: 6px 14px !important;
+  overflow: hidden !important;
+  transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+}
+
+[data-theme="glass"] .section-tree-item:hover,
+body.has-custom-bg .section-tree-item:hover {
+  background: rgba(15, 23, 42, calc(var(--glass-tint-op, 0.28) * 0.88 + 0.06)) !important;
+  border-color: rgba(255, 255, 255, 0.45) !important;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.28), inset 0 1px 1.5px rgba(255, 255, 255, 0.5) !important;
+  transform: translateY(-1px) !important;
+}
+
+[data-theme="glass"] .section-tree-item.expanded,
+body.has-custom-bg .section-tree-item.expanded {
+  background: rgba(15, 23, 42, var(--glass-tint-op, 0.35)) !important;
+  border-color: rgba(255, 255, 255, 0.34) !important;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.3) !important;
+}
+
+/* Section Tree Header */
+[data-theme="glass"] .section-tree-header,
+body.has-custom-bg .section-tree-header {
+  background: transparent !important;
+  border-top: none !important;
+  border-bottom: none !important;
+  color: #FFFFFF !important;
+  padding: 10px 14px !important;
+  transition: background 0.15s ease !important;
+}
+
+[data-theme="glass"] .section-tree-header:hover,
+body.has-custom-bg .section-tree-header:hover {
+  background: rgba(255, 255, 255, 0.08) !important;
+}
+
+[data-theme="glass"] .section-tree-item.expanded > .section-tree-header,
+body.has-custom-bg .section-tree-item.expanded > .section-tree-header {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14) !important;
+}
+
+[data-theme="glass"] .section-icon,
+body.has-custom-bg .section-icon {
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.6)) !important;
+}
+
+[data-theme="glass"] .section-title,
+body.has-custom-bg .section-title {
+  color: #FFFFFF !important;
+  font-weight: 800 !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85) !important;
+}
+
+[data-theme="glass"] .section-count-badge,
+body.has-custom-bg .section-count-badge {
+  background: rgba(255, 255, 255, 0.22) !important;
+  border: 1px solid rgba(255, 255, 255, 0.35) !important;
+  color: #FFFFFF !important;
+  border-radius: 9999px !important;
+  font-weight: 700 !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85) !important;
+}
+
+/* Expanded Section Children & File Rows (Supports both .file-tree-item and .file-row) */
+[data-theme="glass"] .section-tree-children,
+body.has-custom-bg .section-tree-children {
+  background: rgba(15, 23, 42, calc(var(--glass-tint-op, 0.28) * 0.40)) !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.10) !important;
+}
+
+[data-theme="glass"] .file-tree-item,
+body.has-custom-bg .file-tree-item,
+[data-theme="glass"] .file-row,
+body.has-custom-bg .file-row {
+  background: rgba(15, 23, 42, calc(var(--glass-tint-op, 0.28) * 0.30)) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+  color: #FFFFFF !important;
+  transition: all 0.15s ease !important;
+}
+
+[data-theme="glass"] .file-tree-item:hover,
+body.has-custom-bg .file-tree-item:hover,
+[data-theme="glass"] .file-row:hover,
+body.has-custom-bg .file-row:hover {
+  background: rgba(255, 255, 255, 0.16) !important;
+}
+
+[data-theme="glass"] .file-tree-item.selected,
+body.has-custom-bg .file-tree-item.selected {
+  background: rgba(99, 102, 241, 0.22) !important;
+  border-bottom: 1px solid rgba(129, 140, 248, 0.25) !important;
+}
+
+[data-theme="glass"] .file-tree-item:last-child,
+body.has-custom-bg .file-tree-item:last-child {
+  border-bottom: none !important;
+}
+
+[data-theme="glass"] .file-title-text,
+body.has-custom-bg .file-title-text {
+  color: #FFFFFF !important;
+  font-weight: 600 !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85) !important;
+}
+
+[data-theme="glass"] .file-format-badge,
+body.has-custom-bg .file-format-badge {
+  background: rgba(255, 255, 255, 0.22) !important;
+  border: 1px solid rgba(255, 255, 255, 0.38) !important;
+  color: #FFFFFF !important;
+  border-radius: 4px !important;
+  font-weight: 800 !important;
+}
+
+[data-theme="glass"] .file-new-badge,
+body.has-custom-bg .file-new-badge {
+  background: rgba(245, 158, 11, 0.35) !important;
+  border: 1px solid rgba(245, 158, 11, 0.7) !important;
+  color: #FFFFFF !important;
+  font-weight: 800 !important;
+}
+
+[data-theme="glass"] .status-synced-pill,
+body.has-custom-bg .status-synced-pill {
+  color: #34D399 !important;
+  font-weight: 700 !important;
+  text-shadow: 0 0 8px rgba(52, 211, 153, 0.5) !important;
+}
+
+[data-theme="glass"] .btn-sync-now,
+body.has-custom-bg .btn-sync-now {
+  background: rgba(255, 255, 255, 0.14) !important;
+  border: 1px solid rgba(255, 255, 255, 0.3) !important;
+  border-radius: 6px !important;
+  color: #FFFFFF !important;
+  font-weight: 700 !important;
+  transition: all 0.15s ease !important;
+}
+
+[data-theme="glass"] .btn-sync-now:hover,
+body.has-custom-bg .btn-sync-now:hover {
+  background: rgba(255, 255, 255, 0.26) !important;
+  border-color: rgba(255, 255, 255, 0.55) !important;
+}
+
+[data-theme="glass"] .btn-mat-action,
+[data-theme="glass"] .btn-inspect-file,
+[data-theme="glass"] .btn-single-download,
+body.has-custom-bg .btn-mat-action,
+body.has-custom-bg .btn-inspect-file,
+body.has-custom-bg .btn-single-download {
+  background: rgba(255, 255, 255, 0.14) !important;
+  border: 1px solid rgba(255, 255, 255, 0.32) !important;
+  color: #FFFFFF !important;
+  border-radius: 6px !important;
+  transition: all 0.15s ease !important;
+}
+
+[data-theme="glass"] .btn-mat-action:hover,
+[data-theme="glass"] .btn-inspect-file:hover,
+[data-theme="glass"] .btn-single-download:hover,
+body.has-custom-bg .btn-mat-action:hover,
+body.has-custom-bg .btn-inspect-file:hover,
+body.has-custom-bg .btn-single-download:hover {
+  background: rgba(255, 255, 255, 0.28) !important;
+  border-color: rgba(255, 255, 255, 0.6) !important;
+}
+
+[data-theme="glass"] .btn-mat-action svg,
+[data-theme="glass"] .btn-inspect-file svg,
+[data-theme="glass"] .btn-single-download svg,
+body.has-custom-bg .btn-mat-action svg,
+body.has-custom-bg .btn-inspect-file svg,
+body.has-custom-bg .btn-single-download svg {
+  stroke: #FFFFFF !important;
+  color: #FFFFFF !important;
+}
+
+[data-theme="glass"] .mat-chk-wrap input[type="checkbox"],
+body.has-custom-bg .mat-chk-wrap input[type="checkbox"] {
+  accent-color: #38BDF8 !important;
+}
+
+/* Sticky Bottom Action Bar in Materials */
+[data-theme="glass"] .mat-bottom-action-bar,
+body.has-custom-bg .mat-bottom-action-bar {
+  background: rgba(15, 23, 42, var(--glass-tint-op, 0.35)) !important;
+  backdrop-filter: blur(var(--glass-blur, 18px)) saturate(160%) !important;
+  -webkit-backdrop-filter: blur(var(--glass-blur, 18px)) saturate(160%) !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.18) !important;
+  box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.3) !important;
+}
+
+[data-theme="glass"] .mat-selection-label,
+[data-theme="glass"] #selected-count,
+body.has-custom-bg .mat-selection-label,
+body.has-custom-bg #selected-count {
+  color: #FFFFFF !important;
+  font-weight: 800 !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85) !important;
+}
+
+/* Download Selected (.zip) Button */
+[data-theme="glass"] #btn-download-zip,
+body.has-custom-bg #btn-download-zip {
+  background: rgba(99, 102, 241, 0.38) !important;
+  border: 1px solid rgba(129, 140, 248, 0.75) !important;
+  border-radius: 9999px !important;
+  color: #FFFFFF !important;
+  font-weight: 800 !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85) !important;
+  box-shadow: 0 0 14px rgba(99, 102, 241, 0.45) !important;
+  transition: all 0.18s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+}
+
+[data-theme="glass"] #btn-download-zip:hover,
+body.has-custom-bg #btn-download-zip:hover {
+  background: rgba(99, 102, 241, 0.55) !important;
+  border-color: rgba(165, 180, 252, 0.85) !important;
+  transform: translateY(-1px) scale(1.02) !important;
+  box-shadow: 0 0 20px rgba(99, 102, 241, 0.65) !important;
+}
+
+/* Materials Subfooter Line */
+[data-theme="glass"] .mat-subfooter-line,
+body.has-custom-bg .mat-subfooter-line {
+  background: rgba(15, 23, 42, var(--glass-tint-op, 0.40)) !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.12) !important;
+}
+
+[data-theme="glass"] .mat-subfooter-text,
+[data-theme="glass"] .mat-subfooter-integrity,
+body.has-custom-bg .mat-subfooter-text,
+body.has-custom-bg .mat-subfooter-integrity {
+  color: rgba(255, 255, 255, 0.75) !important;
+  font-weight: 600 !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85) !important;
+}
+
+/* File Inspector Drawer (Right Side) & Full Panel Mode: Translucent so background image shows */
+[data-theme="glass"] .file-inspector-pane,
+body.has-custom-bg .file-inspector-pane {
+  background: rgba(15, 23, 42, var(--glass-tint-op, 0.22)) !important;
+  backdrop-filter: blur(var(--glass-blur, 14px)) saturate(160%) !important;
+  -webkit-backdrop-filter: blur(var(--glass-blur, 14px)) saturate(160%) !important;
+  border-left: 1px solid rgba(255, 255, 255, 0.18) !important;
+  color: #FFFFFF !important;
+}
+
+[data-theme="glass"] .materials-workspace-layout.is-inspector-full .file-inspector-pane,
+body.has-custom-bg .materials-workspace-layout.is-inspector-full .file-inspector-pane {
+  background: rgba(15, 23, 42, var(--glass-tint-op, 0.16)) !important;
+  backdrop-filter: blur(var(--glass-blur, 12px)) saturate(160%) !important;
+  -webkit-backdrop-filter: blur(var(--glass-blur, 12px)) saturate(160%) !important;
+  border-left: none !important;
+}
+
+[data-theme="glass"] .inspector-body,
+body.has-custom-bg .inspector-body {
+  background: transparent !important;
+}
+
+/* Resizer Splitter between Explorer and Inspector */
+[data-theme="glass"] .inspector-resizer,
+body.has-custom-bg .inspector-resizer {
+  background: transparent !important;
+}
+
+[data-theme="glass"] .inspector-resizer::after,
+body.has-custom-bg .inspector-resizer::after {
+  background: rgba(255, 255, 255, 0.16) !important;
+}
+
+/* Top Banner Header: Frosted Glass Capsule Card */
+[data-theme="glass"] .insp-preview-card,
+body.has-custom-bg .insp-preview-card {
+  background: rgba(255, 255, 255, 0.10) !important;
+  backdrop-filter: blur(var(--glass-blur, 14px)) saturate(160%) !important;
+  -webkit-backdrop-filter: blur(var(--glass-blur, 14px)) saturate(160%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.25) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25), inset 0 1px 1px rgba(255, 255, 255, 0.35) !important;
+  color: #FFFFFF !important;
+}
+
+[data-theme="glass"] .insp-slide-subject,
+body.has-custom-bg .insp-slide-subject {
+  color: rgba(255, 255, 255, 0.9) !important;
+  font-weight: 800 !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85) !important;
+}
+
+[data-theme="glass"] .insp-slide-heading,
+body.has-custom-bg .insp-slide-heading {
+  color: #FFFFFF !important;
+  font-weight: 800 !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85) !important;
+}
+
+[data-theme="glass"] .inspector-filetype-badge,
+body.has-custom-bg .inspector-filetype-badge {
+  background: rgba(255, 255, 255, 0.22) !important;
+  border: 1px solid rgba(255, 255, 255, 0.38) !important;
+  color: #FFFFFF !important;
+  font-weight: 800 !important;
+  border-radius: 4px !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85) !important;
+}
+
+/* Zoom Toolbar in Preview Header */
+[data-theme="glass"] .insp-preview-card .insp-zoom-toolbar,
+body.has-custom-bg .insp-preview-card .insp-zoom-toolbar {
+  background: rgba(255, 255, 255, 0.10) !important;
+  backdrop-filter: blur(8px) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.22) !important;
+  border-radius: 6px !important;
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.2) !important;
+}
+
+[data-theme="glass"] .insp-preview-card .insp-zoom-btn,
+[data-theme="glass"] .insp-preview-card .insp-zoom-reset-btn,
+body.has-custom-bg .insp-preview-card .insp-zoom-btn,
+body.has-custom-bg .insp-preview-card .insp-zoom-reset-btn {
+  color: #FFFFFF !important;
+  background: transparent !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.75) !important;
+}
+
+[data-theme="glass"] .insp-preview-card .insp-zoom-btn:hover,
+[data-theme="glass"] .insp-preview-card .insp-zoom-reset-btn:hover,
+body.has-custom-bg .insp-preview-card .insp-zoom-btn:hover,
+body.has-custom-bg .insp-preview-card .insp-zoom-reset-btn:hover {
+  background: rgba(255, 255, 255, 0.22) !important;
+  color: #FFFFFF !important;
+}
+
+[data-theme="glass"] .insp-preview-card .insp-zoom-sep,
+body.has-custom-bg .insp-preview-card .insp-zoom-sep {
+  background: rgba(255, 255, 255, 0.2) !important;
+}
+
+/* Expand / Collapse Button */
+[data-theme="glass"] .insp-preview-card .insp-expand-collapse-btn,
+body.has-custom-bg .insp-preview-card .insp-expand-collapse-btn {
+  background: rgba(255, 255, 255, 0.12) !important;
+  backdrop-filter: blur(8px) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.28) !important;
+  color: #FFFFFF !important;
+  border-radius: 6px !important;
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.25) !important;
+  transition: all 0.15s ease !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6) !important;
+}
+
+[data-theme="glass"] .insp-preview-card .insp-expand-collapse-btn:hover,
+body.has-custom-bg .insp-preview-card .insp-expand-collapse-btn:hover {
+  background: rgba(255, 255, 255, 0.25) !important;
+  border-color: rgba(255, 255, 255, 0.5) !important;
+  color: #FFFFFF !important;
+}
+
+[data-theme="glass"] .insp-preview-card .insp-expand-collapse-btn.is-expanded,
+body.has-custom-bg .insp-preview-card .insp-expand-collapse-btn.is-expanded {
+  background: rgba(255, 255, 255, 0.20) !important;
+  border-color: rgba(255, 255, 255, 0.45) !important;
+  color: #FFFFFF !important;
+}
+
+/* Close Button (✕) */
+[data-theme="glass"] .insp-close-btn,
+body.has-custom-bg .insp-close-btn {
+  background: rgba(255, 255, 255, 0.10) !important;
+  backdrop-filter: blur(8px) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.25) !important;
+  color: #FFFFFF !important;
+  border-radius: 6px !important;
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.25) !important;
+}
+
+[data-theme="glass"] .insp-close-btn:hover,
+body.has-custom-bg .insp-close-btn:hover {
+  background: rgba(239, 68, 68, 0.45) !important;
+  border-color: rgba(239, 68, 68, 0.7) !important;
+  color: #FFFFFF !important;
+}
+
+/* Main Preview Card Shell (Translucent Liquid Glass Frame) */
+[data-theme="glass"] .insp-preview-tab-card,
+body.has-custom-bg .insp-preview-tab-card {
+  background: rgba(255, 255, 255, 0.04) !important;
+  backdrop-filter: blur(var(--glass-blur, 14px)) saturate(160%) !important;
+  -webkit-backdrop-filter: blur(var(--glass-blur, 14px)) saturate(160%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.20) !important;
+  border-radius: 12px !important;
+  box-shadow: inset 0 1px 1.5px rgba(255, 255, 255, 0.25), 0 8px 32px rgba(0, 0, 0, 0.25) !important;
+  overflow: hidden !important;
+}
+
+/* Internal Frame & Viewport Layers: Completely transparent so the background wallpaper shines through */
+[data-theme="glass"] .insp-mini-preview-frame,
+[data-theme="glass"] .insp-preview-content-area,
+[data-theme="glass"] .insp-canvas-wrap,
+body.has-custom-bg .insp-mini-preview-frame,
+body.has-custom-bg .insp-preview-content-area,
+body.has-custom-bg .insp-canvas-wrap {
+  background: transparent !important;
+}
+
+/* PPTX Presentation Engine Backgrounds & Viewports: Transparent */
+[data-theme="glass"] .insp-pptx-viewer-container,
+body.has-custom-bg .insp-pptx-viewer-container {
+  background: transparent !important;
+  --pptx-background: transparent !important;
+  --pptx-muted: transparent !important;
+  --pptx-border: rgba(255, 255, 255, 0.18) !important;
+  --pptx-card: rgba(15, 23, 42, 0.35) !important;
+  --office-background: transparent !important;
+  --office-surface: transparent !important;
+  --_office-block-surface: transparent !important;
+  --_office-block-background: transparent !important;
+}
+
+[data-theme="glass"] .insp-pptx-viewer-container .pptxv,
+[data-theme="glass"] .insp-pptx-viewer-container .pptxv-body,
+[data-theme="glass"] .insp-pptx-viewer-container .pptxv-viewport,
+body.has-custom-bg .insp-pptx-viewer-container .pptxv,
+body.has-custom-bg .insp-pptx-viewer-container .pptxv-body,
+body.has-custom-bg .insp-pptx-viewer-container .pptxv-viewport {
+  background: transparent !important;
+  background-color: transparent !important;
+}
+
+/* Elevate the slide or document itself with crisp 3D drop shadow over the glass */
+[data-theme="glass"] .insp-pptx-viewer-container .pptxv-stage-wrap,
+body.has-custom-bg .insp-pptx-viewer-container .pptxv-stage-wrap {
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.45), 0 2px 8px rgba(0, 0, 0, 0.25) !important;
+  border-radius: 6px !important;
+}
+
+[data-theme="glass"] .insp-preview-canvas,
+body.has-custom-bg .insp-preview-canvas {
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.45), 0 2px 8px rgba(0, 0, 0, 0.25) !important;
+  border-radius: 6px !important;
+}
+
+/* Text and Code Preview Snippet in Glass */
+[data-theme="glass"] .insp-preview-text,
+body.has-custom-bg .insp-preview-text {
+  background: rgba(15, 23, 42, 0.35) !important;
+  backdrop-filter: blur(10px) !important;
+  color: #F8FAFC !important;
+  border-radius: 8px !important;
+  border: 1px solid rgba(255, 255, 255, 0.15) !important;
+}
+
+/* Placeholder and Loading States in Glass */
+[data-theme="glass"] .insp-preview-placeholder,
+[data-theme="glass"] .insp-preview-loading,
+body.has-custom-bg .insp-preview-placeholder,
+body.has-custom-bg .insp-preview-loading {
+  background: transparent !important;
+  color: #FFFFFF !important;
+}
+
+[data-theme="glass"] .insp-placeholder-badge,
+body.has-custom-bg .insp-placeholder-badge {
+  background: rgba(255, 255, 255, 0.14) !important;
+  border: 1px solid rgba(255, 255, 255, 0.30) !important;
+  color: #FFFFFF !important;
+  border-radius: 6px !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.5px !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2), inset 0 1px 1px rgba(255, 255, 255, 0.35) !important;
+  backdrop-filter: blur(8px) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
+}
+
+[data-theme="glass"] .insp-placeholder-title,
+body.has-custom-bg .insp-placeholder-title {
+  color: #FFFFFF !important;
+  font-size: 13px !important;
+  font-weight: 800 !important;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.90) !important;
+}
+
+[data-theme="glass"] .insp-placeholder-desc,
+body.has-custom-bg .insp-placeholder-desc {
+  color: rgba(255, 255, 255, 0.88) !important;
+  font-size: 11px !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85) !important;
+  max-width: 280px !important;
+  line-height: 1.5 !important;
+}
+
+[data-theme="glass"] .insp-placeholder-icon,
+body.has-custom-bg .insp-placeholder-icon {
+  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.6)) !important;
+}
+
+[data-theme="glass"] .insp-placeholder-action-btn,
+body.has-custom-bg .insp-placeholder-action-btn {
+  background: rgba(255, 255, 255, 0.12) !important;
+  border: 1px solid rgba(255, 255, 255, 0.35) !important;
+  color: #FFFFFF !important;
+  font-weight: 700 !important;
+  border-radius: 8px !important;
+  backdrop-filter: blur(10px) !important;
+  -webkit-backdrop-filter: blur(10px) !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25), inset 0 1px 1.5px rgba(255, 255, 255, 0.4) !important;
+}
+
+[data-theme="glass"] .insp-placeholder-action-btn:hover,
+body.has-custom-bg .insp-placeholder-action-btn:hover {
+  background: rgba(255, 255, 255, 0.22) !important;
+  border-color: rgba(255, 255, 255, 0.6) !important;
+  transform: translateY(-1px) scale(1.02) !important;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35), inset 0 1px 2px rgba(255, 255, 255, 0.6) !important;
+}
+
+[data-theme="glass"] .insp-auth-login-btn,
+body.has-custom-bg .insp-auth-login-btn {
+  background: rgba(37, 99, 235, 0.75) !important;
+  border: 1px solid rgba(255, 255, 255, 0.40) !important;
+  color: #FFFFFF !important;
+  backdrop-filter: blur(10px) !important;
+  -webkit-backdrop-filter: blur(10px) !important;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35), inset 0 1px 1.5px rgba(255, 255, 255, 0.50) !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.75) !important;
+}
+
+[data-theme="glass"] .insp-auth-login-btn:hover,
+body.has-custom-bg .insp-auth-login-btn:hover {
+  background: rgba(37, 99, 235, 0.90) !important;
+  border-color: rgba(255, 255, 255, 0.60) !important;
+  transform: translateY(-1px) scale(1.02) !important;
+  box-shadow: 0 6px 20px rgba(37, 99, 235, 0.6), inset 0 1px 2px rgba(255, 255, 255, 0.7) !important;
+}
+
+/* Glass Loading Spinner & Label */
+[data-theme="glass"] .insp-loading-spinner,
+body.has-custom-bg .insp-loading-spinner {
+  border: 2.5px solid rgba(255, 255, 255, 0.18) !important;
+  border-top-color: #38BDF8 !important;
+  box-shadow: 0 0 16px rgba(56, 189, 248, 0.55) !important;
+}
+
+[data-theme="glass"] .insp-loading-label,
+[data-theme="glass"] #insp-preview-filename,
+[data-theme="glass"] #insp-preview-subtext,
+body.has-custom-bg .insp-loading-label,
+body.has-custom-bg #insp-preview-filename,
+body.has-custom-bg #insp-preview-subtext {
+  color: #FFFFFF !important;
+  font-weight: 700 !important;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.90) !important;
+}
+
+/* Floating Slide Page Counter Navigation Bar */
+[data-theme="glass"] .insp-page-nav-bar,
+body.has-custom-bg .insp-page-nav-bar {
+  background: rgba(15, 23, 42, 0.45) !important;
+  backdrop-filter: blur(var(--glass-blur, 14px)) saturate(160%) !important;
+  -webkit-backdrop-filter: blur(var(--glass-blur, 14px)) saturate(160%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.25) !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.3) !important;
+  border-radius: 20px !important;
+}
+
+[data-theme="glass"] .insp-page-nav-btn,
+body.has-custom-bg .insp-page-nav-btn {
+  background: rgba(255, 255, 255, 0.14) !important;
+  border: 1px solid rgba(255, 255, 255, 0.28) !important;
+  color: #FFFFFF !important;
+  transition: all 0.15s ease !important;
+}
+
+[data-theme="glass"] .insp-page-nav-btn:hover:not(:disabled),
+body.has-custom-bg .insp-page-nav-btn:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.3) !important;
+  border-color: rgba(255, 255, 255, 0.6) !important;
+  color: #FFFFFF !important;
+  transform: scale(1.1) !important;
+}
+
+[data-theme="glass"] .insp-page-nav-counter,
+body.has-custom-bg .insp-page-nav-counter {
+  color: #FFFFFF !important;
+  font-weight: 700 !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85) !important;
+}
+
+/* Side Hover Chevron Navigation Buttons */
+[data-theme="glass"] .insp-side-nav-btn,
+body.has-custom-bg .insp-side-nav-btn {
+  background: rgba(15, 23, 42, 0.35) !important;
+  backdrop-filter: blur(8px) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  color: #FFFFFF !important;
+}
+
+[data-theme="glass"] .insp-side-nav-btn:hover:not(:disabled),
+body.has-custom-bg .insp-side-nav-btn:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.25) !important;
+  border-color: rgba(255, 255, 255, 0.5) !important;
+  color: #FFFFFF !important;
+}
+
+/* Bottom Action Bar: Liquid Glass Download Button (Replaces solid black) */
+[data-theme="glass"] .insp-actions-group,
+body.has-custom-bg .insp-actions-group {
+  background: transparent !important;
+  padding: 0 !important;
+}
+
+[data-theme="glass"] #insp-download-file-btn,
+[data-theme="glass"] .insp-main-cta,
+body.has-custom-bg #insp-download-file-btn,
+body.has-custom-bg .insp-main-cta {
+  background: rgba(255, 255, 255, 0.12) !important;
+  backdrop-filter: blur(var(--glass-blur, 14px)) saturate(160%) !important;
+  -webkit-backdrop-filter: blur(var(--glass-blur, 14px)) saturate(160%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.28) !important;
+  border-radius: 10px !important;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25), inset 0 1px 1.5px rgba(255, 255, 255, 0.35) !important;
+  color: #FFFFFF !important;
+  font-weight: 700 !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85) !important;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+[data-theme="glass"] #insp-download-file-btn:hover,
+[data-theme="glass"] .insp-main-cta:hover,
+body.has-custom-bg #insp-download-file-btn:hover,
+body.has-custom-bg .insp-main-cta:hover {
+  background: rgba(255, 255, 255, 0.22) !important;
+  border-color: rgba(255, 255, 255, 0.5) !important;
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.35), 0 0 14px rgba(255, 255, 255, 0.3), inset 0 1px 1.5px rgba(255, 255, 255, 0.6) !important;
+  transform: translateY(-1px) !important;
+  color: #FFFFFF !important;
+}
+
+
+/* ==========================================================================

@@ -1,0 +1,220 @@
+{
+  "about": "Folder-level map of spectrum_extension/. Node ids are repo-relative paths; ids ending in / are folders. No line numbers or line counts here: they go stale on every edit. For where a function lives, see dev/function-index.md. Rules for editing this file: AGENTS.md. Checked by npm run check.",
+  "nodes": [
+    {
+      "id": "spectrum_extension/manifest.json",
+      "kind": "manifest",
+      "summary": "MV3 manifest. popup = popup/popup.html; service worker = backend/background/background.js; content script + css = frontend/content/ on spectrum.um.edu.my; command toggle-floating-panel (Alt+S); web_accessible_resources icon48.png + popup/popup.html"
+    },
+    {
+      "id": "spectrum_extension/popup/popup.html",
+      "kind": "html",
+      "summary": "The one UI shell for four surfaces (popup, ?mode=full tab, ?mode=floating iframe, detached window). Loads theme-init.js, the 35 stylesheets in frontend/styles/ in numbered order, then every script in a fixed order. Script order is load-bearing."
+    },
+    {
+      "id": "spectrum_extension/popup/theme-init.js",
+      "kind": "script",
+      "summary": "Runs in <head> before CSS: reads localStorage spectrum_theme / spectrum_custom_bg and sets data-theme before first paint"
+    },
+    {
+      "id": "spectrum_extension/popup/popup.js",
+      "kind": "script",
+      "summary": "Small driver: the DOMContentLoaded handler that awaits the frontend/boot/popup-boot-*.js parts in sequence"
+    },
+    {
+      "id": "spectrum_extension/popup/modules/utils.js",
+      "kind": "script",
+      "summary": "Utilities IIFE exporting window.* helpers: CSP-safe HTML cleaning, diagnostics, date/OCC/time parsing, UM academic calendar math, escapeHtml. Loaded first among app scripts."
+    },
+    {
+      "id": "spectrum_extension/popup/modules/timetable.js",
+      "kind": "script",
+      "summary": "Load-time statements of the timetable feature (window exports, listener guards). Its functions live in backend/timetable/ and frontend/timetable/."
+    },
+    {
+      "id": "spectrum_extension/popup/modules/materials.js",
+      "kind": "script",
+      "summary": "Load-time statements of the materials feature (window.* resolvers, exports). Its functions live in frontend/materials/ and backend/materials/."
+    },
+    {
+      "id": "spectrum_extension/popup/modules/liquid-glass.js",
+      "kind": "script",
+      "summary": "window.LiquidGlass: glass theme wallpaper and effects; calls window.setAppTheme"
+    },
+    {
+      "id": "spectrum_extension/popup/pptx_viewer.html",
+      "kind": "html",
+      "summary": "Standalone PPTX/document preview page opened by the materials feature; loads the pptx-vanilla-viewer lib, the frontend/styles/ sheets and pptx_viewer.js"
+    },
+    {
+      "id": "spectrum_extension/popup/pptx_viewer.js",
+      "kind": "script",
+      "summary": "Preview page controller: reads the pending_pptx_preview / active_doc_preview keys from chrome.storage. No other file in spectrum_extension/ mentions those keys (checked 2026-12-01)."
+    },
+    {
+      "id": "spectrum_extension/backend/background/",
+      "kind": "folder",
+      "summary": "Service worker (background.js): deadline-driven one-shot alarm for auto-attendance, desktop notifications, file preview fetch, form attendance submit. Handles LOG_EVENT, UPDATE_ALARM_SETTINGS, CHECK_ATTENDANCE_NOW, SUBMIT_ATTENDANCE_FORM, FETCH_FILE_PREVIEW."
+    },
+    {
+      "id": "spectrum_extension/backend/fetchers/",
+      "kind": "folder",
+      "summary": "Scrapers for spectrum.um.edu.my: courses, materials, announcements, assignments, attendance, date parsing; exports.js puts them on window"
+    },
+    {
+      "id": "spectrum_extension/backend/sync/",
+      "kind": "folder",
+      "summary": "Cache boot, login detection and watcher, sync progress ticker, refreshActivities master sync"
+    },
+    {
+      "id": "spectrum_extension/backend/attendance/",
+      "kind": "folder",
+      "summary": "Live attendance probing, single-course sync, quick auto-take, submitCourseAttendance, PIN modal, hero next-class card. Sends CHECK_ATTENDANCE_NOW and SUBMIT_ATTENDANCE_FORM."
+    },
+    {
+      "id": "spectrum_extension/backend/timetable/",
+      "kind": "folder",
+      "summary": "Timetable data: session building, ICS/location/override storage"
+    },
+    {
+      "id": "spectrum_extension/backend/materials/",
+      "kind": "folder",
+      "summary": "Moodle file resolution and file helpers for the materials explorer"
+    },
+    {
+      "id": "spectrum_extension/frontend/core/",
+      "kind": "folder",
+      "summary": "Shared popup state and setup: CSP DOMParser patch and diagnostics, global data state with window live bindings, i18n (en/bm/zh) and t(), theme, helpers, and the *-globals.js files that hold the top-level lets for popup, timetable and materials"
+    },
+    {
+      "id": "spectrum_extension/frontend/boot/",
+      "kind": "folder",
+      "summary": "popup-boot-1..6.js: the boot statements of the old DOMContentLoaded handler, in order, awaited by popup/popup.js"
+    },
+    {
+      "id": "spectrum_extension/frontend/activities/",
+      "kind": "folder",
+      "summary": "Activities tab: deadline/hidden helpers, card view models and HTML, attendance cards, timeline spine, by-course feed and sidebar rail, tabs/sort/date range, list and timeline renderers"
+    },
+    {
+      "id": "spectrum_extension/frontend/calendar/",
+      "kind": "folder",
+      "summary": "UM academic semester engine, calendar view, day agenda, full-tab day-by-day list"
+    },
+    {
+      "id": "spectrum_extension/frontend/surfaces/",
+      "kind": "folder",
+      "summary": "Surface and mode detection (popup / full tab / floating / detached), header logo, auth banners and card tooltips"
+    },
+    {
+      "id": "spectrum_extension/frontend/preferences/",
+      "kind": "folder",
+      "summary": "Preferences tab: auto-attendance UI, preferences save/revert and privacy consent, glass studio live tuner"
+    },
+    {
+      "id": "spectrum_extension/frontend/modals/",
+      "kind": "folder",
+      "summary": "OCC setup modal, announcement and test modals, about modal, search and other small UI"
+    },
+    {
+      "id": "spectrum_extension/frontend/timetable/",
+      "kind": "folder",
+      "summary": "Timetable tab UI: grid, mode and modals, image export, controls"
+    },
+    {
+      "id": "spectrum_extension/frontend/materials/",
+      "kind": "folder",
+      "summary": "Materials tab UI: course tree, previews, download and filters"
+    },
+    {
+      "id": "spectrum_extension/frontend/due-updates/",
+      "kind": "folder",
+      "summary": "Full-tab Due and Updates views: shared course filter, collapsible sections, countdowns, saved view state and rail badges, plus the Due and Updates renderers."
+    },
+    {
+      "id": "spectrum_extension/frontend/content/",
+      "kind": "folder",
+      "summary": "Content script + css on spectrum.um.edu.my: floating capsule and iframe panel hosting popup.html?mode=floating, Present pre-selection on attendance forms, module-hash deep links. Handles OPEN_FLOATING_PANEL / TOGGLE_FLOATING_PANEL."
+    },
+    {
+      "id": "spectrum_extension/frontend/styles/",
+      "kind": "folder",
+      "summary": "All popup CSS as NN-name.css files in feature subfolders (base, surfaces, activities, modals, materials, preferences, timetable, glass). The NN prefix is the load order in popup.html; glass/ loads last and overrides earlier rules on purpose."
+    },
+    {
+      "id": "spectrum_extension/frontend/styles/calendar/",
+      "kind": "folder",
+      "summary": "Stylesheet for the full-tab calendar month view: toolbar, rounded day cells, event lines and the always-open day panel layout"
+    },
+    {
+      "id": "spectrum_extension/frontend/styles/base/fonts/",
+      "kind": "asset",
+      "summary": "6 self-hosted woff2 fonts used by base/01-fonts.css"
+    },
+    {
+      "id": "spectrum_extension/libs/",
+      "kind": "lib",
+      "summary": "Vendored, never edited: jszip, pdf.js + worker, pptx-vanilla-viewer bundle and styles"
+    },
+    {
+      "id": "spectrum_extension/icons/",
+      "kind": "asset",
+      "summary": "Manifest icons, logos, exam icon, tip-jar QR"
+    }
+  ],
+  "edges": [
+    { "from": "spectrum_extension/manifest.json", "to": "spectrum_extension/popup/popup.html", "type": "includes", "detail": "action.default_popup" },
+    { "from": "spectrum_extension/manifest.json", "to": "spectrum_extension/backend/background/", "type": "includes", "detail": "background.service_worker" },
+    { "from": "spectrum_extension/manifest.json", "to": "spectrum_extension/frontend/content/", "type": "includes", "detail": "content_scripts js + css, document_idle" },
+    { "from": "spectrum_extension/popup/popup.html", "to": "spectrum_extension/popup/theme-init.js", "type": "includes", "detail": "first, in <head>, before CSS" },
+    { "from": "spectrum_extension/popup/popup.html", "to": "spectrum_extension/frontend/styles/", "type": "includes", "detail": "35 stylesheet links in NN order" },
+    { "from": "spectrum_extension/popup/popup.html", "to": "spectrum_extension/frontend/styles/calendar/", "type": "includes", "detail": "37-calendar-month.css, after the due-updates sheet" },
+    { "from": "spectrum_extension/popup/popup.html", "to": "spectrum_extension/libs/", "type": "includes", "detail": "jszip, pdf.js before app scripts" },
+    { "from": "spectrum_extension/popup/popup.html", "to": "spectrum_extension/popup/modules/utils.js", "type": "includes", "detail": "first app script" },
+    { "from": "spectrum_extension/popup/popup.html", "to": "spectrum_extension/backend/timetable/", "type": "includes", "detail": "after frontend/core/timetable-globals.js" },
+    { "from": "spectrum_extension/popup/popup.html", "to": "spectrum_extension/frontend/timetable/", "type": "includes", "detail": "before popup/modules/timetable.js" },
+    { "from": "spectrum_extension/popup/popup.html", "to": "spectrum_extension/popup/modules/timetable.js", "type": "includes", "detail": "after its feature files" },
+    { "from": "spectrum_extension/popup/popup.html", "to": "spectrum_extension/backend/fetchers/", "type": "includes", "detail": "after timetable, before materials" },
+    { "from": "spectrum_extension/popup/popup.html", "to": "spectrum_extension/frontend/materials/", "type": "includes", "detail": "after frontend/core/materials-globals.js" },
+    { "from": "spectrum_extension/popup/popup.html", "to": "spectrum_extension/backend/materials/", "type": "includes", "detail": "interleaved with frontend/materials/" },
+    { "from": "spectrum_extension/popup/popup.html", "to": "spectrum_extension/popup/modules/materials.js", "type": "includes", "detail": "after its feature files" },
+    { "from": "spectrum_extension/popup/popup.html", "to": "spectrum_extension/popup/modules/liquid-glass.js", "type": "includes", "detail": "after materials" },
+    { "from": "spectrum_extension/popup/popup.html", "to": "spectrum_extension/frontend/core/", "type": "includes", "detail": "csp-diagnostics, state, i18n, theme, helpers, popup-globals before the feature files" },
+    { "from": "spectrum_extension/popup/popup.html", "to": "spectrum_extension/frontend/activities/", "type": "includes", "detail": "popup feature files" },
+    { "from": "spectrum_extension/popup/popup.html", "to": "spectrum_extension/frontend/calendar/", "type": "includes", "detail": "popup feature files" },
+    { "from": "spectrum_extension/popup/popup.html", "to": "spectrum_extension/frontend/surfaces/", "type": "includes", "detail": "popup feature files" },
+    { "from": "spectrum_extension/popup/popup.html", "to": "spectrum_extension/frontend/due-updates/", "type": "includes", "detail": "popup feature files" },
+    { "from": "spectrum_extension/popup/popup.html", "to": "spectrum_extension/frontend/preferences/", "type": "includes", "detail": "popup feature files; glass-tuner.js loads last, after popup.js" },
+    { "from": "spectrum_extension/popup/popup.html", "to": "spectrum_extension/frontend/modals/", "type": "includes", "detail": "popup feature files" },
+    { "from": "spectrum_extension/popup/popup.html", "to": "spectrum_extension/backend/sync/", "type": "includes", "detail": "popup feature files" },
+    { "from": "spectrum_extension/popup/popup.html", "to": "spectrum_extension/backend/attendance/", "type": "includes", "detail": "popup feature files" },
+    { "from": "spectrum_extension/popup/popup.html", "to": "spectrum_extension/frontend/boot/", "type": "includes", "detail": "popup-boot-1..6 after every feature file" },
+    { "from": "spectrum_extension/popup/popup.html", "to": "spectrum_extension/popup/popup.js", "type": "includes", "detail": "after the boot files; awaits them" },
+    { "from": "spectrum_extension/popup/pptx_viewer.html", "to": "spectrum_extension/libs/", "type": "includes", "detail": "pptx-vanilla-viewer bundle + styles" },
+    { "from": "spectrum_extension/popup/pptx_viewer.html", "to": "spectrum_extension/frontend/styles/", "type": "includes", "detail": "same stylesheet links as popup.html" },
+    { "from": "spectrum_extension/popup/pptx_viewer.html", "to": "spectrum_extension/frontend/styles/calendar/", "type": "includes", "detail": "same calendar stylesheet link as popup.html" },
+    { "from": "spectrum_extension/popup/pptx_viewer.html", "to": "spectrum_extension/popup/pptx_viewer.js", "type": "includes", "detail": "page controller" },
+    { "from": "spectrum_extension/frontend/styles/", "to": "spectrum_extension/frontend/styles/base/fonts/", "type": "includes", "detail": "@font-face in base/01-fonts.css" },
+    { "from": "spectrum_extension/frontend/materials/", "to": "spectrum_extension/popup/pptx_viewer.html", "type": "calls", "detail": "opens pptx_viewer.html?url=...&title=..." },
+    { "from": "spectrum_extension/frontend/materials/", "to": "spectrum_extension/libs/", "type": "calls", "detail": "JSZip for office files and course packs; pdfjsLib for previews" },
+    { "from": "spectrum_extension/popup/modules/materials.js", "to": "spectrum_extension/backend/fetchers/", "type": "calls", "detail": "resolves window.fetchCourseMaterialsDirectly / fetchEnrolledCoursesDirectly once, at script eval time" },
+    { "from": "spectrum_extension/backend/sync/", "to": "spectrum_extension/backend/fetchers/", "type": "calls", "detail": "refreshActivities drives every fetcher" },
+    { "from": "spectrum_extension/popup/modules/liquid-glass.js", "to": "spectrum_extension/frontend/core/", "type": "calls", "detail": "window.setAppTheme when glass is activated" },
+    { "from": "spectrum_extension/backend/attendance/", "to": "spectrum_extension/backend/background/", "type": "message", "detail": "CHECK_ATTENDANCE_NOW, SUBMIT_ATTENDANCE_FORM" },
+    { "from": "spectrum_extension/backend/background/", "to": "spectrum_extension/frontend/content/", "type": "message", "detail": "TOGGLE_FLOATING_PANEL for Alt+S, re-injecting content.js/css if needed" },
+    { "from": "spectrum_extension/frontend/content/", "to": "spectrum_extension/backend/background/", "type": "message", "detail": "LOG_EVENT, DATA_UPDATED after auto-submit" },
+    { "from": "spectrum_extension/frontend/content/", "to": "spectrum_extension/popup/popup.html", "type": "includes", "detail": "iframes popup.html?mode=floating and ?mode=full" },
+    { "from": "spectrum_extension/frontend/core/", "to": "spectrum_extension/popup/popup.html", "type": "message", "detail": "LANGUAGE_CHANGED (i18n.js) and THEME_CHANGED (theme-and-bindings.js) broadcast to the other open popup surfaces, which also handle them" },
+    { "from": "spectrum_extension/frontend/boot/", "to": "spectrum_extension/backend/background/", "type": "message", "detail": "UPDATE_ALARM_SETTINGS, LOG_EVENT" },
+    { "from": "spectrum_extension/frontend/preferences/", "to": "spectrum_extension/backend/background/", "type": "message", "detail": "DATA_UPDATED after a cache save" },
+    { "from": "spectrum_extension/frontend/materials/", "to": "spectrum_extension/backend/background/", "type": "message", "detail": "LOG_EVENT" },
+    { "from": "spectrum_extension/frontend/boot/", "to": "spectrum_extension/frontend/content/", "type": "message", "detail": "chrome.tabs.sendMessage OPEN_FLOATING_PANEL; window.postMessage TOGGLE_SPECTRUM_PIN / CLOSE_SPECTRUM_FLOATING to the host page" },
+    { "from": "spectrum_extension/backend/background/", "to": "spectrum_extension/frontend/boot/", "type": "message", "detail": "DATA_UPDATED after a background attendance check; handled in popup-boot-6.js" },
+    { "from": "spectrum_extension/backend/sync/", "to": "spectrum_extension/backend/background/", "type": "storage", "detail": "shared keys: cachedAttendances, autoAttendanceEnabled/Interval, autoAttendanceLogs, nextAttendanceCheckAt, lastAttendanceCheckTime" },
+    { "from": "spectrum_extension/backend/sync/", "to": "spectrum_extension/frontend/materials/", "type": "storage", "detail": "shared cachedCoursesData + cachedCoursesTime; materials keeps its own materialsDefaultSettings, which can drift from popup defaultSettings" },
+    { "from": "spectrum_extension/popup/modules/timetable.js", "to": "spectrum_extension/backend/sync/", "type": "storage", "detail": "cross-window live sync via storage.onChanged, guarded by window._hasTimetableStorageListener" },
+    { "from": "spectrum_extension/popup/theme-init.js", "to": "spectrum_extension/frontend/core/", "type": "storage", "detail": "reads localStorage spectrum_theme written by setAppTheme; spectrum_custom_bg written by liquid-glass.js" },
+    { "from": "spectrum_extension/frontend/surfaces/", "to": "spectrum_extension/frontend/due-updates/", "type": "calls", "detail": "setFullTabMode calls renderDueView / renderUpdatesView" },
+    { "from": "spectrum_extension/frontend/due-updates/", "to": "spectrum_extension/frontend/activities/", "type": "storage", "detail": "reads hiddenAssignmentIds through isAssignmentHidden; owns dueLayout, updatesGrouping, dueUpdatesHiddenCourses, dueUpdatesCollapsed, starredAnnouncementIds, updatesLastSeenAt, updatesSeenIds" }
+  ]
+}
