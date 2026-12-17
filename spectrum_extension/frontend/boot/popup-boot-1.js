@@ -593,7 +593,7 @@ function popupBoot1() {
   railBtnPref = document.getElementById('rail-btn-pref');
   railBtnMat = document.getElementById('rail-btn-mat');
 
-  hasUnsavedPreferences = false;
+  prefSetUnsaved(false);
 
   if (railModeDue) railModeDue.addEventListener('click', () => setFullTabMode('due'));
   if (railModeCalendar) railModeCalendar.addEventListener('click', () => setFullTabMode('calendar'));

@@ -55,23 +55,15 @@ function popupBoot3() {
       infoBox.style.display = 'none';
     });
   }
+  prefInitLayout(); prefSetUnsaved(false); prefSyncCapsuleSegment();
   selCapsuleStyle = document.getElementById('sel-course-capsule-style');
-  badgeCapsuleStyle = document.getElementById('pref-capsule-style-badge');
   courseFilterLabelStyle = stored.courseFilterLabelStyle || 'code';
   if (selCapsuleStyle) {
     selCapsuleStyle.value = courseFilterLabelStyle;
-    if (badgeCapsuleStyle) {
-      badgeCapsuleStyle.textContent = (courseFilterLabelStyle === 'acronym') 
-        ? t('settings', 'capsuleStyleBadgeAcronym') 
-        : t('settings', 'capsuleStyleBadgeCode');
-    }
+    prefSyncCapsuleSegment();
     selCapsuleStyle.addEventListener('change', async () => {
       courseFilterLabelStyle = selCapsuleStyle.value;
-      if (badgeCapsuleStyle) {
-        badgeCapsuleStyle.textContent = (courseFilterLabelStyle === 'acronym') 
-          ? t('settings', 'capsuleStyleBadgeAcronym') 
-          : t('settings', 'capsuleStyleBadgeCode');
-      }
+      prefSyncCapsuleSegment();
       await chrome.storage.local.set({ courseFilterLabelStyle: courseFilterLabelStyle });
       renderPopupMonograms();
     });
@@ -172,6 +164,8 @@ function popupBoot3() {
     const autoAtt = chkAutoAttendance ? chkAutoAttendance.checked : true;
     const autoInt = selAttendanceInterval ? parseInt(selAttendanceInterval.value, 10) : 240;
 
+    const semStartVal = prefSemStartInput ? (prefSemStartInput.value || '').trim() : customSem1StartDate;
+    customSem1StartDate = (semStartVal === '2026-10-05') ? '' : semStartVal;
     await chrome.storage.local.set({
       materialsOnly: chkMaterialsOnly ? chkMaterialsOnly.checked : (stored.materialsOnly !== false),
       excludeSystem: chkExcludeSystem ? chkExcludeSystem.checked : (stored.excludeSystem !== false),
@@ -183,10 +177,14 @@ function popupBoot3() {
       hiddenAttendanceIds: hiddenAttendanceIds,
       hiddenAttendanceDetails: hiddenAttendanceDetails,
       spineFocalRatio: spineFocalRatio,
-      courseFilterLabelStyle: (selCapsuleStyle ? selCapsuleStyle.value : courseFilterLabelStyle)
+      courseFilterLabelStyle: (selCapsuleStyle ? selCapsuleStyle.value : courseFilterLabelStyle),
+      customSem1StartDate: customSem1StartDate
     });
     courseFilterLabelStyle = selCapsuleStyle ? selCapsuleStyle.value : courseFilterLabelStyle;
     renderPopupMonograms();
+    if (typeof updateDateHeroHeader === 'function') updateDateHeroHeader(activeDateFilterObj || new Date());
+    if (typeof renderCalendarView === 'function') renderCalendarView(miniCalYear, miniCalMonth);
+    if (typeof updateFullTabHeader === 'function') updateFullTabHeader();
 
     chrome.runtime.sendMessage({ type: 'UPDATE_ALARM_SETTINGS' });
     try {
@@ -201,10 +199,7 @@ function popupBoot3() {
     } catch (e) {}
     setTimeout(renderNextCheckLabel, 600);
 
-    hasUnsavedPreferences = false;
-    const saveIcon = `<svg viewBox="0 0 24 24" class="footer-icon-svg" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path><polyline points="17 21 17 13 7 13 7 21"></polyline><polyline points="7 3 7 8 15 8"></polyline></svg>`;
-    btnSaveSettings.innerHTML = `${saveIcon} <span>✔ Saved!</span>`;
-    setTimeout(() => { btnSaveSettings.innerHTML = `${saveIcon} <span>Save Preferences</span>`; }, 1500);
+    prefSetUnsaved(false);
     updatePreferencesStorageStats();
 
     // CRITICAL: Synchronize all attendances with new preferences immediately!
@@ -229,11 +224,13 @@ function popupBoot3() {
   if (prefPaneContainer) {
     prefPaneContainer.addEventListener('input', (e) => {
       if (e.target.closest('#btn-clear-cache') || e.target.closest('#btn-save-settings')) return;
-      hasUnsavedPreferences = true;
+      if (e.target.closest('[data-pref-autosave]')) return;
+      prefSetUnsaved(true);
     });
     prefPaneContainer.addEventListener('change', (e) => {
       if (e.target.closest('#btn-clear-cache') || e.target.closest('#btn-save-settings')) return;
-      hasUnsavedPreferences = true;
+      if (e.target.closest('[data-pref-autosave]')) return;
+      prefSetUnsaved(true);
     });
   }
 
@@ -337,13 +334,6 @@ function popupBoot3() {
       if (defaultOccInput) defaultOccInput.value = '';
       if (quickOccInput) quickOccInput.value = '';
 
-      if (occCoursesTable) {
-        occCoursesTable.querySelectorAll('.occ-table-input').forEach(inp => {
-          inp.value = '';
-          inp.placeholder = 'Default';
-        });
-      }
-
       attendancesData.forEach(a => {
         a.userOcc = '';
       });
@@ -356,12 +346,10 @@ function popupBoot3() {
 
       logDiag('OCC:Reset', '✔ All OCC preferences cleared (Reset to None).');
 
-      btnResetAllOcc.textContent = '✔ All Cleared!';
       if (resetOccStatus) {
         resetOccStatus.style.display = 'block';
         setTimeout(() => { resetOccStatus.style.display = 'none'; }, 2500);
       }
-      setTimeout(() => { btnResetAllOcc.textContent = '🗑️ Clear All OCC'; }, 1800);
 
       renderAllActivities();
       renderTimelineVisualizer();

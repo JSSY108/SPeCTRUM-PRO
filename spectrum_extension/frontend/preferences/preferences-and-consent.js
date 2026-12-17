@@ -57,11 +57,6 @@
       customSem1StartDate = stored.customSem1StartDate || '';
       courseFilterLabelStyle = stored.courseFilterLabelStyle || 'code';
       if (selCapsuleStyle) selCapsuleStyle.value = courseFilterLabelStyle;
-      if (badgeCapsuleStyle) {
-        badgeCapsuleStyle.textContent = (courseFilterLabelStyle === 'acronym') 
-          ? t('settings', 'capsuleStyleBadgeAcronym') 
-          : t('settings', 'capsuleStyleBadgeCode');
-      }
       renderPopupMonograms();
       const prefSemStartInput = document.getElementById('pref-sem-start-input');
       if (prefSemStartInput) prefSemStartInput.value = customSem1StartDate;
@@ -69,7 +64,9 @@
       popupRenderHiddenAttendanceSettings();
       popupRenderHiddenAssignmentSettings();
       updatePreferencesStorageStats();
-      hasUnsavedPreferences = false;
+      prefSyncCapsuleSegment();
+      prefUpdateOccSummary();
+      prefSetUnsaved(false);
     } catch (e) {
       console.warn('Revert preferences error:', e);
     }

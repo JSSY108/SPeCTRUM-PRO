@@ -226,7 +226,6 @@ let btnAutoAttInfo;
 let infoBox;
 let btnCloseInfo;
 let selCapsuleStyle;
-let badgeCapsuleStyle;
 let prefSemStartInput;
 let btnResetSemStart;
 let btnDefaultOccMinus;

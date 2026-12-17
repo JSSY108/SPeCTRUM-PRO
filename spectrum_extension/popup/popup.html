@@ -793,324 +793,13 @@
 
       <!-- TAB 3: Preferences -->
       <section id="tab-filters" class="tab-content preferences-pane" style="display:none;">
-        
-        <!-- CARD 1: OCCURRENCE (OCC) SETTINGS -->
-        <div class="pref-card" id="group-occ-settings">
-          <div class="pref-card-header">
-            <div class="pref-card-title-wrap">
-              <span class="pref-bullet pref-bullet-black">●</span>
-              <h3 class="pref-card-title">OCCURRENCE (OCC) SETTINGS</h3>
-            </div>
-          </div>
-          <p class="pref-card-desc">Cohort occurrence (OCC) groups are auto-detected for your courses. You can customize them per-course below.</p>
 
-          <!-- Per-Course Overrides Subhead -->
-          <div class="pref-subhead-row">
-            <span class="pref-subhead-title">PER-COURSE ENROLLED OVERRIDES</span>
-            <div style="display:flex;gap:8px;align-items:center;">
-              <button type="button" id="btn-autodetect-all-occ" class="btn-pref-autodetect" title="Auto-detect class occurrences from SPeCTRUM">⚡ Auto-Detect</button>
-              <button type="button" id="btn-reset-all-occ" class="btn-pref-reset" title="Reset all custom OCC numbers to default">↺ Reset All</button>
-            </div>
-          </div>
-          <div id="reset-occ-status" class="pref-status-toast" style="display:none;">✔ All OCC preferences cleared!</div>
-
-          <!-- Per-Course List Container -->
-          <div id="occ-courses-table" class="pref-courses-list">
-            <!-- Dynamically populated via renderOccPreferencesTable() -->
-          </div>
-        </div>
-
-        <!-- CARD 2: ACADEMIC CALENDAR & WEEK 1 START -->
-        <div class="pref-card" id="group-academic-calendar">
-          <div class="pref-card-header">
-            <div class="pref-card-title-wrap">
-              <span class="pref-bullet pref-bullet-black">●</span>
-              <h3 class="pref-card-title">ACADEMIC CALENDAR & WEEK 1 START</h3>
-            </div>
-            <span class="pref-badge pref-badge-subtle">CALIBRATION</span>
-          </div>
-          <p class="pref-card-desc">Calibrate the start Monday of Week 1 for accurate academic week numbering across your schedule, timeline, and timetable.</p>
-
-          <div class="pref-row-box" style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
-            <div class="pref-row-text">
-              <div class="pref-row-title">Semester 1 Week 1 Monday</div>
-              <div class="pref-row-subtitle" id="pref-sem-start-desc">Default: First Monday of October (5 Oct 2026)</div>
-            </div>
-            <div style="display:flex;align-items:center;gap:8px;">
-              <input type="date" id="pref-sem-start-input" class="pref-select" style="padding:4px 8px;font-family:'JetBrains Mono',monospace;font-size:11.5px;cursor:pointer;">
-              <button type="button" id="btn-reset-sem-start" class="pref-wireframe-btn" title="Reset to official UM default (5 Oct 2026)">Reset</button>
-            </div>
-          </div>
-        </div>
-
-        <!-- CARD 2B: COURSE FILTER CAPSULE DISPLAY -->
-        <div class="pref-card" id="group-course-capsules">
-          <div class="pref-card-header">
-            <div class="pref-card-title-wrap">
-              <span class="pref-bullet pref-bullet-black">●</span>
-              <h3 class="pref-card-title">COURSE FILTER CAPSULE DISPLAY</h3>
-            </div>
-            <span class="pref-badge pref-badge-subtle" id="pref-capsule-style-badge">CODE</span>
-          </div>
-          <p class="pref-card-desc">Choose whether calendar course filter capsules display subject course codes or name acronyms (initials).</p>
-
-          <div class="pref-row-box" style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
-            <div class="pref-row-text">
-              <div class="pref-row-title">Capsule Label Format</div>
-              <div class="pref-row-subtitle" id="pref-capsule-style-desc">Select between Course Code (WIA2001) or Course Acronym (DB, SAD)</div>
-            </div>
-            <div style="display:flex;align-items:center;gap:8px;">
-              <select id="sel-course-capsule-style" class="pref-select" style="min-width:160px;cursor:pointer;">
-                <option value="code">Subject Code (WIA2001)</option>
-                <option value="acronym">Acronym / Initials (DB)</option>
-              </select>
-            </div>
-          </div>
-        </div>
-
-        <!-- CARD 2C: CUSTOM WALLPAPER & LIQUID GLASS -->
-        <div class="pref-card" id="group-custom-wallpaper">
-          <div class="pref-card-header">
-            <div class="pref-card-title-wrap">
-              <span class="pref-bullet pref-bullet-black">●</span>
-              <h3 class="pref-card-title">CUSTOM WALLPAPER & LIQUID GLASS</h3>
-            </div>
-            <span class="pref-badge pref-badge-subtle" id="pref-wallpaper-badge">SOLID (OFF)</span>
-          </div>
-          <p class="pref-card-desc">Personalize your academic companion with custom wallpaper and refractive liquid glass. Switch seamlessly between Swiss Light, Obsidian Dark, and Liquid Glass in the header.</p>
-
-          <div class="pref-row-box" style="flex-direction:column;gap:12px;align-items:stretch;">
-            <div style="display:flex;justify-content:space-between;align-items:center;">
-              <span class="pref-row-title">Background Image</span>
-              <div style="display:flex;gap:8px;">
-                <label for="input-custom-bg-file" class="pref-wireframe-btn" style="cursor:pointer;margin:0;">
-                  📁 Upload Photo
-                </label>
-                <input type="file" id="input-custom-bg-file" accept="image/*" style="display:none;">
-                <button type="button" id="btn-remove-custom-bg" class="pref-wireframe-btn" style="display:none;color:#EF4444;">✕ Remove</button>
-              </div>
-            </div>
-
-            <div style="display:flex;gap:8px;align-items:center;">
-              <input type="url" id="input-custom-bg-url" class="pref-select" placeholder="Or paste image URL (https://...)" style="flex:1;">
-              <button type="button" id="btn-apply-bg-url" class="pref-wireframe-btn">Apply</button>
-            </div>
-
-            <div id="wallpaper-preview-wrap" style="display:none;position:relative;height:70px;border-radius:8px;overflow:hidden;border:1px solid rgba(255,255,255,0.15);background-size:cover;background-position:center;">
-              <div style="position:absolute;inset:0;background:rgba(0,0,0,0.3);display:flex;align-items:center;justify-content:center;">
-                <div style="background:rgba(255,255,255,0.2);backdrop-filter:blur(8px);padding:4px 12px;border-radius:12px;border:1px solid rgba(255,255,255,0.3);font-size:11px;font-weight:700;color:#fff;">
-                  Liquid Glass Preview
-                </div>
-              </div>
-            </div>
-
-            <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
-              <span class="pref-label-muted" style="font-size:11px;font-weight:600;white-space:nowrap;">Presets:</span>
-              <button type="button" class="pref-wireframe-btn pref-bg-preset-btn" data-preset="aurora">🌌 Aurora</button>
-              <button type="button" class="pref-wireframe-btn pref-bg-preset-btn" data-preset="sunset">🌅 Sunset</button>
-              <button type="button" class="pref-wireframe-btn pref-bg-preset-btn" data-preset="cyber">🌃 Cyber</button>
-              <button type="button" class="pref-wireframe-btn pref-bg-preset-btn" data-preset="minimal">🏔️ Minimal</button>
-            </div>
-          </div>
-
-          <div class="pref-row-box" id="pref-glass-tuner-row" style="flex-direction:column;gap:12px;align-items:stretch;margin-top:10px;display:none;">
-            <div style="display:flex;justify-content:space-between;align-items:center;">
-              <span class="pref-row-title">Glass Effect Style</span>
-              <select id="sel-glass-effect-style" class="pref-select" style="min-width:160px;cursor:pointer;">
-                <option value="liquid">Liquid Glass (Refractive)</option>
-                <option value="frosted">Frosted Acrylic (Smooth)</option>
-              </select>
-            </div>
-
-            <div style="display:flex;justify-content:space-between;align-items:center;">
-              <span class="pref-label-muted" style="font-size:11.5px;font-weight:600;">Blur Intensity: <b id="val-glass-blur-label">18px</b></span>
-              <input type="range" id="slider-glass-blur" min="4" max="36" value="18" step="2" class="pref-slider" style="width:160px;">
-            </div>
-
-            <div style="display:flex;justify-content:space-between;align-items:center;">
-              <span class="pref-label-muted" style="font-size:11.5px;font-weight:600;">Glass Shading / Darkness: <b id="val-glass-tint-label">28%</b></span>
-              <input type="range" id="slider-glass-tint" min="10" max="80" value="28" step="2" class="pref-slider" style="width:160px;">
-            </div>
-          </div>
-        </div>
-
-        <!-- CARD 3: ATTENDANCE AUTOMATION -->
-        <div class="pref-card" id="group-attendance-automation">
-          <div class="pref-card-header">
-            <div class="pref-card-title-wrap">
-              <span class="pref-bullet pref-bullet-green" id="pref-auto-att-bullet">●</span>
-              <h3 class="pref-card-title">ATTENDANCE AUTOMATION</h3>
-              <button type="button" class="pref-info-btn" id="btn-auto-att-info" title="How does auto-attendance work?" aria-label="Auto-attendance guide">
-                <svg viewBox="0 0 24 24" class="icon-svg" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                  <circle cx="12" cy="12" r="10"></circle>
-                  <line x1="12" y1="16" x2="12" y2="12"></line>
-                  <line x1="12" y1="8" x2="12.01" y2="8"></line>
-                </svg>
-              </button>
-            </div>
-            <span class="pref-badge pref-badge-active" id="pref-auto-att-badge">DAEMON ACTIVE</span>
-          </div>
-
-          <!-- Collapsible Friendly Explanation Card (Toggled by Info Icon) -->
-          <div class="pref-info-box" id="pref-auto-att-info-box" style="display: none;">
-            <div class="pref-info-header">
-              <span class="pref-info-title">💡 How Auto-Attendance Works</span>
-              <button type="button" class="pref-info-close" id="btn-close-auto-att-info" title="Close guide">✕</button>
-            </div>
-            <div class="pref-info-content">
-              <div class="pref-info-step">
-                <span class="pref-info-step-icon">🎯</span>
-                <div class="pref-info-step-text">
-                  <strong>During Class Time:</strong> SPeCTRUM Pro wakes up 4 minutes before your class starts, then checks every 2 minutes while attendance is open. Once marked, it goes back to sleep.
-                </div>
-              </div>
-              <div class="pref-info-step">
-                <span class="pref-info-step-icon">🛡️</span>
-                <div class="pref-info-step-text">
-                  <strong>Safety Re-Scan (Validation Cadence):</strong> When no class is active, it checks periodically (e.g. every 2 or 4 hours) just in case a lecturer scheduled a surprise class.
-                </div>
-              </div>
-              <div class="pref-info-step">
-                <span class="pref-info-step-icon">🌙</span>
-                <div class="pref-info-step-text">
-                  <strong>Night Sleep (11:00 PM – 7:30 AM):</strong> No classes happen at night! It pauses completely while you sleep to save battery, and automatically resumes at <strong>7:45 AM</strong>.
-                </div>
-              </div>
-              <div class="pref-info-step">
-                <span class="pref-info-step-icon">🔑</span>
-                <div class="pref-info-step-text">
-                  <strong>Password Classes:</strong> If a lecturer requires an attendance PIN, a prompt will pop up so you can easily enter it.
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Automation Row Box -->
-          <div class="pref-row-box pref-automation-box">
-            <div class="pref-automation-left">
-              <div class="pref-icon-box">
-                <svg viewBox="0 0 24 24" class="pref-icon-svg" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                  <line x1="12" y1="5" x2="12" y2="19"></line>
-                  <line x1="5" y1="12" x2="19" y2="12"></line>
-                </svg>
-              </div>
-              <div class="pref-row-text">
-                <div class="pref-row-title">Enable auto-attendance check</div>
-                <div class="pref-row-subtitle" id="pref-auto-att-sub">Wakes up exactly when a class check-in opens, then marks attendance</div>
-              </div>
-            </div>
-            <label class="pref-switch">
-              <input type="checkbox" id="chk-auto-attendance" checked>
-              <span class="pref-switch-slider"></span>
-            </label>
-          </div>
-
-          <!-- Safety re-scan Sub-Row -->
-          <div class="pref-interval-row">
-            <span class="pref-interval-label">Safety re-scan:</span>
-            <select id="sel-attendance-interval" class="pref-select">
-              <option value="30">Every 30 minutes</option>
-              <option value="60">Every 1 hour</option>
-              <option value="120">Every 2 hours</option>
-              <option value="240" selected>Every 4 hours (Recommended)</option>
-              <option value="720">Every 12 hours</option>
-            </select>
-          </div>
-          <div class="pref-interval-row">
-            <span class="pref-interval-label">Next check:</span>
-            <span class="pref-interval-note" id="pref-next-check-label">Calculating…</span>
-          </div>
-        </div>
-
-        <!-- CARD 3: HIDDEN DUPLICATE ATTENDANCES -->
-        <div class="pref-card" id="group-hidden-attendance">
-          <div class="pref-card-header">
-            <div class="pref-card-title-wrap">
-              <span class="pref-bullet pref-bullet-black">●</span>
-              <h3 class="pref-card-title">HIDDEN DUPLICATE ATTENDANCES</h3>
-            </div>
-            <span class="pref-badge pref-badge-subtle">REDUNDANCY</span>
-          </div>
-          <p class="pref-card-desc">Redundant slots filtered from daily timeline view.</p>
-
-          <!-- Hidden Activities Summary Box -->
-          <div class="pref-row-box pref-hidden-summary-box">
-            <span id="pref-hidden-count" class="pref-mono-title">0 Hidden Activities</span>
-            <button type="button" id="btn-restore-all-att" class="pref-wireframe-btn">Restore All</button>
-          </div>
-
-          <!-- List of Hidden Activities -->
-          <div id="hidden-att-list" class="pref-hidden-list">
-            <!-- Dynamically populated via renderHiddenAttendanceSettings() -->
-          </div>
-        </div>
-
-        <!-- CARD: EXCLUDED / HIDDEN ASSIGNMENTS -->
-        <div class="pref-card" id="group-hidden-assignments">
-          <div class="pref-card-header">
-            <div class="pref-card-title-wrap">
-              <span class="pref-bullet pref-bullet-black">●</span>
-              <h3 class="pref-card-title">EXCLUDED / HIDDEN ASSIGNMENTS</h3>
-            </div>
-            <span class="pref-badge pref-badge-subtle">CUSTOM OCC</span>
-          </div>
-          <p class="pref-card-desc">Assignments not required for your OCC or dismissed from your pending submissions.</p>
-
-          <!-- Hidden Assignments Summary Box -->
-          <div class="pref-row-box pref-hidden-summary-box">
-            <span id="pref-hidden-assign-count" class="pref-mono-title">0 Excluded Assignments</span>
-            <button type="button" id="btn-restore-all-assign" class="pref-wireframe-btn">Restore All</button>
-          </div>
-
-          <!-- List of Hidden Assignments -->
-          <div id="hidden-assign-list" class="pref-hidden-list">
-            <!-- Dynamically populated via renderHiddenAssignmentSettings() -->
-          </div>
-        </div>
-
-        <!-- CARD 4: TIMELINE DOT TRIGGER POSITION -->
-        <div class="pref-card" id="group-timeline-focal">
-          <div class="pref-card-header">
-            <div class="pref-card-title-wrap">
-              <span class="pref-bullet pref-bullet-black">●</span>
-              <h3 class="pref-card-title">TIMELINE DOT TRIGGER POSITION</h3>
-            </div>
-            <span class="pref-badge pref-badge-subtle" id="pref-spine-focal-badge">50% MID</span>
-          </div>
-          <p class="pref-card-desc">Adjust the vertical screen position where timeline date dots animate and light up solid black as activities scroll past.</p>
-          <div class="pref-row-box" style="flex-direction:column;gap:12px;align-items:stretch;">
-            <div style="display:flex;justify-content:space-between;align-items:center;">
-              <span class="pref-label-primary" style="font-size:12px;font-weight:700;">Focal Trigger Height</span>
-              <span id="pref-spine-focal-label" class="pref-mono-title" style="font-size:12px;font-weight:800;">50% (Middle of Screen)</span>
-            </div>
-            <div style="display:flex;align-items:center;gap:12px;">
-              <span class="pref-label-muted" style="font-size:10px;font-weight:700;font-family:'JetBrains Mono',monospace;">TOP (15%)</span>
-              <input type="range" id="pref-spine-focal-slider" min="15" max="85" value="50" step="5" class="pref-slider" style="flex:1;cursor:pointer;">
-              <span class="pref-label-muted" style="font-size:10px;font-weight:700;font-family:'JetBrains Mono',monospace;">BOTTOM (85%)</span>
-            </div>
-            <div style="display:flex;gap:8px;margin-top:2px;">
-              <button type="button" class="pref-wireframe-btn btn-focal-preset" data-val="30">Upper (30%)</button>
-              <button type="button" class="pref-wireframe-btn btn-focal-preset" data-val="50">Middle (50% Default)</button>
-              <button type="button" class="pref-wireframe-btn btn-focal-preset" data-val="70">Lower (70%)</button>
-            </div>
-          </div>
-        </div>
-
-
-        <!-- STICKY ACTION FOOTER BAR -->
-        <div class="pref-sticky-footer">
-          <div class="pref-footer-left">
-            <button id="btn-clear-cache" class="pref-btn-clear" type="button">
-              <svg viewBox="0 0 24 24" class="footer-icon-svg" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="3 6 5 6 21 6"></polyline>
-                <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
-              </svg>
-              <span>Clear Cache</span>
-            </button>
-            <span id="pref-storage-size" class="pref-storage-size">42.4 KB</span>
-          </div>
-          <div class="pref-footer-right">
-            <button id="btn-save-settings" class="pref-btn-save" type="button">
+        <!-- Pinned head: page title + save status + Save button -->
+        <div class="pref-head">
+          <h2 class="pref-page-title" id="pref-page-title">Preferences</h2>
+          <div class="pref-savebar">
+            <span class="pref-save-status" id="pref-save-status" data-state="saved"><span class="pref-save-dot"></span><span id="pref-save-status-text">All changes saved</span></span>
+            <button id="btn-save-settings" class="pref-btn-save" type="button" disabled>
               <svg viewBox="0 0 24 24" class="footer-icon-svg" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path>
                 <polyline points="17 21 17 13 7 13 7 21"></polyline>
@@ -1118,6 +807,246 @@
               </svg>
               <span>Save Preferences</span>
             </button>
+          </div>
+        </div>
+
+        <!-- SECTION 1: COURSES -->
+        <div class="pref-section">
+          <h3 class="pref-section-title" id="pref-sec-courses">Courses</h3>
+          <div class="pref-card" id="group-occ-settings">
+            <div class="pref-row pref-row-toggle" id="pref-occ-row" role="button" tabindex="0" aria-expanded="false" aria-controls="pref-occ-body">
+              <span class="pref-row-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
+              <div class="pref-row-text">
+                <div class="pref-row-title" id="pref-occ-title">Your occurrences</div>
+                <div class="pref-row-subtitle" id="pref-occ-summary">Courses appear here after the first sync.</div>
+              </div>
+              <span class="pref-row-chevron" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
+            </div>
+            <div class="pref-occ-body" id="pref-occ-body" hidden>
+              <div class="pref-occ-actions">
+                <span class="pref-occ-hint" id="pref-occ-hint">Detected from SPeCTRUM. Change one if you attend a different group.</span>
+                <button type="button" id="btn-autodetect-all-occ" class="pref-btn-ghost" title="Auto-detect class occurrences from SPeCTRUM">Detect again</button>
+                <button type="button" id="btn-reset-all-occ" class="pref-btn-quiet" title="Reset all custom OCC numbers to default">Reset all</button>
+              </div>
+              <div id="reset-occ-status" class="pref-status-toast" style="display:none;">All OCC preferences cleared!</div>
+              <div id="occ-courses-table" class="pref-courses-list">
+                <!-- Dynamically populated via renderOccPreferencesTable() -->
+              </div>
+            </div>
+            <div class="pref-row" id="pref-capsule-row">
+              <span class="pref-row-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41 13.42 20.58a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><circle cx="7" cy="7" r="1.5"/></svg></span>
+              <div class="pref-row-text">
+                <div class="pref-row-title" id="pref-capsule-title">Filter labels</div>
+                <div class="pref-row-subtitle" id="pref-capsule-style-desc">How course filters are named, e.g. WIA1002</div>
+              </div>
+              <div class="pref-row-control">
+                <div class="pref-seg" id="pref-capsule-seg" role="group" aria-labelledby="pref-capsule-title">
+                  <button type="button" class="pref-seg-btn is-on" id="pref-seg-code" data-value="code" aria-pressed="true">Course code</button>
+                  <button type="button" class="pref-seg-btn" id="pref-seg-acronym" data-value="acronym" aria-pressed="false">Acronym</button>
+                </div>
+                <select id="sel-course-capsule-style" data-pref-autosave class="pref-select" hidden>
+                  <option value="code">Subject Code (WIA2001)</option>
+                  <option value="acronym">Acronym / Initials (DB)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SECTION 2: ATTENDANCE -->
+        <div class="pref-section">
+          <h3 class="pref-section-title" id="pref-sec-attendance">Attendance</h3>
+          <div class="pref-card" id="group-attendance-automation">
+            <div class="pref-row" id="pref-auto-att-row">
+              <span class="pref-row-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="M22 4 12 14.01l-3-3"/></svg></span>
+              <div class="pref-row-text">
+                <div class="pref-row-title" id="pref-auto-att-title">Auto-attendance</div>
+                <div class="pref-row-subtitle" id="pref-auto-att-sub">Wakes 4 minutes before each class, then checks every 2 minutes while check-in is open.</div>
+              </div>
+              <label class="pref-switch">
+                <input type="checkbox" id="chk-auto-attendance" data-pref-autosave checked>
+                <span class="pref-switch-slider"></span>
+              </label>
+            </div>
+            <div class="pref-row" id="pref-rescan-row">
+              <span class="pref-row-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36L21 8"/><path d="M21 3v5h-5"/></svg></span>
+              <div class="pref-row-text">
+                <div class="pref-row-title" id="pref-rescan-title">Safety re-scan</div>
+                <div class="pref-row-subtitle" id="pref-rescan-sub">Between classes, in case one is added.</div>
+                <div class="pref-row-subtitle"><span id="pref-next-check-prefix">Next check:</span> <span id="pref-next-check-label">Calculating…</span></div>
+              </div>
+              <div class="pref-row-control">
+                <select id="sel-attendance-interval" data-pref-autosave class="pref-select">
+                  <option value="30">Every 30 minutes</option>
+                  <option value="60">Every 1 hour</option>
+                  <option value="120">Every 2 hours</option>
+                  <option value="240" selected>Every 4 hours (Recommended)</option>
+                  <option value="720">Every 12 hours</option>
+                </select>
+              </div>
+            </div>
+            <button type="button" id="btn-auto-att-info" class="pref-row pref-row-link" aria-expanded="false" aria-controls="pref-auto-att-info-box">
+              <span class="pref-row-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg></span>
+              <div class="pref-row-text">
+                <div class="pref-row-title" id="pref-how-title">How it works</div>
+                <div class="pref-row-subtitle" id="pref-how-sub">What auto-attendance does and when it runs</div>
+              </div>
+              <span class="pref-row-chevron" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 6 15 12 9 18"/></svg></span>
+            </button>
+            <!-- Collapsible guide (toggled by the How it works row) -->
+            <div class="pref-info-box" id="pref-auto-att-info-box" style="display: none;">
+              <div class="pref-info-header">
+                <span class="pref-info-title" id="pref-info-title">How auto-attendance works</span>
+                <button type="button" class="pref-info-close" id="btn-close-auto-att-info" title="Close guide" aria-label="Close guide">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+                </button>
+              </div>
+              <div class="pref-info-content">
+                <div class="pref-info-step">
+                  <div class="pref-info-step-text"><strong>During class time:</strong> SPeCTRUM Pro wakes up 4 minutes before your class starts, then checks every 2 minutes while attendance is open. Once marked, it goes back to sleep.</div>
+                </div>
+                <div class="pref-info-step">
+                  <div class="pref-info-step-text"><strong>Safety re-scan:</strong> When no class is active, it checks periodically (e.g. every 2 or 4 hours) just in case a lecturer scheduled a surprise class.</div>
+                </div>
+                <div class="pref-info-step">
+                  <div class="pref-info-step-text"><strong>Night sleep (11:00 PM – 7:30 AM):</strong> No classes happen at night, so it pauses completely while you sleep to save battery and resumes at <strong>7:45 AM</strong>.</div>
+                </div>
+                <div class="pref-info-step">
+                  <div class="pref-info-step-text"><strong>Password classes:</strong> If a lecturer requires an attendance PIN, a prompt will pop up so you can easily enter it.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SECTION 3: CALENDAR -->
+        <div class="pref-section">
+          <h3 class="pref-section-title" id="pref-sec-calendar">Calendar</h3>
+          <div class="pref-card" id="group-academic-calendar">
+            <div class="pref-row" id="pref-sem-start-row">
+              <span class="pref-row-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span>
+              <div class="pref-row-text">
+                <div class="pref-row-title" id="pref-sem-start-title">Week 1 starts on</div>
+                <div class="pref-row-subtitle" id="pref-sem-start-desc">UM default: Monday 5 Oct 2026</div>
+              </div>
+              <div class="pref-row-control">
+                <input type="date" id="pref-sem-start-input" class="pref-select pref-date-input">
+                <button type="button" id="btn-reset-sem-start" class="pref-btn-quiet" title="Reset to official UM default (5 Oct 2026)">Reset</button>
+              </div>
+            </div>
+            <div class="pref-row" id="pref-focal-row">
+              <span class="pref-row-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg></span>
+              <div class="pref-row-text">
+                <div class="pref-row-title" id="pref-focal-title">Timeline highlight point</div>
+                <div class="pref-row-subtitle" id="pref-focal-sub">How far down the screen a date dot lights up as you scroll.</div>
+              </div>
+              <div class="pref-row-control">
+                <input type="range" id="pref-spine-focal-slider" data-pref-autosave min="15" max="85" value="50" step="5" class="pref-slider">
+                <span id="pref-spine-focal-label" class="pref-value-label">50%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SECTION 4: APPEARANCE -->
+        <div class="pref-section">
+          <h3 class="pref-section-title" id="pref-sec-appearance">Appearance</h3>
+          <div class="pref-card" id="group-custom-wallpaper">
+            <div class="pref-row pref-row-wallpaper" id="pref-wallpaper-row">
+              <span class="pref-row-icon pref-row-icon-top" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg></span>
+              <div class="pref-row-text">
+                <div class="pref-row-title" id="pref-wallpaper-title">Wallpaper</div>
+                <div class="pref-row-subtitle" id="pref-wallpaper-sub">Pick one to turn on the glass look</div>
+              </div>
+              <div class="pref-wall-tiles">
+                <button type="button" id="btn-remove-custom-bg" class="pref-wall-tile is-selected" data-preset="none" aria-pressed="true"><span class="pref-wall-swatch"></span><span class="pref-wall-name">None</span></button>
+                <button type="button" class="pref-wall-tile pref-bg-preset-btn" data-preset="aurora" aria-pressed="false"><span class="pref-wall-swatch"></span><span class="pref-wall-name">Aurora</span></button>
+                <button type="button" class="pref-wall-tile pref-bg-preset-btn" data-preset="sunset" aria-pressed="false"><span class="pref-wall-swatch"></span><span class="pref-wall-name">Sunset</span></button>
+                <button type="button" class="pref-wall-tile pref-bg-preset-btn" data-preset="cyber" aria-pressed="false"><span class="pref-wall-swatch"></span><span class="pref-wall-name">Cyber</span></button>
+                <button type="button" class="pref-wall-tile pref-bg-preset-btn" data-preset="minimal" aria-pressed="false"><span class="pref-wall-swatch"></span><span class="pref-wall-name">Minimal</span></button>
+                <label for="input-custom-bg-file" class="pref-wall-tile"><span class="pref-wall-swatch pref-wall-swatch-add"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span><span class="pref-wall-name">Upload</span></label>
+                <input type="file" id="input-custom-bg-file" data-pref-autosave accept="image/*" hidden>
+              </div>
+              <div class="pref-wall-link">
+                <input type="url" id="input-custom-bg-url" data-pref-autosave class="pref-select pref-wall-url" placeholder="Or paste an image link (https://…)">
+                <button type="button" id="btn-apply-bg-url" class="pref-btn-ghost">Use link</button>
+              </div>
+            </div>
+            <div id="pref-glass-tuner-row" style="display:none;">
+              <div class="pref-row">
+                <div class="pref-row-text">
+                  <div class="pref-row-title" id="pref-glass-style-title">Glass style</div>
+                </div>
+                <div class="pref-row-control">
+                  <select id="sel-glass-effect-style" data-pref-autosave class="pref-select">
+                    <option value="liquid">Liquid Glass (Refractive)</option>
+                    <option value="frosted">Frosted Acrylic (Smooth)</option>
+                  </select>
+                </div>
+              </div>
+              <div class="pref-row">
+                <div class="pref-row-text">
+                  <div class="pref-row-title" id="pref-glass-blur-title">Blur</div>
+                </div>
+                <div class="pref-row-control">
+                  <input type="range" id="slider-glass-blur" data-pref-autosave min="4" max="36" value="18" step="2" class="pref-slider">
+                  <span id="val-glass-blur-label" class="pref-value-label">18px</span>
+                </div>
+              </div>
+              <div class="pref-row">
+                <div class="pref-row-text">
+                  <div class="pref-row-title" id="pref-glass-tint-title">Shading</div>
+                </div>
+                <div class="pref-row-control">
+                  <input type="range" id="slider-glass-tint" data-pref-autosave min="10" max="80" value="28" step="2" class="pref-slider">
+                  <span id="val-glass-tint-label" class="pref-value-label">28%</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SECTION 5: HIDDEN ITEMS -->
+        <div class="pref-section">
+          <h3 class="pref-section-title" id="pref-sec-hidden">Hidden items</h3>
+          <div class="pref-card" id="group-hidden-attendance">
+            <div class="pref-row pref-hidden-summary-box">
+              <span class="pref-row-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19M1 1l22 22"/></svg></span>
+              <div class="pref-row-text">
+                <div class="pref-row-title" id="pref-hidden-att-title">Duplicate attendance slots</div>
+                <div class="pref-row-subtitle" id="pref-hidden-count">None hidden</div>
+              </div>
+              <button type="button" id="btn-restore-all-att" class="pref-btn-quiet">Restore all</button>
+            </div>
+            <div id="hidden-att-list" class="pref-hidden-list">
+              <!-- Dynamically populated via renderHiddenAttendanceSettings() -->
+            </div>
+            <div class="pref-row pref-hidden-summary-box">
+              <span class="pref-row-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1"/></svg></span>
+              <div class="pref-row-text">
+                <div class="pref-row-title" id="pref-hidden-assign-title">Excluded assignments</div>
+                <div class="pref-row-subtitle" id="pref-hidden-assign-count">None hidden</div>
+              </div>
+              <button type="button" id="btn-restore-all-assign" class="pref-btn-quiet">Restore all</button>
+            </div>
+            <div id="hidden-assign-list" class="pref-hidden-list">
+              <!-- Dynamically populated via renderHiddenAssignmentSettings() -->
+            </div>
+          </div>
+        </div>
+
+        <!-- SECTION 6: STORAGE -->
+        <div class="pref-section">
+          <h3 class="pref-section-title" id="pref-sec-storage">Storage</h3>
+          <div class="pref-card" id="group-storage">
+            <div class="pref-row" id="pref-storage-row">
+              <span class="pref-row-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg></span>
+              <div class="pref-row-text">
+                <div class="pref-row-title"><span id="pref-storage-title">Downloaded data</span><span id="pref-storage-size" class="pref-storage-size">42.4 KB</span></div>
+                <div class="pref-row-subtitle" id="pref-storage-sub">Courses, updates, assignments and attendance. Your settings are kept; the next sync downloads it again.</div>
+              </div>
+              <button id="btn-clear-cache" class="pref-btn-danger" type="button"><span>Clear cache</span></button>
+            </div>
           </div>
         </div>
 
@@ -2132,6 +2061,7 @@
   <script src="../frontend/activities/tabs-sort-and-date-range.js"></script>
   <script src="../frontend/preferences/auto-attendance-ui.js"></script>
   <script src="../frontend/preferences/preferences-and-consent.js"></script>
+  <script src="../frontend/preferences/preferences-layout.js"></script>
   <script src="../backend/sync/cache-boot.js"></script>
   <script src="../backend/sync/occ-trust.js"></script>
   <script src="../frontend/activities/lists-and-timeline.js"></script>
