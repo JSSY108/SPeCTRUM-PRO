@@ -21,6 +21,37 @@
 
   function popupGetUmAcademicInfo(date = new Date()) {
     const d = (date instanceof Date && !isNaN(date.getTime())) ? date : new Date();
+
+    // UM's hardcoded 2026/2027 calendar wins while the date is inside it
+    const cal = (typeof UmAcademicCalendar !== 'undefined') ? UmAcademicCalendar.on(d) : null;
+    if (cal) {
+      const calSemType = cal.semester === 'II' ? 'SEM II' : 'SEM I';
+      const calIsTeaching = cal.kind === 'teaching' || cal.kind === 'no-classes';
+      const calPad = calIsTeaching ? String(cal.week).padStart(2, '0') : '';
+      const calShortByKind = {
+        'mid-break': 'MID-SEM BREAK',
+        'revision': 'REVISION WEEK',
+        'exams': 'FINAL EXAMS',
+        'semester-break': 'SEM BREAK',
+        'orientation': 'ORIENTATION'
+      };
+      const calWeekShort = calIsTeaching ? `WK ${calPad}` : (calShortByKind[cal.kind] || '');
+      const calAcYear = cal.session.replace('/20', '-'); // '2026/2027' -> '2026-27'
+      const calDateKey = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+      return {
+        semName: `${calSemType} · ${calAcYear}`,
+        semType: calSemType,
+        acYearStr: calAcYear,
+        weekNum: calPad,
+        weekPill: `${calSemType} · ${calWeekShort}`,
+        clockStr: `${calDateKey} · ${calWeekShort}`,
+        monthYearStr: d.toLocaleDateString('en-US', { month: 'long', year: 'numeric' }).toUpperCase(),
+        isTeachingWeek: calIsTeaching,
+        weekShort: calWeekShort,
+        periodKind: cal.kind
+      };
+    }
+
     const year = d.getFullYear();
     const month = d.getMonth() + 1; // 1-12
 
@@ -120,7 +151,16 @@
     if (numeralEl) numeralEl.textContent = dayNum;
     if (dayEl) dayEl.textContent = weekdayName;
     if (subEl) {
-      if (currentLang === 'zh') {
+      const periodKeyByKind = {
+        'mid-break': 'periodMidBreak',
+        'revision': 'periodRevision',
+        'exams': 'periodExams',
+        'semester-break': 'periodSemBreak',
+        'orientation': 'periodOrientation'
+      };
+      if (umInfo.isTeachingWeek === false && periodKeyByKind[umInfo.periodKind]) {
+        subEl.textContent = t('timetable', periodKeyByKind[umInfo.periodKind]).toUpperCase();
+      } else if (currentLang === 'zh') {
         subEl.textContent = `第 ${weekNum} 周`;
       } else if (currentLang === 'bm') {
         subEl.textContent = `MINGGU ${weekNum}`;

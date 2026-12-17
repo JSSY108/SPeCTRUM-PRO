@@ -146,6 +146,14 @@ body.is-full-tab .pref-row {
   border-top: 0;
 }
 
+.pref-row[hidden] {
+  display: none;
+}
+
+.pref-card > .pref-row[hidden]:first-child + .pref-row {
+  border-top: 0;
+}
+
 button.pref-row {
   width: 100%;
   border-right: 0;

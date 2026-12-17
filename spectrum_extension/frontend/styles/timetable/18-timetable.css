@@ -70,6 +70,14 @@
   color: var(--text-primary);
 }
 
+#tt-week-badge[hidden] { display: none; }
+
+.tt-period-banner { display: flex; align-items: center; gap: 8px; margin: 8px 20px 0; padding: 8px 12px; border-radius: 8px; border: 1px solid var(--border-hairline); background: var(--bg-hover); color: var(--text-primary); font-size: 12.5px; line-height: 1.4; }
+.tt-period-banner[hidden] { display: none; }
+.tt-period-banner svg { flex-shrink: 0; color: var(--text-muted); }
+
+.tt-session-card.is-off-day { opacity: .45; filter: saturate(.4); }
+
 .timetable-badge-pill {
   font-family: 'JetBrains Mono', monospace;
   font-size: 11px;
@@ -347,6 +355,8 @@
 /* ==========================================================================
    EXTENSION (POPUP / FLOATING) TIMETABLE COMPACT TOOLBAR
    ========================================================================== */
+body:not(.is-full-tab) .tt-period-banner { margin: 6px 10px 0; }
+
 body:not(.is-full-tab) .timetable-top-toolbar {
   padding: 6px 10px;
   gap: 6px 8px;
