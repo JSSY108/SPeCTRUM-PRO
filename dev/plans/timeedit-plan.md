@@ -21,7 +21,9 @@ Extension only (user, 2026-12-17: "we will only be working with the web version 
   `p=-4.w,16.w` (4 weeks back, 12 weeks ahead).
 - Phase 2: TimeEdit classes replace the attendance guess per course; Friday filter deleted.
   Nothing reaches TimeEdit until Phase 3's Connect button grants the permission.
-- Phase 3: mockup not made yet.
+- Phase 3: mockup in `dev/plans/timeedit-mockup/`. Reconnect needs two clicks on TimeEdit's pages and a
+  second optional host (see Reconnect, from the Android app's findings).
+- Phase 1 follow-up (skip exam rows) and Phase 4 (lecturers) are planned below, not built.
 
 ## Why
 
@@ -176,21 +178,93 @@ Reconnect (USER SAID 5-6), in the background service worker:
 
 - Trigger: a run ends `signed-out`, the permission is granted, and no reconnect was tried in the last
   6 hours (stored as `timeeditReconnect: {at, result}`). At most one try per trigger; never a loop.
-- How: `chrome.tabs.create({url: <TimeEdit students start page>, active: false})`, watch
+- How: `chrome.tabs.create({url: 'https://cloud.timeedit.net/my_um/web/students/', active: false})`, watch
   `chrome.tabs.onUpdated` for that tab. Done when it lands on a `cloud.timeedit.net/my_um/web/students/`
   page that is not the 412 sign-in page; then close the tab and run `refreshIfDue(..., {force: true})`.
-- Give up after 20 seconds, or as soon as the tab sits on a Microsoft page that needs input (account
-  picker, password, MFA): close the tab, store `result: 'failed'`, show state 4b (or 4c).
+- The tab does not get through on its own. It has to click two buttons, both on TimeEdit's own pages
+  (see "What the Android app found" below), with `chrome.scripting.executeScript` on the tab:
+  1. On `cloud.timeedit.net` once the page has loaded: TimeEdit first tries a silent token for up to 5 s,
+     then shows **Log in**. Retry once a second, up to 10 tries, for a visible `a`, `button`,
+     `input[type=submit|button]` or `[role=button]` whose trimmed text matches `/^\s*log ?in\s*$/i`.
+  2. On `www.timeedit.net` (the `deep-link` sign-in app): it draws its choices only after its settings
+     load. Retry once a second, up to 25 tries, for one matching `/\bsso\b/i` ("Sign in with SSO").
+  Click each at most once per page load. Never run a script on `login.microsoftonline.com` or any other
+  Microsoft host.
+- Permission: the Connect click asks for `https://cloud.timeedit.net/*` and `https://www.timeedit.net/*`
+  together (one `chrome.permissions.request`, one prompt). Add the second to `optional_host_permissions`.
+  `scripting` is already in `permissions`. If `www.timeedit.net` is not granted, skip the reconnect and
+  show state 4b.
+- Give up after 45 seconds (the Android app measured 18 s for the whole sign-in), or as soon as the tab
+  sits on a Microsoft page that needs input (account picker, password, MFA): close the tab, store
+  `result: 'failed'`, show state 4b (or 4c).
 - Never runs while Spectrum is signed out (state 4c), and never fills in or clicks anything on a
   Microsoft page.
-- Phase 0 gap: TimeEdit's signed-out page builds its SSO link in script, so the exact start URL and
-  whether the hop finishes without input are unverified until a session actually expires.
+- Still unverified in Chrome: the flow above was seen in an Android WebView. Check it in Chrome the first
+  time a TimeEdit session expires, and log each page the tab passes through.
+
+### What the Android app found (um-timetable, read 2026-12-17)
+
+`github.com/skylightlim/um-timetable` is another UM student's Android app that already reads TimeEdit
+through the Spectrum Microsoft session. Its `docs/FINDINGS.md` records live tests from October 2026. The
+repo has no license, so we use its findings, not its code.
+
+- TimeEdit's own session lasted at least 14 hours.
+- With TimeEdit signed out and Microsoft signed in (13 Oct 2026): the students page tried a silent token
+  in a hidden `www.timeedit.net/authorization.html` frame (5 s), showed **Log in**, went to
+  `www.timeedit.net/deep-link`, showed **Sign in with SSO**, and Microsoft let it through with no account
+  picker, password or MFA: `successful-authentication` -> `my_um/product` -> students page, HTTP 200.
+  About 18 s in all.
+- UM's TimeEdit SSO is SAML2 to the same Microsoft tenant as Spectrum's "OpenID Microsoft 365", so a
+  Spectrum sign-in in the same Chrome profile is what makes this work. How long Microsoft's session
+  lasts is unknown.
+- Their lookup asks only six weeks ahead (`p=0.d,6.w`); ours (`-4.w,16.w`) is wider. They skip rows whose
+  Activity or "Activity Type (exam)" says exam (see Phase 1 follow-up).
+
+## MAYA (checked 2026-12-17)
+
+MAYA (`maya.um.edu.my`, SITS e:Vision) cannot use the Spectrum or TimeEdit SSO. Its sign-in page
+(`sitsvision/wrd/siw_lgn`) is a plain username and password form. The "Or login using..." block with a
+"Microsoft Live" button is inside an HTML comment, and nothing else on the page points to Microsoft,
+SAML or OpenID. The Android app found the same on 13 Oct 2026.
+
+So the extension can only read MAYA while the user has signed in to it themselves in Chrome; it never
+types or stores the password. MAYA has no lecturer or course name, and TimeEdit already gives the classes,
+so MAYA would only matter for exams (hall and time, under My Timetable once the exam timetable is out).
+Not planned. If exams are wanted, first check whether TimeEdit's exam rows carry the same hall and time.
+
+## Phase 1 follow-up: skip exam rows
+
+`parseReservations` reads only Module Offering, Activity and Room. Exam rows have an empty Activity and
+say "exam" in "Activity Type (exam)". They are one-offs, so `weeklyClasses` drops them, except when
+nothing in range repeats ("if nothing repeats, keep all"); then an exam would show as a weekly class.
+Fix: read the "Activity Type (exam)" column too (header starting with `activity type`) and drop any row
+where it or Activity matches `/exam/i`, before grouping. Test: a course whose range holds one lecture and
+one exam keeps the lecture only.
+
+## Phase 4: lecturer names (D4)
+
+Recipe from the Android app, verified there on 12 Oct 2026 (11 of 11 classes, about 3 s):
+
+1. For one reservation of each weekly slot: `ri.html?h=f&sid=3&types=4&fe=0&h2=f&l=en_EN&id=<reservation id>&fr=t&step=0&ef=2&nocache=2`.
+   Lecturers are the rows with `data-object="<id>.3"` (type 3). A week can be missing its lecturer, so
+   try up to three reservations of the slot.
+2. For each lecturer id, once per run: `objects/<id>/o.json?fr=t&types=15&sid=5&l=en_US`, fields
+   "Title" ("ASSOCIATE PROF. DR.", "MADAM") and "Full Name".
+3. TimeEdit drops apostrophes ("MA AROF" for Ma'arof). When comparing with a name the user typed, treat
+   two names as the same person when most of the shorter name's words appear in the other, ignoring
+   titles and bin/binti/a/l/a/p.
+
+Mockup first, like Phase 3.
 
 ## EDGES
 
 - Signed out (412 or a login page): status `signed-out`; keep the last saved TimeEdit classes, try one
   background reconnect (state 4), then 4b or 4c if it fails. Don't wipe the timetable.
-- Reconnect tab stuck on a Microsoft account picker or MFA: closed after 20 s or at once, no input sent.
+- Reconnect tab stuck on a Microsoft account picker or MFA: closed after 45 s or at once, no input sent.
+- Reconnect tab never shows Log in or Sign in with SSO (TimeEdit changed its pages): the click retries
+  run out, the 45 s limit closes the tab, state 4b.
+- `www.timeedit.net` permission not granted (connected before it was added): no reconnect, state 4b; the
+  Sign in button asks for it.
 - The user closes the background tab themselves: counts as a failed try.
 - Permission denied or revoked: status `no-permission`; show state 1; use attendance only.
 - Course has no OCC in `courseOccs`: `missing` with `no-occ`; attendance for that course.
