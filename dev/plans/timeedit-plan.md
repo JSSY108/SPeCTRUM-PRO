@@ -8,6 +8,10 @@ Extension only (user, 2026-12-17: "we will only be working with the web version 
 1. "check for timetable accuracy for the extension and if we're using timeedit api for stuff coz it might be useful"
 2. "Plan it"
 3. "yes go with the recommended choices" (2026-12-17: D1a, D2a, D3a, D4 later)
+4. "Since it uses microsoft sso, if it expires means that spectrum also expires then why not just show
+   spectrum expired and ask for spectrum login"
+5. "How about timeedit expires will reconnect in background"
+6. "yes switch to background reconnect" (2026-12-17: replaces D1a for expiry, see D1)
 
 ## Status (2026-12-17)
 
@@ -43,6 +47,9 @@ start, end, activity, room and the module offering with its OCC.
   "Connect TimeEdit" button. The extension then reads it with Chrome's cookies. (b) The extension opens a
   hidden tab and clicks through Microsoft SSO by itself. Faster for the user, but fragile and closer to
   logging in on their behalf. Start with (a); (b) can come later.
+  **Changed 2026-12-17 (USER SAID 4-6):** first connect stays (a). When TimeEdit later reports signed
+  out, the extension reconnects in the background (see Phase 3, Reconnect). It never types or stores a
+  password; it only lets Chrome's existing Microsoft session finish TimeEdit's sign-in.
 - **D2 Which source wins.** (a) Recommended: per course. TimeEdit for every course it returned classes
   for, the attendance guess for the rest. (b) All or nothing, like the old .ics mode.
 - **D3 The WIA2003 Friday filter.** (a) Recommended: delete it. It hides real classes for anyone whose
@@ -155,15 +162,36 @@ Mockup in `dev/plans/timeedit-mockup/`, rendered from the real extension. States
 3. Some courses missing. Two wordings, because a missing course may still have saved TimeEdit classes:
    "WIX1002 wasn't found in TimeEdit, shown from attendance instead." or "Couldn't update WIX1002 from
    TimeEdit, showing the last saved times."
-4. Signed out: "TimeEdit signed you out" with a Sign in button that opens the TimeEdit tab.
+4. Signed out, reconnecting: no card; the pill reads "Reconnecting to TimeEdit…" while the background
+   reconnect runs. On success it returns to state 2.
+4b. Reconnect failed, Spectrum still signed in: "TimeEdit needs a quick sign-in", with a Sign in button
+   that opens TimeEdit in a normal tab. The last saved times stay on the grid.
+4c. Spectrum signed out too: no TimeEdit card; the extension's existing Spectrum login prompt is the only
+   prompt. The last saved TimeEdit times stay on the grid.
 5. Not found (status `not-found`): "None of your courses are in TimeEdit yet", with a retry.
 
 Text goes through `i18n.js` (en, bm, zh).
 
+Reconnect (USER SAID 5-6), in the background service worker:
+
+- Trigger: a run ends `signed-out`, the permission is granted, and no reconnect was tried in the last
+  6 hours (stored as `timeeditReconnect: {at, result}`). At most one try per trigger; never a loop.
+- How: `chrome.tabs.create({url: <TimeEdit students start page>, active: false})`, watch
+  `chrome.tabs.onUpdated` for that tab. Done when it lands on a `cloud.timeedit.net/my_um/web/students/`
+  page that is not the 412 sign-in page; then close the tab and run `refreshIfDue(..., {force: true})`.
+- Give up after 20 seconds, or as soon as the tab sits on a Microsoft page that needs input (account
+  picker, password, MFA): close the tab, store `result: 'failed'`, show state 4b (or 4c).
+- Never runs while Spectrum is signed out (state 4c), and never fills in or clicks anything on a
+  Microsoft page.
+- Phase 0 gap: TimeEdit's signed-out page builds its SSO link in script, so the exact start URL and
+  whether the hop finishes without input are unverified until a session actually expires.
+
 ## EDGES
 
-- Signed out (412 or a login page): status `signed-out`; keep the last saved TimeEdit classes and show
-  state 4. Don't wipe the timetable.
+- Signed out (412 or a login page): status `signed-out`; keep the last saved TimeEdit classes, try one
+  background reconnect (state 4), then 4b or 4c if it fails. Don't wipe the timetable.
+- Reconnect tab stuck on a Microsoft account picker or MFA: closed after 20 s or at once, no input sent.
+- The user closes the background tab themselves: counts as a failed try.
 - Permission denied or revoked: status `no-permission`; show state 1; use attendance only.
 - Course has no OCC in `courseOccs`: `missing` with `no-occ`; attendance for that course.
 - Search finds several objects for a code: pick the one whose offering matches the code exactly; none ->
