@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mockup: UM semester weeks</title>
+<style>
+body { margin: 0; font-family: system-ui, sans-serif; background: #eef0f3; color: #111827; }
+.wrap { max-width: 1460px; margin: 0 auto; padding: 20px; }
+h1 { font-size: 20px; margin: 0 0 6px; }
+h2 { font-size: 16px; margin: 28px 0 6px; }
+p { font-size: 14px; line-height: 1.5; color: #374151; max-width: 900px; margin: 0 0 12px; }
+.bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 12px 0; font-size: 13px; }
+.bar span { color: #6b7280; margin-right: 2px; }
+.bar button { font: inherit; padding: 6px 12px; border: 1px solid #d1d5db; background: #fff; border-radius: 8px; cursor: pointer; }
+.bar button.on { background: #111827; color: #fff; border-color: #111827; }
+.desc { font-size: 14px; background: #fff; border: 1px solid #e5e7eb; border-radius: 10px; padding: 10px 14px; margin-bottom: 12px; max-width: 900px; }
+img { display: block; border: 1px solid #d1d5db; border-radius: 10px; max-width: 100%; background: #fff; margin-bottom: 10px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>UM semester weeks in the Timetable tab</h1>
+<p>Rendered from the real extension (<code>popup/popup.html</code> with the smoke fixture, light theme), with the
+clock set to each date. Only the WEEK pill, the banner and the faded cards are added. The dates come from UM's
+2026/2027 bachelor-degree calendar (Senate amendment, 22 July 2026). Public holidays are left out.</p>
+<div class="bar"><span>Surface</span><button data-s="popup" class="on">Popup</button><button data-s="full">Full tab</button></div>
+<div class="bar" id="states"><span>State</span></div>
+<div class="desc" id="desc"></div>
+<img id="shot" alt="">
+
+<h2>Week pills elsewhere (calendar header, 17 Dec 2026)</h2>
+<p>The calendar header, the day hero and the timeline already show a week, but count it from the month, ignoring the
+mid-sem break and starting Semester II in April. Today it says WK 11; UM's calendar says week 10. On 3 Mar 2027 it
+would say SEM I · WK 18 (really Semester II, week 1). These pills keep their look and take the number from the
+calendar.</p>
+<p><b>Today:</b></p>
+<img src="screens/full-cal-today.png" alt="Calendar header today, SEM I WK 11">
+<p><b>With the calendar:</b></p>
+<img src="screens/full-cal-new.png" alt="Calendar header with the calendar, SEM I WK 10">
+</div>
+<script>
+const STATES = [
+  ['base', 'Today (17 Dec)', 'The current Timetable tab, unchanged, for comparison.'],
+  ['1-teaching', '1. Teaching week', 'Thu 17 Dec 2026. A WEEK pill after SEM: "10 / 14". The mid-sem break is not counted.'],
+  ['2-mid-break', '2. Mid-sem break', 'Wed 2 Dec 2026. WEEK reads BREAK. A one-line banner says when classes resume; the classes stay on the grid, faded, so times can still be checked. No LIVE badge in the build.'],
+  ['3-revision', '3. Revision week', 'Wed 20 Jan 2027. Same banner, pointing to the first exam day.'],
+  ['4-exams', '4. Final exams', 'Wed 27 Jan 2027. Banner with the exam weeks’ dates.'],
+  ['5-sem-break', '5. Semester break', 'Mon 15 Feb 2027. Banner with the next semester’s first day.'],
+  ['6b-sem2-today', '6a. 3 Mar 2027, today', 'What the extension shows on Wed 3 Mar 2027 today: SEM I, and the header says SEM I · WK 18.'],
+  ['6-sem2', '6b. 3 Mar 2027, new', 'With the calendar: SEM II, WEEK 1 / 14.'],
+  ['7-ifest', '7. UM iFest', 'Wed 9 Jun 2027, inside week 14. No teaching Tue 8 to Fri 11 Jun, so the banner shows and cards fade; the pill keeps the week number.'],
+];
+let surface = 'popup', state = '1-teaching';
+const bar = document.getElementById('states');
+for (const [k, label] of STATES) { const b = document.createElement('button'); b.textContent = label; b.dataset.k = k; bar.appendChild(b); }
+function show() {
+  document.getElementById('shot').src = 'screens/' + surface + '-' + state + '.png';
+  document.getElementById('desc').textContent = STATES.find((s) => s[0] === state)[2];
+  document.querySelectorAll('[data-s]').forEach((b) => b.classList.toggle('on', b.dataset.s === surface));
+  document.querySelectorAll('[data-k]').forEach((b) => b.classList.toggle('on', b.dataset.k === state));
+}
+document.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.s) surface = b.dataset.s; if (b.dataset.k) state = b.dataset.k; show(); });
+show();
+</script>
+</body>
+</html>
