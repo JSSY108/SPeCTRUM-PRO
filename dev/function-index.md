@@ -18,7 +18,7 @@ Output is deterministic (sorted, no timestamps).
 | metric | count |
 |---|---|
 | files indexed | 77 |
-| functions listed | 542 |
+| functions listed | 543 |
 | window.* exports listed | 139 |
 | parse errors | 0 |
 
@@ -87,12 +87,12 @@ Lines: 129
 
 ### backend/fetchers/assignments.js
 
-Lines: 565
+Lines: 574
 
 | name | line | where |
 |---|---|---|
 | fetchCourseAssignments | 4 | top-level |
-| findCourseModuleAnchor | 492 | top-level |
+| findCourseModuleAnchor | 501 | top-level |
 
 ### backend/fetchers/attendance.js
 
@@ -106,10 +106,11 @@ Lines: 946
 
 ### backend/fetchers/course-page-modules.js
 
-Lines: 110
+Lines: 188
 
 | name | line | where |
 |---|---|---|
+| expandSummarySections | 115 | top-level |
 | readCoursePageModules | 6 | top-level |
 
 ### backend/fetchers/courses.js
@@ -273,13 +274,13 @@ Lines: 139
 
 ### backend/sync/refresh.js
 
-Lines: 455
+Lines: 462
 
 | name | line | where |
 |---|---|---|
-| isSyncOverlayDismissed | 21 | window.* export |
+| isSyncOverlayDismissed | 22 | window.* export |
 | refreshActivities | 3 | top-level |
-| updateKpiCards | 395 | top-level |
+| updateKpiCards | 402 | top-level |
 
 ### backend/timetable/timetable-data.js
 
@@ -1458,6 +1459,7 @@ marker, because duplicate names across files matter here.
 | escapeHtml | popup/modules/utils.js:496 |  |
 | escapeHtml | popup/modules/utils.js:707 |  |
 | executeQuickAutoTake | backend/attendance/auto-take-and-submit.js:4 |  |
+| expandSummarySections | backend/fetchers/course-page-modules.js:115 |  |
 | exportTimetableCSV | popup/modules/timetable.js:183 |  |
 | exportTimetablePDF | popup/modules/timetable.js:185 |  |
 | exportTimetablePNG | popup/modules/timetable.js:184 |  |
@@ -1496,7 +1498,7 @@ marker, because duplicate names across files matter here.
 | filterCoursesByScope | backend/sync/login-helpers.js:27 |  |
 | findAnnouncementById | frontend/modals/announcements-and-tests.js:4 |  |
 | findAttendanceForButton | frontend/calendar/calendar-and-full-list.js:31 |  |
-| findCourseModuleAnchor | backend/fetchers/assignments.js:492 |  |
+| findCourseModuleAnchor | backend/fetchers/assignments.js:501 |  |
 | findPresentStatusIdInHtml | backend/background/background.js:976 |  |
 | findSpectrumTab | popup/modules/utils.js:549 |  |
 | findSpectrumTab | popup/modules/utils.js:710 |  |
@@ -1616,7 +1618,7 @@ marker, because duplicate names across files matter here.
 | isSessionWindowActive | popup/modules/utils.js:333 | dup |
 | isSessionWindowActive | popup/modules/utils.js:703 | dup |
 | isSpectrumSsoRedirect | backend/attendance/live-probe.js:4 |  |
-| isSyncOverlayDismissed | backend/sync/refresh.js:21 | dup |
+| isSyncOverlayDismissed | backend/sync/refresh.js:22 | dup |
 | isSyncOverlayDismissed | frontend/boot/popup-boot-1.js:540 | dup |
 | isSyncOverlayDismissed | frontend/boot/popup-boot-6.js:431 | dup |
 | isSyncOverlayDismissed | frontend/core/diagnostics-and-rescan.js:47 | dup |
@@ -1915,7 +1917,7 @@ marker, because duplicate names across files matter here.
 | updateHeaderTranslations | frontend/core/i18n.js:1502 |  |
 | updateIcsCapsuleUI | backend/timetable/timetable-data.js:335 |  |
 | updateInspectorExpandUI | frontend/materials/materials-preview.js:1201 |  |
-| updateKpiCards | backend/sync/refresh.js:395 |  |
+| updateKpiCards | backend/sync/refresh.js:402 |  |
 | updateLiveTimeTracker | popup/modules/timetable.js:186 |  |
 | updateMaterialsTranslations | frontend/core/i18n.js:1401 |  |
 | updateMiniCalSummaryChip | frontend/activities/course-feed-and-rail.js:1189 |  |
