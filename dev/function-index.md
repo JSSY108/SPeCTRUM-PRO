@@ -18,7 +18,7 @@ Output is deterministic (sorted, no timestamps).
 | metric | count |
 |---|---|
 | files indexed | 79 |
-| functions listed | 567 |
+| functions listed | 575 |
 | window.* exports listed | 139 |
 | parse errors | 0 |
 
@@ -52,41 +52,49 @@ Lines: 539
 
 ### backend/background/background.js
 
-Lines: 1766
+Lines: 1950
 
 | name | line | where |
 |---|---|---|
 | appendBackgroundLog | 54 | top-level |
-| bumpRetryState | 275 | top-level |
-| checkCourseAttendance | 1382 | top-level |
-| computeNextCheckPlan | 130 | top-level |
-| findPresentStatusIdInHtml | 1333 | top-level |
-| handleFetchFilePreview | 750 | top-level |
-| handleFormAttendanceSubmit | 854 | top-level |
-| isSessionDone | 120 | top-level |
-| isSessionWindowActive | 990 | top-level |
-| localDateKey | 97 | top-level |
-| parseSessionTimeRange | 923 | top-level |
-| recordAttendanceSuccess | 1004 | top-level |
-| resyncIntervalMinutes | 109 | top-level |
-| runBackgroundAttendanceCheck | 1057 | top-level |
-| runWorkCheck | 550 | top-level |
-| scheduleNextCheck | 246 | top-level |
-| scheduleWorkCheck | 431 | top-level |
-| sessionSlotKey | 116 | top-level |
-| setupAlarm | 317 | top-level |
-| showDesktopNotification | 1754 | top-level |
-| startOfDayMs | 103 | top-level |
-| submitAttendance | 1613 | top-level |
-| workCheckClearPendingFlag | 481 | top-level |
-| workCheckFetchViaOffscreen | 513 | top-level |
-| workCheckIntervalMinutes | 417 | top-level |
-| workCheckIsNewCandidate | 504 | top-level |
-| workCheckNextRunAt | 423 | top-level |
-| workCheckPatchState | 389 | top-level |
-| workCheckPendingPatch | 472 | top-level |
-| workCheckShiftOutOfQuietHours | 404 | top-level |
-| workCheckTrustedOccs | 489 | top-level |
+| bumpRetryState | 277 | top-level |
+| checkCourseAttendance | 1566 | top-level |
+| computeNextCheckPlan | 132 | top-level |
+| findPresentStatusIdInHtml | 1517 | top-level |
+| handleFetchFilePreview | 934 | top-level |
+| handleFormAttendanceSubmit | 1038 | top-level |
+| isSessionDone | 122 | top-level |
+| isSessionWindowActive | 1174 | top-level |
+| keepAliveArm | 364 | top-level |
+| keepAliveClearSesskey | 394 | top-level |
+| keepAliveFetchSesskey | 400 | top-level |
+| keepAliveGetSesskey | 389 | top-level |
+| keepAliveIsEnabled | 352 | top-level |
+| keepAliveRecord | 441 | top-level |
+| keepAliveRun | 450 | top-level |
+| keepAliveTouch | 417 | top-level |
+| localDateKey | 99 | top-level |
+| parseSessionTimeRange | 1107 | top-level |
+| recordAttendanceSuccess | 1188 | top-level |
+| resyncIntervalMinutes | 111 | top-level |
+| runBackgroundAttendanceCheck | 1241 | top-level |
+| runWorkCheck | 734 | top-level |
+| scheduleNextCheck | 248 | top-level |
+| scheduleWorkCheck | 615 | top-level |
+| sessionSlotKey | 118 | top-level |
+| setupAlarm | 319 | top-level |
+| showDesktopNotification | 1938 | top-level |
+| startOfDayMs | 105 | top-level |
+| submitAttendance | 1797 | top-level |
+| workCheckClearPendingFlag | 665 | top-level |
+| workCheckFetchViaOffscreen | 697 | top-level |
+| workCheckIntervalMinutes | 601 | top-level |
+| workCheckIsNewCandidate | 688 | top-level |
+| workCheckNextRunAt | 607 | top-level |
+| workCheckPatchState | 573 | top-level |
+| workCheckPendingPatch | 656 | top-level |
+| workCheckShiftOutOfQuietHours | 588 | top-level |
+| workCheckTrustedOccs | 673 | top-level |
 
 ### backend/fetchers/announcements.js
 
@@ -499,22 +507,22 @@ Lines: 304
 
 ### frontend/boot/popup-boot-1.js
 
-Lines: 972
+Lines: 973
 
 | name | line | where |
 |---|---|---|
-| debounceSaveCache | 196 | window.* export |
+| debounceSaveCache | 197 | window.* export |
 | dismissSyncOverlay | 21 | window.* export |
-| isSyncOverlayDismissed | 542 | window.* export |
+| isSyncOverlayDismissed | 543 | window.* export |
 | onLanguageChange | 6 | window.* export |
-| populateAttendanceCourseFilterOptions | 180 | window.* export |
+| populateAttendanceCourseFilterOptions | 181 | window.* export |
 | popupBoot1 | 2 | top-level |
-| refreshDiagLogsDisplay | 197 | window.* export |
-| renderOccPreferencesTable | 195 | window.* export |
+| refreshDiagLogsDisplay | 198 | window.* export |
+| renderOccPreferencesTable | 196 | window.* export |
 
 ### frontend/boot/popup-boot-2.js
 
-Lines: 54
+Lines: 55
 
 | name | line | where |
 |---|---|---|
@@ -522,7 +530,7 @@ Lines: 54
 
 ### frontend/boot/popup-boot-3.js
 
-Lines: 368
+Lines: 374
 
 | name | line | where |
 |---|---|---|
@@ -697,25 +705,25 @@ Lines: 190
 
 ### frontend/core/i18n.js
 
-Lines: 1781
+Lines: 1793
 
 | name | line | where |
 |---|---|---|
-| currentLang | 1738 | window.* export |
-| formatMonthYearHeading | 1216 | top-level |
-| formatMonthYearHeading | 1308 | window.* export |
-| formatTimetableSemValue | 1229 | top-level |
-| I18N | 1729 | window.* export |
-| setAppLanguage | 1730 | window.* export |
-| setAppLanguage | 1741 | top-level |
-| t | 1207 | top-level |
-| t | 1728 | window.* export |
-| updateHeaderTranslations | 1562 | top-level |
-| updateMaterialsTranslations | 1461 | top-level |
-| updatePreferencesTranslations | 1345 | top-level |
-| updateSidebarLabels | 1310 | top-level |
-| updateTimetableTranslations | 1238 | top-level |
-| updateTimetableTranslations | 1307 | window.* export |
+| currentLang | 1750 | window.* export |
+| formatMonthYearHeading | 1225 | top-level |
+| formatMonthYearHeading | 1317 | window.* export |
+| formatTimetableSemValue | 1238 | top-level |
+| I18N | 1741 | window.* export |
+| setAppLanguage | 1742 | window.* export |
+| setAppLanguage | 1753 | top-level |
+| t | 1216 | top-level |
+| t | 1740 | window.* export |
+| updateHeaderTranslations | 1574 | top-level |
+| updateMaterialsTranslations | 1473 | top-level |
+| updatePreferencesTranslations | 1354 | top-level |
+| updateSidebarLabels | 1319 | top-level |
+| updateTimetableTranslations | 1247 | top-level |
+| updateTimetableTranslations | 1316 | window.* export |
 
 ### frontend/core/materials-globals.js
 
@@ -727,7 +735,7 @@ Lines: 64
 
 ### frontend/core/popup-globals.js
 
-Lines: 271
+Lines: 272
 
 | name | line | where |
 |---|---|---|
@@ -1329,7 +1337,7 @@ marker, because duplicate names across files matter here.
 | buildFormattedSessionSlot | backend/timetable/timetable-data.js:355 |  |
 | buildPdfFromJpegBytes | frontend/timetable/timetable-export.js:807 |  |
 | buildTestMetaGridHtml | frontend/modals/announcements-and-tests.js:194 |  |
-| bumpRetryState | backend/background/background.js:275 |  |
+| bumpRetryState | backend/background/background.js:277 |  |
 | calculateAssignmentTiming | backend/fetchers/date-parsing.js:476 | dup |
 | calculateAssignmentTiming | backend/fetchers/exports.js:10 | dup |
 | calculateRefractionProfile | popup/modules/liquid-glass.js:34 |  |
@@ -1366,7 +1374,7 @@ marker, because duplicate names across files matter here.
 | calMonthWeekText | frontend/calendar/calendar-month.js:76 |  |
 | canHideAttendanceItem | frontend/activities/deadlines-and-hidden.js:292 |  |
 | checkAndAutoSyncIfLoggedIn | frontend/boot/popup-boot-6.js:424 |  |
-| checkCourseAttendance | backend/background/background.js:1382 |  |
+| checkCourseAttendance | backend/background/background.js:1566 |  |
 | checkInitialLoad | popup/pptx_viewer.js:366 |  |
 | checkIsFullTab | frontend/surfaces/modes-and-windows.js:5 |  |
 | cleanDateText | backend/fetchers/date-parsing.js:102 | dup |
@@ -1393,7 +1401,7 @@ marker, because duplicate names across files matter here.
 | computeAssignmentCardViewModel | frontend/activities/card-views.js:371 |  |
 | computeAttendanceCardViewModel | frontend/boot/popup-boot-6.js:1055 |  |
 | computeFallbackStatsFromSessions | frontend/activities/attendance-cards.js:85 |  |
-| computeNextCheckPlan | backend/background/background.js:130 |  |
+| computeNextCheckPlan | backend/background/background.js:132 |  |
 | computeNoticeCardViewModel | frontend/activities/card-views.js:632 |  |
 | computeSessionColumns | popup/modules/timetable.js:177 |  |
 | confirmUnsavedPreferences | frontend/surfaces/modes-and-windows.js:169 |  |
@@ -1402,9 +1410,9 @@ marker, because duplicate names across files matter here.
 | coursesData | frontend/materials/materials-tree.js:286 | dup |
 | coursesData | frontend/materials/materials-tree.js:707 | dup |
 | createCourseTreeShell | backend/sync/login-helpers.js:6 |  |
-| currentLang | frontend/core/i18n.js:1738 |  |
+| currentLang | frontend/core/i18n.js:1750 |  |
 | currentTheme | frontend/core/theme-and-bindings.js:12 |  |
-| debounceSaveCache | frontend/boot/popup-boot-1.js:196 |  |
+| debounceSaveCache | frontend/boot/popup-boot-1.js:197 |  |
 | deleteAssignmentActivity | frontend/boot/popup-boot-6.js:1050 |  |
 | detectActualAcademicTerm | popup/modules/utils.js:449 |  |
 | detectActualAcademicTerm | popup/modules/utils.js:706 |  |
@@ -1537,7 +1545,7 @@ marker, because duplicate names across files matter here.
 | findAnnouncementById | frontend/modals/announcements-and-tests.js:4 |  |
 | findAttendanceForButton | frontend/calendar/calendar-and-full-list.js:31 |  |
 | findCourseModuleAnchor | backend/fetchers/assignments.js:501 |  |
-| findPresentStatusIdInHtml | backend/background/background.js:1333 |  |
+| findPresentStatusIdInHtml | backend/background/background.js:1517 |  |
 | findSpectrumTab | popup/modules/utils.js:549 |  |
 | findSpectrumTab | popup/modules/utils.js:710 |  |
 | findTestOrAssignmentById | frontend/modals/announcements-and-tests.js:64 |  |
@@ -1550,15 +1558,15 @@ marker, because duplicate names across files matter here.
 | formatDateKeyToShort | popup/modules/utils.js:692 |  |
 | formatDurationMinutes | frontend/timetable/timetable-mode-and-modals.js:139 |  |
 | formatIcsCapsuleName | backend/timetable/timetable-data.js:317 |  |
-| formatMonthYearHeading | frontend/core/i18n.js:1216 |  |
-| formatMonthYearHeading | frontend/core/i18n.js:1308 |  |
+| formatMonthYearHeading | frontend/core/i18n.js:1225 |  |
+| formatMonthYearHeading | frontend/core/i18n.js:1317 |  |
 | formatOccTag | frontend/core/helpers.js:42 | dup |
 | formatOccTag | popup/modules/utils.js:96 | dup |
 | formatOccTag | popup/modules/utils.js:694 | dup |
 | formatRelativeCadence | frontend/activities/card-views.js:187 |  |
 | formatResyncLabel | frontend/preferences/auto-attendance-ui.js:21 |  |
 | formatTimeAgo | frontend/preferences/preferences-and-consent.js:94 |  |
-| formatTimetableSemValue | frontend/core/i18n.js:1229 |  |
+| formatTimetableSemValue | frontend/core/i18n.js:1238 |  |
 | formatWorkCheckPastTime | frontend/preferences/work-check-ui.js:12 |  |
 | generateCourseAcronym | popup/modules/utils.js:207 |  |
 | generateCourseAcronym | popup/modules/utils.js:700 |  |
@@ -1603,8 +1611,8 @@ marker, because duplicate names across files matter here.
 | handleAttendancePin | frontend/calendar/calendar-and-full-list.js:92 |  |
 | handleAttendanceSubmit | frontend/calendar/calendar-and-full-list.js:86 |  |
 | handleDirectAttendanceTake | backend/attendance/live-probe.js:340 |  |
-| handleFetchFilePreview | backend/background/background.js:750 |  |
-| handleFormAttendanceSubmit | backend/background/background.js:854 |  |
+| handleFetchFilePreview | backend/background/background.js:934 |  |
+| handleFormAttendanceSubmit | backend/background/background.js:1038 |  |
 | handleModuleHashRedirect | frontend/content/content.js:461 |  |
 | handleOpenAnnouncement | frontend/modals/announcements-and-tests.js:55 |  |
 | handlePostConsentStartup | backend/sync/cache-boot.js:18 |  |
@@ -1615,7 +1623,7 @@ marker, because duplicate names across files matter here.
 | hideLoginPrompt | frontend/boot/popup-boot-6.js:428 |  |
 | hidePageNavControls | frontend/materials/materials-preview.js:845 |  |
 | hidePrivacyConsent | backend/sync/cache-boot.js:14 |  |
-| I18N | frontend/core/i18n.js:1729 |  |
+| I18N | frontend/core/i18n.js:1741 |  |
 | initAboutModal | frontend/modals/about-search-misc.js:7 |  |
 | initAllGlassSliders | frontend/core/diagnostics-and-rescan.js:177 |  |
 | initCardTooltips | frontend/boot/popup-boot-6.js:1059 |  |
@@ -1652,14 +1660,14 @@ marker, because duplicate names across files matter here.
 | isScanningMaterials | frontend/materials/materials-tree.js:155 |  |
 | isScanningMaterials | frontend/materials/materials-tree.js:181 |  |
 | isScanningMaterials | frontend/materials/materials-tree.js:405 |  |
-| isSessionDone | backend/background/background.js:120 |  |
+| isSessionDone | backend/background/background.js:122 |  |
 | isSessionLiveNow | frontend/timetable/timetable-grid.js:441 |  |
-| isSessionWindowActive | backend/background/background.js:990 | dup |
+| isSessionWindowActive | backend/background/background.js:1174 | dup |
 | isSessionWindowActive | popup/modules/utils.js:333 | dup |
 | isSessionWindowActive | popup/modules/utils.js:703 | dup |
 | isSpectrumSsoRedirect | backend/attendance/live-probe.js:4 |  |
 | isSyncOverlayDismissed | backend/sync/refresh.js:22 | dup |
-| isSyncOverlayDismissed | frontend/boot/popup-boot-1.js:542 | dup |
+| isSyncOverlayDismissed | frontend/boot/popup-boot-1.js:543 | dup |
 | isSyncOverlayDismissed | frontend/boot/popup-boot-6.js:443 | dup |
 | isSyncOverlayDismissed | frontend/core/diagnostics-and-rescan.js:47 | dup |
 | isSyncOverlayDismissed | frontend/core/diagnostics-and-rescan.js:100 | dup |
@@ -1667,6 +1675,14 @@ marker, because duplicate names across files matter here.
 | isTestActivity | frontend/activities/card-views.js:87 |  |
 | isTestNoticeOrDetails | frontend/activities/card-views.js:546 |  |
 | isWithinDateFilter | frontend/activities/tabs-sort-and-date-range.js:350 |  |
+| keepAliveArm | backend/background/background.js:364 |  |
+| keepAliveClearSesskey | backend/background/background.js:394 |  |
+| keepAliveFetchSesskey | backend/background/background.js:400 |  |
+| keepAliveGetSesskey | backend/background/background.js:389 |  |
+| keepAliveIsEnabled | backend/background/background.js:352 |  |
+| keepAliveRecord | backend/background/background.js:441 |  |
+| keepAliveRun | backend/background/background.js:450 |  |
+| keepAliveTouch | backend/background/background.js:417 |  |
 | LiquidGlass | popup/modules/liquid-glass.js:505 |  |
 | loadActiveWallpaperData | frontend/timetable/timetable-export.js:146 |  |
 | loadActivityDescription | frontend/modals/announcements-and-tests.js:335 |  |
@@ -1675,7 +1691,7 @@ marker, because duplicate names across files matter here.
 | loadMiniPreview | popup/modules/materials.js:207 |  |
 | loadPresentation | popup/pptx_viewer.js:107 |  |
 | loadSavedCustomWallpaper | popup/modules/liquid-glass.js:449 |  |
-| localDateKey | backend/background/background.js:97 |  |
+| localDateKey | backend/background/background.js:99 |  |
 | logDiag | frontend/core/csp-diagnostics.js:25 | dup |
 | logDiag | popup/modules/utils.js:31 | dup |
 | logDiag | popup/modules/utils.js:690 | dup |
@@ -1742,7 +1758,7 @@ marker, because duplicate names across files matter here.
 | parseMoodleDate | backend/fetchers/date-parsing.js:165 | dup |
 | parseMoodleDate | backend/fetchers/exports.js:9 | dup |
 | parseOfficePreview | popup/modules/materials.js:206 |  |
-| parseSessionTimeRange | backend/background/background.js:923 |  |
+| parseSessionTimeRange | backend/background/background.js:1107 |  |
 | parseStructuredTestDetails | backend/fetchers/date-parsing.js:3 | dup |
 | parseStructuredTestDetails | popup/modules/utils.js:587 | dup |
 | parseStructuredTestDetails | popup/modules/utils.js:689 | dup |
@@ -1750,7 +1766,7 @@ marker, because duplicate names across files matter here.
 | parseTimeRangeRobust | popup/modules/utils.js:702 |  |
 | persistCoursesCache | backend/materials/moodle-files.js:174 |  |
 | persistManualTimetableSessions | backend/timetable/timetable-data.js:143 |  |
-| populateAttendanceCourseFilterOptions | frontend/boot/popup-boot-1.js:180 |  |
+| populateAttendanceCourseFilterOptions | frontend/boot/popup-boot-1.js:181 |  |
 | populateCourseChildren | popup/modules/materials.js:198 |  |
 | populateManualCourseChips | frontend/timetable/timetable-mode-and-modals.js:228 |  |
 | popupBoot1 | frontend/boot/popup-boot-1.js:2 |  |
@@ -1799,9 +1815,9 @@ marker, because duplicate names across files matter here.
 | prefUpdateOccSummary | frontend/preferences/preferences-layout.js:16 |  |
 | probeCourseAttendanceLive | backend/attendance/live-probe.js:168 |  |
 | readCoursePageModules | backend/fetchers/course-page-modules.js:6 |  |
-| recordAttendanceSuccess | backend/background/background.js:1004 |  |
+| recordAttendanceSuccess | backend/background/background.js:1188 |  |
 | refreshActivities | backend/sync/refresh.js:3 |  |
-| refreshDiagLogsDisplay | frontend/boot/popup-boot-1.js:197 |  |
+| refreshDiagLogsDisplay | frontend/boot/popup-boot-1.js:198 |  |
 | removeAttendanceDuplicate | frontend/activities/deadlines-and-hidden.js:325 |  |
 | removeCustomWallpaper | popup/modules/liquid-glass.js:254 |  |
 | renderAllActivities | frontend/activities/lists-and-timeline.js:276 |  |
@@ -1828,7 +1844,7 @@ marker, because duplicate names across files matter here.
 | renderMiniCalendar | frontend/activities/course-feed-and-rail.js:1052 |  |
 | renderNextCheckLabel | frontend/preferences/auto-attendance-ui.js:39 |  |
 | renderOccBanners | frontend/activities/lists-and-timeline.js:179 |  |
-| renderOccPreferencesTable | frontend/boot/popup-boot-1.js:195 |  |
+| renderOccPreferencesTable | frontend/boot/popup-boot-1.js:196 |  |
 | renderPdfDocPage | frontend/materials/materials-preview.js:550 |  |
 | renderPlaceholder | frontend/materials/materials-preview.js:1361 |  |
 | renderPopupMonograms | frontend/activities/course-feed-and-rail.js:348 |  |
@@ -1860,23 +1876,23 @@ marker, because duplicate names across files matter here.
 | restoreAllDeletedSessions | backend/timetable/timetable-data.js:191 |  |
 | restoreAssignmentActivity | frontend/boot/popup-boot-6.js:1051 |  |
 | restoreAttendanceActivity | frontend/activities/deadlines-and-hidden.js:416 |  |
-| resyncIntervalMinutes | backend/background/background.js:109 |  |
+| resyncIntervalMinutes | backend/background/background.js:111 |  |
 | revertPreferencesToSaved | frontend/preferences/preferences-and-consent.js:30 |  |
-| runBackgroundAttendanceCheck | backend/background/background.js:1057 |  |
-| runWorkCheck | backend/background/background.js:550 |  |
+| runBackgroundAttendanceCheck | backend/background/background.js:1241 |  |
+| runWorkCheck | backend/background/background.js:734 |  |
 | sanitizeAssignments | frontend/preferences/preferences-and-consent.js:174 |  |
 | sanitizeAttendances | frontend/preferences/preferences-and-consent.js:241 |  |
 | sanitizeFilename | popup/modules/materials.js:217 |  |
 | sanitizeNoticeHtml | frontend/modals/announcements-and-tests.js:209 |  |
 | saveSessionOverride | backend/timetable/timetable-data.js:153 |  |
 | scanCourses | popup/modules/materials.js:192 |  |
-| scheduleNextCheck | backend/background/background.js:246 |  |
-| scheduleWorkCheck | backend/background/background.js:431 |  |
+| scheduleNextCheck | backend/background/background.js:248 |  |
+| scheduleWorkCheck | backend/background/background.js:615 |  |
 | scrollSpineToToday | frontend/activities/timeline-spine.js:196 |  |
 | scrollToToday | frontend/activities/lists-and-timeline.js:1110 |  |
-| sessionSlotKey | backend/background/background.js:116 |  |
-| setAppLanguage | frontend/core/i18n.js:1741 |  |
-| setAppLanguage | frontend/core/i18n.js:1730 |  |
+| sessionSlotKey | backend/background/background.js:118 |  |
+| setAppLanguage | frontend/core/i18n.js:1753 |  |
+| setAppLanguage | frontend/core/i18n.js:1742 |  |
 | setAppTheme | frontend/core/theme-and-bindings.js:15 |  |
 | setDiagBadge | frontend/core/diagnostics-and-rescan.js:183 |  |
 | setFullTabMode | frontend/surfaces/modes-and-windows.js:225 |  |
@@ -1885,13 +1901,13 @@ marker, because duplicate names across files matter here.
 | setPopupSidebarMode | frontend/activities/course-feed-and-rail.js:684 |  |
 | setSortOrder | frontend/activities/tabs-sort-and-date-range.js:56 |  |
 | setSpineFocalRatio | frontend/activities/timeline-spine.js:30 |  |
-| setupAlarm | backend/background/background.js:317 |  |
+| setupAlarm | backend/background/background.js:319 |  |
 | setupHoldToScroll | frontend/activities/lists-and-timeline.js:1139 |  |
 | setupTimetableDragScroll | frontend/timetable/timetable-controls.js:419 |  |
 | setupTimetableExportMenu | frontend/timetable/timetable-controls.js:382 |  |
 | shouldIncludeInTimelineOrCalendar | frontend/activities/lists-and-timeline.js:81 |  |
 | showDayAgenda | frontend/calendar/calendar-and-full-list.js:492 |  |
-| showDesktopNotification | backend/background/background.js:1754 |  |
+| showDesktopNotification | backend/background/background.js:1938 |  |
 | showLoading | popup/pptx_viewer.js:65 |  |
 | showLoginPrompt | frontend/boot/popup-boot-6.js:427 |  |
 | showNotLoggedInState | backend/sync/login-watcher-and-progress.js:102 |  |
@@ -1903,12 +1919,12 @@ marker, because duplicate names across files matter here.
 | sortAttendanceItems | frontend/activities/lists-and-timeline.js:1269 |  |
 | startAutoLoginWatcher | frontend/boot/popup-boot-6.js:425 |  |
 | startLiveTimeTracker | frontend/timetable/timetable-grid.js:491 |  |
-| startOfDayMs | backend/background/background.js:103 |  |
+| startOfDayMs | backend/background/background.js:105 |  |
 | startSyncProgressTicker | backend/sync/login-watcher-and-progress.js:206 |  |
 | stepFullListDay | frontend/calendar/calendar-and-full-list.js:1492 |  |
 | stopAutoLoginWatcher | frontend/boot/popup-boot-6.js:426 |  |
 | stopSyncProgressTicker | backend/sync/login-watcher-and-progress.js:247 |  |
-| submitAttendance | backend/background/background.js:1613 |  |
+| submitAttendance | backend/background/background.js:1797 |  |
 | submitAttendanceDirect | backend/fetchers/attendance.js:908 | dup |
 | submitAttendanceDirect | backend/fetchers/exports.js:8 | dup |
 | submitCourseAttendance | backend/attendance/auto-take-and-submit.js:176 |  |
@@ -1925,8 +1941,8 @@ marker, because duplicate names across files matter here.
 | syncRailCounts | frontend/activities/course-feed-and-rail.js:1458 |  |
 | syncSingleCourseAttendance | backend/attendance/live-probe.js:248 |  |
 | syncSpineFocalUI | frontend/activities/timeline-spine.js:76 |  |
-| t | frontend/core/i18n.js:1207 |  |
-| t | frontend/core/i18n.js:1728 |  |
+| t | frontend/core/i18n.js:1216 |  |
+| t | frontend/core/i18n.js:1740 |  |
 | timetableApplyOnePageScaling | frontend/timetable/timetable-grid.js:31 |  |
 | timetableCleanSingleCourseCode | backend/timetable/timetable-data.js:280 |  |
 | timetableCleanTimetableCourseName | backend/timetable/timetable-data.js:288 |  |
@@ -1959,12 +1975,12 @@ marker, because duplicate names across files matter here.
 | updateExpandAllButtonState | popup/modules/materials.js:200 |  |
 | updateFullTabHeader | frontend/calendar/academic-semester.js:153 |  |
 | updateGlassTunerTranslations | frontend/preferences/glass-tuner.js:72 |  |
-| updateHeaderTranslations | frontend/core/i18n.js:1562 |  |
+| updateHeaderTranslations | frontend/core/i18n.js:1574 |  |
 | updateIcsCapsuleUI | backend/timetable/timetable-data.js:335 |  |
 | updateInspectorExpandUI | frontend/materials/materials-preview.js:1201 |  |
 | updateKpiCards | backend/sync/refresh.js:404 |  |
 | updateLiveTimeTracker | popup/modules/timetable.js:186 |  |
-| updateMaterialsTranslations | frontend/core/i18n.js:1461 |  |
+| updateMaterialsTranslations | frontend/core/i18n.js:1473 |  |
 | updateMiniCalSummaryChip | frontend/activities/course-feed-and-rail.js:1189 |  |
 | updateNavigationUI | popup/pptx_viewer.js:75 |  |
 | updateOnePageButtonUI | frontend/timetable/timetable-grid.js:4 |  |
@@ -1972,10 +1988,10 @@ marker, because duplicate names across files matter here.
 | updateParentCourseCheckbox | popup/modules/materials.js:213 |  |
 | updateParentSectionCheckbox | popup/modules/materials.js:212 |  |
 | updatePreferencesStorageStats | frontend/preferences/preferences-and-consent.js:4 |  |
-| updatePreferencesTranslations | frontend/core/i18n.js:1345 |  |
+| updatePreferencesTranslations | frontend/core/i18n.js:1354 |  |
 | updateSelectAllButtonState | popup/modules/materials.js:199 |  |
 | updateSidebarFileBadge | backend/materials/moodle-files.js:163 |  |
-| updateSidebarLabels | frontend/core/i18n.js:1310 |  |
+| updateSidebarLabels | frontend/core/i18n.js:1319 |  |
 | updateSliderFillPct | frontend/core/diagnostics-and-rescan.js:168 |  |
 | updateSvgLiquidGlassFilter | popup/modules/liquid-glass.js:115 |  |
 | updateSyncButtonProgress | frontend/core/diagnostics-and-rescan.js:60 |  |
@@ -1983,27 +1999,27 @@ marker, because duplicate names across files matter here.
 | updateTimeDurationPreview | frontend/timetable/timetable-mode-and-modals.js:152 |  |
 | updateTimelineFloatingNavButtons | frontend/activities/lists-and-timeline.js:1095 |  |
 | updateTimelineHeaderFromScroll | frontend/activities/lists-and-timeline.js:964 |  |
-| updateTimetableTranslations | frontend/core/i18n.js:1238 |  |
-| updateTimetableTranslations | frontend/core/i18n.js:1307 |  |
+| updateTimetableTranslations | frontend/core/i18n.js:1247 |  |
+| updateTimetableTranslations | frontend/core/i18n.js:1316 |  |
 | updateVerticalTracker | frontend/timetable/timetable-grid.js:450 |  |
 | updateWallpaperPrefUi | popup/modules/liquid-glass.js:288 |  |
-| workCheckClearPendingFlag | backend/background/background.js:481 |  |
-| workCheckFetchViaOffscreen | backend/background/background.js:513 |  |
+| workCheckClearPendingFlag | backend/background/background.js:665 |  |
+| workCheckFetchViaOffscreen | backend/background/background.js:697 |  |
 | workCheckInstallFetchCounter | backend/work-check/work-check-runner.js:25 |  |
-| workCheckIntervalMinutes | backend/background/background.js:417 |  |
-| workCheckIsNewCandidate | backend/background/background.js:504 |  |
+| workCheckIntervalMinutes | backend/background/background.js:601 |  |
+| workCheckIsNewCandidate | backend/background/background.js:688 |  |
 | workCheckIsOtherOcc | backend/work-check/work-check-runner.js:62 |  |
 | workCheckIsPrimaryLoad | backend/work-check/work-check-runner.js:20 |  |
 | workCheckIsStale | backend/work-check/work-check-runner.js:78 |  |
 | workCheckLooksLoggedOut | backend/work-check/work-check-runner.js:13 |  |
-| workCheckNextRunAt | backend/background/background.js:423 |  |
-| workCheckPatchState | backend/background/background.js:389 |  |
-| workCheckPendingPatch | backend/background/background.js:472 |  |
+| workCheckNextRunAt | backend/background/background.js:607 |  |
+| workCheckPatchState | backend/background/background.js:573 |  |
+| workCheckPendingPatch | backend/background/background.js:656 |  |
 | workCheckPing | backend/work-check/work-check-runner.js:88 |  |
 | workCheckProbeLogin | backend/work-check/work-check-runner.js:48 |  |
 | workCheckRun | backend/work-check/work-check-runner.js:95 |  |
-| workCheckShiftOutOfQuietHours | backend/background/background.js:404 |  |
-| workCheckTrustedOccs | backend/background/background.js:489 |  |
+| workCheckShiftOutOfQuietHours | backend/background/background.js:588 |  |
+| workCheckTrustedOccs | backend/background/background.js:673 |  |
 | wrapCanvasTitle | backend/timetable/timetable-data.js:230 |  |
 | zoomInPreview | frontend/materials/materials-preview.js:946 |  |
 | zoomOutPreview | frontend/materials/materials-preview.js:951 |  |

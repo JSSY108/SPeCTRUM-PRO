@@ -1,6 +1,7 @@
 # Keep the SPeCTRUM session alive: plan
 
-Status (2026-12-17): plan and mockup written; waiting for mockup approval. Nothing implemented.
+Status (2026-12-17): mockup approved ("Yes proceed"); implemented, audited (PASS on round 2), unit-tested.
+Live check in Chrome still to do (VERIFY, last bullet).
 Branch `joseph/spectrum-keepalive`, from `main` (228f019, v1.0.13).
 Mockup: `dev/plans/session-keepalive-mockup/index.html`.
 
@@ -31,24 +32,27 @@ Measured 2026-12-17 in the user's signed-in tab:
 Background service worker (`backend/background/background.js`; AGENTS.md puts service-worker code
 there), a second alarm next to the auto-attendance one.
 
-- Alarm `spectrum_session_keepalive`, one-shot, re-armed after every run for a random 20-30 minutes
-  (`when: Date.now() + (20 + Math.random() * 10) * 60000`).
-- Armed on `onInstalled`, `onStartup`, worker start (like `setupAlarm`), and when the setting changes
-  (`storage.onChanged` on `sessionKeepAliveEnabled`). Cleared when the setting is off.
+- Alarm `spectrum_session_keepalive`, one-shot. Delays:
+  - after a run that ended `alive` or `failed`: random 20-30 minutes;
+  - after `signed-out`: 120 minutes (still under the 3-hour timeout, so a new sign-in is caught);
+  - `onInstalled`, `onStartup`, and worker start with no alarm or an overdue one: 1 minute.
+- Re-armed or cleared when `sessionKeepAliveEnabled` changes (`storage.onChanged`).
 - One run:
-  1. Setting off -> clear the alarm, stop.
-  2. Read the stored `spectrumSesskey`. If none, GET `/user/preferences.php` with
-     `credentials: 'include', redirect: 'manual'`; an opaque redirect or a `/login/` URL means signed
-     out -> stop (the next alarm tries again). Otherwise extract `"sesskey":"(\w+)"` and store it.
-  3. POST `core_session_touch` with it. `data: true` -> done. A reply with `error: true` (bad or
-     expired sesskey, login required) -> drop the stored sesskey, do step 2 once more, retry the touch
-     once. Still failing -> stop until the next alarm.
-  4. Never opens a tab, never follows the Microsoft redirect, never logs in. If SPeCTRUM is signed out
-     the run does nothing.
-- Each run appends one line to the existing background log (`appendBackgroundLog`), e.g.
-  `Keep-alive: session touched` or `Keep-alive: skipped, not signed in`.
+  1. Setting off -> clear the alarm and the stored sesskey, stop.
+  2. Arm the next alarm first, so a worker killed mid-fetch still has one.
+  3. Read `spectrumSesskey` from `chrome.storage.session`. If none, GET `/user/preferences.php`
+     (`credentials: 'include', redirect: 'manual'`, 20 s timeout). An opaque redirect or a `/login/`
+     URL means signed out; any other non-ok reply is a failure. Otherwise extract
+     `"sesskey":"([A-Za-z0-9]+)"` and store it in session storage.
+  4. POST `core_session_touch` (20 s timeout). `[{error:false,data:true}]` -> alive. `error: true` ->
+     drop the key, re-read once, retry once (only if the key wasn't fresh). Redirect -> signed out.
+     Non-ok or non-JSON -> failed, key kept.
+  5. Never opens a tab, never follows the Microsoft redirect, never logs in.
+- The outcome goes to `sessionKeepAliveLast: { ts, result, details }` in local storage, not to the
+  attendance log (that ring is shared, 120 entries, and its writes race).
 
-Storage keys: `sessionKeepAliveEnabled` (default on: `!== false`), `spectrumSesskey`.
+Storage keys: `sessionKeepAliveEnabled` (local, default on: `!== false`), `sessionKeepAliveLast`
+(local), `spectrumSesskey` (session storage; a legacy local copy is removed).
 
 ## Preferences row (mockup first)
 
@@ -75,10 +79,13 @@ New section **Account** above Storage, one card, one row, same pattern as Auto-a
 
 - Setting off: no alarm, no requests.
 - Chrome closed: nothing runs; the session idles out after 3 hours as today.
-- SPeCTRUM signed out: each run makes one GET that redirects and stops; no tab, no Microsoft hop.
+- SPeCTRUM signed out: one GET every 2 hours that redirects and stops; no tab, no Microsoft hop.
 - Sesskey stale after a new login: the touch fails, the sesskey is re-read once, the touch retried once.
 - Offline: fetch throws, run ends, next alarm tries again.
-- Worker killed between runs: the alarm persists; worker start re-arms if the alarm is missing.
+- Worker killed between runs: the alarm persists; worker start re-arms if it is missing or overdue.
+- Worker killed mid-run: the next alarm was armed before the first fetch.
+- Chrome restarted with restored cookies: first touch about 1 minute after start.
+- Server error (5xx): `failed`, key kept, next try in 20-30 minutes.
 - Attendance and keep-alive alarms firing together: independent; the keep-alive never touches the
   attendance alarm or its keys.
 - Microsoft session expired or MFA asked again: out of scope; the existing login prompt shows as today.
@@ -95,5 +102,7 @@ adds another background job and a Preferences row. Different alarm and keys; bot
 - A Node test with stubbed `fetch`, `chrome.alarms` and `chrome.storage`: setting off clears the alarm;
   no sesskey -> GET then touch; touch error -> one re-read and one retry; signed out -> no touch;
   alarm re-armed 20-30 minutes ahead.
-- In Chrome: reload the extension, leave it 30 minutes, check the background log shows a touch and
-  `core_session_time_remaining` is back near 10800.
+- In Chrome: leave a SPeCTRUM tab idle about 10 minutes and note `core_session_time_remaining`;
+  reload the extension; after about 70 s, in the service worker console,
+  `(await chrome.storage.local.get('sessionKeepAliveLast')).sessionKeepAliveLast` shows
+  `result: 'alive'`; `core_session_time_remaining` in the tab is back near 10800.

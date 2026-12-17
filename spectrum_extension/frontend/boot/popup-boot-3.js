@@ -23,6 +23,12 @@ function popupBoot3() {
       chrome.runtime.sendMessage({ type: 'UPDATE_ALARM_SETTINGS' });
     });
   }
+  if (chkSessionKeepAlive) {
+    chkSessionKeepAlive.checked = stored.sessionKeepAliveEnabled !== false;
+    chkSessionKeepAlive.addEventListener('change', async () => {
+      await chrome.storage.local.set({ sessionKeepAliveEnabled: chkSessionKeepAlive.checked });
+    });
+  }
   if (selAttendanceInterval) {
     selAttendanceInterval.value = normalizeResyncOption(stored.autoAttendanceInterval);
     selAttendanceInterval.addEventListener('change', async () => {

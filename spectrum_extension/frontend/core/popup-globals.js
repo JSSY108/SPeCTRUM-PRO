@@ -91,6 +91,7 @@ let progressFileCount;
 let defaultOccInput;
 let occCoursesTable;
 let chkAutoAttendance;
+let chkSessionKeepAlive;
 let selAttendanceInterval;
 let chkWorkCheck;
 let selWorkCheckInterval;

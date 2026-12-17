@@ -82,11 +82,13 @@ chrome.runtime.onInstalled.addListener(async (details) => {
   console.log('[SPeCTRUM Pro] Extension installed/updated:', details.reason);
   await setupAlarm(true);
   await scheduleWorkCheck(true);
+  await keepAliveArm({ force: true, delayMinutes: 1 });
 });
 
 chrome.runtime.onStartup.addListener(async () => {
   await setupAlarm(true);
   await scheduleWorkCheck(true);
+  await keepAliveArm({ force: true, delayMinutes: 1 });
 });
 
 // ---------------------------------------------------------------------------
@@ -328,6 +330,188 @@ async function setupAlarm(force = false) {
 
 // Ensure the alarm is armed on initial worker startup (non-forcing)
 setupAlarm(false);
+
+// ---------------------------------------------------------------------------
+// SPeCTRUM session keep-alive
+// ---------------------------------------------------------------------------
+// SPeCTRUM (Moodle) signs a user out after 3 idle hours. While the
+// "Stay signed in" preference is on, a separate one-shot alarm fires every
+// 20-30 minutes and calls core_session_touch with the sesskey (kept in
+// chrome.storage.session). It never opens a tab and never follows a redirect:
+// if the session is already gone we record it and slow down, we do not sign in.
+// The outcome of the latest run goes to sessionKeepAliveLast, not to the shared
+// attendance log.
+const KEEPALIVE_ALARM = 'spectrum_session_keepalive';
+const KEEPALIVE_ORIGIN = 'https://spectrum.um.edu.my';
+const KEEPALIVE_MIN_MINUTES = 20;
+const KEEPALIVE_SPREAD_MINUTES = 10;
+const KEEPALIVE_SIGNED_OUT_MINUTES = 120;  // below the 3 h idle timeout, so a new sign-in is caught in time
+const KEEPALIVE_FETCH_TIMEOUT_MS = 20000;
+let keepAliveLegacyKeyDropped = false;
+
+async function keepAliveIsEnabled() {
+  try {
+    const data = await chrome.storage.local.get({ sessionKeepAliveEnabled: true });
+    return data.sessionKeepAliveEnabled !== false;
+  } catch (e) {
+    return true;
+  }
+}
+
+// Arm the next keep-alive alarm (or clear it, and forget the sesskey, when the
+// preference is off). Without { force: true } an existing future alarm is left
+// alone. { delayMinutes } fixes the delay; otherwise it is random 20-30 min.
+async function keepAliveArm(opts) {
+  const force = !!(opts && opts.force);
+  const fixed = opts && typeof opts.delayMinutes === 'number' ? opts.delayMinutes : null;
+  try {
+    if (!keepAliveLegacyKeyDropped) {
+      keepAliveLegacyKeyDropped = true;
+      // Earlier builds kept the sesskey in local storage; it now lives in session storage only. The flag is in memory, so this runs once per worker start (a no-op remove after the first).
+      await chrome.storage.local.remove('spectrumSesskey');
+    }
+    if (!(await keepAliveIsEnabled())) {
+      await chrome.alarms.clear(KEEPALIVE_ALARM);
+      await keepAliveClearSesskey();
+      return;
+    }
+    if (!force) {
+      const existing = await chrome.alarms.get(KEEPALIVE_ALARM);
+      if (existing && existing.scheduledTime > Date.now()) return;
+    }
+    const delayMin = fixed !== null ? fixed : KEEPALIVE_MIN_MINUTES + Math.random() * KEEPALIVE_SPREAD_MINUTES;
+    await chrome.alarms.create(KEEPALIVE_ALARM, { when: Date.now() + delayMin * 60000 });
+  } catch (e) {
+    console.warn('[SPeCTRUM Pro] Keep-alive arm failed:', e?.message || e);
+  }
+}
+
+async function keepAliveGetSesskey() {
+  const data = await chrome.storage.session.get({ spectrumSesskey: '' });
+  return data.spectrumSesskey || '';
+}
+
+async function keepAliveClearSesskey() {
+  await chrome.storage.session.remove('spectrumSesskey');
+}
+
+// Reads the sesskey from the lightest page that carries it. Returns null when
+// the session is already signed out; throws on any other failure.
+async function keepAliveFetchSesskey() {
+  const res = await fetch(`${KEEPALIVE_ORIGIN}/user/preferences.php`, {
+    credentials: 'include',
+    redirect: 'manual',
+    signal: AbortSignal.timeout(KEEPALIVE_FETCH_TIMEOUT_MS)
+  });
+  if (res.type === 'opaqueredirect' || (res.url && res.url.includes('/login/'))) return null;
+  if (!res.ok) throw new Error('HTTP ' + res.status);
+  const html = await res.text();
+  const m = /"sesskey":"([A-Za-z0-9]+)"/.exec(html);
+  if (!m) throw new Error('no sesskey on page');
+  await chrome.storage.session.set({ spectrumSesskey: m[1] });
+  return m[1];
+}
+
+// POSTs core_session_touch. Returns 'ok', 'rejected' (Moodle replied error:true,
+// so the sesskey is stale) or 'signed-out' (redirect). Throws on anything else.
+async function keepAliveTouch(sesskey) {
+  const url = `${KEEPALIVE_ORIGIN}/lib/ajax/service.php?sesskey=${encodeURIComponent(sesskey)}&info=core_session_touch`;
+  const res = await fetch(url, {
+    method: 'POST',
+    credentials: 'include',
+    redirect: 'manual',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify([{ index: 0, methodname: 'core_session_touch', args: {} }]),
+    signal: AbortSignal.timeout(KEEPALIVE_FETCH_TIMEOUT_MS)
+  });
+  if (res.type === 'opaqueredirect') return 'signed-out';
+  if (!res.ok) throw new Error('HTTP ' + res.status);
+  let body;
+  try {
+    body = await res.json();
+  } catch (e) {
+    throw new Error('bad reply');
+  }
+  const first = Array.isArray(body) ? body[0] : null;
+  if (first && first.error === false && first.data === true) return 'ok';
+  if (first && first.error === true) return 'rejected';
+  throw new Error('bad reply');
+}
+
+async function keepAliveRecord(result, details) {
+  console.log(`[SPeCTRUM Pro Background] [KeepAlive] ${result}`, details || '');
+  try {
+    await chrome.storage.local.set({ sessionKeepAliveLast: { ts: Date.now(), result, details: details || '' } });
+  } catch (e) {
+    console.warn('[SPeCTRUM Pro] Keep-alive result write failed:', e?.message || e);
+  }
+}
+
+async function keepAliveRun() {
+  let result = null;
+  let details = null;
+  let delayMinutes = null;
+  try {
+    if (!(await keepAliveIsEnabled())) {
+      await keepAliveArm({ force: true });  // clears the alarm and the sesskey
+      return;
+    }
+    // Arm first: a worker killed mid-fetch still has a next alarm.
+    await keepAliveArm({ force: true });
+    result = 'failed';
+    let sesskey = await keepAliveGetSesskey();
+    let fresh = false;
+    if (!sesskey) {
+      sesskey = await keepAliveFetchSesskey();
+      fresh = true;
+    }
+    if (!sesskey) {
+      result = 'signed-out';
+      return;
+    }
+    let touch = await keepAliveTouch(sesskey);
+    if (touch === 'rejected' && !fresh) {
+      // Stale sesskey (for example after a re-login): read a new one once and retry once.
+      await keepAliveClearSesskey();
+      sesskey = await keepAliveFetchSesskey();
+      if (!sesskey) {
+        result = 'signed-out';
+        return;
+      }
+      touch = await keepAliveTouch(sesskey);
+    }
+    if (touch === 'ok') {
+      result = 'alive';
+    } else if (touch === 'signed-out') {
+      await keepAliveClearSesskey();
+      result = 'signed-out';
+    } else {
+      await keepAliveClearSesskey();
+      details = 'touch rejected';
+    }
+  } catch (e) {
+    result = 'failed';
+    details = e?.message || String(e);
+  } finally {
+    if (result) await keepAliveRecord(result, details);
+    if (result === 'signed-out') delayMinutes = KEEPALIVE_SIGNED_OUT_MINUTES;
+    await keepAliveArm(delayMinutes === null ? { force: true } : { force: true, delayMinutes });
+  }
+}
+
+// Arm on worker start: a missing or overdue alarm fires in 1 minute, a future one stays.
+keepAliveArm({ delayMinutes: 1 });
+
+chrome.alarms.onAlarm.addListener(async (alarm) => {
+  if (!alarm || alarm.name !== KEEPALIVE_ALARM) return;
+  await keepAliveRun();
+});
+
+// Flipping the switch in the popup re-arms or clears the alarm right away.
+chrome.storage.onChanged.addListener((changes, area) => {
+  if (area !== 'local' || !changes.sessionKeepAliveEnabled) return;
+  keepAliveArm({ force: true });
+});
 
 // Alarm listener: run one check, then re-arm for the next deadline.
 chrome.alarms.onAlarm.addListener(async (alarm) => {
