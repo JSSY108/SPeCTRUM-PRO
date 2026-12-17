@@ -3,7 +3,9 @@
 // marker's range runs to the end of the page. A section title or subsection name naming a T code
 // ("T4") is a marker too, since some courses use T for the tutorial's OCC. Nothing else is common,
 // with one exception the owner approved: a top-level section titled just "Week N" ends the
-// current range. Port of the Android app's OccRanges.kt.
+// current range. An item between two markers belongs to the earlier marker even in a later section;
+// only items after the last marker can be spilled (owner's rule, 2026-12-17; differs from the
+// Android app). Port of the Android app's OccRanges.kt.
 //
 // Entries are plain objects: {kind:'marker', text}, {kind:'item', id}, {kind:'end'}.
 // Modules are plain objects {cmid, courseId, name, modname, section, userVisible, sectionId,
@@ -201,15 +203,22 @@ const OccRanges = (() => {
 
   // Item ids whose owning marker was pushed in a different top-level section than the item:
   // the range ran on past its own section, so the item may or may not belong to those OCCs.
+  // Items between two markers belong to the earlier one (owner's rule, 2026-12-17), so only items
+  // after the last marker, in a later top-level section than it, can be spilled; whether those are
+  // common is an open question to the owner.
   function spilled(modules) {
     const { list, keys } = build(modules);
+    let lastMarkerIdx = -1;
+    for (let i = list.length - 1; i >= 0; i--) {
+      if (list[i].kind === 'marker') { lastMarkerIdx = i; break; }
+    }
     const out = new Set();
     let markerKey = null;
     for (let i = 0; i < list.length; i++) {
       const e = list[i];
       if (e.kind === 'marker') markerKey = keys[i];
       else if (e.kind === 'end') markerKey = null;
-      else if (markerKey !== null && keys[i] !== markerKey) out.add(e.id);
+      else if (markerKey !== null && keys[i] !== markerKey && i > lastMarkerIdx) out.add(e.id);
     }
     return out;
   }

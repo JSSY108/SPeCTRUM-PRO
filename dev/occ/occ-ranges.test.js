@@ -626,6 +626,62 @@ describe('web extensions', () => {
     assert.deepStrictEqual(OccRanges.spilled(mods), set(3));
   });
 
+  test('betweenTwoOccSectionsBelongsToTheEarlier', () => {
+    const mods = [
+      empty(1, 'OCC/Group 12 | Dr A'),
+      mod(11, 'Role Play', { section: 'Laureate Activity and Assessment 1 Submission', sectionId: 2 }),
+      empty(3, 'OCC/Group 13 | Dr B'),
+      mod(12, 'Manifesto', { section: 'LAUREATE ACTIVITIES', sectionId: 4 }),
+      empty(5, 'OCC/Group 64| Dr C'),
+      mod(13, 'Manifesto', { section: 'Laureate Activity and Assessment 1 Submission', sectionId: 6 }),
+      empty(7, 'OCC/Group 69 | Dr D'),
+      mod(14, 'Viva', { section: 'OCC/Group 69 | Dr D', sectionId: 7 }),
+    ];
+    const e = OccRanges.entries(mods);
+    assert.deepStrictEqual(OccRanges.spilled(mods), set());
+    assert.deepStrictEqual(OccRanges.hidden(e, 13), set(11, 13, 14));
+    assert.deepStrictEqual(OccRanges.hidden(e, 12), set(12, 13, 14));
+    const paths = OccRanges.sections(mods, new Map());
+    assert.ok(paths.get(11).endsWith('OCC/Group 12 | Dr A'));
+    assert.ok(paths.get(12).endsWith('OCC/Group 13 | Dr B'));
+  });
+
+  test('afterTheLastOccIsStillSpilled', () => {
+    const mods = [
+      empty(1, 'OCC 1 | Dr A'),
+      mod(11, 'Lab', { section: 'Lab work', sectionId: 2 }),
+      empty(3, 'OCC 2 | Dr B'),
+      mod(12, 'Lab 2', { section: 'OCC 2 | Dr B', sectionId: 3 }),
+      mod(13, 'Final exam info', { section: 'Final Exam', sectionId: 4 }),
+    ];
+    assert.deepStrictEqual(OccRanges.spilled(mods), set(13));
+  });
+
+  test('beforeTheFirstOccIsCommon', () => {
+    const mods = [
+      mod(10, 'Course outline', { section: 'General', sectionId: 9 }),
+      empty(1, 'OCC 1'),
+      mod(11, 'Lab', { section: 'Lab', sectionId: 2 }),
+      empty(3, 'OCC 2'),
+    ];
+    const e = OccRanges.entries(mods);
+    assert.deepStrictEqual(OccRanges.hidden(e, 2), set(11));
+    assert.deepStrictEqual(OccRanges.hidden(e, 1), set());
+  });
+
+  test('aWeekSectionStillEndsARange', () => {
+    const mods = [
+      empty(1, 'OCC 1'),
+      mod(11, 'Lab', { section: 'Lab', sectionId: 2 }),
+      mod(12, 'Lecture', { section: 'Week 3', sectionId: 3 }),
+      empty(4, 'OCC 2'),
+    ];
+    const e = OccRanges.entries(mods);
+    assert.deepStrictEqual(OccRanges.hidden(e, 2), set(11));
+    assert.ok(!OccRanges.hidden(e, 1).has(12));
+    assert.ok(!OccRanges.hidden(e, 2).has(12));
+  });
+
   test('subsection descendants and same-section items are not spilled', () => {
     const mods = [
       mod(1, 'Dr A (OCC 2,3)', 'subsection', { section: 'Lecturers', sectionId: 10, instance: 1 }),
