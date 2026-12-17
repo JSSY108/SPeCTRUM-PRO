@@ -1,0 +1,241 @@
+{
+ "columnheaders": [
+  "Module",
+  "Module Offering",
+  "Student Group",
+  "Activity",
+  "Activity Type (exam)",
+  "Room"
+ ],
+ "info": {
+  "reservationcount": 15,
+  "reservationlimit": 1000
+ },
+ "reservations": [
+  {
+   "id": "601123",
+   "startdate": "23/11/2026",
+   "starttime": "14:00",
+   "enddate": "23/11/2026",
+   "endtime": "16:00",
+   "columns": [
+    "KEBARANGKALIAN DAN STATISTIK",
+    "WIA2003/2026/S1/1, WIA2003/2026/S1/1M, WIA2003/2026/S1/2",
+    "",
+    "LECTURE",
+    "",
+    "MAKMAL MIKRO 7 FSKTM"
+   ]
+  },
+  {
+   "id": "586357",
+   "startdate": "25/11/2026",
+   "starttime": "15:00",
+   "enddate": "25/11/2026",
+   "endtime": "16:00",
+   "columns": [
+    "KEBARANGKALIAN DAN STATISTIK",
+    "WIA2003/2026/S1/1, WIA2003/2026/S1/1M",
+    "",
+    "TUTORIAL",
+    "",
+    "MAKMAL STROUSTRUP FSKTM"
+   ]
+  },
+  {
+   "id": "601124",
+   "startdate": "07/12/2026",
+   "starttime": "14:00",
+   "enddate": "07/12/2026",
+   "endtime": "16:00",
+   "columns": [
+    "KEBARANGKALIAN DAN STATISTIK",
+    "WIA2003/2026/S1/1, WIA2003/2026/S1/1M, WIA2003/2026/S1/2",
+    "",
+    "LECTURE",
+    "",
+    "MAKMAL MIKRO 7 FSKTM"
+   ]
+  },
+  {
+   "id": "586358",
+   "startdate": "09/12/2026",
+   "starttime": "15:00",
+   "enddate": "09/12/2026",
+   "endtime": "16:00",
+   "columns": [
+    "KEBARANGKALIAN DAN STATISTIK",
+    "WIA2003/2026/S1/1, WIA2003/2026/S1/1M",
+    "",
+    "TUTORIAL",
+    "",
+    "MAKMAL STROUSTRUP FSKTM"
+   ]
+  },
+  {
+   "id": "601125",
+   "startdate": "14/12/2026",
+   "starttime": "14:00",
+   "enddate": "14/12/2026",
+   "endtime": "16:00",
+   "columns": [
+    "KEBARANGKALIAN DAN STATISTIK",
+    "WIA2003/2026/S1/1, WIA2003/2026/S1/1M, WIA2003/2026/S1/2",
+    "",
+    "LECTURE",
+    "",
+    "MAKMAL MIKRO 7 FSKTM"
+   ]
+  },
+  {
+   "id": "586359",
+   "startdate": "16/12/2026",
+   "starttime": "15:00",
+   "enddate": "16/12/2026",
+   "endtime": "16:00",
+   "columns": [
+    "KEBARANGKALIAN DAN STATISTIK",
+    "WIA2003/2026/S1/1, WIA2003/2026/S1/1M",
+    "",
+    "TUTORIAL",
+    "",
+    "MAKMAL STROUSTRUP FSKTM"
+   ]
+  },
+  {
+   "id": "601126",
+   "startdate": "21/12/2026",
+   "starttime": "14:00",
+   "enddate": "21/12/2026",
+   "endtime": "16:00",
+   "columns": [
+    "KEBARANGKALIAN DAN STATISTIK",
+    "WIA2003/2026/S1/1, WIA2003/2026/S1/1M, WIA2003/2026/S1/2",
+    "",
+    "LECTURE",
+    "",
+    "MAKMAL MIKRO 7 FSKTM"
+   ]
+  },
+  {
+   "id": "586360",
+   "startdate": "23/12/2026",
+   "starttime": "15:00",
+   "enddate": "23/12/2026",
+   "endtime": "16:00",
+   "columns": [
+    "KEBARANGKALIAN DAN STATISTIK",
+    "WIA2003/2026/S1/1, WIA2003/2026/S1/1M",
+    "",
+    "TUTORIAL",
+    "",
+    "MAKMAL STROUSTRUP FSKTM"
+   ]
+  },
+  {
+   "id": "601127",
+   "startdate": "28/12/2026",
+   "starttime": "14:00",
+   "enddate": "28/12/2026",
+   "endtime": "16:00",
+   "columns": [
+    "KEBARANGKALIAN DAN STATISTIK",
+    "WIA2003/2026/S1/1, WIA2003/2026/S1/1M, WIA2003/2026/S1/2",
+    "",
+    "LECTURE",
+    "",
+    "MAKMAL MIKRO 7 FSKTM"
+   ]
+  },
+  {
+   "id": "586361",
+   "startdate": "30/12/2026",
+   "starttime": "15:00",
+   "enddate": "30/12/2026",
+   "endtime": "16:00",
+   "columns": [
+    "KEBARANGKALIAN DAN STATISTIK",
+    "WIA2003/2026/S1/1, WIA2003/2026/S1/1M",
+    "",
+    "TUTORIAL",
+    "",
+    "MAKMAL STROUSTRUP FSKTM"
+   ]
+  },
+  {
+   "id": "601128",
+   "startdate": "04/01/2027",
+   "starttime": "14:00",
+   "enddate": "04/01/2027",
+   "endtime": "16:00",
+   "columns": [
+    "KEBARANGKALIAN DAN STATISTIK",
+    "WIA2003/2026/S1/1, WIA2003/2026/S1/1M, WIA2003/2026/S1/2",
+    "",
+    "LECTURE",
+    "",
+    "MAKMAL MIKRO 7 FSKTM"
+   ]
+  },
+  {
+   "id": "586362",
+   "startdate": "06/01/2027",
+   "starttime": "15:00",
+   "enddate": "06/01/2027",
+   "endtime": "16:00",
+   "columns": [
+    "KEBARANGKALIAN DAN STATISTIK",
+    "WIA2003/2026/S1/1, WIA2003/2026/S1/1M",
+    "",
+    "TUTORIAL",
+    "",
+    "MAKMAL STROUSTRUP FSKTM"
+   ]
+  },
+  {
+   "id": "601129",
+   "startdate": "11/01/2027",
+   "starttime": "14:00",
+   "enddate": "11/01/2027",
+   "endtime": "16:00",
+   "columns": [
+    "KEBARANGKALIAN DAN STATISTIK",
+    "WIA2003/2026/S1/1, WIA2003/2026/S1/1M, WIA2003/2026/S1/2",
+    "",
+    "LECTURE",
+    "",
+    "MAKMAL MIKRO 7 FSKTM"
+   ]
+  },
+  {
+   "id": "586363",
+   "startdate": "13/01/2027",
+   "starttime": "15:00",
+   "enddate": "13/01/2027",
+   "endtime": "16:00",
+   "columns": [
+    "KEBARANGKALIAN DAN STATISTIK",
+    "WIA2003/2026/S1/1, WIA2003/2026/S1/1M",
+    "",
+    "TUTORIAL",
+    "",
+    "MAKMAL STROUSTRUP FSKTM"
+   ]
+  },
+  {
+   "id": "601084",
+   "startdate": "21/12/2026",
+   "starttime": "14:00",
+   "enddate": "21/12/2026",
+   "endtime": "16:00",
+   "columns": [
+    "KEBARANGKALIAN DAN STATISTIK",
+    "WIA2003/2026/S1/3, WIA2003/2026/S1/4, WIA2003/2026/S1/5, WIA2003/2026/S1/6, WIA2003/2026/S1/7",
+    "",
+    "LECTURE",
+    "",
+    "DEWAN KULIAH 2 FSKTM"
+   ]
+  }
+ ]
+}

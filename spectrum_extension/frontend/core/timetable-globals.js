@@ -4,6 +4,7 @@ let customSessionOverrides;
 let manualTimetableSessions;
 let activeIcsFilename;
 let activeIcsSessions;
+let timeeditTimetableData;
 let customOverridesLoaded;
 let timetableIsOnePageMode;
 let liveTrackerTimer;

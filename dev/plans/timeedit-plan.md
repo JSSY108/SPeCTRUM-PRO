@@ -1,0 +1,199 @@
+# Plan: timetable from TimeEdit
+
+Branch: `claude/timetable-timeedit-api-75ee64`, on top of `69bdfe1`. Written 2026-12-17.
+Extension only (user, 2026-12-17: "we will only be working with the web version only").
+
+## USER SAID
+
+1. "check for timetable accuracy for the extension and if we're using timeedit api for stuff coz it might be useful"
+2. "Plan it"
+3. "yes go with the recommended choices" (2026-12-17: D1a, D2a, D3a, D4 later)
+
+## Status (2026-12-17)
+
+- Phase 0: done in the user's signed-in tab (results under Phase 0). Extension-origin cookies still
+  unchecked; that needs Phase 3.
+- Phase 1: built and dormant. Parser tests include a real reply subset. The fetcher asks for
+  `p=-4.w,16.w` (4 weeks back, 12 weeks ahead).
+- Phase 2: TimeEdit classes replace the attendance guess per course; Friday filter deleted.
+  Nothing reaches TimeEdit until Phase 3's Connect button grants the permission.
+- Phase 3: mockup not made yet.
+
+## Why
+
+The extension has no TimeEdit code. Its timetable is guessed from Moodle attendance logs in
+`timetableExtractWeeklyTimetableSessions` (`spectrum_extension/backend/timetable/timetable-data.js:396-769`).
+Read from the code, that guess goes wrong in these ways:
+
+- A class with no attendance session (QR or paper roll, one session for lecture and tutorial) is missing.
+- The time shown is the attendance window, not the class.
+- Sessions with no OCC text in their description show as yours (`:498-510`).
+- Class type is a substring guess (`:477-482`): "Semester" becomes SEM, "Lecture & Tutorial" becomes TUT.
+- The venue is the session description (`:545-556`).
+- One-off filtering needs 6+ sessions and a slot seen 4 times (`:420-490`), so early in the semester a
+  replacement class shows every week, and a class that moved shows twice.
+- `:466-470` deletes every Friday session of WIA2003/WIB2003 or any course named "probability".
+
+TimeEdit (`cloud.timeedit.net/my_um`) is UM's timetable system. It lists each reservation with date,
+start, end, activity, room and the module offering with its OCC.
+
+## Decisions (user chose the first option of each, 2026-12-17)
+
+- **D1 Sign-in.** (a) Recommended: the user signs in to TimeEdit in a normal Chrome tab once, opened by a
+  "Connect TimeEdit" button. The extension then reads it with Chrome's cookies. (b) The extension opens a
+  hidden tab and clicks through Microsoft SSO by itself. Faster for the user, but fragile and closer to
+  logging in on their behalf. Start with (a); (b) can come later.
+- **D2 Which source wins.** (a) Recommended: per course. TimeEdit for every course it returned classes
+  for, the attendance guess for the rest. (b) All or nothing, like the old .ics mode.
+- **D3 The WIA2003 Friday filter.** (a) Recommended: delete it. It hides real classes for anyone whose
+  class is on Friday. (b) Keep it for the attendance fallback only.
+- **D4 Lecturer names** (TimeEdit `o.json`). Recommended: a later phase, not in this one.
+
+## Phase 0: check TimeEdit live (needs the user signed in to TimeEdit in Chrome)
+
+Done 2026-12-17 in the user's signed-in tab (an earlier try that day got HTTP 412 while signed out).
+Results:
+
+- Search: one hit per code (WIA2003, WIX1002), `data-idonly` plus `data-name` "CODE, TITLE"; HTTP 200,
+  no redirect.
+- `ri.json` headers: Module, Module Offering, Student Group, Activity, Activity Type (exam), Room. Dates
+  dd/MM/yyyy, times HH:mm, no multi-day rows. Activity is "LECTURE", "TUTORIAL", or empty on exam rows
+  (the exam kind is in "Activity Type (exam)").
+- Offering: `CODE/<academic year>/S1/<OCC>`, comma-separated when shared. The academic year is not the
+  calendar year (2025/S1 ran into January 2026). OCC can be non-numeric ("1M"), and is not zero-padded.
+- Range: in `p=A,B` the second number is a length counted from the start (`-8.w,8.w` returned
+  26/10-16/12/2026), so `-4.w,16.w` is 4 weeks back and 12 ahead. A whole-year range mixes last year's
+  2025/S1 rows with the same OCC numbers, so the parser keeps one term: the term of the next upcoming
+  class, or of the latest class when none is upcoming. 2026/S2 was not published yet on 2026-12-17.
+- A real reply subset is saved as `dev/timeedit/ri-wia2003-2026-s1.json` (no names in it).
+- Not checked: how long the sign-in lasts, and what a signed-out reply with HTTP 200 looks like.
+
+The original checklist: Run from a signed-in
+`cloud.timeedit.net/my_um/web/students/` tab, with the user's real course codes:
+
+1. `objects.html?max=20&fr=t&partajax=t&im=f&sid=4&l=en_US&objects=&types=15&part=t&media=html&search_text=<CODE>`
+   returns elements with `data-idonly` for the course. Record how many match and how to pick the right one.
+2. `ri.json?h=f&sid=4&p=<range>&objects=<id>.15&ox=0&types=0&fe=0&h2=f&l=en_EN` returns JSON with
+   `columnheaders` (expect "Module Offering", "Activity", "Room") and `reservations[]` with
+   `id`, `startdate` (dd/MM/yyyy), `starttime`, `endtime`, `columns[]`. Record the offering format
+   (expected `CODE/…/S1/<OCC>`, comma-separated when shared) and which `p=` range covers the whole
+   semester. `0.d,6.w` only looks six weeks ahead and returns nothing near semester end.
+3. How long the TimeEdit sign-in lasts, and what a signed-out reply looks like (412 so far). Whether a
+   signed-in `objects.html` or `ri.json` request ever redirects: the fetcher treats every redirect as
+   signed out. Check the real Activity values (combined ones such as "Lecture & Tutorial") against
+   `typeLabelFor`, and whether OCC appears zero-padded.
+4. Save one `ri.json` reply as a test fixture in `dev/timeedit/`, with lecturer names and IDs replaced,
+   and swap it in for the synthetic fixture in `timeedit-classes.test.js`.
+5. What a signed-out search reply looks like if it is HTTP 200: it must match `LOGIN_PAGE_RE` in
+   `timeedit.js`, or it reads as "not found" and backs off for 24 hours.
+
+Checked during Phase 3, since it needs the Connect button: Chrome sends TimeEdit's cookies on
+extension-origin requests, both in the popup and in the popup iframe on spectrum.um.edu.my.
+
+If any shape differs from the above, update this plan before Phase 1.
+
+## Phase 1: fetch and parse (backend)
+
+As built (namespace objects `TimeEditClasses` and `TimeEditFetcher`, like `OccMatcher`):
+
+- `spectrum_extension/backend/timetable/timeedit-classes.js`: pure parsing (`parseReservations`,
+  `replyShapeOk`, `rawReservationCount`, `weeklyClasses`, `typeLabelFor`).
+  - `parseReservations(riJsonText)` -> rows `{id, year, month, day, dayIndex, startHour, startMin, endHour, endMin,
+    offerings:[{code, year, term, occ}], activity, room}`. Never throws; bad input -> `[]`.
+  - `weeklyClasses(rows, courseCode, occ, todayKey)` -> `{classes, oneOffs, matchedRows, totalRows}`. Keep rows whose offering
+    matches code (case-insensitive) and OCC number exactly, then one term (see Phase 0 results). Group by
+    day + start + end + activity; a group seen 2+ times is weekly; if nothing repeats, keep all. When some
+    weekly group still has a class this week or later, weekly groups that ended before this week are dropped (a
+    moved class or a finished lab series). Room = most common non-blank room. Type label:
+    Lecture -> LEC, Tutorial -> TUT, Lab/Practical -> LAB, Seminar -> SEM, Workshop -> WRK, else LEC.
+- `spectrum_extension/backend/fetchers/timeedit.js`: network.
+  - `fetchTimetable(courses, courseOccs, previous)` -> `{status: 'ok'|'signed-out'|'not-found'|
+    'no-permission'|'error', data}`; `missing:[{courseCode, why: 'no-occ'|'not-found'|'no-classes'|
+    'fetch-failed'|'bad-reply'}]`. A course that is not found, failed or gave a bad reply keeps its last
+    saved classes for the same OCC. Courses come from `coursesData`, OCC from `courseOccs[id]` (guessed
+    OCCs count as none). Its own `fetch` with a 10 s timeout and `redirect: 'manual'` (not
+    `fetchWithTimeout`, which carries the sync's abort signal); any redirect means signed out.
+  - `refreshIfDue(courses, courseOccs, {force})`: one run at a time per page. Phase 3's Connect, Sign in
+    and refresh buttons must pass `force: true`, or the 24-hour back-off can skip them.
+- Storage key `timeeditTimetable`: `{fetchedAt, courseKey, partial?, classes:[{courseId, courseCode,
+  courseName, occ, dayIndex, startHour, startMin, endHour, endMin, typeLabel, activity, room}],
+  missing:[...]}`. Saved when status is ok. A partial run retries after an hour, a full one after 24.
+  On a non-ok run with a changed course list, classes of courses no longer listed, or listed under a
+  different OCC, are removed, and the record's `courseKey` is set to null so the next sync refetches.
+  The timetable also skips saved classes whose OCC no longer matches the course's current OCC.
+  `timeeditStatus`: `{status, at, courseKey?}`.
+- `manifest.json`: add `"optional_host_permissions": ["https://cloud.timeedit.net/*"]`, asked for with
+  `chrome.permissions.request` on the Connect click. Not `host_permissions`: adding a required host to a
+  published extension disables it until every user accepts the new warning.
+- `popup/popup.html`: script tags after the other `backend/fetchers/` and `backend/timetable/` tags.
+- `memory-graph.json`: storage edge for `timeeditTimetable` (backend/fetchers -> backend/timetable).
+- Tests: `dev/timeedit/` (`npm run test:timeedit`), parser and fetcher, with stubbed `chrome` and `fetch`.
+  `dev/timeedit/ri-wia2003-2026-s1.json` is a real reply subset; synthetic rows cover the edge cases.
+
+## Phase 2: use it in the timetable
+
+In `timetableExtractWeeklyTimetableSessions` (`timetable-data.js:396-639`):
+
+- `loadCustomLocations` (`:86-124`) also reads `timeeditTimetable` into the global `timeeditTimetableData`, only while the permission is granted.
+- Order: active .ics (unchanged, `:581-639`) > TimeEdit for courses it returned classes for > the
+  attendance guess for the other courses (D2a).
+- TimeEdit slots use the same `rawKey` / `fallbackKey` format as attendance slots
+  (`${day}_${sh}_${sm}_${eh}_${em}_${code}_${type}` and `${code}_${day}_${type}`), so existing venue
+  and time overrides and hidden sessions still apply.
+- D3a: delete `:466-470`.
+- Refresh: after `refreshActivities` (`backend/sync/refresh.js:3`) finishes, if TimeEdit permission is
+  granted and `fetchedAt` is over 24 hours old (1 hour after a partial run) or the course list or an OCC
+  changed. Also from a manual button, with `force: true`.
+  Never block the sync on it.
+
+## Phase 3: UI (mockup first, approval before code)
+
+Mockup in `dev/plans/timeedit-mockup/`, rendered from the real extension. States to show:
+
+1. Not connected: a card in the Timetable tab, "Get your exact timetable from TimeEdit", Connect button.
+2. Connected: a quiet source line, "From TimeEdit · updated 2h ago", with a refresh icon.
+3. Some courses missing. Two wordings, because a missing course may still have saved TimeEdit classes:
+   "WIX1002 wasn't found in TimeEdit, shown from attendance instead." or "Couldn't update WIX1002 from
+   TimeEdit, showing the last saved times."
+4. Signed out: "TimeEdit signed you out" with a Sign in button that opens the TimeEdit tab.
+5. Not found (status `not-found`): "None of your courses are in TimeEdit yet", with a retry.
+
+Text goes through `i18n.js` (en, bm, zh).
+
+## EDGES
+
+- Signed out (412 or a login page): status `signed-out`; keep the last saved TimeEdit classes and show
+  state 4. Don't wipe the timetable.
+- Permission denied or revoked: status `no-permission`; show state 1; use attendance only.
+- Course has no OCC in `courseOccs`: `missing` with `no-occ`; attendance for that course.
+- Search finds several objects for a code: pick the one whose offering matches the code exactly; none ->
+  `not-found`.
+- OCC not in any offering: `no-classes`.
+- Semester break or exam weeks (no reservations in range): keep the saved classes, don't overwrite with
+  empty.
+- New semester: course list changes -> refetch; drop saved classes for courses no longer enrolled.
+- Two groups share day and start (e.g. a lab split in halves): keep both if activity differs; coalescing
+  at `:688-759` already refuses to merge different types.
+- Class with no room: blank venue, not "undefined".
+- Times are Malaysia local; `startdate` is a date with no zone, so use `getDay()` on a local date.
+- One course's fetch fails: that course keeps its last saved classes for the same OCC (attendance if it
+  has none) and the run retries in an hour; the rest still save.
+- A course whose OCC is now missing or only guessed: its saved classes are dropped; attendance shows.
+- Empty reply (break or near term end): saved classes for that course are kept.
+- Fetch slow: 10 s timeout per request; the timetable renders from saved data meanwhile.
+- .ics active: it still wins over everything, as today.
+
+## VERIFY
+
+- `npm run index`, then `npm run check` prints OK.
+- `npm run test:timeedit` passes.
+- In Chrome: reload the extension, Connect TimeEdit, the timetable matches TimeEdit's own week view for
+  every course (screenshot each state from the running extension).
+- Sign out of TimeEdit, reopen: saved timetable still shows with state 4.
+- Remove the permission in `chrome://extensions`: falls back to attendance, state 1.
+- Version: `manifest.json` 1.0.10 -> 1.0.11 in the amended commit.
+
+## Workers
+
+Phase 1 and Phase 2 code: `wf-implementer` (Sonnet), one per phase, serial (Phase 2 needs Phase 1).
+Audit: `wf-auditor` (Opus): wire/protocol and persistence changes. Phase 3 only after mockup approval.
