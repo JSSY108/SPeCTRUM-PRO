@@ -49,6 +49,11 @@
       if (selAttendanceInterval) {
         selAttendanceInterval.value = normalizeResyncOption(stored.autoAttendanceInterval);
       }
+      if (chkWorkCheck) chkWorkCheck.checked = stored.backgroundWorkCheckEnabled !== false;
+      if (selWorkCheckInterval && typeof normalizeWorkCheckInterval === 'function') {
+        selWorkCheckInterval.value = normalizeWorkCheckInterval(stored.backgroundWorkCheckInterval);
+      }
+      if (typeof renderWorkCheckStatus === 'function') renderWorkCheckStatus();
       syncAutoAttBadge();
       hiddenAttendanceIds = stored.hiddenAttendanceIds || [];
       hiddenAttendanceDetails = stored.hiddenAttendanceDetails || {};

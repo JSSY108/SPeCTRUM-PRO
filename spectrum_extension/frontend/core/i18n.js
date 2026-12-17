@@ -261,6 +261,22 @@ const I18N = {
       every2h: 'Every 2 hours',
       every4h: 'Every 4 hours (Recommended)',
       every12h: 'Every 12 hours',
+      secWorkCheck: 'Background check',
+      workCheckTitle: 'Check for new work',
+      workCheckSub: 'Looks for new assignments and quizzes while the popup is closed, and notifies you.',
+      workCheckFreqTitle: 'How often',
+      workCheckFreqSub: 'Paused from 11 PM to 7:45 AM.',
+      every3hRec: 'Every 3 hours (Recommended)',
+      every6h: 'Every 6 hours',
+      workCheckLast: 'Last checked: {time}',
+      workCheckNext: 'Next: {time}',
+      workCheckNever: 'Not checked yet',
+      workCheckLoggedOut: "Last check couldn't sign in. Open SPeCTRUM to sign in again.",
+      workCheckError: 'Last check failed. It will try again at {time}.',
+      workCheckErrorSoon: 'Last check failed. It will try again soon.',
+      workCheckPaused: 'Paused',
+      workCheckNoCourses: 'Waiting for the first sync.',
+      workCheckYesterday: '(Yesterday)',
       howTitle: 'How it works',
       howSub: 'What auto-attendance does and when it runs',
       sem1Week1Title: 'Week 1 starts on',
@@ -644,6 +660,22 @@ const I18N = {
       every2h: 'Setiap 2 jam',
       every4h: 'Setiap 4 jam (Disyorkan)',
       every12h: 'Setiap 12 jam',
+      secWorkCheck: 'Semakan latar belakang',
+      workCheckTitle: 'Semak tugasan baharu',
+      workCheckSub: 'Mencari tugasan dan kuiz baharu semasa popup ditutup, dan memaklumkan anda.',
+      workCheckFreqTitle: 'Kekerapan',
+      workCheckFreqSub: 'Dijeda dari 11 PM hingga 7:45 AM.',
+      every3hRec: 'Setiap 3 jam (Disyorkan)',
+      every6h: 'Setiap 6 jam',
+      workCheckLast: 'Semakan terakhir: {time}',
+      workCheckNext: 'Seterusnya: {time}',
+      workCheckNever: 'Belum disemak',
+      workCheckLoggedOut: 'Semakan terakhir gagal log masuk. Buka SPeCTRUM untuk log masuk semula.',
+      workCheckError: 'Semakan terakhir gagal. Akan cuba lagi pada {time}.',
+      workCheckErrorSoon: 'Semakan terakhir gagal. Akan cuba lagi sebentar lagi.',
+      workCheckPaused: 'Dijeda',
+      workCheckNoCourses: 'Menunggu penyegerakan pertama.',
+      workCheckYesterday: '(Semalam)',
       howTitle: 'Cara ia berfungsi',
       howSub: 'Apa yang dilakukan kehadiran automatik dan bila ia berjalan',
       sem1Week1Title: 'Minggu 1 bermula pada',
@@ -1027,6 +1059,22 @@ const I18N = {
       every2h: '每 2 小时',
       every4h: '每 4 小时 (推荐)',
       every12h: '每 12 小时',
+      secWorkCheck: '后台检查',
+      workCheckTitle: '检查新作业',
+      workCheckSub: '在弹窗关闭时查找新的作业和测验，并通知你。',
+      workCheckFreqTitle: '检查频率',
+      workCheckFreqSub: '晚上 11 点至早上 7:45 暂停。',
+      every3hRec: '每 3 小时 (推荐)',
+      every6h: '每 6 小时',
+      workCheckLast: '上次检查：{time}',
+      workCheckNext: '下次：{time}',
+      workCheckNever: '尚未检查',
+      workCheckLoggedOut: '上次检查无法登录。请打开 SPeCTRUM 重新登录。',
+      workCheckError: '上次检查失败，将在 {time} 重试。',
+      workCheckErrorSoon: '上次检查失败，稍后将重试。',
+      workCheckPaused: '已暂停',
+      workCheckNoCourses: '等待首次同步。',
+      workCheckYesterday: '（昨天）',
       howTitle: '工作原理',
       howSub: '自动签到做什么，何时运行',
       sem1Week1Title: '第 1 周开始于',
@@ -1305,6 +1353,11 @@ function updatePreferencesTranslations() {
   [
     ['pref-page-title', 'prefPageTitle'],
     ['pref-sec-courses', 'secCourses'],
+    ['pref-sec-work-check', 'secWorkCheck'],
+    ['pref-work-check-title', 'workCheckTitle'],
+    ['pref-work-check-sub', 'workCheckSub'],
+    ['pref-work-check-freq-title', 'workCheckFreqTitle'],
+    ['pref-work-check-freq-sub', 'workCheckFreqSub'],
     ['pref-sec-attendance', 'secAttendance'],
     ['pref-sec-calendar', 'secCalendar'],
     ['pref-sec-appearance', 'secAppearance'],
@@ -1343,6 +1396,7 @@ function updatePreferencesTranslations() {
     ['pref-storage-sub', 'storageSub']
   ].forEach(([id, key]) => setText(id, key));
   if (typeof renderNextCheckLabel === 'function') renderNextCheckLabel();
+  if (typeof renderWorkCheckStatus === 'function') renderWorkCheckStatus();
 
   // The cleared toast shares its element with the auto-detect messages, so only refresh it while hidden.
   const resetToast = document.getElementById('reset-occ-status');
@@ -1372,6 +1426,12 @@ function updatePreferencesTranslations() {
   if (selInterval && selInterval.options) {
     ['every30m', 'every1h', 'every2h', 'every4h', 'every12h'].forEach((key, i) => {
       if (selInterval.options[i]) selInterval.options[i].textContent = t('settings', key);
+    });
+  }
+  const selWorkInterval = document.getElementById('sel-work-check-interval');
+  if (selWorkInterval && selWorkInterval.options) {
+    ['every1h', 'every2h', 'every3hRec', 'every6h'].forEach((key, i) => {
+      if (selWorkInterval.options[i]) selWorkInterval.options[i].textContent = t('settings', key);
     });
   }
   const selCapsule = document.getElementById('sel-course-capsule-style');

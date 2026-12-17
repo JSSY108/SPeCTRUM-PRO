@@ -41,6 +41,8 @@ function popupBoot2() {
     courseOccs: {},
     autoAttendanceEnabled: true,
     autoAttendanceInterval: 240,
+    backgroundWorkCheckEnabled: true,
+    backgroundWorkCheckInterval: 180,
     hiddenAttendanceIds: [],
     hiddenAttendanceDetails: {},
     hiddenAssignmentIds: [],

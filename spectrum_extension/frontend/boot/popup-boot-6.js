@@ -265,6 +265,9 @@ function popupBoot6() {
     }
   }
 
+  // Background check found new work while the popup was closed: run one normal sync.
+  if (typeof maybeRunPendingWorkSync === 'function') maybeRunPendingWorkSync();
+
   // ========================================================
   // REAL-TIME CROSS-WINDOW SYNC (Full Tab Auto-Updates!)
   // ========================================================
@@ -313,6 +316,15 @@ function popupBoot6() {
     }
     if (changes.nextAttendanceCheckAt || changes.nextAttendanceCheckReason) {
       renderNextCheckLabel();
+    }
+    if (changes.workCheckState || changes.backgroundWorkCheckEnabled || changes.backgroundWorkCheckInterval) {
+      if (changes.backgroundWorkCheckEnabled && chkWorkCheck) {
+        chkWorkCheck.checked = changes.backgroundWorkCheckEnabled.newValue !== false;
+      }
+      if (changes.backgroundWorkCheckInterval && selWorkCheckInterval && typeof normalizeWorkCheckInterval === 'function') {
+        selWorkCheckInterval.value = normalizeWorkCheckInterval(changes.backgroundWorkCheckInterval.newValue);
+      }
+      if (typeof renderWorkCheckStatus === 'function') renderWorkCheckStatus();
     }
 
     if (shouldRerender) {

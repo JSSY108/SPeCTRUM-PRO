@@ -33,6 +33,7 @@ function popupBoot3() {
     });
   }
   syncAutoAttBadge();
+  if (typeof initWorkCheckPrefs === 'function') initWorkCheckPrefs(stored);
 
   // Auto-Attendance Friendly Guide (Collapsible Box)
   btnAutoAttInfo = document.getElementById('btn-auto-att-info');

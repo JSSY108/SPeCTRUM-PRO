@@ -211,6 +211,7 @@
         : (Date.now() - 31 * 24 * 3600 * 1000);
 
       const coursesToScan = filterCoursesByScope(coursesData, courseScope);
+      try { chrome.storage.local.set({ workCheckCourses: coursesToScan.filter(c => c && c.id && /^\d+$/.test(String(c.id))).map(c => ({ id: String(c.id), code: c.code || '', name: c.name || '' })) }).catch(() => {}); } catch (e) {}
       const totalCourses = coursesToScan.length;
       logDiag('Courses:ToScan', `Courses queued to scan (${totalCourses}): ` + coursesToScan.map(c => `[${c.id}] ${c.code || c.name}`).join(', '));
       setDiagBadge(diagBadgeCourses, 'ok', `Courses: ${totalCourses}`);
@@ -353,6 +354,7 @@
       }
       updateKpiCards();
       popupDebounceSaveCache();
+      try { chrome.storage.local.set({ lastActivitiesSyncAt: Date.now() }).catch(() => {}); } catch (e) {}
 
       updateActivitiesFetchProgress(
         98,

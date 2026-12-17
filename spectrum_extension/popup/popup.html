@@ -853,6 +853,40 @@
           </div>
         </div>
 
+        <!-- SECTION: BACKGROUND CHECK -->
+        <div class="pref-section">
+          <h3 class="pref-section-title" id="pref-sec-work-check">Background check</h3>
+          <div class="pref-card" id="group-work-check">
+            <div class="pref-row" id="pref-work-check-row">
+              <span class="pref-row-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></span>
+              <div class="pref-row-text">
+                <div class="pref-row-title" id="pref-work-check-title">Check for new work</div>
+                <div class="pref-row-subtitle" id="pref-work-check-sub">Looks for new assignments and quizzes while the popup is closed, and notifies you.</div>
+              </div>
+              <label class="pref-switch">
+                <input type="checkbox" id="chk-work-check" data-pref-autosave checked>
+                <span class="pref-switch-slider"></span>
+              </label>
+            </div>
+            <div class="pref-row" id="pref-work-check-freq-row">
+              <span class="pref-row-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></span>
+              <div class="pref-row-text">
+                <div class="pref-row-title" id="pref-work-check-freq-title">How often</div>
+                <div class="pref-row-subtitle" id="pref-work-check-freq-sub">Paused from 11 PM to 7:45 AM.</div>
+                <div class="pref-row-subtitle" id="pref-work-check-status">Not checked yet</div>
+              </div>
+              <div class="pref-row-control">
+                <select id="sel-work-check-interval" data-pref-autosave class="pref-select">
+                  <option value="60">Every 1 hour</option>
+                  <option value="120">Every 2 hours</option>
+                  <option value="180" selected>Every 3 hours (Recommended)</option>
+                  <option value="360">Every 6 hours</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+
         <!-- SECTION 2: ATTENDANCE -->
         <div class="pref-section">
           <h3 class="pref-section-title" id="pref-sec-attendance">Attendance</h3>
@@ -2060,6 +2094,7 @@
   <script src="../frontend/activities/course-feed-and-rail.js"></script>
   <script src="../frontend/activities/tabs-sort-and-date-range.js"></script>
   <script src="../frontend/preferences/auto-attendance-ui.js"></script>
+  <script src="../frontend/preferences/work-check-ui.js"></script>
   <script src="../frontend/preferences/preferences-and-consent.js"></script>
   <script src="../frontend/preferences/preferences-layout.js"></script>
   <script src="../backend/sync/cache-boot.js"></script>

@@ -92,6 +92,8 @@ let defaultOccInput;
 let occCoursesTable;
 let chkAutoAttendance;
 let selAttendanceInterval;
+let chkWorkCheck;
+let selWorkCheckInterval;
 let chkMaterialsOnly;
 let chkExcludeSystem;
 let chkExts;

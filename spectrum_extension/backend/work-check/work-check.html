@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>SPeCTRUM Pro work check</title>
+</head>
+<body>
+  <!-- Offscreen document for the background work check. No visible UI. It loads the popup's
+       fetcher and OCC scripts unchanged so the service worker (no DOMParser) can read pages. -->
+  <script src="../../frontend/core/state.js"></script>
+  <script src="../../frontend/core/csp-diagnostics.js"></script>
+  <script src="../../popup/modules/utils.js"></script>
+  <script src="../../frontend/core/helpers.js"></script>
+  <script src="../occ/occ-matcher.js"></script>
+  <script src="../occ/occ-ranges.js"></script>
+  <script src="../occ/section-occ.js"></script>
+  <script src="../fetchers/date-parsing.js"></script>
+  <script src="../fetchers/courses.js"></script>
+  <script src="../fetchers/course-page-modules.js"></script>
+  <script src="../fetchers/assignments.js"></script>
+  <script src="work-check-runner.js"></script>
+</body>
+</html>
