@@ -40,6 +40,7 @@ function popupBoot2() {
     defaultOcc: '',
     courseOccs: {},
     autoAttendanceEnabled: true,
+    sessionKeepAliveEnabled: true,
     autoAttendanceInterval: 240,
     backgroundWorkCheckEnabled: true,
     backgroundWorkCheckInterval: 180,

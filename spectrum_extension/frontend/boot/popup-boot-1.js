@@ -123,6 +123,7 @@ function popupBoot1() {
   defaultOccInput = document.getElementById('default-occ-input');
   occCoursesTable = document.getElementById('occ-courses-table');
   chkAutoAttendance = document.getElementById('chk-auto-attendance');
+  chkSessionKeepAlive = document.getElementById('chk-session-keepalive');
   selAttendanceInterval = document.getElementById('sel-attendance-interval');
   chkWorkCheck = document.getElementById('chk-work-check');
   selWorkCheckInterval = document.getElementById('sel-work-check-interval');
