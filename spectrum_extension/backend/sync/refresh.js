@@ -17,6 +17,7 @@
     isSyncingActivities = true;
     syncStartTime = Date.now();
     currentSyncAbortController = new AbortController();
+    const mySyncController = currentSyncAbortController;
     isSyncOverlayDismissed = false;
     if (typeof window !== 'undefined') window.isSyncOverlayDismissed = false;
     syncProgressCurrent = 0;
@@ -306,6 +307,10 @@
         }));
       }
 
+      if (mySyncController && mySyncController.signal.aborted) {
+        logDiag('Sync', 'Preempted sync finished its fetches; discarding its results so the newer sync owns the data.');
+        return;
+      }
       // Non-destructive update: Only overwrite if fresh data was successfully retrieved
       if (allAnnouncements.length > 0) {
         announcementsData = allAnnouncements.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
@@ -380,9 +385,11 @@
         console.log('[SPeCTRUM Pro] Activities sync note:', err?.message || err);
       }
     } finally {
-      isSyncingActivities = false;
-      syncStartTime = 0;
-      currentSyncAbortController = null;
+      if (currentSyncAbortController === mySyncController) {
+        isSyncingActivities = false;
+        syncStartTime = 0;
+        currentSyncAbortController = null;
+      }
       updateSyncButtonSpinState(false, 'Sync');
       if (announcementsLoadingEl) announcementsLoadingEl.style.display = 'none';
       if (assignmentsLoadingEl) assignmentsLoadingEl.style.display = 'none';

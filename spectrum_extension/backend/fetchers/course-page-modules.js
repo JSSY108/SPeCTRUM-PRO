@@ -108,3 +108,81 @@ function readCoursePageModules(doc, courseId) {
     return [];
   }
 }
+
+// A one-section-per-page course renders most sections on course/view.php as summaries with no activities.
+// This replaces each summary that has activities with the full section from course/section.php?id=<sid>,
+// in place, so module order is kept. Returns the number replaced. Never throws.
+async function expandSummarySections(doc, origin, parser, label) {
+  const signal = (typeof currentSyncAbortController !== 'undefined' && currentSyncAbortController) ? currentSyncAbortController.signal : null;
+  let count = 0;
+  try {
+    if (!doc || !doc.querySelectorAll) return 0;
+    const startedAt = Date.now();
+    const sectionSel = 'li.section, section.course-section';
+    const ownName = (sec) => Array.from(sec.querySelectorAll('.sectionname'))
+      .find((el) => el.closest(sectionSel) === sec) || null;
+    const candidates = Array.from(doc.querySelectorAll('li.section.course-section.section-summary, section.course-section.section-summary'))
+      .filter((sec) => {
+        const raw = sec.getAttribute('data-id') || '';
+        return /^\d+$/.test(raw) && Number(raw) > 0;
+      })
+      .filter((sec) => {
+        const act = sec.querySelector('.section-summary-activities');
+        if (!act) return true;
+        const m = String(act.textContent || '').match(/\d+/);
+        return !(m && Number(m[0]) === 0);
+      });
+
+    const mentionsOcc = (sec) => {
+      const el = ownName(sec);
+      try { return !!(el && typeof OccMatcher !== 'undefined' && OccMatcher.mentions(el.textContent || '').size > 0); } catch (e) { return false; }
+    };
+    const ordered = candidates.filter(mentionsOcc).concat(candidates.filter((s) => !mentionsOcc(s)));
+
+    let next = 0;
+    let attempted = 0;
+    const worker = async () => {
+      while (true) {
+        if (signal && signal.aborted) return;
+        if (Date.now() - startedAt >= 15000) return;
+        const idx = next++;
+        if (idx >= candidates.length) return;
+        attempted++;
+        const summary = ordered[idx];
+        const sid = Number(summary.getAttribute('data-id'));
+        try {
+          const res = await fetchWithTimeout(`${origin}/course/section.php?id=${sid}`, { credentials: 'include', signal }, 8000);
+          if (!res || !res.ok) continue;
+          const finalUrl = String(res.url || '');
+          if (finalUrl.includes('/login/') || finalUrl.includes('microsoftonline.com')) continue;
+          let bodyTimer = null;
+          const html = await Promise.race([
+            res.text(),
+            new Promise((_, reject) => { bodyTimer = setTimeout(() => reject(new Error('section body timeout')), 8000); })
+          ]).finally(() => clearTimeout(bodyTimer));
+          if (signal && signal.aborted) return;
+          const fetched = parser.parseFromString(`<base href="${origin}/">${cleanHtmlForParser(html)}`, 'text/html');
+          const found = fetched.querySelector(`li.section.course-section:not(.section-summary)[data-id="${sid}"], section.course-section:not(.section-summary)[data-id="${sid}"]`);
+          if (!found) continue;
+          const imported = doc.importNode(found, true);
+          if (!ownName(imported)) {
+            const summaryName = ownName(summary);
+            if (summaryName) imported.appendChild(summaryName.cloneNode(true));
+          }
+          summary.replaceWith(imported);
+          count++;
+        } catch (err) {
+          if ((err && err.name === 'AbortError') || (signal && signal.aborted)) return;
+        }
+      }
+    };
+    await Promise.all([worker(), worker()]);
+
+    if (attempted < candidates.length) {
+      logDiag('Sync:Assign', `[${label || '?'}] Section fill stopped early: ${candidates.length - attempted} of ${candidates.length} sections not fetched`);
+    }
+  } catch (e) {
+    // Never throws; return what was replaced so far.
+  }
+  return count;
+}
