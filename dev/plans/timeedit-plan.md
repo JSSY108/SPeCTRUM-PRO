@@ -13,16 +13,22 @@ Extension only (user, 2026-12-17: "we will only be working with the web version 
 5. "How about timeedit expires will reconnect in background"
 6. "yes switch to background reconnect" (2026-12-17: replaces D1a for expiry, see D1)
 
-## Status (2026-12-17)
+## Status (2026-12-18)
 
 - Phase 0: done in the user's signed-in tab (results under Phase 0). Extension-origin cookies still
-  unchecked; that needs Phase 3.
+  unchecked in real Chrome; check them with the first Connect.
 - Phase 1: built and dormant. Parser tests include a real reply subset. The fetcher asks for
   `p=-4.w,16.w` (4 weeks back, 12 weeks ahead).
 - Phase 2: TimeEdit classes replace the attendance guess per course; Friday filter deleted.
   Nothing reaches TimeEdit until Phase 3's Connect button grants the permission.
-- Phase 3: mockup in `dev/plans/timeedit-mockup/`. Reconnect needs two clicks on TimeEdit's pages and a
-  second optional host (see Reconnect, from the Android app's findings).
+- Phase 3: built (v1.0.18, branch `joseph/timeedit-connect`). Connect card, source pill, missing-course
+  note, sign-in and not-found cards in `frontend/timetable/timeedit-source.js`; the one-try background
+  reconnect in `backend/background/timeedit-reconnect.js`, loaded by `importScripts` (checker exception
+  approved 2026-12-18). Kept as planned: at most one background try per 6 h, success or not (user,
+  2026-12-18). Added during the audits: a Spectrum-signed-out verdict shows Spectrum's login prompt
+  only while under 60 s old and is re-checked once after that; a manual Sign in blocks background tries
+  for 10 min. Every state was rendered from the real popup with stubbed storage. Not yet seen in real
+  Chrome: Connect's permission prompt, the hidden tab's two clicks, and the tab closing.
 - Phase 1 follow-up (skip exam rows) and Phase 4 (lecturers) are planned below, not built.
 
 ## Why

@@ -62,7 +62,8 @@ parsing, storage, background work. If a function does both, split it or put it w
    `_`. Name the file for what it holds, not `utils2.js`, `new.js`, `fix.js` or `temp.js`.
    CSS files in `frontend/styles/` keep the `NN-name.css` form; `NN` is the load order.
 5. **Every `.js` and `.css` file must be loaded** by `popup.html`, `pptx_viewer.html`, the
-   offscreen page `backend/work-check/work-check.html` or `manifest.json`. A file nothing loads is
+   offscreen page `backend/work-check/work-check.html`, `manifest.json`, or a script the service worker
+   loads with `importScripts` (owner-approved 2026-12-18). A file nothing loads is
    dead code: delete it or wire it in. That offscreen page is the only `.html` file allowed outside
    `popup/` (owner-approved 2026-12-17); don't add another without the owner's approval.
 6. **No `import` / `export`.** There is no bundler. Every file is a plain script that shares one
