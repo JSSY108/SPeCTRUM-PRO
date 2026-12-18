@@ -54,7 +54,7 @@
     if (typeof window !== 'undefined') window._hasTimetableStorageListener = true;
     chrome.storage.onChanged.addListener(async (changes, area) => {
       if (area !== 'local') return;
-      if (changes.timetableLocations || changes.timetableSessionOverrides || changes.manualTimetableSessions || changes.activeIcsFilename || changes.activeIcsSessions || changes.cachedAttendances) {
+      if (changes.timetableLocations || changes.timetableSessionOverrides || changes.manualTimetableSessions || changes.activeIcsFilename || changes.activeIcsSessions || changes.timeeditTimetable || changes.cachedAttendances) {
         await loadCustomLocations();
         timetableRenderTimetableMode();
       }

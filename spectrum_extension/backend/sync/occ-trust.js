@@ -84,6 +84,11 @@ const OccTrust = (() => {
     return guessed[String(courseId)] !== undefined;
   }
 
+  function guessFor(courseId) {
+    const g = guessed[String(courseId)];
+    return g === undefined ? null : String(g);
+  }
+
   // Applies a queued op to the in-memory map. No save(): the caller batches.
   function apply(op) {
     if (op[0] === 'mark') guessed[String(op[1])] = String(op[2]);
@@ -135,5 +140,5 @@ const OccTrust = (() => {
     saveKept();
   }
 
-  return { occFor, isGuessed, markGuessed, clearGuessed, isKept, keep, unkeep };
+  return { occFor, isGuessed, guessFor, markGuessed, clearGuessed, isKept, keep, unkeep };
 })();

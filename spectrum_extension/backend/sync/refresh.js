@@ -331,6 +331,7 @@
       }
 
       logDiag('Sync:Summary', `Sync finished. Total notices: ${allAnnouncements.length}, tasks: ${allAssignments.length}, attendance activities: ${allAttendances.length}`);
+      if (typeof TimeEditFetcher !== 'undefined') { TimeEditFetcher.refreshIfDue(coursesData, courseOccs).catch(() => {}); }
       setDiagBadge(diagBadgeAtt, allAttendances.length > 0 ? 'ok' : 'warn', `Attendance: ${allAttendances.length}`);
       if (allAttendances.length === 0) {
         logDiag('Attendance:Warn', '⚠️ No accessible attendance activities with sessions found across scanned courses.');

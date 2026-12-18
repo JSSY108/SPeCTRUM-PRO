@@ -8,6 +8,7 @@
     "index": "node dev/function-index.js",
     "test:occ": "node --test \"dev/occ/*.test.js\"",
     "test:keepalive": "node --test \"dev/keepalive/*.test.js\"",
+    "test:timeedit": "node --test \"dev/timeedit/*.test.js\"",
     "prepare": "git config core.hooksPath .githooks || exit 0"
   },
   "dependencies": {

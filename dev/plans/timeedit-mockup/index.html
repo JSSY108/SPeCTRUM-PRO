@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mockup: TimeEdit in the Timetable tab</title>
+<style>
+body { margin: 0; font-family: system-ui, sans-serif; background: #eef0f3; color: #111827; }
+.wrap { max-width: 1460px; margin: 0 auto; padding: 20px; }
+h1 { font-size: 20px; margin: 0 0 6px; }
+p { font-size: 14px; line-height: 1.5; color: #374151; max-width: 900px; margin: 0 0 12px; }
+.bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 12px 0; font-size: 13px; }
+.bar span { color: #6b7280; margin-right: 2px; }
+.bar button { font: inherit; padding: 6px 12px; border: 1px solid #d1d5db; background: #fff; border-radius: 8px; cursor: pointer; }
+.bar button.on { background: #111827; color: #fff; border-color: #111827; }
+.desc { font-size: 14px; background: #fff; border: 1px solid #e5e7eb; border-radius: 10px; padding: 10px 14px; margin-bottom: 12px; max-width: 900px; }
+img { display: block; border: 1px solid #d1d5db; border-radius: 10px; max-width: 100%; background: #fff; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>TimeEdit in the Timetable tab (Phase 3 mockup)</h1>
+<p>Rendered from the real extension (<code>popup/popup.html</code> with the smoke fixture, light theme). Only the
+TimeEdit pill, banner and note are added; everything else is the current Timetable tab. Text will go through
+<code>i18n.js</code> (en, bm, zh).</p>
+<div class="bar"><span>Surface</span><button data-s="popup" class="on">Popup</button><button data-s="full">Full tab</button></div>
+<div class="bar" id="states"><span>State</span></div>
+<div class="desc" id="desc"></div>
+<img id="shot" alt="">
+</div>
+<script>
+const STATES = [
+  ['base', 'Today', 'The current Timetable tab, unchanged, for comparison.'],
+  ['1-not-connected', '1. Not connected', 'Source pill says "From attendance". A one-line card offers Connect TimeEdit; it asks Chrome for the optional TimeEdit permission, then opens TimeEdit to sign in if needed. The \u00d7 hides the card; the pill stays and can reopen it.'],
+  ['2-connected', '2. Connected', 'No card. The pill says "From TimeEdit \u00b7 updated 2h ago" with a refresh icon (forces a refresh).'],
+  ['3-some-missing', '3. A course not in TimeEdit', 'A quiet note under the toolbar names the course that falls back to attendance.'],
+  ['3b-update-failed', '3b. A course failed to update', 'Same note, other wording: that course keeps its last saved TimeEdit times.'],
+  ['4-reconnecting', '4. Signed out, reconnecting', 'TimeEdit reported signed out. The extension opens TimeEdit in a background tab and lets your Microsoft session finish the sign-in. No card; only the pill changes. Success returns to state 2.'],
+  ['4b-sign-in', '4b. Reconnect failed', 'Microsoft needed input (account picker, MFA) or took over 20 s. The tab is closed and this card asks for a quick sign-in in a normal tab. Last saved times stay.'],
+  ['4c-spectrum-out', '4c. Spectrum signed out too', 'No TimeEdit card and no reconnect. The extension\u2019s existing Spectrum login prompt is the only prompt.'],
+  ['5-not-found', '5. No courses in TimeEdit', 'None of the courses were found (for example before a term is published). Attendance is used; Try again forces a refresh.'],
+];
+let surface = 'popup', state = 'base';
+const bar = document.getElementById('states');
+for (const [k, label] of STATES) { const b = document.createElement('button'); b.textContent = label; b.dataset.k = k; if (k === state) b.className = 'on'; bar.appendChild(b); }
+function show() {
+  document.getElementById('shot').src = 'screens/' + (state === 'base' ? 'base-' + surface : surface + '-' + state) + '.png';
+  document.getElementById('desc').textContent = STATES.find((s) => s[0] === state)[2];
+  document.querySelectorAll('[data-s]').forEach((b) => b.classList.toggle('on', b.dataset.s === surface));
+  document.querySelectorAll('[data-k]').forEach((b) => b.classList.toggle('on', b.dataset.k === state));
+}
+document.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.s) surface = b.dataset.s; if (b.dataset.k) state = b.dataset.k; show(); });
+show();
+</script>
+</body>
+</html>
