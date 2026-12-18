@@ -35,6 +35,10 @@ const POPUP_ALLOWED = new Set([
   'popup/modules/liquid-glass.js'
 ]);
 
+// HTML pages allowed under backend/ (paths relative to spectrum_extension/). Approved by the repo
+// owner 2026-12-17: the Chrome offscreen document that parses pages for the background work check.
+const OFFSCREEN_PAGES = new Set(['backend/work-check/work-check.html']);
+
 const AREA_ROOTS = ['frontend', 'backend'];
 const ALLOWED_EXTS = new Set(['.js', '.css', '.woff2', '.png', '.svg']);
 const SCRATCH_TOKENS = new Set(['copy', 'backup', 'temp', 'tmp', 'draft', 'scratch']);
@@ -251,7 +255,7 @@ function checkPlacementAndNaming(files) {
     if (AREA_ROOTS.includes(top) && parts.length >= 2) {
       const ext = path.posix.extname(base);
       const stem = ext ? base.slice(0, -ext.length) : base;
-      if (!ALLOWED_EXTS.has(ext)) {
+      if (!ALLOWED_EXTS.has(ext) && !OFFSCREEN_PAGES.has(rel)) {
         fail('naming', extPath(rel), 'extension "' + ext + '" is not allowed under ' + top + '/ (allowed: ' +
           [...ALLOWED_EXTS].join(' ') + ')', 'rename it or delete it (AGENTS.md rule 4)');
       } else if (parts[0] === 'frontend' && parts[1] === 'styles' && ext === '.css') {
@@ -365,7 +369,7 @@ function checkLoaded(files) {
   const loaded = new Set();
   const pages = {};
 
-  for (const htmlRel of ['popup/popup.html', 'popup/pptx_viewer.html']) {
+  for (const htmlRel of ['popup/popup.html', 'popup/pptx_viewer.html', ...OFFSCREEN_PAGES]) {
     if (!files.includes(htmlRel)) {
       fail('missing-ref', extPath(htmlRel), 'page not found', 'restore it; it loads the extension scripts and stylesheets');
       continue;
@@ -414,7 +418,7 @@ function checkLoaded(files) {
   for (const rel of files) {
     if (inLibs(rel) || !/\.(js|css)$/.test(rel)) continue;
     if (!loaded.has(rel)) {
-      fail('loaded', extPath(rel), 'nothing loads this file (not in popup.html, pptx_viewer.html or manifest.json)',
+      fail('loaded', extPath(rel), 'nothing loads this file (not in popup.html, pptx_viewer.html, an offscreen page or manifest.json)',
         'add a <script>/<link> tag for it in popup/popup.html after the other files of its folder, or delete it');
     }
   }

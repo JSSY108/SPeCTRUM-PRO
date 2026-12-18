@@ -124,6 +124,8 @@ function popupBoot1() {
   occCoursesTable = document.getElementById('occ-courses-table');
   chkAutoAttendance = document.getElementById('chk-auto-attendance');
   selAttendanceInterval = document.getElementById('sel-attendance-interval');
+  chkWorkCheck = document.getElementById('chk-work-check');
+  selWorkCheckInterval = document.getElementById('sel-work-check-interval');
   chkMaterialsOnly = document.getElementById('chk-materials-only');
   chkExcludeSystem = document.getElementById('chk-exclude-system');
   chkExts = document.querySelectorAll('.chk-ext');
