@@ -413,6 +413,48 @@ function checkLoaded(files) {
         loaded.add(resolved);
       }
     }
+
+    // Scripts the service worker pulls in with importScripts('x.js'). Approved by the repo owner 2026-12-18:
+    // they count as loaded, and share one global scope with the worker, so duplicate names are checked.
+    const sw = manifest.background && typeof manifest.background.service_worker === 'string'
+      ? path.posix.normalize(manifest.background.service_worker.replace(/^\/+/, ''))
+      : '';
+    if (sw && existsInExt(sw)) {
+      const swDir = path.posix.dirname(sw);
+      const swPage = [sw];
+      let swAst = null;
+      try {
+        swAst = loadAcorn().parse(readText(sw), { ecmaVersion: 'latest', sourceType: 'script' });
+      } catch (e) {
+        swAst = null; // unparseable files are reported by the parse check
+      }
+      // Real importScripts('x.js') calls only: comments and strings never count.
+      const swImports = [];
+      (function walk(node) {
+        if (!node || typeof node.type !== 'string') return;
+        if (node.type === 'CallExpression' && node.callee.type === 'Identifier' && node.callee.name === 'importScripts') {
+          for (const a of node.arguments) {
+            if (a.type === 'Literal' && typeof a.value === 'string') swImports.push(a.value);
+          }
+        }
+        for (const k of Object.keys(node)) {
+          const v = node[k];
+          if (Array.isArray(v)) v.forEach(walk);
+          else if (v && typeof v.type === 'string') walk(v);
+        }
+      })(swAst);
+      for (const spec of swImports) {
+        const resolved = path.posix.normalize(path.posix.join(swDir, spec));
+        if (!existsInExt(resolved)) {
+          fail('missing-ref', extPath(sw), 'importScripts("' + spec + '") points at a missing file (' + extPath(resolved) + ')',
+            'create the file or fix the path');
+          continue;
+        }
+        loaded.add(resolved);
+        swPage.push(resolved);
+      }
+      pages['manifest.json (service worker)'] = swPage;
+    }
   }
 
   for (const rel of files) {
