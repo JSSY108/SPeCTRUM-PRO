@@ -1071,16 +1071,40 @@
     const firstOfMonth = new Date(miniCalYear, miniCalMonth, 1);
     const lastOfMonth = new Date(miniCalYear, miniCalMonth + 1, 0);
 
-    const startUm = popupGetUmAcademicInfo(firstOfMonth);
-    const endUm = popupGetUmAcademicInfo(lastOfMonth);
-    const startW = parseInt(startUm.weekNum, 10) || 1;
-    const endW = parseInt(endUm.weekNum, 10) || startW;
-    const weekSpan = startW === endW ? `W${String(startW).padStart(2, '0')}` : `W${String(startW).padStart(2, '0')}–W${String(endW).padStart(2, '0')}`;
+    // Inside UM's calendar: span of the real teaching weeks in this month (none in a break-only month).
+    // Outside it: the old month-based guess.
+    let weekSpan = null;
+    if (typeof UmAcademicCalendar !== 'undefined') {
+      let anyInTable = false;
+      let minW = null;
+      let maxW = null;
+      for (let dayOfMonth = 1; dayOfMonth <= lastOfMonth.getDate(); dayOfMonth++) {
+        const calDay = UmAcademicCalendar.on(new Date(miniCalYear, miniCalMonth, dayOfMonth));
+        if (!calDay) continue;
+        anyInTable = true;
+        if (calDay.week !== null) {
+          if (minW === null || calDay.week < minW) minW = calDay.week;
+          if (maxW === null || calDay.week > maxW) maxW = calDay.week;
+        }
+      }
+      if (anyInTable) {
+        const padW = n => `W${String(n).padStart(2, '0')}`;
+        weekSpan = minW === null ? '' : (minW === maxW ? padW(minW) : `${padW(minW)}–${padW(maxW)}`);
+      }
+    }
+    if (weekSpan === null) {
+      const startUm = popupGetUmAcademicInfo(firstOfMonth);
+      const endUm = popupGetUmAcademicInfo(lastOfMonth);
+      const startW = parseInt(startUm.weekNum, 10) || 1;
+      const endW = parseInt(endUm.weekNum, 10) || startW;
+      weekSpan = startW === endW ? `W${String(startW).padStart(2, '0')}` : `W${String(startW).padStart(2, '0')}–W${String(endW).padStart(2, '0')}`;
+    }
+    const weekSpanPart = weekSpan ? ` · ${weekSpan}` : '';
 
     if (monthTitle) {
       monthTitle.textContent = (currentLang === 'zh')
-        ? `${miniCalYear}年 ${MONTH_NAMES_FULL[miniCalMonth]} · ${weekSpan}`
-        : `${MONTH_NAMES_FULL[miniCalMonth]} ${miniCalYear} · ${weekSpan}`;
+        ? `${miniCalYear}年 ${MONTH_NAMES_FULL[miniCalMonth]}${weekSpanPart}`
+        : `${MONTH_NAMES_FULL[miniCalMonth]} ${miniCalYear}${weekSpanPart}`;
     }
     if (weekBadge) {
       weekBadge.textContent = '';

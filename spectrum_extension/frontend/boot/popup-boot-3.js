@@ -86,6 +86,9 @@ function popupBoot3() {
   if (prefSemStartInput) {
     prefSemStartInput.value = customSem1StartDate || '2026-10-05';
   }
+  // UM's hardcoded calendar covers today, so "Week 1 starts on" has no effect: hide it (.pref-row is display:flex)
+  const semStartRow = document.getElementById('pref-sem-start-row');
+  if (semStartRow) semStartRow.hidden = !!(typeof UmAcademicCalendar !== 'undefined' && UmAcademicCalendar.on(new Date()));
   if (btnResetSemStart) {
     btnResetSemStart.addEventListener('click', async () => {
       customSem1StartDate = '';

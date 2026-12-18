@@ -2,6 +2,7 @@
 'use strict';
 
   function timetableRenderTimetableMode() {
+    timetableRenderPeriodBanner();
     updateOnePageButtonUI();
     updateIcsCapsuleUI();
     const gridEl = document.getElementById('timetable-grid');

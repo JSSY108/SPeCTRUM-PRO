@@ -38,12 +38,12 @@
       if (dayEl) dayEl.textContent = dayStr;
       if (monthEl) monthEl.textContent = monStr;
       if (weekdayEl) weekdayEl.textContent = wdStr;
-      if (semweekEl) semweekEl.textContent = `SEM WK ${umInfo.weekNum}`;
+      if (semweekEl) semweekEl.textContent = umInfo.isTeachingWeek === false ? umInfo.weekShort : `SEM WK ${umInfo.weekNum}`;
 
       // Keep expanded hero header in sync
       updateDateHeroHeader(d);
       if (calExpSemweek) {
-        calExpSemweek.textContent = `SEM WK ${String(umInfo.weekNum).padStart(2, '0')}`;
+        calExpSemweek.textContent = umInfo.isTeachingWeek === false ? umInfo.weekShort : `SEM WK ${String(umInfo.weekNum).padStart(2, '0')}`;
       }
     };
 
@@ -78,9 +78,9 @@
       if (monthEl) monthEl.textContent = monStr;
       if (weekdayEl) weekdayEl.textContent = wdStr;
       const umInfo = popupGetUmAcademicInfo(now);
-      if (semweekEl) semweekEl.textContent = `SEM WK ${umInfo.weekNum}`;
+      if (semweekEl) semweekEl.textContent = umInfo.isTeachingWeek === false ? umInfo.weekShort : `SEM WK ${umInfo.weekNum}`;
       updateDateHeroHeader(now);
-      if (calExpSemweek) calExpSemweek.textContent = `SEM WK ${String(umInfo.weekNum).padStart(2, '0')}`;
+      if (calExpSemweek) calExpSemweek.textContent = umInfo.isTeachingWeek === false ? umInfo.weekShort : `SEM WK ${String(umInfo.weekNum).padStart(2, '0')}`;
     }
   }
 

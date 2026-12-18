@@ -1340,7 +1340,7 @@
       if (dayEl) dayEl.textContent = String(fullListCurrentDate.getDate()).padStart(2, '0');
       if (monthEl) monthEl.textContent = fullListCurrentDate.toLocaleDateString('en-US', { month: 'short' }).toUpperCase();
       if (weekdayEl) weekdayEl.textContent = fullListCurrentDate.toLocaleDateString('en-US', { weekday: 'short' }).toUpperCase();
-      if (semweekEl) semweekEl.textContent = `SEM WK ${umInfo.weekNum}`;
+      if (semweekEl) semweekEl.textContent = umInfo.isTeachingWeek === false ? umInfo.weekShort : `SEM WK ${umInfo.weekNum}`;
 
       // Sticky card updated without reflow thrashing
 

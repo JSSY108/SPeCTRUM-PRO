@@ -213,6 +213,10 @@
 
     const todayDayIndex = new Date().getDay();
 
+    // Monday of today's Monday-based week (local), to turn a column into a real date for the calendar
+    const nowForWeek = new Date();
+    const weekMonday = new Date(nowForWeek.getFullYear(), nowForWeek.getMonth(), nowForWeek.getDate() - ((nowForWeek.getDay() + 6) % 7));
+
     let minHour = 8;
     let maxHour = 18;
     sessions.forEach(s => {
@@ -311,6 +315,14 @@
       const lastClass = isLastDay ? ' is-last-day' : '';
       const daySess = sessions.filter(s => s.dayIndex === dIdx);
 
+      // Cards fade on days that are not teaching days (breaks, exams, iFest); dates outside the table are normal
+      let isOffDay = false;
+      if (typeof UmAcademicCalendar !== 'undefined') {
+        const colDate = new Date(weekMonday.getFullYear(), weekMonday.getMonth(), weekMonday.getDate() + (dIdx === 0 ? 6 : dIdx - 1));
+        const colCal = UmAcademicCalendar.on(colDate);
+        isOffDay = Boolean(colCal) && colCal.kind !== 'teaching';
+      }
+
       html += `
         <div class="tt-day-column${todayClass}${lastClass}" data-day-index="${dIdx}" style="grid-column: ${col}; grid-row: 2; height: ${totalHeight}px;">
       `;
@@ -324,8 +336,9 @@
         const packed = timetableComputeSessionColumns(daySess);
 
         packed.forEach(s => {
-          const isLiveNow = isSessionLiveNow(dIdx, s.startHour, s.startMin, s.endHour, s.endMin);
+          const isLiveNow = !isOffDay && isSessionLiveNow(dIdx, s.startHour, s.startMin, s.endHour, s.endMin);
           const liveClass = isLiveNow ? ' is-live-session' : '';
+          const offDayClass = isOffDay ? ' is-off-day' : '';
           const isNarrowCard = s._totalCols > 1;
           const liveBadgeHtml = isLiveNow
             ? (isNarrowCard ? '<span class="tt-live-pill" title="LIVE" aria-label="LIVE">●</span>' : '<span class="tt-live-pill">● LIVE</span>')
@@ -387,7 +400,7 @@
           }
 
           html += `
-            <div class="tt-session-card${colorClass}${sizeClass}${liveClass}"
+            <div class="tt-session-card${colorClass}${sizeClass}${liveClass}${offDayClass}"
                  data-session-key="${esc(s.key)}"
                  data-fallback-key="${esc(s.fallbackKey)}"
                  data-is-manual="${s.isManual ? '1' : '0'}"
@@ -436,6 +449,60 @@
     `;
 
     gridEl.innerHTML = html;
+  }
+
+  // Shows today's non-teaching period (break, revision, exams, orientation, iFest) above the grid
+  function timetableRenderPeriodBanner() {
+    const el = document.getElementById('tt-period-banner');
+    if (!el) return;
+    const today = new Date();
+    const cal = (typeof UmAcademicCalendar !== 'undefined') ? UmAcademicCalendar.on(today) : null;
+    if (!cal || cal.kind === 'teaching') {
+      el.hidden = true;
+      el.innerHTML = '';
+      return;
+    }
+
+    const esc = getSafeEscapeHtml();
+    const locale = currentLang === 'zh' ? 'zh-CN' : (currentLang === 'bm' ? 'ms-MY' : 'en-GB');
+    const fmt = d => (d instanceof Date)
+      ? d.toLocaleDateString(locale, { weekday: 'short', day: 'numeric', month: 'short' })
+      : '';
+
+    let nameKey = '';
+    let sentence = '';
+    if (cal.kind === 'mid-break') {
+      nameKey = 'periodMidBreak';
+      const next = UmAcademicCalendar.nextTeachingDay(today);
+      if (next) sentence = t('timetable', 'bannerResume', { date: fmt(next) });
+    } else if (cal.kind === 'semester-break') {
+      nameKey = 'periodSemBreak';
+      const nextSem = UmAcademicCalendar.nextSemesterInfo(today);
+      if (nextSem) sentence = t('timetable', nextSem.semester === 'II' ? 'bannerNextSem' : 'bannerNextSemI', { date: fmt(nextSem.start) });
+    } else if (cal.kind === 'revision') {
+      nameKey = 'periodRevision';
+      const range = UmAcademicCalendar.examRange(cal.semester);
+      if (range) sentence = t('timetable', 'bannerExamsStart', { date: fmt(range.start) });
+    } else if (cal.kind === 'exams') {
+      nameKey = 'periodExams';
+      const range = UmAcademicCalendar.examRange(cal.semester);
+      if (range) sentence = t('timetable', 'bannerExamsRange', { start: fmt(range.start), end: fmt(range.end) });
+    } else if (cal.kind === 'orientation') {
+      nameKey = 'periodOrientation';
+      const next = UmAcademicCalendar.nextTeachingDay(today);
+      if (next) sentence = t('timetable', 'bannerLecturesStart', { date: fmt(next) });
+    } else if (cal.kind === 'no-classes') {
+      nameKey = 'periodIfest';
+      sentence = t('timetable', 'bannerIfest', { start: fmt(cal.periodStart), end: fmt(cal.periodEnd) });
+    } else {
+      el.hidden = true;
+      el.innerHTML = '';
+      return;
+    }
+
+    const icon = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>';
+    el.innerHTML = `${icon}<span><strong>${esc(t('timetable', nameKey))}</strong>${sentence ? ' ' + esc(sentence) : ''}</span>`;
+    el.hidden = false;
   }
 
   function isSessionLiveNow(dayIndex, startH, startM, endH, endM) {

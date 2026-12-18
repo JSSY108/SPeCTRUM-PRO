@@ -342,7 +342,26 @@ const I18N = {
       resetOverrides: 'Reset Overrides',
       venuePlaceholder: '+ Add Location',
       noSessionsFound: 'No Timetable Sessions Found',
-      noSessionsSub: 'Attendance sessions for your enrolled courses will appear here automatically.'
+      noSessionsSub: 'Attendance sessions for your enrolled courses will appear here automatically.',
+      week: 'WEEK:',
+      weekOf: '{n} / {total}',
+      badgeBreak: 'BREAK',
+      badgeRevision: 'REVISION',
+      badgeExams: 'EXAMS',
+      badgeOrientation: 'ORIENTATION',
+      periodMidBreak: 'Mid-semester break',
+      periodRevision: 'Revision week',
+      periodExams: 'Final exams',
+      periodSemBreak: 'Semester break',
+      periodOrientation: 'Orientation week',
+      periodIfest: 'UM iFest',
+      bannerResume: 'No classes this week. Classes resume {date}.',
+      bannerExamsStart: 'Final exams start {date}.',
+      bannerExamsRange: '{start} to {end}. No classes.',
+      bannerNextSem: 'Semester II starts {date}.',
+      bannerNextSemI: 'Semester I starts {date}.',
+      bannerLecturesStart: 'Lectures start {date}.',
+      bannerIfest: 'No classes {start} to {end}.'
     },
     materials: {
       searchPlaceholder: 'Search files...',
@@ -744,7 +763,26 @@ const I18N = {
       resetOverrides: 'Set Semula',
       venuePlaceholder: '+ Tambah Lokasi',
       noSessionsFound: 'Tiada Sesi Jadual Waktu Ditemui',
-      noSessionsSub: 'Sesi kehadiran kursus anda akan dipaparkan di sini secara automatik.'
+      noSessionsSub: 'Sesi kehadiran kursus anda akan dipaparkan di sini secara automatik.',
+      week: 'MINGGU:',
+      weekOf: '{n} / {total}',
+      badgeBreak: 'CUTI',
+      badgeRevision: 'ULANG KAJI',
+      badgeExams: 'PEPERIKSAAN',
+      badgeOrientation: 'ORIENTASI',
+      periodMidBreak: 'Cuti pertengahan semester',
+      periodRevision: 'Minggu ulang kaji',
+      periodExams: 'Peperiksaan akhir',
+      periodSemBreak: 'Cuti semester',
+      periodOrientation: 'Minggu orientasi',
+      periodIfest: 'UM iFest',
+      bannerResume: 'Tiada kelas minggu ini. Kelas bermula semula {date}.',
+      bannerExamsStart: 'Peperiksaan akhir bermula {date}.',
+      bannerExamsRange: '{start} hingga {end}. Tiada kelas.',
+      bannerNextSem: 'Semester II bermula {date}.',
+      bannerNextSemI: 'Semester I bermula {date}.',
+      bannerLecturesStart: 'Kuliah bermula {date}.',
+      bannerIfest: 'Tiada kelas {start} hingga {end}.'
     },
     materials: {
       searchPlaceholder: 'Cari fail...',
@@ -1146,7 +1184,26 @@ const I18N = {
       resetOverrides: '重置更改',
       venuePlaceholder: '+ 添加地点',
       noSessionsFound: '未找到课表安排',
-      noSessionsSub: '已选课程的考勤与课表安排将自动显示在此处。'
+      noSessionsSub: '已选课程的考勤与课表安排将自动显示在此处。',
+      week: '周:',
+      weekOf: '{n} / {total}',
+      badgeBreak: '假期',
+      badgeRevision: '复习',
+      badgeExams: '考试',
+      badgeOrientation: '迎新',
+      periodMidBreak: '期中假期',
+      periodRevision: '复习周',
+      periodExams: '期末考试',
+      periodSemBreak: '学期假期',
+      periodOrientation: '迎新周',
+      periodIfest: 'UM iFest',
+      bannerResume: '本周无课。{date} 恢复上课。',
+      bannerExamsStart: '期末考试于 {date} 开始。',
+      bannerExamsRange: '{start} 至 {end}。无课。',
+      bannerNextSem: '第二学期于 {date} 开始。',
+      bannerNextSemI: '第一学期于 {date} 开始。',
+      bannerLecturesStart: '{date} 开始上课。',
+      bannerIfest: '{start} 至 {end} 无课。'
     },
     materials: {
       searchPlaceholder: '搜索文件...',
@@ -1293,8 +1350,40 @@ function updateTimetableTranslations() {
     ? getUmAcademicInfo
     : ((typeof window !== 'undefined' && typeof window.getUmAcademicInfo === 'function') ? window.getUmAcademicInfo : null);
   const termInfo = termFn ? termFn(new Date()) : (umFn ? umFn(new Date()) : { academicYear: '2026/2027', semType: 'SEM I' });
-  if (acadYearEl && termInfo.academicYear) acadYearEl.textContent = termInfo.academicYear;
-  if (semTypeEl && termInfo.semType) semTypeEl.textContent = formatTimetableSemValue(termInfo.semType);
+  const pillCal = (typeof UmAcademicCalendar !== 'undefined') ? UmAcademicCalendar.on(new Date()) : null;
+  if (pillCal) {
+    if (acadYearEl) acadYearEl.textContent = pillCal.session;
+    if (semTypeEl) semTypeEl.textContent = formatTimetableSemValue(pillCal.semester === 'II' ? 'SEM II' : 'SEM I');
+  } else {
+    if (acadYearEl && termInfo.academicYear) acadYearEl.textContent = termInfo.academicYear;
+    if (semTypeEl && termInfo.semType) semTypeEl.textContent = formatTimetableSemValue(termInfo.semType);
+  }
+
+  // WEEK badge: only while today is inside UM's hardcoded calendar
+  const weekBadge = document.getElementById('tt-week-badge');
+  if (weekBadge) {
+    const weekCal = (typeof UmAcademicCalendar !== 'undefined') ? UmAcademicCalendar.on(new Date()) : null;
+    if (!weekCal) {
+      weekBadge.hidden = true;
+    } else {
+      const weekValueByKind = {
+        'mid-break': 'badgeBreak',
+        'semester-break': 'badgeBreak',
+        'revision': 'badgeRevision',
+        'exams': 'badgeExams',
+        'orientation': 'badgeOrientation'
+      };
+      const weekLabelEl = document.getElementById('tt-week-label');
+      const weekValueEl = document.getElementById('tt-header-week');
+      if (weekLabelEl) weekLabelEl.textContent = t('timetable', 'week');
+      if (weekValueEl) {
+        weekValueEl.textContent = weekCal.week !== null
+          ? t('timetable', 'weekOf', { n: weekCal.week, total: weekCal.weeksInSemester })
+          : (weekValueByKind[weekCal.kind] ? t('timetable', weekValueByKind[weekCal.kind]) : '');
+      }
+      weekBadge.hidden = false;
+    }
+  }
 
   const countEl = document.getElementById('timetable-session-count');
   if (countEl && typeof extractWeeklyTimetableSessions === 'function') {
@@ -1312,6 +1401,8 @@ function updateTimetableTranslations() {
 
   const btnDelManual = document.getElementById('btn-delete-tt-manual');
   if (btnDelManual) btnDelManual.textContent = t('timetable', 'deleteClass') || 'Delete Class';
+
+  if (typeof timetableRenderPeriodBanner === 'function') timetableRenderPeriodBanner();
 }
 window.updateTimetableTranslations = updateTimetableTranslations;
 window.formatMonthYearHeading = formatMonthYearHeading;
