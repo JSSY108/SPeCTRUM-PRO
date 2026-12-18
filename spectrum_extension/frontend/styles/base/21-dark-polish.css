@@ -53,11 +53,6 @@
   border-color: var(--border-strong) !important;
 }
 
-[data-theme="dark"] .pref-square-chk {
-  background: var(--bg-subtle) !important;
-  border-color: var(--border-hairline) !important;
-}
-
 [data-theme="dark"] .rail-btn-icon.active {
   background: var(--bg-primary-cta) !important;
   color: var(--text-on-dark) !important;

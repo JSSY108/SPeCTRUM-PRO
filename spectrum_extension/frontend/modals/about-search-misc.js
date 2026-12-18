@@ -130,7 +130,9 @@
     const coursesList = Array.from(map.values()).sort((a, b) => (a.code || '').localeCompare(b.code || ''));
 
     if (coursesList.length === 0) {
-      occCoursesTable.innerHTML = '<div class="pref-hidden-empty">No enrolled courses loaded yet. Synchronize activities to display enrolled courses.</div>';
+      occCoursesTable.innerHTML = '<div class="pref-hidden-empty">' + t('settings', 'occNoCourses') + '</div>';
+      prefUpdateOccSummary();
+      prefSyncCapsuleSegment();
       return;
     }
 
@@ -145,7 +147,6 @@
             <div class="pref-course-title" title="${popupEscapeHtml(c.name || c.title)}">${popupEscapeHtml(c.title || c.name || '')}</div>
           </div>
           <div class="pref-course-action">
-            <span class="pref-occ-label">OCC</span>
             <div class="pref-stepper">
               <button type="button" class="stepper-btn stepper-course-minus" data-course-id="${popupEscapeHtml(c.id)}" aria-label="Decrease OCC">−</button>
               <input type="text" class="stepper-input occ-table-input" data-course-id="${popupEscapeHtml(c.id)}" value="${popupEscapeHtml(val)}" placeholder="1" maxlength="3" inputmode="numeric">
@@ -168,6 +169,8 @@
         inp.value = cur;
         courseOccs[cid] = String(cur);
         if (typeof OccTrust !== 'undefined') OccTrust.clearGuessed(cid);
+        prefSetUnsaved(true);
+        prefUpdateOccSummary();
       });
     });
 
@@ -183,6 +186,8 @@
         inp.value = cur;
         courseOccs[cid] = String(cur);
         if (typeof OccTrust !== 'undefined') OccTrust.clearGuessed(cid);
+        prefSetUnsaved(true);
+        prefUpdateOccSummary();
       });
     });
 
@@ -196,6 +201,9 @@
         } else {
           delete courseOccs[cid];
         }
+        prefUpdateOccSummary();
       });
     });
+    prefUpdateOccSummary();
+    prefSyncCapsuleSegment();
   }

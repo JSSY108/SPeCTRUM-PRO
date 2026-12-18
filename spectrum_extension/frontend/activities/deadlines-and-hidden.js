@@ -519,7 +519,7 @@
     });
 
     if (countEl) {
-      countEl.textContent = `${items.length} Hidden Activit${items.length === 1 ? 'y' : 'ies'}`;
+      countEl.textContent = items.length === 0 ? t('settings', 'noneHidden') : t('settings', 'nHidden').replace('{n}', items.length);
     }
 
     if (btnRestoreAll) {
@@ -531,11 +531,7 @@
     }
 
     if (items.length === 0) {
-      container.innerHTML = `
-        <div class="pref-hidden-empty">
-          <span>✔ No duplicate attendances currently hidden.</span>
-        </div>
-      `;
+      container.innerHTML = '';
       return;
     }
 
@@ -836,7 +832,7 @@
     });
 
     if (countEl) {
-      countEl.textContent = `${items.length} Excluded Assignment${items.length === 1 ? '' : 's'}`;
+      countEl.textContent = items.length === 0 ? t('settings', 'noneHidden') : t('settings', 'nHidden').replace('{n}', items.length);
     }
 
     if (btnRestoreAll) {
@@ -853,11 +849,7 @@
     }
 
     if (items.length === 0) {
-      container.innerHTML = `
-        <div class="pref-hidden-empty">
-          <span>✔ No assignments excluded. All course assignments are active in your feed.</span>
-        </div>
-      `;
+      container.innerHTML = '';
       return;
     }
 

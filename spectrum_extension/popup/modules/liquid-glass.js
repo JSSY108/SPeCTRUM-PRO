@@ -286,8 +286,6 @@
    * Sync visual state in Preferences UI
    */
   function updateWallpaperPrefUi(bgValue, settings = {}) {
-    const badge = document.getElementById('pref-wallpaper-badge');
-    const previewWrap = document.getElementById('wallpaper-preview-wrap');
     const btnRemove = document.getElementById('btn-remove-custom-bg');
     const tunerBox = document.getElementById('pref-glass-tuner-row');
     const urlInput = document.getElementById('input-custom-bg-url');
@@ -299,27 +297,21 @@
 
     const hasBg = Boolean(bgValue);
 
-    if (badge) {
-      badge.textContent = hasBg ? 'ACTIVE' : 'SOLID (OFF)';
-      badge.className = hasBg ? 'pref-badge pref-badge-active' : 'pref-badge pref-badge-subtle';
-    }
-    if (btnRemove) {
-      btnRemove.style.display = hasBg ? 'inline-block' : 'none';
+    const setTileSelected = (tile, isSelected) => {
+      tile.classList.toggle('is-selected', isSelected);
+      tile.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
+    };
+    if (btnRemove) setTileSelected(btnRemove, !hasBg);
+    document.querySelectorAll('.pref-bg-preset-btn').forEach((tile) => {
+      setTileSelected(tile, hasBg && WALLPAPER_PRESETS[tile.dataset.preset] === bgValue);
+    });
+    const uploadTile = document.querySelector('label[for="input-custom-bg-file"].pref-wall-tile');
+    if (uploadTile) {
+      const matchesPreset = Array.from(document.querySelectorAll('.pref-bg-preset-btn')).some((tile) => WALLPAPER_PRESETS[tile.dataset.preset] === bgValue);
+      setTileSelected(uploadTile, hasBg && !matchesPreset);
     }
     if (tunerBox) {
       tunerBox.style.display = hasBg ? 'flex' : 'none';
-    }
-    if (previewWrap) {
-      if (hasBg) {
-        previewWrap.style.display = 'block';
-        if (bgValue.startsWith('linear-gradient')) {
-          previewWrap.style.backgroundImage = bgValue;
-        } else {
-          previewWrap.style.backgroundImage = `url("${bgValue}")`;
-        }
-      } else {
-        previewWrap.style.display = 'none';
-      }
     }
     if (urlInput && !hasBg) {
       urlInput.value = '';
@@ -383,6 +375,7 @@
     if (btnRemove && !btnRemove._hasListener) {
       btnRemove._hasListener = true;
       btnRemove.addEventListener('click', () => {
+        if (!document.documentElement.classList.contains('has-custom-bg')) return;
         removeCustomWallpaper(true);
       });
     }
@@ -391,6 +384,8 @@
     document.querySelectorAll('.pref-bg-preset-btn').forEach((btn) => {
       if (btn._hasListener) return;
       btn._hasListener = true;
+      const swatch = btn.querySelector('.pref-wall-swatch');
+      if (swatch && WALLPAPER_PRESETS[btn.dataset.preset]) swatch.style.background = WALLPAPER_PRESETS[btn.dataset.preset];
       btn.addEventListener('click', () => {
         const key = btn.dataset.preset;
         const grad = WALLPAPER_PRESETS[key];

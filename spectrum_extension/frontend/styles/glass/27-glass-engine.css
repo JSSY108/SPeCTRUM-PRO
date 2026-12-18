@@ -390,17 +390,6 @@ body.has-custom-bg .timetable-export-toolbar {
   border-bottom: 1px solid rgba(255, 255, 255, 0.45) !important;
 }
 
-/* Preferences Row Box */
-body.has-custom-bg .pref-row-box {
-  background: rgba(255, 255, 255, 0.05) !important;
-  border: 1px solid rgba(255, 255, 255, 0.10) !important;
-}
-
-[data-theme="light"] body.has-custom-bg .pref-row-box {
-  background: rgba(255, 255, 255, 0.35) !important;
-  border: 1px solid rgba(255, 255, 255, 0.50) !important;
-}
-
 /* Chromium Liquid Glass Bezel Refraction on Cards */
 body.has-custom-bg.is-liquid-glass .spectrum-card,
 body.has-custom-bg.is-liquid-glass .scoped-card,
@@ -413,7 +402,6 @@ body.has-custom-bg.is-liquid-glass .fulllist-card {
 /* Popup Headers & Footers */
 body.has-custom-bg .popup-header,
 body.has-custom-bg .header-container,
-body.has-custom-bg .pref-sticky-footer,
 body.has-custom-bg .popup-tab-bar {
   background: rgba(15, 23, 42, 0.45) !important;
   backdrop-filter: blur(20px) saturate(180%);
@@ -423,16 +411,8 @@ body.has-custom-bg .popup-tab-bar {
 
 [data-theme="light"] body.has-custom-bg .popup-header,
 [data-theme="light"] body.has-custom-bg .header-container,
-[data-theme="light"] body.has-custom-bg .pref-sticky-footer,
 [data-theme="light"] body.has-custom-bg .popup-tab-bar {
   background: rgba(255, 255, 255, 0.55) !important;
   border-color: rgba(255, 255, 255, 0.45) !important;
 }
-
-.pref-bg-preset-btn {
-  font-size: 11px !important;
-  padding: 3px 8px !important;
-  cursor: pointer;
-}
-
 

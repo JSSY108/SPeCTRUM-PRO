@@ -23,7 +23,7 @@
     return n % 60 === 0 ? `${n / 60}h` : `${n}m`;
   }
 
-  function formatClock(ts) {
+  function formatClock(ts, tomorrowLabel) {
     if (!ts) return '';
     const d = new Date(ts);
     const now = new Date();
@@ -33,7 +33,7 @@
     const ampm = hours >= 12 ? 'PM' : 'AM';
     const h12 = hours % 12 || 12;
     const timeStr = `${String(h12).padStart(2, '0')}:${minutes} ${ampm}`;
-    return isTomorrow ? `${timeStr} (Tomorrow)` : timeStr;
+    return isTomorrow ? `${timeStr} ${tomorrowLabel || '(Tomorrow)'}` : timeStr;
   }
 
   function renderNextCheckLabel() {
@@ -41,39 +41,26 @@
     if (!el) return;
     const enabled = chkAutoAttendance ? chkAutoAttendance.checked : true;
     if (!enabled) {
-      el.textContent = 'Paused';
+      el.textContent = t('settings', 'nextCheckPaused');
       return;
     }
     chrome.storage.local.get({ nextAttendanceCheckAt: 0, nextAttendanceCheckReason: '' }).then(stored => {
       const at = stored.nextAttendanceCheckAt || 0;
       if (!at || at <= Date.now()) {
-        el.textContent = 'On next class';
+        el.textContent = t('settings', 'nextCheckOnNext');
         return;
       }
       const deltaMin = Math.round((at - Date.now()) / 60000);
-      const when = deltaMin <= 120 ? `in ${Math.max(1, deltaMin)} min` : `at ${formatClock(at)}`;
+      const when = deltaMin <= 120
+        ? t('settings', 'nextCheckInMin', { n: Math.max(1, deltaMin) })
+        : t('settings', 'nextCheckAt', { time: formatClock(at, t('settings', 'nextCheckTomorrow')) });
       el.textContent = stored.nextAttendanceCheckReason === 'resync'
-        ? `Re-scan ${when}`
-        : `Class check ${when}`;
-    }).catch(() => { el.textContent = 'On next class'; });
+        ? t('settings', 'nextCheckRescan', { when })
+        : t('settings', 'nextCheckClass', { when });
+    }).catch(() => { el.textContent = t('settings', 'nextCheckOnNext'); });
   }
 
   function syncAutoAttBadge() {
-    const badge = document.getElementById('pref-auto-att-badge');
-    const bullet = document.getElementById('pref-auto-att-bullet');
-    const isEnabled = chkAutoAttendance ? chkAutoAttendance.checked : true;
-    const intervalVal = selAttendanceInterval ? selAttendanceInterval.value : '240';
-    if (badge) {
-      if (isEnabled) {
-        badge.className = 'pref-badge pref-badge-active';
-        badge.textContent = `DAEMON ACTIVE (${formatResyncLabel(intervalVal)} RESCAN)`;
-        if (bullet) bullet.className = 'pref-bullet pref-bullet-green';
-      } else {
-        badge.className = 'pref-badge pref-badge-subtle';
-        badge.textContent = 'DISABLED';
-        if (bullet) bullet.className = 'pref-bullet pref-bullet-black';
-      }
-    }
     renderNextCheckLabel();
   }
 
