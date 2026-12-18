@@ -130,15 +130,31 @@
       }
 
       // 1.5. Automatic OCC Discovery for unconfigured courses
-      const missingOccCourses = coursesData.filter(c => !courseOccs || !courseOccs[c.id]);
+      const isGuessedOcc = (cid) => typeof OccTrust !== 'undefined' && OccTrust.isGuessed(cid);
+      const OCC_RETRY_MS = 24 * 60 * 60 * 1000;
+      let occRetryAt = {};
+      try {
+        const got = await chrome.storage.local.get('courseOccGuessRetryAt');
+        if (got && got.courseOccGuessRetryAt && typeof got.courseOccGuessRetryAt === 'object') occRetryAt = got.courseOccGuessRetryAt;
+      } catch (e) { occRetryAt = {}; }
+      const retryGuessed = coursesData.filter(c => courseOccs && courseOccs[c.id] && isGuessedOcc(c.id) && !(Date.now() - (Number(occRetryAt[c.id]) || 0) < OCC_RETRY_MS));
+      const missingOccCourses = coursesData.filter(c => !courseOccs || !courseOccs[c.id]).concat(retryGuessed);
+      if (retryGuessed.length > 0) {
+        retryGuessed.forEach(c => { occRetryAt[c.id] = Date.now(); });
+        try { await chrome.storage.local.set({ courseOccGuessRetryAt: occRetryAt }); } catch (e) { /* best effort */ }
+      }
+      // Only courses with no OCC at all show the OCC overlay; retrying guessed ones stays quiet.
+      const loudOcc = coursesData.some(c => !courseOccs || !courseOccs[c.id]);
       if (missingOccCourses.length > 0 && typeof fetchUserCourseOccs === 'function') {
-        showOccNotification('loading');
-        updateActivitiesFetchProgress(
-          20,
-          (currentLang === 'zh') ? '⚡ 正在自动识别课程 OCC 组别...' : '⚡ Loading OCC groups from SPeCTRUM...',
-          'Loading OCC',
-          'AUTO OCC DISCOVERY'
-        );
+        if (loudOcc) {
+          showOccNotification('loading');
+          updateActivitiesFetchProgress(
+            20,
+            (currentLang === 'zh') ? '⚡ 正在自动识别课程 OCC 组别...' : '⚡ Loading OCC groups from SPeCTRUM...',
+            'Loading OCC',
+            'AUTO OCC DISCOVERY'
+          );
+        }
         logDiag('Sync:OCC', `⚡ Auto-detecting OCCs for ${missingOccCourses.length} unconfigured course(s)...`);
         try {
           const detectedOccs = await fetchUserCourseOccs(missingOccCourses, {
@@ -149,8 +165,9 @@
           let anyNewOcc = false;
           let detectedCount = 0;
           Object.keys(detectedOccs).forEach(cid => {
-            if (detectedOccs[cid]) {
+            if (detectedOccs[cid] && (!courseOccs[cid] || isGuessedOcc(cid))) {
               courseOccs[cid] = String(detectedOccs[cid]);
+              if (typeof OccTrust !== 'undefined') OccTrust.clearGuessed(cid);
               anyNewOcc = true;
               detectedCount++;
               logDiag('Sync:OCC', `✔ Auto-detected OCC ${detectedOccs[cid]} for course [${cid}]`);
@@ -164,11 +181,11 @@
               : `✔ Auto-detected ${detectedCount} course OCC(s)!`;
             showOccNotification('success', msg);
           } else {
-            showOccNotification('success');
+            if (loudOcc) showOccNotification('success');
           }
         } catch (e) {
           logDiag('Sync:OCC', 'Auto OCC detection note: ' + (e?.message || e));
-          showOccNotification('success');
+          if (loudOcc) showOccNotification('success');
         }
       }
 
@@ -176,6 +193,7 @@
       coursesData.forEach(c => {
         if (!courseOccs[c.id]) {
           courseOccs[c.id] = '1';
+          if (typeof OccTrust !== 'undefined') OccTrust.markGuessed(c.id, '1');
         }
       });
       await chrome.storage.local.set({ courseOccs });
@@ -375,7 +393,7 @@
 
   // Update KPI Cards and Badges
   function updateKpiCards() {
-    const annCount = announcementsData.length;
+    const annCount = announcementsData.filter(a => !(typeof isOtherOccAnnouncement === 'function' && isOtherOccAnnouncement(a))).length;
     const visibleAssigns = assignmentsData.filter(a => !isAssignmentHidden(a));
     const pendingCount = visibleAssigns.filter(a => !a.isSubmitted).length;
     const overdueCount = visibleAssigns.filter(a => a.isOverdue).length;

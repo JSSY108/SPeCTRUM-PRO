@@ -175,22 +175,23 @@ function calMonthStartText(range) {
 function calMonthChipHtml(ev) {
   const info = CAL_MONTH_TYPES[ev.type];
   const code = calMonthCode(ev);
+  const maybe = (ev.type === 'task' || ev.type === 'test') && ev.obj && typeof isMaybeOtherOccAssignment === 'function' && isMaybeOtherOccAssignment(ev.obj);
   let rest = calMonthTitleText(ev);
   if (code && rest.toUpperCase().indexOf(code.toUpperCase()) === 0) {
     rest = rest.slice(code.length).replace(/^[\s:\u00b7\u2013\u2014-]+/, '');
   }
   const label = rest
-    ? `<b>${calMonthText(rest)}</b>` + (code ? ` <span>${calMonthText(code)}</span>` : '')
-    : `<b>${calMonthText(code || t('calendarMonth', info.label))}</b>`;
+    ? `<b>${maybe ? '⚠ ' : ''}${calMonthText(rest)}</b>` + (code ? ` <span>${calMonthText(code)}</span>` : '')
+    : `<b>${maybe ? '⚠ ' : ''}${calMonthText(code || t('calendarMonth', info.label))}</b>`;
 
   let extra = '';
   if (ev.type === 'task' || ev.type === 'test') {
     extra = (ev.timeStr === 'No deadline') ? t('calendarMonth', 'noDeadline') : (/^\d{1,2}:\d{2}$/.test(ev.timeStr || '') ? ev.timeStr : '');
   }
   const inner = [code, extra].filter(Boolean).join(', ');
-  const full = `${t('calendarMonth', info.label)}: ${calMonthTitleText(ev) || code}${inner ? ` (${inner})` : ''}`;
+  const full = `${t('calendarMonth', info.label)}: ${calMonthTitleText(ev) || code}${inner ? ` (${inner})` : ''}` + (maybe ? ` · ${t('dueUpdates', 'maybeOcc')}` : '');
   const icon = (typeof MINI_ICONS !== 'undefined' && MINI_ICONS[info.icon]) ? MINI_ICONS[info.icon] : '';
-  return `<span class="cm-chip ${info.cls}" title="${calMonthAttr(full)}">${icon}<span class="cm-lb">${label}</span></span>`;
+  return `<span class="cm-chip ${info.cls}${maybe ? ' cm-maybe' : ''}" title="${calMonthAttr(full)}">${icon}<span class="cm-lb">${label}</span></span>`;
 }
 
 function calMonthClassHtml(ev) {
@@ -476,6 +477,7 @@ function calMonthTaskRowHtml(ev, group) {
     action = `<a class="cm-mini" href="${calMonthAttr(vm.submitUrl)}" target="_blank" rel="noopener">${calMonthText(label)}</a>`;
   }
   const hideBtn = `<button type="button" class="cm-x btn-delete-assignment" data-assign-id="${calMonthAttr(vm.rawId)}" title="${calMonthAttr(t('cards', 'deleteAssignmentTip'))}" aria-label="${calMonthAttr(t('cards', 'deleteAssignmentTip'))}">×</button>`;
+  if (vm && vm.maybeOcc) action = `<span class="occ-maybe-pill">⚠ ${calMonthText(t('dueUpdates', 'maybeOcc'))}</span>` + action;
   return calMonthRowHtml(group === 'test' ? 'cm-t-test' : 'cm-t-task',
     `data-assign-id="${calMonthAttr(vm.rawId)}"`, time, vm.title, sub, action, '', hideBtn);
 }

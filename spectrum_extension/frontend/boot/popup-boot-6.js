@@ -176,6 +176,19 @@ function popupBoot6() {
     updateKpiCards();
     popupRenderOccPreferencesTable();
 
+    // The OCC guess map may finish loading after this first render; render again once it has.
+    document.addEventListener('occtrust-loaded', () => {
+      try {
+        renderAllActivities();
+        updateKpiCards();
+        if (typeof currentFullTabMode !== 'undefined') {
+          if (currentFullTabMode === 'due' && typeof renderDueView === 'function') renderDueView();
+          else if (currentFullTabMode === 'updates' && typeof renderUpdatesView === 'function') renderUpdatesView();
+        }
+        if (typeof duUpdateRailBadges === 'function') duUpdateRailBadges();
+      } catch (e) { /* the next sync renders again */ }
+    }, { once: true });
+
     // Auto-detect OCC in background if any enrolled course has no configured OCC preference
     const hasUnconfiguredOcc = coursesData.some(c => !courseOccs || !courseOccs[c.id]);
     if (hasUnconfiguredOcc && typeof fetchUserCourseOccs === 'function') {
@@ -188,6 +201,7 @@ function popupBoot6() {
         Object.keys(detected).forEach(cid => {
           if (detected[cid]) {
             courseOccs[cid] = String(detected[cid]);
+            if (typeof OccTrust !== 'undefined') OccTrust.clearGuessed(cid);
             updated = true;
             count++;
           }
@@ -701,6 +715,7 @@ function popupBoot6() {
             const val = detected[cid];
             if (val) {
               courseOccs[cid] = String(val);
+              if (typeof OccTrust !== 'undefined') OccTrust.clearGuessed(cid);
               const inp = document.querySelector(`.occ-modal-course-inp[data-course-id="${cid}"]`);
               if (inp) {
                 inp.value = val;

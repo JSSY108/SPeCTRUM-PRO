@@ -32,6 +32,7 @@ For a single function, look it up in `dev/function-index.md`.
 | `spectrum_extension/backend/attendance/` | Live attendance probing, quick auto-take, submit, PIN modal |
 | `spectrum_extension/backend/timetable/` | Timetable data and storage |
 | `spectrum_extension/backend/materials/` | Moodle file resolution and file helpers |
+| `spectrum_extension/backend/occ/` | OCC matching: reads OCC numbers from text, course-page OCC ranges, cutting other OCCs' parts out of posts |
 | `spectrum_extension/libs/` | Vendored libraries. Never edit. |
 | `spectrum_extension/icons/` | Icons and images |
 

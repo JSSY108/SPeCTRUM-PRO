@@ -17,8 +17,8 @@ Output is deterministic (sorted, no timestamps).
 
 | metric | count |
 |---|---|
-| files indexed | 70 |
-| functions listed | 527 |
+| files indexed | 76 |
+| functions listed | 538 |
 | window.* exports listed | 139 |
 | parse errors | 0 |
 
@@ -87,12 +87,12 @@ Lines: 129
 
 ### backend/fetchers/assignments.js
 
-Lines: 537
+Lines: 565
 
 | name | line | where |
 |---|---|---|
 | fetchCourseAssignments | 4 | top-level |
-| findCourseModuleAnchor | 464 | top-level |
+| findCourseModuleAnchor | 492 | top-level |
 
 ### backend/fetchers/attendance.js
 
@@ -103,6 +103,14 @@ Lines: 946
 | fetchCourseAttendance | 178 | top-level |
 | parseAttendanceSummaryStats | 3 | top-level |
 | submitAttendanceDirect | 908 | top-level |
+
+### backend/fetchers/course-page-modules.js
+
+Lines: 110
+
+| name | line | where |
+|---|---|---|
+| readCoursePageModules | 6 | top-level |
 
 ### backend/fetchers/courses.js
 
@@ -183,6 +191,38 @@ Lines: 185
 | persistCoursesCache | 174 | top-level |
 | updateSidebarFileBadge | 163 | top-level |
 
+### backend/occ/occ-matcher.js
+
+Lines: 209
+
+| name | line | where |
+|---|---|---|
+| (none found) | - | - |
+
+### backend/occ/occ-ranges.js
+
+Lines: 253
+
+| name | line | where |
+|---|---|---|
+| (none found) | - | - |
+
+### backend/occ/occ-split.js
+
+Lines: 187
+
+| name | line | where |
+|---|---|---|
+| (none found) | - | - |
+
+### backend/occ/section-occ.js
+
+Lines: 100
+
+| name | line | where |
+|---|---|---|
+| (none found) | - | - |
+
 ### backend/sync/cache-boot.js
 
 Lines: 66
@@ -223,15 +263,23 @@ Lines: 342
 | stopSyncProgressTicker | 247 | top-level |
 | updateActivitiesFetchProgress | 254 | top-level |
 
+### backend/sync/occ-trust.js
+
+Lines: 139
+
+| name | line | where |
+|---|---|---|
+| (none found) | - | - |
+
 ### backend/sync/refresh.js
 
-Lines: 437
+Lines: 455
 
 | name | line | where |
 |---|---|---|
 | isSyncOverlayDismissed | 21 | window.* export |
 | refreshActivities | 3 | top-level |
-| updateKpiCards | 377 | top-level |
+| updateKpiCards | 395 | top-level |
 
 ### backend/timetable/timetable-data.js
 
@@ -279,72 +327,78 @@ Lines: 706
 
 ### frontend/activities/card-views.js
 
-Lines: 729
+Lines: 732
 
 | name | line | where |
 |---|---|---|
-| computeAssignmentCardViewModel | 370 | top-level |
-| computeNoticeCardViewModel | 629 | top-level |
+| computeAssignmentCardViewModel | 371 | top-level |
+| computeNoticeCardViewModel | 632 | top-level |
 | formatRelativeCadence | 187 | top-level |
 | getPopupCoursesList | 246 | top-level |
 | initStickyDateObserver | 4 | top-level |
 | isActivityActive | 122 | top-level |
-| isActivityForCourse | 336 | top-level |
+| isActivityForCourse | 337 | top-level |
 | isNonAssessmentItem | 99 | top-level |
 | isTestActivity | 87 | top-level |
-| isTestNoticeOrDetails | 544 | top-level |
+| isTestNoticeOrDetails | 546 | top-level |
 | popupGenerateCourseAcronym | 152 | top-level |
-| renderScopedAssignmentCard | 623 | top-level |
-| renderScopedNoticeCard | 726 | top-level |
-| renderUnifiedAssignmentCardHtml | 566 | top-level |
-| renderUnifiedNoticeCardHtml | 690 | top-level |
+| renderScopedAssignmentCard | 626 | top-level |
+| renderScopedNoticeCard | 729 | top-level |
+| renderUnifiedAssignmentCardHtml | 568 | top-level |
+| renderUnifiedNoticeCardHtml | 693 | top-level |
 
 ### frontend/activities/course-feed-and-rail.js
 
-Lines: 1554
+Lines: 1558
 
 | name | line | where |
 |---|---|---|
-| applyMiniCalDateFilter | 1213 | top-level |
-| getMiniCalEvents | 981 | top-level |
-| initSidebarRail | 766 | top-level |
+| applyMiniCalDateFilter | 1215 | top-level |
+| getMiniCalEvents | 982 | top-level |
+| initSidebarRail | 767 | top-level |
 | renderByCourseScopedFeed | 3 | top-level |
 | renderCourseFilterMatrix | 438 | top-level |
-| renderMiniCalCell | 1157 | top-level |
-| renderMiniCalendar | 1050 | top-level |
+| renderMiniCalCell | 1159 | top-level |
+| renderMiniCalendar | 1052 | top-level |
 | renderPopupMonograms | 348 | top-level |
-| setPopupSidebarMode | 683 | top-level |
-| syncPopupActivityStreams | 730 | top-level |
-| syncRailCounts | 1455 | top-level |
-| toggleSidebarCalendar | 958 | top-level |
-| updateMiniCalSummaryChip | 1187 | top-level |
+| setPopupSidebarMode | 684 | top-level |
+| syncPopupActivityStreams | 731 | top-level |
+| syncRailCounts | 1458 | top-level |
+| toggleSidebarCalendar | 959 | top-level |
+| updateMiniCalSummaryChip | 1189 | top-level |
 
 ### frontend/activities/deadlines-and-hidden.js
 
-Lines: 821
+Lines: 890
 
 | name | line | where |
 |---|---|---|
-| canHideAttendanceItem | 225 | top-level |
-| cleanSessionDesc | 128 | top-level |
+| canHideAttendanceItem | 292 | top-level |
+| cleanSessionDesc | 195 | top-level |
 | extractAssignmentCmid | 12 | top-level |
-| getAttendanceTypeInfo | 71 | top-level |
+| getAttendanceTypeInfo | 138 | top-level |
 | getUniqueHiddenAssignmentCount | 25 | top-level |
 | isAssignmentHidden | 36 | top-level |
-| isAttendanceAlive | 209 | top-level |
-| isAttendanceHidden | 52 | top-level |
-| popupCleanDisplayCourseName | 181 | top-level |
-| popupCleanSingleCourseCode | 173 | top-level |
-| popupDeleteAssignmentActivity | 500 | top-level |
-| popupExtractOnlyTime | 143 | top-level |
+| isAssignmentMatchingOcc | 115 | top-level |
+| isAttendanceAlive | 276 | top-level |
+| isAttendanceHidden | 119 | top-level |
+| isMaybeOtherOccAssignment | 70 | top-level |
+| isOtherOccAnnouncement | 102 | top-level |
+| isOtherOccAssignment | 56 | top-level |
+| maybeOtherOccPlace | 85 | top-level |
+| occMaybeKeepKey | 93 | top-level |
+| popupCleanDisplayCourseName | 248 | top-level |
+| popupCleanSingleCourseCode | 240 | top-level |
+| popupDeleteAssignmentActivity | 567 | top-level |
+| popupExtractOnlyTime | 210 | top-level |
 | popupNormalizeMidnightDeadline | 4 | top-level |
-| popupRenderHiddenAssignmentSettings | 691 | top-level |
-| popupRenderHiddenAttendanceSettings | 431 | top-level |
-| popupRestoreAllAssignmentActivities | 661 | top-level |
-| popupRestoreAssignmentActivity | 593 | top-level |
-| removeAttendanceDuplicate | 258 | top-level |
-| restoreAllAttendanceActivities | 398 | top-level |
-| restoreAttendanceActivity | 349 | top-level |
+| popupRenderHiddenAssignmentSettings | 760 | top-level |
+| popupRenderHiddenAttendanceSettings | 498 | top-level |
+| popupRestoreAllAssignmentActivities | 730 | top-level |
+| popupRestoreAssignmentActivity | 662 | top-level |
+| removeAttendanceDuplicate | 325 | top-level |
+| restoreAllAttendanceActivities | 465 | top-level |
+| restoreAttendanceActivity | 416 | top-level |
 
 ### frontend/activities/lists-and-timeline-2.js
 
@@ -357,33 +411,33 @@ Lines: 320
 
 ### frontend/activities/lists-and-timeline.js
 
-Lines: 1609
+Lines: 1611
 
 | name | line | where |
 |---|---|---|
-| _timelineKeyNavBound | 843 | window.* export |
+| _timelineKeyNavBound | 845 | window.* export |
 | applyUserOcc | 153 | top-level |
 | getCourseOccState | 35 | top-level |
-| getItemTimestamp | 1182 | top-level |
-| navigateTimelineMonth | 1026 | top-level |
+| getItemTimestamp | 1184 | top-level |
+| navigateTimelineMonth | 1028 | top-level |
 | popupExtractOccs | 7 | top-level |
-| popupRenderAssignmentsList | 1378 | top-level |
-| renderAllActivities | 275 | top-level |
-| renderAnnouncementCardHtml | 1370 | top-level |
-| renderAnnouncementsList | 1287 | top-level |
-| renderAssignmentCardHtml | 1496 | top-level |
-| renderOccBanners | 178 | top-level |
-| renderTestsList | 1504 | top-level |
-| renderTimelineVisualizer | 294 | top-level |
-| scrollToToday | 1108 | top-level |
-| setupHoldToScroll | 1137 | top-level |
+| popupRenderAssignmentsList | 1380 | top-level |
+| renderAllActivities | 276 | top-level |
+| renderAnnouncementCardHtml | 1372 | top-level |
+| renderAnnouncementsList | 1289 | top-level |
+| renderAssignmentCardHtml | 1498 | top-level |
+| renderOccBanners | 179 | top-level |
+| renderTestsList | 1506 | top-level |
+| renderTimelineVisualizer | 295 | top-level |
+| scrollToToday | 1110 | top-level |
+| setupHoldToScroll | 1139 | top-level |
 | shouldIncludeInTimelineOrCalendar | 81 | top-level |
-| sortAnnouncements | 1231 | top-level |
-| sortAssignments | 1244 | top-level |
-| sortAssignmentsAscending | 1263 | top-level |
-| sortAttendanceItems | 1267 | top-level |
-| updateTimelineFloatingNavButtons | 1093 | top-level |
-| updateTimelineHeaderFromScroll | 962 | top-level |
+| sortAnnouncements | 1233 | top-level |
+| sortAssignments | 1246 | top-level |
+| sortAssignmentsAscending | 1265 | top-level |
+| sortAttendanceItems | 1269 | top-level |
+| updateTimelineFloatingNavButtons | 1095 | top-level |
+| updateTimelineHeaderFromScroll | 964 | top-level |
 
 ### frontend/activities/tabs-sort-and-date-range.js
 
@@ -441,7 +495,7 @@ Lines: 52
 
 ### frontend/boot/popup-boot-3.js
 
-Lines: 378
+Lines: 379
 
 | name | line | where |
 |---|---|---|
@@ -465,29 +519,29 @@ Lines: 31
 
 ### frontend/boot/popup-boot-6.js
 
-Lines: 1038
+Lines: 1053
 
 | name | line | where |
 |---|---|---|
-| checkAndAutoSyncIfLoggedIn | 398 | window.* export |
-| computeAttendanceCardViewModel | 1029 | window.* export |
-| deleteAssignmentActivity | 1024 | window.* export |
-| hideLoginPrompt | 402 | window.* export |
-| initCardTooltips | 1033 | window.* export |
-| isSyncOverlayDismissed | 417 | window.* export |
-| normalizeMidnightDeadline | 1032 | window.* export |
-| onLanguageChange | 900 | window.* export |
-| openSpectrumLogin | 392 | window.* export |
+| checkAndAutoSyncIfLoggedIn | 412 | window.* export |
+| computeAttendanceCardViewModel | 1044 | window.* export |
+| deleteAssignmentActivity | 1039 | window.* export |
+| hideLoginPrompt | 416 | window.* export |
+| initCardTooltips | 1048 | window.* export |
+| isSyncOverlayDismissed | 431 | window.* export |
+| normalizeMidnightDeadline | 1047 | window.* export |
+| onLanguageChange | 915 | window.* export |
+| openSpectrumLogin | 406 | window.* export |
 | popupBoot6 | 2 | top-level |
-| renderAssignmentsList | 1027 | window.* export |
-| renderAttendanceList | 1031 | window.* export |
-| renderHiddenAssignmentSettings | 1028 | window.* export |
-| renderUnifiedAttendanceCardHtml | 1030 | window.* export |
-| restoreAllAssignmentActivities | 1026 | window.* export |
-| restoreAssignmentActivity | 1025 | window.* export |
-| showLoginPrompt | 401 | window.* export |
-| startAutoLoginWatcher | 399 | window.* export |
-| stopAutoLoginWatcher | 400 | window.* export |
+| renderAssignmentsList | 1042 | window.* export |
+| renderAttendanceList | 1046 | window.* export |
+| renderHiddenAssignmentSettings | 1043 | window.* export |
+| renderUnifiedAttendanceCardHtml | 1045 | window.* export |
+| restoreAllAssignmentActivities | 1041 | window.* export |
+| restoreAssignmentActivity | 1040 | window.* export |
+| showLoginPrompt | 415 | window.* export |
+| startAutoLoginWatcher | 413 | window.* export |
+| stopAutoLoginWatcher | 414 | window.* export |
 
 ### frontend/calendar/academic-semester.js
 
@@ -502,59 +556,59 @@ Lines: 199
 
 ### frontend/calendar/calendar-and-full-list.js
 
-Lines: 1558
+Lines: 1561
 
 | name | line | where |
 |---|---|---|
 | attachAttendanceActions | 105 | top-level |
 | attachCourseGroupToggle | 256 | top-level |
 | findAttendanceForButton | 31 | top-level |
-| getFullListActiveDateKeys | 652 | top-level |
-| getFullListActivitiesForDate | 695 | top-level |
-| goToFullListDay | 1495 | top-level |
+| getFullListActiveDateKeys | 653 | top-level |
+| getFullListActivitiesForDate | 697 | top-level |
+| goToFullListDay | 1498 | top-level |
 | handleAttendancePin | 92 | top-level |
 | handleAttendanceSubmit | 86 | top-level |
-| initFullListMoveHandlers | 1500 | top-level |
-| popupFormatDateKeyToShort | 644 | top-level |
+| initFullListMoveHandlers | 1503 | top-level |
+| popupFormatDateKeyToShort | 645 | top-level |
 | renderAttendanceCardHtml | 19 | top-level |
 | renderCalendarView | 268 | top-level |
-| renderFullListMode | 895 | top-level |
+| renderFullListMode | 898 | top-level |
 | renderTimelineAttendanceCardHtml | 4 | top-level |
-| showDayAgenda | 491 | top-level |
-| stepFullListDay | 1489 | top-level |
+| showDayAgenda | 492 | top-level |
+| stepFullListDay | 1492 | top-level |
 
 ### frontend/calendar/calendar-month.js
 
-Lines: 542
+Lines: 544
 
 | name | line | where |
 |---|---|---|
 | calMonthAttr | 38 | top-level |
-| calMonthAttRowHtml | 406 | top-level |
-| calMonthBindGrid | 234 | top-level |
+| calMonthAttRowHtml | 407 | top-level |
+| calMonthBindGrid | 235 | top-level |
 | calMonthChipHtml | 175 | top-level |
-| calMonthClassHtml | 196 | top-level |
+| calMonthClassHtml | 197 | top-level |
 | calMonthCode | 152 | top-level |
-| calMonthDateLabel | 213 | top-level |
-| calMonthDayDiff | 392 | top-level |
+| calMonthDateLabel | 214 | top-level |
+| calMonthDayDiff | 393 | top-level |
 | calMonthDedupeDay | 110 | top-level |
-| calMonthEnsureObserver | 278 | top-level |
+| calMonthEnsureObserver | 279 | top-level |
 | calMonthEnsureToolbar | 42 | top-level |
-| calMonthFit | 251 | top-level |
-| calMonthGroupOf | 371 | top-level |
-| calMonthJoin | 367 | top-level |
-| calMonthLineHtml | 209 | top-level |
-| calMonthNoticeRowHtml | 483 | top-level |
-| calMonthPad | 363 | top-level |
-| calMonthRender | 289 | top-level |
-| calMonthRenderDayPanel | 494 | top-level |
-| calMonthRowHtml | 398 | top-level |
-| calMonthSelectCell | 219 | top-level |
-| calMonthShortDate | 380 | top-level |
+| calMonthFit | 252 | top-level |
+| calMonthGroupOf | 372 | top-level |
+| calMonthJoin | 368 | top-level |
+| calMonthLineHtml | 210 | top-level |
+| calMonthNoticeRowHtml | 485 | top-level |
+| calMonthPad | 364 | top-level |
+| calMonthRender | 290 | top-level |
+| calMonthRenderDayPanel | 496 | top-level |
+| calMonthRowHtml | 399 | top-level |
+| calMonthSelectCell | 220 | top-level |
+| calMonthShortDate | 381 | top-level |
 | calMonthSortDay | 137 | top-level |
 | calMonthStartText | 170 | top-level |
 | calMonthSvg | 29 | top-level |
-| calMonthTaskRowHtml | 454 | top-level |
+| calMonthTaskRowHtml | 455 | top-level |
 | calMonthText | 33 | top-level |
 | calMonthTimeRange | 165 | top-level |
 | calMonthTitleText | 159 | top-level |
@@ -616,25 +670,25 @@ Lines: 190
 
 ### frontend/core/i18n.js
 
-Lines: 1719
+Lines: 1746
 
 | name | line | where |
 |---|---|---|
-| currentLang | 1676 | window.* export |
-| formatMonthYearHeading | 1108 | top-level |
-| formatMonthYearHeading | 1200 | window.* export |
-| formatTimetableSemValue | 1121 | top-level |
-| I18N | 1667 | window.* export |
-| setAppLanguage | 1668 | window.* export |
-| setAppLanguage | 1679 | top-level |
-| t | 1099 | top-level |
-| t | 1666 | window.* export |
-| updateHeaderTranslations | 1500 | top-level |
-| updateMaterialsTranslations | 1399 | top-level |
-| updatePreferencesTranslations | 1237 | top-level |
-| updateSidebarLabels | 1202 | top-level |
-| updateTimetableTranslations | 1130 | top-level |
-| updateTimetableTranslations | 1199 | window.* export |
+| currentLang | 1703 | window.* export |
+| formatMonthYearHeading | 1135 | top-level |
+| formatMonthYearHeading | 1227 | window.* export |
+| formatTimetableSemValue | 1148 | top-level |
+| I18N | 1694 | window.* export |
+| setAppLanguage | 1695 | window.* export |
+| setAppLanguage | 1706 | top-level |
+| t | 1126 | top-level |
+| t | 1693 | window.* export |
+| updateHeaderTranslations | 1527 | top-level |
+| updateMaterialsTranslations | 1426 | top-level |
+| updatePreferencesTranslations | 1264 | top-level |
+| updateSidebarLabels | 1229 | top-level |
+| updateTimetableTranslations | 1157 | top-level |
+| updateTimetableTranslations | 1226 | window.* export |
 
 ### frontend/core/materials-globals.js
 
@@ -685,46 +739,50 @@ Lines: 12
 
 ### frontend/due-updates/due-view.js
 
-Lines: 742
+Lines: 882
 
 | name | line | where |
 |---|---|---|
-| duBindDueDetailEvents | 556 | top-level |
-| duBindDueListEvents | 497 | top-level |
-| duCaptureDueFocus | 580 | top-level |
-| duDueActionsInnerHtml | 333 | top-level |
-| duDueCardHtml | 166 | top-level |
-| duDueCrumbsInnerHtml | 299 | top-level |
-| duDueFactsInnerHtml | 310 | top-level |
-| duDueItems | 44 | top-level |
-| duDueRenderBoard | 203 | top-level |
-| duDueRowHtml | 133 | top-level |
-| duFormatDueDay | 9 | top-level |
-| duFormatDueTime | 17 | top-level |
-| duHasRealId | 25 | top-level |
-| duPrepareDueDescription | 234 | top-level |
-| duRenderDueBody | 648 | top-level |
-| duRenderDueDetail | 370 | top-level |
-| duResolveDueOcc | 36 | top-level |
-| duResolveDueUrl | 29 | top-level |
-| duRestoreDueFocus | 614 | top-level |
-| duUpdateDueDetailInPlace | 345 | top-level |
+| duBindDueDetailEvents | 588 | top-level |
+| duBindDueListEvents | 529 | top-level |
+| duCaptureDueFocus | 717 | top-level |
+| duDueActionsInnerHtml | 356 | top-level |
+| duDueCardHtml | 174 | top-level |
+| duDueCrumbsInnerHtml | 307 | top-level |
+| duDueFactsInnerHtml | 318 | top-level |
+| duDueItems | 51 | top-level |
+| duDueMaybeCalloutHtml | 341 | top-level |
+| duDueRenderBoard | 211 | top-level |
+| duDueRowHtml | 141 | top-level |
+| duFormatDueDay | 16 | top-level |
+| duFormatDueTime | 24 | top-level |
+| duHasRealId | 32 | top-level |
+| duMaybePillHtml | 12 | top-level |
+| duPrepareDueDescription | 242 | top-level |
+| duRenderDueBody | 788 | top-level |
+| duRenderDueDetail | 401 | top-level |
+| duResolveDueOcc | 43 | top-level |
+| duResolveDueUrl | 36 | top-level |
+| duRestoreDueFocus | 754 | top-level |
+| duShowHiddenToast | 708 | top-level |
+| duShowToast | 663 | top-level |
+| duUpdateDueDetailInPlace | 368 | top-level |
 
 ### frontend/due-updates/shared-list.js
 
-Lines: 910
+Lines: 912
 
 | name | line | where |
 |---|---|---|
 | duAllCoursesHidden | 521 | top-level |
 | duArrayToSet | 49 | top-level |
-| duBindPageActions | 670 | top-level |
+| duBindPageActions | 672 | top-level |
 | duBindSections | 459 | top-level |
 | duBindStorageSync | 177 | top-level |
 | duCloseCourseDropdowns | 275 | top-level |
 | duCourseList | 239 | top-level |
 | duDueBucketCounts | 526 | top-level |
-| duEmptyStateHtml | 653 | top-level |
+| duEmptyStateHtml | 655 | top-level |
 | duEnsureDocDropdownListeners | 285 | top-level |
 | duEsc | 38 | top-level |
 | duFormatCountdown | 483 | top-level |
@@ -739,43 +797,43 @@ Lines: 910
 | duSameSet | 109 | top-level |
 | duSaveState | 186 | top-level |
 | duSectionHtml | 442 | top-level |
-| duStopDueTicker | 689 | top-level |
-| duUpdateRailBadges | 622 | top-level |
-| duVisibleAnnouncementsCount | 599 | top-level |
-| renderDueView | 696 | top-level |
-| renderUpdatesView | 805 | top-level |
+| duStopDueTicker | 691 | top-level |
+| duUpdateRailBadges | 624 | top-level |
+| duVisibleAnnouncementsCount | 600 | top-level |
+| renderDueView | 698 | top-level |
+| renderUpdatesView | 807 | top-level |
 
 ### frontend/due-updates/updates-view.js
 
-Lines: 639
+Lines: 640
 
 | name | line | where |
 |---|---|---|
-| duCaptureUpdFocus | 496 | top-level |
-| duRenderUpdatesBody | 571 | top-level |
-| duRestoreUpdFocus | 533 | top-level |
-| duUpdActionsHtml | 215 | top-level |
-| duUpdApplyBodyResult | 252 | top-level |
-| duUpdBindDetail | 485 | top-level |
-| duUpdBindList | 431 | top-level |
-| duUpdBuildGroups | 61 | top-level |
-| duUpdCrumbsHtml | 185 | top-level |
-| duUpdFactsHtml | 198 | top-level |
+| duCaptureUpdFocus | 497 | top-level |
+| duRenderUpdatesBody | 572 | top-level |
+| duRestoreUpdFocus | 534 | top-level |
+| duUpdActionsHtml | 216 | top-level |
+| duUpdApplyBodyResult | 253 | top-level |
+| duUpdBindDetail | 486 | top-level |
+| duUpdBindList | 432 | top-level |
+| duUpdBuildGroups | 62 | top-level |
+| duUpdCrumbsHtml | 186 | top-level |
+| duUpdFactsHtml | 199 | top-level |
 | duUpdItems | 11 | top-level |
-| duUpdLoadOnce | 230 | top-level |
-| duUpdMarkSeenInPlace | 385 | top-level |
-| duUpdMsgHtml | 221 | top-level |
-| duUpdPreparedBody | 225 | top-level |
-| duUpdRenderDetail | 296 | top-level |
-| duUpdResolveUrl | 171 | top-level |
-| duUpdRowHtml | 152 | top-level |
-| duUpdSelectRow | 411 | top-level |
-| duUpdSortDesc | 52 | top-level |
-| duUpdStarBtnHtml | 139 | top-level |
-| duUpdTitleRowInnerHtml | 194 | top-level |
-| duUpdToggleStar | 364 | top-level |
-| duUpdUpdateDetailInPlace | 341 | top-level |
-| duUpdWhen | 127 | top-level |
+| duUpdLoadOnce | 231 | top-level |
+| duUpdMarkSeenInPlace | 386 | top-level |
+| duUpdMsgHtml | 222 | top-level |
+| duUpdPreparedBody | 226 | top-level |
+| duUpdRenderDetail | 297 | top-level |
+| duUpdResolveUrl | 172 | top-level |
+| duUpdRowHtml | 153 | top-level |
+| duUpdSelectRow | 412 | top-level |
+| duUpdSortDesc | 53 | top-level |
+| duUpdStarBtnHtml | 140 | top-level |
+| duUpdTitleRowInnerHtml | 195 | top-level |
+| duUpdToggleStar | 365 | top-level |
+| duUpdUpdateDetailInPlace | 342 | top-level |
+| duUpdWhen | 128 | top-level |
 
 ### frontend/materials/materials-download-and-filters.js
 
@@ -856,7 +914,7 @@ Lines: 1160
 
 ### frontend/modals/about-search-misc.js
 
-Lines: 195
+Lines: 201
 
 | name | line | where |
 |---|---|---|
@@ -1197,7 +1255,7 @@ marker, because duplicate names across files matter here.
 | _hasRenderedInitialMaterials | frontend/materials/materials-tree.js:711 |  |
 | _hasTimetableResizeListener | frontend/timetable/timetable-controls.js:353 |  |
 | _hasTimetableStorageListener | popup/modules/timetable.js:54 |  |
-| _timelineKeyNavBound | frontend/activities/lists-and-timeline.js:843 |  |
+| _timelineKeyNavBound | frontend/activities/lists-and-timeline.js:845 |  |
 | allCoursesDiscovered | frontend/core/theme-and-bindings.js:133 |  |
 | announcementsData | frontend/core/theme-and-bindings.js:135 |  |
 | appendBackgroundLog | backend/background/background.js:31 |  |
@@ -1205,7 +1263,7 @@ marker, because duplicate names across files matter here.
 | applyDatePreset | frontend/activities/tabs-sort-and-date-range.js:262 |  |
 | applyLanguageUiRefresh | frontend/surfaces/auth-banners-and-tooltips.js:4 |  |
 | applyMaterialsFilters | popup/modules/materials.js:215 |  |
-| applyMiniCalDateFilter | frontend/activities/course-feed-and-rail.js:1213 |  |
+| applyMiniCalDateFilter | frontend/activities/course-feed-and-rail.js:1215 |  |
 | applyOnePageScaling | popup/modules/timetable.js:180 |  |
 | applyPreviewZoom | frontend/materials/materials-preview.js:907 |  |
 | applyQuickDuration | frontend/timetable/timetable-mode-and-modals.js:170 |  |
@@ -1226,38 +1284,38 @@ marker, because duplicate names across files matter here.
 | calculateAssignmentTiming | backend/fetchers/exports.js:10 | dup |
 | calculateRefractionProfile | popup/modules/liquid-glass.js:34 |  |
 | calMonthAttr | frontend/calendar/calendar-month.js:38 |  |
-| calMonthAttRowHtml | frontend/calendar/calendar-month.js:406 |  |
-| calMonthBindGrid | frontend/calendar/calendar-month.js:234 |  |
+| calMonthAttRowHtml | frontend/calendar/calendar-month.js:407 |  |
+| calMonthBindGrid | frontend/calendar/calendar-month.js:235 |  |
 | calMonthChipHtml | frontend/calendar/calendar-month.js:175 |  |
-| calMonthClassHtml | frontend/calendar/calendar-month.js:196 |  |
+| calMonthClassHtml | frontend/calendar/calendar-month.js:197 |  |
 | calMonthCode | frontend/calendar/calendar-month.js:152 |  |
-| calMonthDateLabel | frontend/calendar/calendar-month.js:213 |  |
-| calMonthDayDiff | frontend/calendar/calendar-month.js:392 |  |
+| calMonthDateLabel | frontend/calendar/calendar-month.js:214 |  |
+| calMonthDayDiff | frontend/calendar/calendar-month.js:393 |  |
 | calMonthDedupeDay | frontend/calendar/calendar-month.js:110 |  |
-| calMonthEnsureObserver | frontend/calendar/calendar-month.js:278 |  |
+| calMonthEnsureObserver | frontend/calendar/calendar-month.js:279 |  |
 | calMonthEnsureToolbar | frontend/calendar/calendar-month.js:42 |  |
-| calMonthFit | frontend/calendar/calendar-month.js:251 |  |
-| calMonthGroupOf | frontend/calendar/calendar-month.js:371 |  |
-| calMonthJoin | frontend/calendar/calendar-month.js:367 |  |
-| calMonthLineHtml | frontend/calendar/calendar-month.js:209 |  |
-| calMonthNoticeRowHtml | frontend/calendar/calendar-month.js:483 |  |
-| calMonthPad | frontend/calendar/calendar-month.js:363 |  |
-| calMonthRender | frontend/calendar/calendar-month.js:289 |  |
-| calMonthRenderDayPanel | frontend/calendar/calendar-month.js:494 |  |
-| calMonthRowHtml | frontend/calendar/calendar-month.js:398 |  |
-| calMonthSelectCell | frontend/calendar/calendar-month.js:219 |  |
-| calMonthShortDate | frontend/calendar/calendar-month.js:380 |  |
+| calMonthFit | frontend/calendar/calendar-month.js:252 |  |
+| calMonthGroupOf | frontend/calendar/calendar-month.js:372 |  |
+| calMonthJoin | frontend/calendar/calendar-month.js:368 |  |
+| calMonthLineHtml | frontend/calendar/calendar-month.js:210 |  |
+| calMonthNoticeRowHtml | frontend/calendar/calendar-month.js:485 |  |
+| calMonthPad | frontend/calendar/calendar-month.js:364 |  |
+| calMonthRender | frontend/calendar/calendar-month.js:290 |  |
+| calMonthRenderDayPanel | frontend/calendar/calendar-month.js:496 |  |
+| calMonthRowHtml | frontend/calendar/calendar-month.js:399 |  |
+| calMonthSelectCell | frontend/calendar/calendar-month.js:220 |  |
+| calMonthShortDate | frontend/calendar/calendar-month.js:381 |  |
 | calMonthSortDay | frontend/calendar/calendar-month.js:137 |  |
 | calMonthStartText | frontend/calendar/calendar-month.js:170 |  |
 | calMonthSvg | frontend/calendar/calendar-month.js:29 |  |
-| calMonthTaskRowHtml | frontend/calendar/calendar-month.js:454 |  |
+| calMonthTaskRowHtml | frontend/calendar/calendar-month.js:455 |  |
 | calMonthText | frontend/calendar/calendar-month.js:33 |  |
 | calMonthTimeRange | frontend/calendar/calendar-month.js:165 |  |
 | calMonthTitleText | frontend/calendar/calendar-month.js:159 |  |
 | calMonthUpdateToolbar | frontend/calendar/calendar-month.js:83 |  |
 | calMonthWeekText | frontend/calendar/calendar-month.js:76 |  |
-| canHideAttendanceItem | frontend/activities/deadlines-and-hidden.js:225 |  |
-| checkAndAutoSyncIfLoggedIn | frontend/boot/popup-boot-6.js:398 |  |
+| canHideAttendanceItem | frontend/activities/deadlines-and-hidden.js:292 |  |
+| checkAndAutoSyncIfLoggedIn | frontend/boot/popup-boot-6.js:412 |  |
 | checkCourseAttendance | backend/background/background.js:1025 |  |
 | checkInitialLoad | popup/pptx_viewer.js:366 |  |
 | checkIsFullTab | frontend/surfaces/modes-and-windows.js:5 |  |
@@ -1274,7 +1332,7 @@ marker, because duplicate names across files matter here.
 | cleanSectionTitle | frontend/core/helpers.js:64 | dup |
 | cleanSectionTitle | popup/modules/utils.js:147 | dup |
 | cleanSectionTitle | popup/modules/utils.js:697 | dup |
-| cleanSessionDesc | frontend/activities/deadlines-and-hidden.js:128 |  |
+| cleanSessionDesc | frontend/activities/deadlines-and-hidden.js:195 |  |
 | cleanSingleCourseCode | popup/modules/utils.js:171 |  |
 | cleanSingleCourseCode | popup/modules/utils.js:699 |  |
 | cleanTimetableCourseName | popup/modules/timetable.js:175 |  |
@@ -1282,11 +1340,11 @@ marker, because duplicate names across files matter here.
 | closeManualSessionModal | frontend/timetable/timetable-mode-and-modals.js:309 |  |
 | closeOccSetupModal | frontend/modals/occ-setup.js:76 |  |
 | compressUploadedImage | popup/modules/liquid-glass.js:150 |  |
-| computeAssignmentCardViewModel | frontend/activities/card-views.js:370 |  |
-| computeAttendanceCardViewModel | frontend/boot/popup-boot-6.js:1029 |  |
+| computeAssignmentCardViewModel | frontend/activities/card-views.js:371 |  |
+| computeAttendanceCardViewModel | frontend/boot/popup-boot-6.js:1044 |  |
 | computeFallbackStatsFromSessions | frontend/activities/attendance-cards.js:85 |  |
 | computeNextCheckPlan | backend/background/background.js:105 |  |
-| computeNoticeCardViewModel | frontend/activities/card-views.js:629 |  |
+| computeNoticeCardViewModel | frontend/activities/card-views.js:632 |  |
 | computeSessionColumns | popup/modules/timetable.js:177 |  |
 | confirmUnsavedPreferences | frontend/surfaces/modes-and-windows.js:169 |  |
 | courseOccs | frontend/core/theme-and-bindings.js:138 |  |
@@ -1294,10 +1352,10 @@ marker, because duplicate names across files matter here.
 | coursesData | frontend/materials/materials-tree.js:286 | dup |
 | coursesData | frontend/materials/materials-tree.js:707 | dup |
 | createCourseTreeShell | backend/sync/login-helpers.js:6 |  |
-| currentLang | frontend/core/i18n.js:1676 |  |
+| currentLang | frontend/core/i18n.js:1703 |  |
 | currentTheme | frontend/core/theme-and-bindings.js:12 |  |
 | debounceSaveCache | frontend/boot/popup-boot-1.js:194 |  |
-| deleteAssignmentActivity | frontend/boot/popup-boot-6.js:1024 |  |
+| deleteAssignmentActivity | frontend/boot/popup-boot-6.js:1039 |  |
 | detectActualAcademicTerm | popup/modules/utils.js:449 |  |
 | detectActualAcademicTerm | popup/modules/utils.js:706 |  |
 | detectFileBadge | popup/modules/materials.js:216 |  |
@@ -1310,75 +1368,79 @@ marker, because duplicate names across files matter here.
 | drawCanvasPrismLogo | frontend/timetable/timetable-export.js:205 |  |
 | duAllCoursesHidden | frontend/due-updates/shared-list.js:521 |  |
 | duArrayToSet | frontend/due-updates/shared-list.js:49 |  |
-| duBindDueDetailEvents | frontend/due-updates/due-view.js:556 |  |
-| duBindDueListEvents | frontend/due-updates/due-view.js:497 |  |
-| duBindPageActions | frontend/due-updates/shared-list.js:670 |  |
+| duBindDueDetailEvents | frontend/due-updates/due-view.js:588 |  |
+| duBindDueListEvents | frontend/due-updates/due-view.js:529 |  |
+| duBindPageActions | frontend/due-updates/shared-list.js:672 |  |
 | duBindSections | frontend/due-updates/shared-list.js:459 |  |
 | duBindStorageSync | frontend/due-updates/shared-list.js:177 |  |
-| duCaptureDueFocus | frontend/due-updates/due-view.js:580 |  |
-| duCaptureUpdFocus | frontend/due-updates/updates-view.js:496 |  |
+| duCaptureDueFocus | frontend/due-updates/due-view.js:717 |  |
+| duCaptureUpdFocus | frontend/due-updates/updates-view.js:497 |  |
 | duCloseCourseDropdowns | frontend/due-updates/shared-list.js:275 |  |
 | duCourseList | frontend/due-updates/shared-list.js:239 |  |
-| duDueActionsInnerHtml | frontend/due-updates/due-view.js:333 |  |
+| duDueActionsInnerHtml | frontend/due-updates/due-view.js:356 |  |
 | duDueBucketCounts | frontend/due-updates/shared-list.js:526 |  |
-| duDueCardHtml | frontend/due-updates/due-view.js:166 |  |
-| duDueCrumbsInnerHtml | frontend/due-updates/due-view.js:299 |  |
-| duDueFactsInnerHtml | frontend/due-updates/due-view.js:310 |  |
-| duDueItems | frontend/due-updates/due-view.js:44 |  |
-| duDueRenderBoard | frontend/due-updates/due-view.js:203 |  |
-| duDueRowHtml | frontend/due-updates/due-view.js:133 |  |
-| duEmptyStateHtml | frontend/due-updates/shared-list.js:653 |  |
+| duDueCardHtml | frontend/due-updates/due-view.js:174 |  |
+| duDueCrumbsInnerHtml | frontend/due-updates/due-view.js:307 |  |
+| duDueFactsInnerHtml | frontend/due-updates/due-view.js:318 |  |
+| duDueItems | frontend/due-updates/due-view.js:51 |  |
+| duDueMaybeCalloutHtml | frontend/due-updates/due-view.js:341 |  |
+| duDueRenderBoard | frontend/due-updates/due-view.js:211 |  |
+| duDueRowHtml | frontend/due-updates/due-view.js:141 |  |
+| duEmptyStateHtml | frontend/due-updates/shared-list.js:655 |  |
 | duEnsureDocDropdownListeners | frontend/due-updates/shared-list.js:285 |  |
 | duEsc | frontend/due-updates/shared-list.js:38 |  |
 | duFormatCountdown | frontend/due-updates/shared-list.js:483 |  |
-| duFormatDueDay | frontend/due-updates/due-view.js:9 |  |
-| duFormatDueTime | frontend/due-updates/due-view.js:17 |  |
-| duHasRealId | frontend/due-updates/due-view.js:25 |  |
+| duFormatDueDay | frontend/due-updates/due-view.js:16 |  |
+| duFormatDueTime | frontend/due-updates/due-view.js:24 |  |
+| duHasRealId | frontend/due-updates/due-view.js:32 |  |
 | duIsCourseVisible | frontend/due-updates/shared-list.js:270 |  |
 | duIsSectionClosed | frontend/due-updates/shared-list.js:17 |  |
 | duLoadState | frontend/due-updates/shared-list.js:61 |  |
+| duMaybePillHtml | frontend/due-updates/due-view.js:12 |  |
 | duNewUpdatesCount | frontend/due-updates/shared-list.js:570 |  |
 | duNormalizeFullTabMode | frontend/due-updates/shared-list.js:32 |  |
 | duOnStorageChanged | frontend/due-updates/shared-list.js:117 |  |
 | duParseDueMs | frontend/due-updates/shared-list.js:514 |  |
-| duPrepareDueDescription | frontend/due-updates/due-view.js:234 |  |
+| duPrepareDueDescription | frontend/due-updates/due-view.js:242 |  |
 | duRenderCourseDropdown | frontend/due-updates/shared-list.js:315 |  |
-| duRenderDueBody | frontend/due-updates/due-view.js:648 |  |
-| duRenderDueDetail | frontend/due-updates/due-view.js:370 |  |
-| duRenderUpdatesBody | frontend/due-updates/updates-view.js:571 |  |
-| duResolveDueOcc | frontend/due-updates/due-view.js:36 |  |
-| duResolveDueUrl | frontend/due-updates/due-view.js:29 |  |
-| duRestoreDueFocus | frontend/due-updates/due-view.js:614 |  |
-| duRestoreUpdFocus | frontend/due-updates/updates-view.js:533 |  |
+| duRenderDueBody | frontend/due-updates/due-view.js:788 |  |
+| duRenderDueDetail | frontend/due-updates/due-view.js:401 |  |
+| duRenderUpdatesBody | frontend/due-updates/updates-view.js:572 |  |
+| duResolveDueOcc | frontend/due-updates/due-view.js:43 |  |
+| duResolveDueUrl | frontend/due-updates/due-view.js:36 |  |
+| duRestoreDueFocus | frontend/due-updates/due-view.js:754 |  |
+| duRestoreUpdFocus | frontend/due-updates/updates-view.js:534 |  |
 | duSameSet | frontend/due-updates/shared-list.js:109 |  |
 | duSaveState | frontend/due-updates/shared-list.js:186 |  |
 | duSectionHtml | frontend/due-updates/shared-list.js:442 |  |
-| duStopDueTicker | frontend/due-updates/shared-list.js:689 |  |
-| duUpdActionsHtml | frontend/due-updates/updates-view.js:215 |  |
-| duUpdApplyBodyResult | frontend/due-updates/updates-view.js:252 |  |
-| duUpdateDueDetailInPlace | frontend/due-updates/due-view.js:345 |  |
-| duUpdateRailBadges | frontend/due-updates/shared-list.js:622 |  |
-| duUpdBindDetail | frontend/due-updates/updates-view.js:485 |  |
-| duUpdBindList | frontend/due-updates/updates-view.js:431 |  |
-| duUpdBuildGroups | frontend/due-updates/updates-view.js:61 |  |
-| duUpdCrumbsHtml | frontend/due-updates/updates-view.js:185 |  |
-| duUpdFactsHtml | frontend/due-updates/updates-view.js:198 |  |
+| duShowHiddenToast | frontend/due-updates/due-view.js:708 |  |
+| duShowToast | frontend/due-updates/due-view.js:663 |  |
+| duStopDueTicker | frontend/due-updates/shared-list.js:691 |  |
+| duUpdActionsHtml | frontend/due-updates/updates-view.js:216 |  |
+| duUpdApplyBodyResult | frontend/due-updates/updates-view.js:253 |  |
+| duUpdateDueDetailInPlace | frontend/due-updates/due-view.js:368 |  |
+| duUpdateRailBadges | frontend/due-updates/shared-list.js:624 |  |
+| duUpdBindDetail | frontend/due-updates/updates-view.js:486 |  |
+| duUpdBindList | frontend/due-updates/updates-view.js:432 |  |
+| duUpdBuildGroups | frontend/due-updates/updates-view.js:62 |  |
+| duUpdCrumbsHtml | frontend/due-updates/updates-view.js:186 |  |
+| duUpdFactsHtml | frontend/due-updates/updates-view.js:199 |  |
 | duUpdItems | frontend/due-updates/updates-view.js:11 |  |
-| duUpdLoadOnce | frontend/due-updates/updates-view.js:230 |  |
-| duUpdMarkSeenInPlace | frontend/due-updates/updates-view.js:385 |  |
-| duUpdMsgHtml | frontend/due-updates/updates-view.js:221 |  |
-| duUpdPreparedBody | frontend/due-updates/updates-view.js:225 |  |
-| duUpdRenderDetail | frontend/due-updates/updates-view.js:296 |  |
-| duUpdResolveUrl | frontend/due-updates/updates-view.js:171 |  |
-| duUpdRowHtml | frontend/due-updates/updates-view.js:152 |  |
-| duUpdSelectRow | frontend/due-updates/updates-view.js:411 |  |
-| duUpdSortDesc | frontend/due-updates/updates-view.js:52 |  |
-| duUpdStarBtnHtml | frontend/due-updates/updates-view.js:139 |  |
-| duUpdTitleRowInnerHtml | frontend/due-updates/updates-view.js:194 |  |
-| duUpdToggleStar | frontend/due-updates/updates-view.js:364 |  |
-| duUpdUpdateDetailInPlace | frontend/due-updates/updates-view.js:341 |  |
-| duUpdWhen | frontend/due-updates/updates-view.js:127 |  |
-| duVisibleAnnouncementsCount | frontend/due-updates/shared-list.js:599 |  |
+| duUpdLoadOnce | frontend/due-updates/updates-view.js:231 |  |
+| duUpdMarkSeenInPlace | frontend/due-updates/updates-view.js:386 |  |
+| duUpdMsgHtml | frontend/due-updates/updates-view.js:222 |  |
+| duUpdPreparedBody | frontend/due-updates/updates-view.js:226 |  |
+| duUpdRenderDetail | frontend/due-updates/updates-view.js:297 |  |
+| duUpdResolveUrl | frontend/due-updates/updates-view.js:172 |  |
+| duUpdRowHtml | frontend/due-updates/updates-view.js:153 |  |
+| duUpdSelectRow | frontend/due-updates/updates-view.js:412 |  |
+| duUpdSortDesc | frontend/due-updates/updates-view.js:53 |  |
+| duUpdStarBtnHtml | frontend/due-updates/updates-view.js:140 |  |
+| duUpdTitleRowInnerHtml | frontend/due-updates/updates-view.js:195 |  |
+| duUpdToggleStar | frontend/due-updates/updates-view.js:365 |  |
+| duUpdUpdateDetailInPlace | frontend/due-updates/updates-view.js:342 |  |
+| duUpdWhen | frontend/due-updates/updates-view.js:128 |  |
+| duVisibleAnnouncementsCount | frontend/due-updates/shared-list.js:600 |  |
 | enforceMaxSpan | frontend/activities/tabs-sort-and-date-range.js:293 |  |
 | ensurePptxLibraryLoaded | frontend/materials/materials-preview.js:651 |  |
 | ensureTabsInCorrectSurface | frontend/surfaces/modes-and-windows.js:9 |  |
@@ -1423,7 +1485,7 @@ marker, because duplicate names across files matter here.
 | filterCoursesByScope | backend/sync/login-helpers.js:27 |  |
 | findAnnouncementById | frontend/modals/announcements-and-tests.js:4 |  |
 | findAttendanceForButton | frontend/calendar/calendar-and-full-list.js:31 |  |
-| findCourseModuleAnchor | backend/fetchers/assignments.js:464 |  |
+| findCourseModuleAnchor | backend/fetchers/assignments.js:492 |  |
 | findPresentStatusIdInHtml | backend/background/background.js:976 |  |
 | findSpectrumTab | popup/modules/utils.js:549 |  |
 | findSpectrumTab | popup/modules/utils.js:710 |  |
@@ -1437,15 +1499,15 @@ marker, because duplicate names across files matter here.
 | formatDateKeyToShort | popup/modules/utils.js:692 |  |
 | formatDurationMinutes | frontend/timetable/timetable-mode-and-modals.js:139 |  |
 | formatIcsCapsuleName | backend/timetable/timetable-data.js:317 |  |
-| formatMonthYearHeading | frontend/core/i18n.js:1108 |  |
-| formatMonthYearHeading | frontend/core/i18n.js:1200 |  |
+| formatMonthYearHeading | frontend/core/i18n.js:1135 |  |
+| formatMonthYearHeading | frontend/core/i18n.js:1227 |  |
 | formatOccTag | frontend/core/helpers.js:42 | dup |
 | formatOccTag | popup/modules/utils.js:96 | dup |
 | formatOccTag | popup/modules/utils.js:694 | dup |
 | formatRelativeCadence | frontend/activities/card-views.js:187 |  |
 | formatResyncLabel | frontend/preferences/auto-attendance-ui.js:21 |  |
 | formatTimeAgo | frontend/preferences/preferences-and-consent.js:92 |  |
-| formatTimetableSemValue | frontend/core/i18n.js:1121 |  |
+| formatTimetableSemValue | frontend/core/i18n.js:1148 |  |
 | generateCourseAcronym | popup/modules/utils.js:207 |  |
 | generateCourseAcronym | popup/modules/utils.js:700 |  |
 | generateDisplacementMap | popup/modules/liquid-glass.js:64 |  |
@@ -1456,7 +1518,7 @@ marker, because duplicate names across files matter here.
 | getAcademicMonday | popup/modules/utils.js:704 |  |
 | getActiveTimetableExportTheme | frontend/timetable/timetable-export.js:89 |  |
 | getAttendanceSessionStartMinutes | frontend/activities/timeline-spine.js:4 |  |
-| getAttendanceTypeInfo | frontend/activities/deadlines-and-hidden.js:71 |  |
+| getAttendanceTypeInfo | frontend/activities/deadlines-and-hidden.js:138 |  |
 | getAvailableCourseSuggestions | frontend/timetable/timetable-mode-and-modals.js:194 |  |
 | getCourseCategoryTag | popup/modules/utils.js:242 |  |
 | getCourseCategoryTag | popup/modules/utils.js:701 |  |
@@ -1465,11 +1527,11 @@ marker, because duplicate names across files matter here.
 | getEventStartTimeMinutes | frontend/activities/attendance-cards.js:654 |  |
 | getFileMetadata | popup/modules/materials.js:195 |  |
 | getFileTopicDetails | popup/modules/materials.js:196 |  |
-| getFullListActiveDateKeys | frontend/calendar/calendar-and-full-list.js:652 |  |
-| getFullListActivitiesForDate | frontend/calendar/calendar-and-full-list.js:695 |  |
-| getItemTimestamp | frontend/activities/lists-and-timeline.js:1182 |  |
+| getFullListActiveDateKeys | frontend/calendar/calendar-and-full-list.js:653 |  |
+| getFullListActivitiesForDate | frontend/calendar/calendar-and-full-list.js:697 |  |
+| getItemTimestamp | frontend/activities/lists-and-timeline.js:1184 |  |
 | getKnownCoursesList | backend/sync/login-helpers.js:59 |  |
-| getMiniCalEvents | frontend/activities/course-feed-and-rail.js:981 |  |
+| getMiniCalEvents | frontend/activities/course-feed-and-rail.js:982 |  |
 | getPopupCoursesList | frontend/activities/card-views.js:246 |  |
 | getSafeAttendances | backend/timetable/timetable-data.js:4 |  |
 | getSafeEscapeHtml | backend/timetable/timetable-data.js:16 |  |
@@ -1484,7 +1546,7 @@ marker, because duplicate names across files matter here.
 | getUniqueHiddenAssignmentCount | frontend/activities/deadlines-and-hidden.js:25 |  |
 | getVenueIconSvg | backend/timetable/timetable-data.js:209 |  |
 | goToDocPage | frontend/materials/materials-preview.js:804 |  |
-| goToFullListDay | frontend/calendar/calendar-and-full-list.js:1495 |  |
+| goToFullListDay | frontend/calendar/calendar-and-full-list.js:1498 |  |
 | handleAttendancePage | frontend/content/content.js:349 |  |
 | handleAttendancePin | frontend/calendar/calendar-and-full-list.js:92 |  |
 | handleAttendanceSubmit | frontend/calendar/calendar-and-full-list.js:86 |  |
@@ -1498,14 +1560,14 @@ marker, because duplicate names across files matter here.
 | hideActivitiesFetchProgress | backend/sync/login-watcher-and-progress.js:277 |  |
 | hideCourseFetchProgress | popup/modules/materials.js:191 |  |
 | hideLoading | popup/pptx_viewer.js:70 |  |
-| hideLoginPrompt | frontend/boot/popup-boot-6.js:402 |  |
+| hideLoginPrompt | frontend/boot/popup-boot-6.js:416 |  |
 | hidePageNavControls | frontend/materials/materials-preview.js:845 |  |
 | hidePrivacyConsent | backend/sync/cache-boot.js:14 |  |
-| I18N | frontend/core/i18n.js:1667 |  |
+| I18N | frontend/core/i18n.js:1694 |  |
 | initAboutModal | frontend/modals/about-search-misc.js:7 |  |
 | initAllGlassSliders | frontend/core/diagnostics-and-rescan.js:177 |  |
-| initCardTooltips | frontend/boot/popup-boot-6.js:1033 |  |
-| initFullListMoveHandlers | frontend/calendar/calendar-and-full-list.js:1500 |  |
+| initCardTooltips | frontend/boot/popup-boot-6.js:1048 |  |
+| initFullListMoveHandlers | frontend/calendar/calendar-and-full-list.js:1503 |  |
 | initGlassTuner | frontend/preferences/glass-tuner.js:113 |  |
 | initHeaderBrandLogo | frontend/surfaces/header-logo.js:9 |  |
 | initInspectorResizer | frontend/materials/materials-preview.js:1060 |  |
@@ -1513,7 +1575,7 @@ marker, because duplicate names across files matter here.
 | initMaterialsTab | popup/modules/materials.js:219 |  |
 | initPageNavControls | frontend/materials/materials-preview.js:853 |  |
 | initPreviewZoomControls | frontend/materials/materials-preview.js:994 |  |
-| initSidebarRail | frontend/activities/course-feed-and-rail.js:766 |  |
+| initSidebarRail | frontend/activities/course-feed-and-rail.js:767 |  |
 | initSpineFocalControls | frontend/activities/timeline-spine.js:93 |  |
 | initStickyDateObserver | frontend/activities/card-views.js:4 |  |
 | initThemeControls | frontend/surfaces/modes-and-windows.js:39 |  |
@@ -1521,13 +1583,17 @@ marker, because duplicate names across files matter here.
 | initWallpaperControls | popup/modules/liquid-glass.js:344 |  |
 | injectFloatingButton | frontend/content/content.js:200 |  |
 | isActivityActive | frontend/activities/card-views.js:122 |  |
-| isActivityForCourse | frontend/activities/card-views.js:336 |  |
+| isActivityForCourse | frontend/activities/card-views.js:337 |  |
 | isAssignmentHidden | frontend/activities/deadlines-and-hidden.js:36 |  |
-| isAttendanceAlive | frontend/activities/deadlines-and-hidden.js:209 |  |
-| isAttendanceHidden | frontend/activities/deadlines-and-hidden.js:52 |  |
+| isAssignmentMatchingOcc | frontend/activities/deadlines-and-hidden.js:115 |  |
+| isAttendanceAlive | frontend/activities/deadlines-and-hidden.js:276 |  |
+| isAttendanceHidden | frontend/activities/deadlines-and-hidden.js:119 |  |
 | isExcludedMoodleFile | popup/modules/materials.js:203 |  |
+| isMaybeOtherOccAssignment | frontend/activities/deadlines-and-hidden.js:70 |  |
 | isNonAssessmentItem | frontend/activities/card-views.js:99 |  |
 | isOnePageMode | popup/modules/timetable.js:181 |  |
+| isOtherOccAnnouncement | frontend/activities/deadlines-and-hidden.js:102 |  |
+| isOtherOccAssignment | frontend/activities/deadlines-and-hidden.js:56 |  |
 | isPastSemesterStale | backend/fetchers/date-parsing.js:113 | dup |
 | isPastSemesterStale | backend/fetchers/exports.js:15 | dup |
 | isScanningMaterials | frontend/materials/materials-tree.js:155 |  |
@@ -1541,12 +1607,12 @@ marker, because duplicate names across files matter here.
 | isSpectrumSsoRedirect | backend/attendance/live-probe.js:4 |  |
 | isSyncOverlayDismissed | backend/sync/refresh.js:21 | dup |
 | isSyncOverlayDismissed | frontend/boot/popup-boot-1.js:540 | dup |
-| isSyncOverlayDismissed | frontend/boot/popup-boot-6.js:417 | dup |
+| isSyncOverlayDismissed | frontend/boot/popup-boot-6.js:431 | dup |
 | isSyncOverlayDismissed | frontend/core/diagnostics-and-rescan.js:47 | dup |
 | isSyncOverlayDismissed | frontend/core/diagnostics-and-rescan.js:100 | dup |
 | isSyncOverlayDismissed | frontend/materials/materials-tree.js:182 | dup |
 | isTestActivity | frontend/activities/card-views.js:87 |  |
-| isTestNoticeOrDetails | frontend/activities/card-views.js:544 |  |
+| isTestNoticeOrDetails | frontend/activities/card-views.js:546 |  |
 | isWithinDateFilter | frontend/activities/tabs-sort-and-date-range.js:350 |  |
 | LiquidGlass | popup/modules/liquid-glass.js:510 |  |
 | loadActiveWallpaperData | frontend/timetable/timetable-export.js:146 |  |
@@ -1593,15 +1659,17 @@ marker, because duplicate names across files matter here.
 | materialsUpdateParentCourseCheckbox | frontend/materials/materials-download-and-filters.js:206 |  |
 | materialsUpdateParentSectionCheckbox | frontend/materials/materials-download-and-filters.js:195 |  |
 | materialsUpdateSelectAllButtonState | frontend/materials/materials-tree.js:1032 |  |
-| navigateTimelineMonth | frontend/activities/lists-and-timeline.js:1026 |  |
+| maybeOtherOccPlace | frontend/activities/deadlines-and-hidden.js:85 |  |
+| navigateTimelineMonth | frontend/activities/lists-and-timeline.js:1028 |  |
 | normalizeManualSessionRecord | backend/timetable/timetable-data.js:47 |  |
 | normalizeMidnightDeadline | backend/fetchers/date-parsing.js:156 | dup |
 | normalizeMidnightDeadline | backend/fetchers/exports.js:14 | dup |
-| normalizeMidnightDeadline | frontend/boot/popup-boot-6.js:1032 | dup |
+| normalizeMidnightDeadline | frontend/boot/popup-boot-6.js:1047 | dup |
 | normalizeResyncOption | frontend/preferences/auto-attendance-ui.js:4 |  |
+| occMaybeKeepKey | frontend/activities/deadlines-and-hidden.js:93 |  |
 | onDateFilterChanged | frontend/activities/tabs-sort-and-date-range.js:331 |  |
 | onLanguageChange | frontend/boot/popup-boot-1.js:6 | dup |
-| onLanguageChange | frontend/boot/popup-boot-6.js:900 | dup |
+| onLanguageChange | frontend/boot/popup-boot-6.js:915 | dup |
 | openAnnouncementModal | frontend/modals/announcements-and-tests.js:668 |  |
 | openDetachedWindow | frontend/surfaces/modes-and-windows.js:98 |  |
 | openFileInspector | popup/modules/materials.js:208 |  |
@@ -1610,7 +1678,7 @@ marker, because duplicate names across files matter here.
 | openOccSetupModal | frontend/modals/occ-setup.js:3 |  |
 | openPinModal | backend/attendance/auto-take-and-submit.js:289 |  |
 | openPptxFullReader | frontend/materials/materials-preview.js:638 |  |
-| openSpectrumLogin | frontend/boot/popup-boot-6.js:392 |  |
+| openSpectrumLogin | frontend/boot/popup-boot-6.js:406 |  |
 | openTestDetailsModal | frontend/modals/announcements-and-tests.js:500 |  |
 | parseAttendanceFormDetails | backend/attendance/live-probe.js:17 |  |
 | parseAttendanceSummaryStats | backend/fetchers/attendance.js:3 | dup |
@@ -1637,16 +1705,16 @@ marker, because duplicate names across files matter here.
 | popupBoot5 | frontend/boot/popup-boot-5.js:2 |  |
 | popupBoot6 | frontend/boot/popup-boot-6.js:2 |  |
 | popupCheckAndAutoSyncIfLoggedIn | backend/sync/login-helpers.js:109 |  |
-| popupCleanDisplayCourseName | frontend/activities/deadlines-and-hidden.js:181 |  |
-| popupCleanSingleCourseCode | frontend/activities/deadlines-and-hidden.js:173 |  |
+| popupCleanDisplayCourseName | frontend/activities/deadlines-and-hidden.js:248 |  |
+| popupCleanSingleCourseCode | frontend/activities/deadlines-and-hidden.js:240 |  |
 | popupComputeAttendanceCardViewModel | frontend/activities/attendance-cards.js:209 |  |
 | popupDebounceSaveCache | frontend/preferences/preferences-and-consent.js:77 |  |
-| popupDeleteAssignmentActivity | frontend/activities/deadlines-and-hidden.js:500 |  |
+| popupDeleteAssignmentActivity | frontend/activities/deadlines-and-hidden.js:567 |  |
 | popupDismissSyncOverlay | frontend/core/diagnostics-and-rescan.js:45 |  |
 | popupExtractOccs | frontend/activities/lists-and-timeline.js:7 |  |
-| popupExtractOnlyTime | frontend/activities/deadlines-and-hidden.js:143 |  |
+| popupExtractOnlyTime | frontend/activities/deadlines-and-hidden.js:210 |  |
 | popupFindSpectrumTab | frontend/preferences/preferences-and-consent.js:104 |  |
-| popupFormatDateKeyToShort | frontend/calendar/calendar-and-full-list.js:644 |  |
+| popupFormatDateKeyToShort | frontend/calendar/calendar-and-full-list.js:645 |  |
 | popupGenerateCourseAcronym | frontend/activities/card-views.js:152 |  |
 | popupGetAcademicMonday | frontend/calendar/academic-semester.js:8 |  |
 | popupGetCourseCategoryTag | frontend/modals/about-search-misc.js:81 |  |
@@ -1659,78 +1727,79 @@ marker, because duplicate names across files matter here.
 | popupParseTimeRangeRobust | frontend/activities/attendance-cards.js:6 |  |
 | popupPopulateAttendanceCourseFilterOptions | backend/attendance/live-probe.js:126 |  |
 | popupRefreshDiagLogsDisplay | frontend/core/diagnostics-and-rescan.js:190 |  |
-| popupRenderAssignmentsList | frontend/activities/lists-and-timeline.js:1378 |  |
+| popupRenderAssignmentsList | frontend/activities/lists-and-timeline.js:1380 |  |
 | popupRenderAttendanceList | frontend/activities/lists-and-timeline-2.js:6 |  |
-| popupRenderHiddenAssignmentSettings | frontend/activities/deadlines-and-hidden.js:691 |  |
-| popupRenderHiddenAttendanceSettings | frontend/activities/deadlines-and-hidden.js:431 |  |
+| popupRenderHiddenAssignmentSettings | frontend/activities/deadlines-and-hidden.js:760 |  |
+| popupRenderHiddenAttendanceSettings | frontend/activities/deadlines-and-hidden.js:498 |  |
 | popupRenderOccPreferencesTable | frontend/modals/about-search-misc.js:98 |  |
 | popupRenderUnifiedAttendanceCardHtml | frontend/activities/attendance-cards.js:588 |  |
-| popupRestoreAllAssignmentActivities | frontend/activities/deadlines-and-hidden.js:661 |  |
-| popupRestoreAssignmentActivity | frontend/activities/deadlines-and-hidden.js:593 |  |
+| popupRestoreAllAssignmentActivities | frontend/activities/deadlines-and-hidden.js:730 |  |
+| popupRestoreAssignmentActivity | frontend/activities/deadlines-and-hidden.js:662 |  |
 | popupShowLoginPrompt | backend/sync/login-watcher-and-progress.js:23 |  |
 | popupStartAutoLoginWatcher | backend/sync/login-watcher-and-progress.js:3 |  |
 | popupStopAutoLoginWatcher | backend/sync/login-watcher-and-progress.js:15 |  |
 | probeCourseAttendanceLive | backend/attendance/live-probe.js:168 |  |
+| readCoursePageModules | backend/fetchers/course-page-modules.js:6 |  |
 | recordAttendanceSuccess | backend/background/background.js:647 |  |
 | refreshActivities | backend/sync/refresh.js:3 |  |
 | refreshDiagLogsDisplay | frontend/boot/popup-boot-1.js:195 |  |
-| removeAttendanceDuplicate | frontend/activities/deadlines-and-hidden.js:258 |  |
+| removeAttendanceDuplicate | frontend/activities/deadlines-and-hidden.js:325 |  |
 | removeCustomWallpaper | popup/modules/liquid-glass.js:254 |  |
-| renderAllActivities | frontend/activities/lists-and-timeline.js:275 |  |
-| renderAnnouncementCardHtml | frontend/activities/lists-and-timeline.js:1370 |  |
-| renderAnnouncementsList | frontend/activities/lists-and-timeline.js:1287 |  |
-| renderAssignmentCardHtml | frontend/activities/lists-and-timeline.js:1496 |  |
-| renderAssignmentsList | frontend/boot/popup-boot-6.js:1027 |  |
+| renderAllActivities | frontend/activities/lists-and-timeline.js:276 |  |
+| renderAnnouncementCardHtml | frontend/activities/lists-and-timeline.js:1372 |  |
+| renderAnnouncementsList | frontend/activities/lists-and-timeline.js:1289 |  |
+| renderAssignmentCardHtml | frontend/activities/lists-and-timeline.js:1498 |  |
+| renderAssignmentsList | frontend/boot/popup-boot-6.js:1042 |  |
 | renderAttendanceCardHtml | frontend/calendar/calendar-and-full-list.js:19 |  |
 | renderAttendanceHierarchicalSubItemHtml | frontend/activities/lists-and-timeline-2.js:318 |  |
-| renderAttendanceList | frontend/boot/popup-boot-6.js:1031 |  |
+| renderAttendanceList | frontend/boot/popup-boot-6.js:1046 |  |
 | renderByCourseScopedFeed | frontend/activities/course-feed-and-rail.js:3 |  |
 | renderCachedPreview | frontend/materials/materials-preview.js:1265 |  |
 | renderCalendarView | frontend/calendar/calendar-and-full-list.js:268 |  |
 | renderCourseFilterMatrix | frontend/activities/course-feed-and-rail.js:438 |  |
 | renderCourseTreeShells | popup/modules/materials.js:197 |  |
 | renderDocCard | frontend/materials/materials-preview.js:1211 |  |
-| renderDueView | frontend/due-updates/shared-list.js:696 |  |
+| renderDueView | frontend/due-updates/shared-list.js:698 |  |
 | renderFolderPreview | frontend/materials/materials-preview.js:1247 |  |
 | renderFromCache | backend/sync/cache-boot.js:45 |  |
-| renderFullListMode | frontend/calendar/calendar-and-full-list.js:895 |  |
+| renderFullListMode | frontend/calendar/calendar-and-full-list.js:898 |  |
 | renderHeroNextClassCard | backend/attendance/auto-take-and-submit.js:64 |  |
-| renderHiddenAssignmentSettings | frontend/boot/popup-boot-6.js:1028 |  |
-| renderMiniCalCell | frontend/activities/course-feed-and-rail.js:1157 |  |
-| renderMiniCalendar | frontend/activities/course-feed-and-rail.js:1050 |  |
+| renderHiddenAssignmentSettings | frontend/boot/popup-boot-6.js:1043 |  |
+| renderMiniCalCell | frontend/activities/course-feed-and-rail.js:1159 |  |
+| renderMiniCalendar | frontend/activities/course-feed-and-rail.js:1052 |  |
 | renderNextCheckLabel | frontend/preferences/auto-attendance-ui.js:39 |  |
-| renderOccBanners | frontend/activities/lists-and-timeline.js:178 |  |
+| renderOccBanners | frontend/activities/lists-and-timeline.js:179 |  |
 | renderOccPreferencesTable | frontend/boot/popup-boot-1.js:193 |  |
 | renderPdfDocPage | frontend/materials/materials-preview.js:550 |  |
 | renderPlaceholder | frontend/materials/materials-preview.js:1361 |  |
 | renderPopupMonograms | frontend/activities/course-feed-and-rail.js:348 |  |
 | renderPptxWithLibrary | frontend/materials/materials-preview.js:677 |  |
-| renderScopedAssignmentCard | frontend/activities/card-views.js:623 |  |
+| renderScopedAssignmentCard | frontend/activities/card-views.js:626 |  |
 | renderScopedAttendanceCard | frontend/activities/attendance-cards.js:642 |  |
-| renderScopedNoticeCard | frontend/activities/card-views.js:726 |  |
+| renderScopedNoticeCard | frontend/activities/card-views.js:729 |  |
 | renderSpineFocalGuideline | frontend/activities/timeline-spine.js:46 |  |
 | renderSyncProgressElements | backend/sync/login-watcher-and-progress.js:137 |  |
 | renderTestModalBody | frontend/modals/announcements-and-tests.js:234 |  |
-| renderTestsList | frontend/activities/lists-and-timeline.js:1504 |  |
+| renderTestsList | frontend/activities/lists-and-timeline.js:1506 |  |
 | renderTimelineAttendanceCardHtml | frontend/calendar/calendar-and-full-list.js:4 |  |
-| renderTimelineVisualizer | frontend/activities/lists-and-timeline.js:294 |  |
+| renderTimelineVisualizer | frontend/activities/lists-and-timeline.js:295 |  |
 | renderTimetableMode | popup/modules/timetable.js:178 |  |
 | renderTimetableToCanvas | popup/modules/timetable.js:182 |  |
-| renderUnifiedAssignmentCardHtml | frontend/activities/card-views.js:566 |  |
-| renderUnifiedAttendanceCardHtml | frontend/boot/popup-boot-6.js:1030 |  |
-| renderUnifiedNoticeCardHtml | frontend/activities/card-views.js:690 |  |
-| renderUpdatesView | frontend/due-updates/shared-list.js:805 |  |
+| renderUnifiedAssignmentCardHtml | frontend/activities/card-views.js:568 |  |
+| renderUnifiedAttendanceCardHtml | frontend/boot/popup-boot-6.js:1045 |  |
+| renderUnifiedNoticeCardHtml | frontend/activities/card-views.js:693 |  |
+| renderUpdatesView | frontend/due-updates/shared-list.js:807 |  |
 | renderVerticalGrid | frontend/timetable/timetable-grid.js:207 |  |
 | renderVerticalTimetableToCanvas | frontend/timetable/timetable-export.js:313 |  |
 | resetPreviewZoom | frontend/materials/materials-preview.js:956 |  |
 | resolveAssignmentDate | frontend/preferences/preferences-and-consent.js:120 |  |
 | resolveAttendanceTone | frontend/activities/attendance-cards.js:134 |  |
 | resolveAttendanceView5Url | frontend/activities/attendance-cards.js:159 |  |
-| restoreAllAssignmentActivities | frontend/boot/popup-boot-6.js:1026 |  |
-| restoreAllAttendanceActivities | frontend/activities/deadlines-and-hidden.js:398 |  |
+| restoreAllAssignmentActivities | frontend/boot/popup-boot-6.js:1041 |  |
+| restoreAllAttendanceActivities | frontend/activities/deadlines-and-hidden.js:465 |  |
 | restoreAllDeletedSessions | backend/timetable/timetable-data.js:191 |  |
-| restoreAssignmentActivity | frontend/boot/popup-boot-6.js:1025 |  |
-| restoreAttendanceActivity | frontend/activities/deadlines-and-hidden.js:349 |  |
+| restoreAssignmentActivity | frontend/boot/popup-boot-6.js:1040 |  |
+| restoreAttendanceActivity | frontend/activities/deadlines-and-hidden.js:416 |  |
 | resyncIntervalMinutes | backend/background/background.js:84 |  |
 | revertPreferencesToSaved | frontend/preferences/preferences-and-consent.js:30 |  |
 | runBackgroundAttendanceCheck | backend/background/background.js:700 |  |
@@ -1742,40 +1811,40 @@ marker, because duplicate names across files matter here.
 | scanCourses | popup/modules/materials.js:192 |  |
 | scheduleNextCheck | backend/background/background.js:221 |  |
 | scrollSpineToToday | frontend/activities/timeline-spine.js:208 |  |
-| scrollToToday | frontend/activities/lists-and-timeline.js:1108 |  |
+| scrollToToday | frontend/activities/lists-and-timeline.js:1110 |  |
 | sessionSlotKey | backend/background/background.js:91 |  |
-| setAppLanguage | frontend/core/i18n.js:1679 |  |
-| setAppLanguage | frontend/core/i18n.js:1668 |  |
+| setAppLanguage | frontend/core/i18n.js:1706 |  |
+| setAppLanguage | frontend/core/i18n.js:1695 |  |
 | setAppTheme | frontend/core/theme-and-bindings.js:15 |  |
 | setDiagBadge | frontend/core/diagnostics-and-rescan.js:183 |  |
 | setFullTabMode | frontend/surfaces/modes-and-windows.js:225 |  |
 | setGroupingMode | frontend/activities/tabs-sort-and-date-range.js:4 |  |
 | setManualModalType | frontend/timetable/timetable-mode-and-modals.js:247 |  |
-| setPopupSidebarMode | frontend/activities/course-feed-and-rail.js:683 |  |
+| setPopupSidebarMode | frontend/activities/course-feed-and-rail.js:684 |  |
 | setSortOrder | frontend/activities/tabs-sort-and-date-range.js:56 |  |
 | setSpineFocalRatio | frontend/activities/timeline-spine.js:30 |  |
 | setupAlarm | backend/background/background.js:292 |  |
-| setupHoldToScroll | frontend/activities/lists-and-timeline.js:1137 |  |
+| setupHoldToScroll | frontend/activities/lists-and-timeline.js:1139 |  |
 | setupTimetableDragScroll | frontend/timetable/timetable-controls.js:419 |  |
 | setupTimetableExportMenu | frontend/timetable/timetable-controls.js:382 |  |
 | shouldIncludeInTimelineOrCalendar | frontend/activities/lists-and-timeline.js:81 |  |
-| showDayAgenda | frontend/calendar/calendar-and-full-list.js:491 |  |
+| showDayAgenda | frontend/calendar/calendar-and-full-list.js:492 |  |
 | showDesktopNotification | backend/background/background.js:1397 |  |
 | showLoading | popup/pptx_viewer.js:65 |  |
-| showLoginPrompt | frontend/boot/popup-boot-6.js:401 |  |
+| showLoginPrompt | frontend/boot/popup-boot-6.js:415 |  |
 | showNotLoggedInState | backend/sync/login-watcher-and-progress.js:102 |  |
 | showOccNotification | frontend/core/diagnostics-and-rescan.js:85 |  |
 | showPrivacyConsent | backend/sync/cache-boot.js:3 |  |
-| sortAnnouncements | frontend/activities/lists-and-timeline.js:1231 |  |
-| sortAssignments | frontend/activities/lists-and-timeline.js:1244 |  |
-| sortAssignmentsAscending | frontend/activities/lists-and-timeline.js:1263 |  |
-| sortAttendanceItems | frontend/activities/lists-and-timeline.js:1267 |  |
-| startAutoLoginWatcher | frontend/boot/popup-boot-6.js:399 |  |
+| sortAnnouncements | frontend/activities/lists-and-timeline.js:1233 |  |
+| sortAssignments | frontend/activities/lists-and-timeline.js:1246 |  |
+| sortAssignmentsAscending | frontend/activities/lists-and-timeline.js:1265 |  |
+| sortAttendanceItems | frontend/activities/lists-and-timeline.js:1269 |  |
+| startAutoLoginWatcher | frontend/boot/popup-boot-6.js:413 |  |
 | startLiveTimeTracker | frontend/timetable/timetable-grid.js:491 |  |
 | startOfDayMs | backend/background/background.js:78 |  |
 | startSyncProgressTicker | backend/sync/login-watcher-and-progress.js:206 |  |
-| stepFullListDay | frontend/calendar/calendar-and-full-list.js:1489 |  |
-| stopAutoLoginWatcher | frontend/boot/popup-boot-6.js:400 |  |
+| stepFullListDay | frontend/calendar/calendar-and-full-list.js:1492 |  |
+| stopAutoLoginWatcher | frontend/boot/popup-boot-6.js:414 |  |
 | stopSyncProgressTicker | backend/sync/login-watcher-and-progress.js:247 |  |
 | submitAttendance | backend/background/background.js:1256 |  |
 | submitAttendanceDirect | backend/fetchers/attendance.js:908 | dup |
@@ -1790,12 +1859,12 @@ marker, because duplicate names across files matter here.
 | syncCheckboxesAndRender | frontend/activities/tabs-sort-and-date-range.js:244 |  |
 | syncCourseDomCheckboxes | popup/modules/materials.js:211 |  |
 | syncMimePills | frontend/preferences/auto-attendance-ui.js:81 |  |
-| syncPopupActivityStreams | frontend/activities/course-feed-and-rail.js:730 |  |
-| syncRailCounts | frontend/activities/course-feed-and-rail.js:1455 |  |
+| syncPopupActivityStreams | frontend/activities/course-feed-and-rail.js:731 |  |
+| syncRailCounts | frontend/activities/course-feed-and-rail.js:1458 |  |
 | syncSingleCourseAttendance | backend/attendance/live-probe.js:248 |  |
 | syncSpineFocalUI | frontend/activities/timeline-spine.js:76 |  |
-| t | frontend/core/i18n.js:1099 |  |
-| t | frontend/core/i18n.js:1666 |  |
+| t | frontend/core/i18n.js:1126 |  |
+| t | frontend/core/i18n.js:1693 |  |
 | timetableApplyOnePageScaling | frontend/timetable/timetable-grid.js:31 |  |
 | timetableCleanSingleCourseCode | backend/timetable/timetable-data.js:280 |  |
 | timetableCleanTimetableCourseName | backend/timetable/timetable-data.js:288 |  |
@@ -1817,7 +1886,7 @@ marker, because duplicate names across files matter here.
 | toggleInspectorExpand | frontend/materials/materials-preview.js:1200 |  |
 | toggleOnePageMode | popup/modules/timetable.js:179 |  |
 | togglePreviewFrameExpand | frontend/materials/materials-preview.js:960 |  |
-| toggleSidebarCalendar | frontend/activities/course-feed-and-rail.js:958 |  |
+| toggleSidebarCalendar | frontend/activities/course-feed-and-rail.js:959 |  |
 | updateActiveSpineNode | frontend/activities/timeline-spine.js:123 |  |
 | updateActivitiesFetchProgress | backend/sync/login-watcher-and-progress.js:254 |  |
 | updateAllCounts | popup/modules/materials.js:214 |  |
@@ -1828,32 +1897,32 @@ marker, because duplicate names across files matter here.
 | updateExpandAllButtonState | popup/modules/materials.js:200 |  |
 | updateFullTabHeader | frontend/calendar/academic-semester.js:153 |  |
 | updateGlassTunerTranslations | frontend/preferences/glass-tuner.js:72 |  |
-| updateHeaderTranslations | frontend/core/i18n.js:1500 |  |
+| updateHeaderTranslations | frontend/core/i18n.js:1527 |  |
 | updateIcsCapsuleUI | backend/timetable/timetable-data.js:335 |  |
 | updateInspectorExpandUI | frontend/materials/materials-preview.js:1201 |  |
-| updateKpiCards | backend/sync/refresh.js:377 |  |
+| updateKpiCards | backend/sync/refresh.js:395 |  |
 | updateLiveTimeTracker | popup/modules/timetable.js:186 |  |
-| updateMaterialsTranslations | frontend/core/i18n.js:1399 |  |
-| updateMiniCalSummaryChip | frontend/activities/course-feed-and-rail.js:1187 |  |
+| updateMaterialsTranslations | frontend/core/i18n.js:1426 |  |
+| updateMiniCalSummaryChip | frontend/activities/course-feed-and-rail.js:1189 |  |
 | updateNavigationUI | popup/pptx_viewer.js:75 |  |
 | updateOnePageButtonUI | frontend/timetable/timetable-grid.js:4 |  |
 | updatePageNavControls | frontend/materials/materials-preview.js:818 |  |
 | updateParentCourseCheckbox | popup/modules/materials.js:213 |  |
 | updateParentSectionCheckbox | popup/modules/materials.js:212 |  |
 | updatePreferencesStorageStats | frontend/preferences/preferences-and-consent.js:4 |  |
-| updatePreferencesTranslations | frontend/core/i18n.js:1237 |  |
+| updatePreferencesTranslations | frontend/core/i18n.js:1264 |  |
 | updateSelectAllButtonState | popup/modules/materials.js:199 |  |
 | updateSidebarFileBadge | backend/materials/moodle-files.js:163 |  |
-| updateSidebarLabels | frontend/core/i18n.js:1202 |  |
+| updateSidebarLabels | frontend/core/i18n.js:1229 |  |
 | updateSliderFillPct | frontend/core/diagnostics-and-rescan.js:168 |  |
 | updateSvgLiquidGlassFilter | popup/modules/liquid-glass.js:115 |  |
 | updateSyncButtonProgress | frontend/core/diagnostics-and-rescan.js:60 |  |
 | updateSyncButtonSpinState | frontend/core/diagnostics-and-rescan.js:3 |  |
 | updateTimeDurationPreview | frontend/timetable/timetable-mode-and-modals.js:152 |  |
-| updateTimelineFloatingNavButtons | frontend/activities/lists-and-timeline.js:1093 |  |
-| updateTimelineHeaderFromScroll | frontend/activities/lists-and-timeline.js:962 |  |
-| updateTimetableTranslations | frontend/core/i18n.js:1130 |  |
-| updateTimetableTranslations | frontend/core/i18n.js:1199 |  |
+| updateTimelineFloatingNavButtons | frontend/activities/lists-and-timeline.js:1095 |  |
+| updateTimelineHeaderFromScroll | frontend/activities/lists-and-timeline.js:964 |  |
+| updateTimetableTranslations | frontend/core/i18n.js:1157 |  |
+| updateTimetableTranslations | frontend/core/i18n.js:1226 |  |
 | updateVerticalTracker | frontend/timetable/timetable-grid.js:450 |  |
 | updateWallpaperPrefUi | popup/modules/liquid-glass.js:288 |  |
 | wrapCanvasTitle | backend/timetable/timetable-data.js:230 |  |

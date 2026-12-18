@@ -953,3 +953,17 @@ body.has-custom-bg #cal-detail-sidebar .cm-mini.btn-open-notice:hover,
   box-shadow: none !important;
   transform: none !important;
 }
+
+/* "May not be your OCC" chip tint */
+#calendar-section .cm-chip.cm-maybe {
+  --cm-fill: #fffbeb;
+}
+
+[data-theme="dark"] #calendar-section .cm-chip.cm-maybe {
+  --cm-fill: rgba(245,158,11,.14);
+}
+
+/* May-not-be-your-OCC chip tint on a custom background: mix into the chip base like other chips. */
+body.has-custom-bg #calendar-section .cm-chip.cm-maybe {
+  --cm-fill: color-mix(in srgb, #f59e0b var(--cx-chip-mix), var(--cx-chip-base));
+}

@@ -753,3 +753,7 @@
   color: #34d399;
 }
 
+
+/* "May not be your OCC" pill on the unified assignment card */
+.occ-maybe-pill { display: inline-block; margin-left: 6px; font-size: 10px; font-weight: 700; line-height: 1.5; color: #b45309; background: #fffbeb; border: 1px solid #fcd34d; border-radius: 999px; padding: 0 7px; white-space: nowrap; vertical-align: middle; }
+[data-theme="dark"] .occ-maybe-pill { color: #fcd34d; background: rgba(245,158,11,.14); border-color: rgba(252,211,77,.45); }

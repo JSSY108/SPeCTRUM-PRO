@@ -221,6 +221,16 @@ async function fetchCourseAssignments(courseId, courseCode, courseName, minTimes
       const html = await res.text();
       const cleanHtml = cleanHtmlForParser(html);
       const doc = parser.parseFromString(`<base href="${origin}/">${cleanHtml}`, 'text/html');
+      let occPaths = new Map();
+      let occSpill = new Set();
+      try {
+        const mods = readCoursePageModules(doc, courseId);
+        occPaths = OccRanges.sections(mods, SectionOcc.paths(mods));
+        occSpill = OccRanges.spilled(mods);
+      } catch (e) {
+        occPaths = new Map();
+        occSpill = new Set();
+      }
       // Only scrape genuine Assignment and Quiz modules (do NOT scrape arbitrary mod/url or mod/page study materials)
       const directLinks = doc.querySelectorAll('a[href*="/mod/assign/view.php?id="], a[href*="mod/assign/view.php?id="], a[href*="/mod/quiz/view.php?id="], a[href*="mod/quiz/view.php?id="]');
 
@@ -450,6 +460,24 @@ async function fetchCourseAssignments(courseId, courseCode, courseName, minTimes
             badgeLabel: '📝 Test'
           });
           logDiag('Sync:Assign', `[${courseCode || courseId}] 🎯 Discovered embedded test notice: "${lblTitle}" on ${examInfo.extractedDateStr} -> ${itemUrl}`);
+        }
+      }
+
+      // Attach the OCC range section path to every item found on this course page
+      for (const item of assignments) {
+        let cmid = 0;
+        const anchorM = String(item.moduleAnchor || '').match(/module-(\d+)/) || String(item.url || '').match(/#module-(\d+)/);
+        if (anchorM) cmid = Number(anchorM[1]);
+        if (!cmid && !/\/course\/view\.php/.test(String(item.url || ''))) {
+          const idM = String(item.url || '').match(/[?&]id=(\d+)/);
+          if (idM) cmid = Number(idM[1]);
+        }
+        if (cmid > 0) {
+          item.occSection = occPaths.has(cmid) ? occPaths.get(cmid) : '';
+          item.occSpill = occSpill.has(cmid);
+        } else {
+          item.occSection = '';
+          item.occSpill = false;
         }
       }
     }

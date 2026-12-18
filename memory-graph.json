@@ -82,6 +82,11 @@
       "summary": "Moodle file resolution and file helpers for the materials explorer"
     },
     {
+      "id": "spectrum_extension/backend/occ/",
+      "kind": "folder",
+      "summary": "OCC matching: reads OCC numbers from text, works out course-page OCC ranges, cuts other OCCs' parts out of posts."
+    },
+    {
       "id": "spectrum_extension/frontend/core/",
       "kind": "folder",
       "summary": "Shared popup state and setup: CSP DOMParser patch and diagnostics, global data state with window live bindings, i18n (en/bm/zh) and t(), theme, helpers, and the *-globals.js files that hold the top-level lets for popup, timetable and materials"
@@ -177,6 +182,7 @@
     { "from": "spectrum_extension/popup/popup.html", "to": "spectrum_extension/backend/fetchers/", "type": "includes", "detail": "after timetable, before materials" },
     { "from": "spectrum_extension/popup/popup.html", "to": "spectrum_extension/frontend/materials/", "type": "includes", "detail": "after frontend/core/materials-globals.js" },
     { "from": "spectrum_extension/popup/popup.html", "to": "spectrum_extension/backend/materials/", "type": "includes", "detail": "interleaved with frontend/materials/" },
+    { "from": "spectrum_extension/popup/popup.html", "to": "spectrum_extension/backend/occ/", "type": "includes", "detail": "before backend/fetchers/" },
     { "from": "spectrum_extension/popup/popup.html", "to": "spectrum_extension/popup/modules/materials.js", "type": "includes", "detail": "after its feature files" },
     { "from": "spectrum_extension/popup/popup.html", "to": "spectrum_extension/popup/modules/liquid-glass.js", "type": "includes", "detail": "after materials" },
     { "from": "spectrum_extension/popup/popup.html", "to": "spectrum_extension/frontend/core/", "type": "includes", "detail": "csp-diagnostics, state, i18n, theme, helpers, popup-globals before the feature files" },
@@ -215,6 +221,11 @@
     { "from": "spectrum_extension/popup/modules/timetable.js", "to": "spectrum_extension/backend/sync/", "type": "storage", "detail": "cross-window live sync via storage.onChanged, guarded by window._hasTimetableStorageListener" },
     { "from": "spectrum_extension/popup/theme-init.js", "to": "spectrum_extension/frontend/core/", "type": "storage", "detail": "reads localStorage spectrum_theme written by setAppTheme; spectrum_custom_bg written by liquid-glass.js" },
     { "from": "spectrum_extension/frontend/surfaces/", "to": "spectrum_extension/frontend/due-updates/", "type": "calls", "detail": "setFullTabMode calls renderDueView / renderUpdatesView" },
-    { "from": "spectrum_extension/frontend/due-updates/", "to": "spectrum_extension/frontend/activities/", "type": "storage", "detail": "reads hiddenAssignmentIds through isAssignmentHidden; owns dueLayout, updatesGrouping, dueUpdatesHiddenCourses, dueUpdatesCollapsed, starredAnnouncementIds, updatesLastSeenAt, updatesSeenIds" }
+    { "from": "spectrum_extension/frontend/due-updates/", "to": "spectrum_extension/frontend/activities/", "type": "storage", "detail": "reads hiddenAssignmentIds through isAssignmentHidden; owns dueLayout, updatesGrouping, dueUpdatesHiddenCourses, dueUpdatesCollapsed, starredAnnouncementIds, updatesLastSeenAt, updatesSeenIds" },
+    { "from": "spectrum_extension/backend/fetchers/", "to": "spectrum_extension/backend/occ/", "type": "calls", "detail": "assignments.js calls OccRanges.sections / spilled and SectionOcc.paths on the modules readCoursePageModules reads from a course page" },
+    { "from": "spectrum_extension/frontend/boot/", "to": "spectrum_extension/backend/sync/", "type": "calls", "detail": "Auto-Detect and boot OCC detection call OccTrust.clearGuessed for each detected OCC" },
+    { "from": "spectrum_extension/frontend/modals/", "to": "spectrum_extension/backend/sync/", "type": "calls", "detail": "OCC steppers and input in about-search-misc.js call OccTrust.clearGuessed when the user edits a course OCC; occ-trust.js stores guesses under courseOccGuessed and courseOccGuessMigrated" },
+    { "from": "spectrum_extension/frontend/activities/", "to": "spectrum_extension/backend/sync/", "type": "calls", "detail": "isOtherOccAssignment / isOtherOccAnnouncement read the trusted OCC through OccTrust.occFor; isMaybeOtherOccAssignment reads OccTrust.isKept" },
+    { "from": "spectrum_extension/frontend/due-updates/", "to": "spectrum_extension/backend/sync/", "type": "calls", "detail": "the Due detail's It's for me button calls OccTrust.keep; occ-trust.js stores kept items under occMaybeKept" }
   ]
 }

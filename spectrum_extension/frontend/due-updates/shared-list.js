@@ -578,6 +578,7 @@ function duNewUpdatesCount() {
     if (!ann) continue;
     const code = ann.courseCode ? String(ann.courseCode).trim() : '';
     if (!duIsCourseVisible(code)) continue;
+    if (typeof isOtherOccAnnouncement === 'function' && isOtherOccAnnouncement(ann)) continue;
 
     const idKey = (ann.id !== null && ann.id !== undefined && ann.id !== '') ? String(ann.id) : null;
     if (idKey) {
@@ -607,6 +608,7 @@ function duVisibleAnnouncementsCount() {
     if (!ann) continue;
     const code = ann.courseCode ? String(ann.courseCode).trim() : '';
     if (!duIsCourseVisible(code)) continue;
+    if (typeof isOtherOccAnnouncement === 'function' && isOtherOccAnnouncement(ann)) continue;
 
     const idKey = (ann.id !== null && ann.id !== undefined && ann.id !== '') ? String(ann.id) : null;
     if (idKey) {
@@ -767,7 +769,7 @@ async function renderDueView() {
     }
 
     const assigns = Array.isArray(assignmentsData) ? assignmentsData : [];
-    const anns = Array.isArray(announcementsData) ? announcementsData : [];
+    const anns = (Array.isArray(announcementsData) ? announcementsData : []).filter((a) => !(typeof isOtherOccAnnouncement === 'function' && isOtherOccAnnouncement(a)));
     const courses = duCourseList();
     const anyVisibleCourse = courses.some((c) => duIsCourseVisible(c.code));
 
@@ -885,7 +887,7 @@ async function renderUpdatesView() {
         `${duEsc(t('dueUpdates', 'summaryAnnouncements', { n: totalCnt }))}`;
     }
 
-    const anns = Array.isArray(announcementsData) ? announcementsData : [];
+    const anns = (Array.isArray(announcementsData) ? announcementsData : []).filter((a) => !(typeof isOtherOccAnnouncement === 'function' && isOtherOccAnnouncement(a)));
     const courses = duCourseList();
     const anyVisibleCourse = courses.some((c) => duIsCourseVisible(c.code));
 
