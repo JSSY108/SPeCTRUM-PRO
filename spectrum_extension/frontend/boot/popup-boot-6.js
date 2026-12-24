@@ -311,6 +311,9 @@ function popupBoot6() {
       }
     }
     if (changes.lastAttendanceCheckTime || changes.autoAttendanceEnabled || changes.autoAttendanceInterval) {
+      if (changes.autoAttendanceEnabled && chkAutoAttendance) {
+        chkAutoAttendance.checked = changes.autoAttendanceEnabled.newValue === true;
+      }
       if (typeof updateAttendanceDaemonStatus === 'function') updateAttendanceDaemonStatus();
       renderNextCheckLabel();
     }
@@ -352,6 +355,14 @@ function popupBoot6() {
       }
     }
   });
+
+  // The worker may have filled the setting in before the listener above existed.
+  chrome.storage.local.get('autoAttendanceEnabled').then((res) => {
+    const value = res.autoAttendanceEnabled;
+    if (typeof value !== 'boolean' || !chkAutoAttendance || chkAutoAttendance.checked === value) return;
+    chkAutoAttendance.checked = value;
+    renderNextCheckLabel();
+  }).catch(() => {});
 
   chrome.runtime.onMessage.addListener((message) => {
     if (message.type === 'DATA_UPDATED') {

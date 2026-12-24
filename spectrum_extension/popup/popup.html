@@ -473,7 +473,7 @@
               <div class="att-daemon-row" id="att-daemon-row">
                 <div class="att-daemon-status-wrap">
                   <span class="att-daemon-dot" id="att-daemon-dot">●</span>
-                  <span class="att-daemon-label" id="att-daemon-label">Auto-Attendance: ACTIVE (15m)</span>
+                  <span class="att-daemon-label" id="att-daemon-label">Auto-Attendance</span>
                   <span class="att-daemon-time" id="att-daemon-time">· Initializing...</span>
                 </div>
                 <div style="display:flex;align-items:center;gap:6px;">
@@ -898,10 +898,10 @@
               <span class="pref-row-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="M22 4 12 14.01l-3-3"/></svg></span>
               <div class="pref-row-text">
                 <div class="pref-row-title" id="pref-auto-att-title">Auto-attendance</div>
-                <div class="pref-row-subtitle" id="pref-auto-att-sub">Wakes 4 minutes before each class, then checks every 2 minutes while check-in is open.</div>
+                <div class="pref-row-subtitle" id="pref-auto-att-sub">Marks you Present by itself when a class needs no PIN. Only use it for classes you are in.</div>
               </div>
               <label class="pref-switch">
-                <input type="checkbox" id="chk-auto-attendance" data-pref-autosave checked>
+                <input type="checkbox" id="chk-auto-attendance" data-pref-autosave>
                 <span class="pref-switch-slider"></span>
               </label>
             </div>
@@ -1171,7 +1171,7 @@
         <div class="fulltab-daemon-widget" id="fulltab-daemon-widget" title="Background Attendance Monitor">
           <div class="fulltab-daemon-info">
             <span class="fulltab-daemon-dot" id="fulltab-daemon-dot">●</span>
-            <span class="fulltab-daemon-label" id="fulltab-daemon-label">Auto-Attendance: ACTIVE (15m)</span>
+            <span class="fulltab-daemon-label" id="fulltab-daemon-label">Auto-Attendance</span>
             <span class="fulltab-daemon-time" id="fulltab-daemon-time">· Initializing...</span>
           </div>
           <button type="button" id="btn-fulltab-quick-auto-take" class="btn-fulltab-quick-take" title="Check & auto-take open attendances right now">
@@ -1532,7 +1532,13 @@
           <div class="privacy-disclosure-item">
             <div class="privacy-disclosure-icon">🔒</div>
             <div class="privacy-disclosure-content">
-              <strong>Direct &amp; Encrypted University HTTPS:</strong> All network requests connect directly and securely with Universiti Malaya (<code>https://spectrum.um.edu.my</code>) over encrypted TLS/HTTPS.
+              <strong>Direct &amp; Encrypted:</strong> The extension's own requests go only to Universiti Malaya's SPeCTRUM (<code>https://spectrum.um.edu.my</code>) over HTTPS.
+            </div>
+          </div>
+          <div class="privacy-disclosure-item">
+            <div class="privacy-disclosure-icon">🔄</div>
+            <div class="privacy-disclosure-content">
+              <strong>Background activity:</strong> While Chrome is open, it keeps your SPeCTRUM session active and checks for new work. You can turn both off in Preferences. Auto-attendance starts off on new installs.
             </div>
           </div>
           <div class="privacy-disclosure-item">

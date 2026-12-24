@@ -40,7 +40,7 @@
         try {
           const mCookie = await chrome.cookies.get({ url: 'https://spectrum.um.edu.my', name: 'MoodleSession' });
           if (mCookie) {
-            logDiag('Auth:Cookie', `✔ Active MoodleSession found (prefix: ${mCookie.value.slice(0, 8)}..., Secure: ${mCookie.secure})`);
+            logDiag('Auth:Cookie', `✔ Active MoodleSession found (Secure: ${mCookie.secure})`);
             setDiagBadge(diagBadgeSession, 'ok', 'Cookie: Active');
           } else {
             logDiag('Auth:Cookie', `⚠️ MoodleSession cookie NOT found in Chrome for spectrum.um.edu.my!`);

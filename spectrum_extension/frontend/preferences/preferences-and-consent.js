@@ -44,7 +44,7 @@
       if (defaultOccInput) defaultOccInput.value = defaultOcc || '4';
       courseOccs = stored.courseOccs || {};
       if (chkAutoAttendance) {
-        chkAutoAttendance.checked = stored.autoAttendanceEnabled !== false;
+        chkAutoAttendance.checked = stored.autoAttendanceEnabled === true;
       }
       if (selAttendanceInterval) {
         selAttendanceInterval.value = normalizeResyncOption(stored.autoAttendanceInterval);

@@ -487,13 +487,13 @@
 
     try {
       const stored = await chrome.storage.local.get({
-        autoAttendanceEnabled: true,
+        autoAttendanceEnabled: false,
         autoAttendanceInterval: 240,
         lastAttendanceCheckTime: 0,
         nextAttendanceCheckAt: 0
       });
 
-      const isEnabled = stored.autoAttendanceEnabled !== false;
+      const isEnabled = stored.autoAttendanceEnabled === true;
       const lastCheck = stored.lastAttendanceCheckTime || 0;
       const nextCheck = stored.nextAttendanceCheckAt || 0;
 

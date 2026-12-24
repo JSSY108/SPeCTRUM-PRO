@@ -33,6 +33,7 @@ function logDiag(category, msg, data = null) {
       line += ' ' + String(data);
     }
   }
+  line = line.replace(/(sesskey["']?\s*[=:]\s*["']?)[A-Za-z0-9]+/gi, '$1***');
   diagLogs.push(line);
   if (diagLogs.length > 500) diagLogs.shift();
   console.log(`[SPeCTRUM Pro] ${line}`);

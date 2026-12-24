@@ -358,13 +358,13 @@
     // Safety check: honor user setting before interacting with attendance forms
     const settings = await new Promise((resolve) => {
       try {
-        chrome.storage.local.get({ autoAttendanceEnabled: true }, resolve);
+        chrome.storage.local.get({ autoAttendanceEnabled: false }, resolve);
       } catch (e) {
-        resolve({ autoAttendanceEnabled: true });
+        resolve({ autoAttendanceEnabled: false });
       }
     });
 
-    if (!settings.autoAttendanceEnabled) {
+    if (settings.autoAttendanceEnabled !== true) {
       console.log('[SPeCTRUM Pro Content] Auto-attendance is disabled in settings. Skipping form interaction.');
       try {
         chrome.runtime.sendMessage({

@@ -217,7 +217,7 @@
     { "from": "spectrum_extension/frontend/content/", "to": "spectrum_extension/popup/popup.html", "type": "includes", "detail": "iframes popup.html?mode=floating and ?mode=full" },
     { "from": "spectrum_extension/frontend/core/", "to": "spectrum_extension/popup/popup.html", "type": "message", "detail": "LANGUAGE_CHANGED (i18n.js) and THEME_CHANGED (theme-and-bindings.js) broadcast to the other open popup surfaces, which also handle them" },
     { "from": "spectrum_extension/frontend/boot/", "to": "spectrum_extension/backend/background/", "type": "message", "detail": "UPDATE_ALARM_SETTINGS, LOG_EVENT" },
-    { "from": "spectrum_extension/frontend/boot/", "to": "spectrum_extension/backend/background/", "type": "storage", "detail": "sessionKeepAliveEnabled (keep-alive switch)" },
+    { "from": "spectrum_extension/frontend/boot/", "to": "spectrum_extension/backend/background/", "type": "storage", "detail": "sessionKeepAliveEnabled (keep-alive switch); privacyConsentAccepted (the keep-alive waits for it)" },
     { "from": "spectrum_extension/frontend/preferences/", "to": "spectrum_extension/backend/background/", "type": "message", "detail": "DATA_UPDATED after a cache save; UPDATE_WORK_CHECK when the Background check switch or interval changes" },
     { "from": "spectrum_extension/frontend/materials/", "to": "spectrum_extension/backend/background/", "type": "message", "detail": "LOG_EVENT" },
     { "from": "spectrum_extension/frontend/boot/", "to": "spectrum_extension/frontend/content/", "type": "message", "detail": "chrome.tabs.sendMessage OPEN_FLOATING_PANEL; window.postMessage TOGGLE_SPECTRUM_PIN / CLOSE_SPECTRUM_FLOATING to the host page" },

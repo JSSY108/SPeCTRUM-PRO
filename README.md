@@ -45,8 +45,9 @@ Tired of navigating nested folders and disjointed course pages? SPeCTRUM Pro uni
   - One-click **Auto-Detect** and **Reset All** controls.
   - Per-course OCC override controls to customize individual classes.
 - **Attendance Background Automation**:
-  - Optional periodic background checking (10m, 15m, 30m, 60m).
-  - Desktop notifications when an active class attendance check-in window opens.
+  - Auto-attendance marks you Present in open sessions that need no PIN. It is off by default on new installs; earlier installs keep their setting. Only use it for classes you attend.
+  - While it is on, it checks around class times and re-scans every 30 minutes, 1, 2, 4 or 12 hours.
+  - Desktop notifications while it is on, when an open session needs a PIN.
 - **Academic Week Calibration**: Calibrate the Semester Week 1 start date for accurate week numbering across timelines and timetables.
 - **System Course Exclusions**: Cleanly hide non-academic portal courses (e.g., LEAP, Turnitin, Co-curriculum).
 - **Multilingual Support**: Instant live interface translation across **English**, **Bahasa Melayu (BM)**, and **Chinese (中文)**.
@@ -70,7 +71,7 @@ Tired of navigating nested folders and disjointed course pages? SPeCTRUM Pro uni
 
 - **Local-Only Sandbox**: Zero remote servers, zero external analytics, and zero telemetry.
 - **No Account Creation**: SPeCTRUM Pro functions exclusively through your existing browser session. Your student credentials/passwords are never requested, stored, or processed.
-- **Direct Connection**: All network calls connect exclusively to `spectrum.um.edu.my` and Microsoft SSO endpoints.
+- **Direct Connection**: The extension's own requests go only to `spectrum.um.edu.my` (and Microsoft SSO when SPeCTRUM redirects there). A wallpaper link you paste is loaded from the site you chose.
 - Read our full [Privacy Policy](PRIVACY.md).
 
 ---

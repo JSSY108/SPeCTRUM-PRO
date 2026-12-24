@@ -71,8 +71,8 @@ function makeArea(data, writes) {
   };
 }
 
-async function loadWorker({ store = {}, session = {}, responses = [], alarms: seededAlarms = [] } = {}) {
-  const data = { ...store };
+async function loadWorker({ store = {}, session = {}, responses = [], alarms: seededAlarms = [], consent = true } = {}) {
+  const data = { ...(consent ? { privacyConsentAccepted: true } : {}), ...store };
   const sessionData = { ...session };
   const localWrites = [];
   const sessionWrites = [];
@@ -426,4 +426,47 @@ test('listeners: only the keep-alive alarm runs it, and the switch re-arms the a
   await tick();
   assert.ok(env.alarm());
   assert.equal(env.fetchCalls.length, 0);
+});
+
+test('no consent: nothing armed at start, install or startup, and no request', async () => {
+  const env = await loadWorker({ store: { privacyConsentAccepted: false } });
+  assert.equal(env.startAlarm, undefined);
+  await env.listeners.installed[0]({ reason: 'install' });
+  assert.equal(env.alarm(), undefined);
+  await env.listeners.startup[0]();
+  assert.equal(env.alarm(), undefined);
+  await env.run('keepAliveRun()');
+  assert.equal(env.fetchCalls.length, 0);
+  assert.equal(env.alarm(), undefined);
+});
+
+test('consent granted: the storage listener arms about 1 minute out', async () => {
+  const env = await loadWorker({ store: { privacyConsentAccepted: false } });
+  env.data.privacyConsentAccepted = true;
+  for (const fn of env.listeners.changed) fn({ privacyConsentAccepted: { newValue: true } }, 'local');
+  await tick();
+  assert.equal(env.alarm().scheduledTime, NOW + 1 * MIN);
+});
+
+test('consent present but switch off: no alarm', async () => {
+  const env = await loadWorker({ store: { privacyConsentAccepted: true, sessionKeepAliveEnabled: false } });
+  assert.equal(env.startAlarm, undefined);
+  for (const fn of env.listeners.changed) fn({ privacyConsentAccepted: { newValue: true } }, 'local');
+  await tick();
+  assert.equal(env.alarm(), undefined);
+});
+
+test('consent never stored: no alarm and no request', async () => {
+  const env = await loadWorker({ consent: false });
+  assert.equal('privacyConsentAccepted' in env.data, false);
+  assert.equal(env.startAlarm, undefined);
+  await env.run('keepAliveRun()');
+  assert.equal(env.fetchCalls.length, 0);
+  assert.equal(env.alarm(), undefined);
+});
+
+test('storage read failure: keep-alive counts as off', async () => {
+  const env = await loadWorker();
+  env.run("chrome.storage.local.get = async () => { throw new Error('storage failure'); }");
+  assert.equal(await env.run('keepAliveIsEnabled()'), false);
 });

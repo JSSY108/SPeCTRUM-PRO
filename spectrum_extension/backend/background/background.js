@@ -55,13 +55,15 @@ async function appendBackgroundLog(category, message, details = null) {
   const now = new Date();
   const timeStr = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
   const dateStr = now.toISOString().slice(0, 10);
+  // Session keys must never reach the stored log or the console.
+  const redact = (s) => String(s).replace(/(sesskey["']?\s*[=:]\s*["']?)[A-Za-z0-9]+/gi, '$1***');
   const entry = {
     ts: Date.now(),
     timeStr,
     dateStr,
     category,
-    message,
-    details: details ? (typeof details === 'object' ? JSON.stringify(details) : String(details)) : ''
+    message: redact(message),
+    details: details ? redact(typeof details === 'object' ? JSON.stringify(details) : details) : ''
   };
 
   try {
@@ -73,19 +75,38 @@ async function appendBackgroundLog(category, message, details = null) {
   } catch (e) {
     console.warn('[SPeCTRUM Pro Background] Log write warning:', e);
   }
-  console.log(`[SPeCTRUM Pro Background] [${category}] ${message}`, details || '');
+  console.log(`[SPeCTRUM Pro Background] [${category}] ${entry.message}`, entry.details);
 }
 
+
+// A missing value on update or browser start can only come from an install made
+// before auto-attendance became off by default, when missing meant on.
+async function autoAttendanceFillMissing(isNewInstall) {
+  for (let attempt = 1; attempt <= 2; attempt++) {
+    try {
+      const stored = await chrome.storage.local.get(['autoAttendanceEnabled', 'privacyConsentAccepted']);
+      if (typeof stored.autoAttendanceEnabled === 'boolean') return;
+      // 'install' can be reported while stored data survived; accepted consent means an existing user.
+      const off = isNewInstall && stored.privacyConsentAccepted !== true;
+      await chrome.storage.local.set({ autoAttendanceEnabled: !off });
+      return;
+    } catch (e) {
+      if (attempt === 2) console.warn('[SPeCTRUM Pro] Could not fill the auto-attendance setting:', e?.message || e);
+    }
+  }
+}
 
 // Initialize alarms on install or startup
 chrome.runtime.onInstalled.addListener(async (details) => {
   console.log('[SPeCTRUM Pro] Extension installed/updated:', details.reason);
+  await autoAttendanceFillMissing(details.reason === 'install');
   await setupAlarm(true);
   await scheduleWorkCheck(true);
   await keepAliveArm({ force: true, delayMinutes: 1 });
 });
 
 chrome.runtime.onStartup.addListener(async () => {
+  await autoAttendanceFillMissing(false);
   await setupAlarm(true);
   await scheduleWorkCheck(true);
   await keepAliveArm({ force: true, delayMinutes: 1 });
@@ -128,17 +149,18 @@ function isSessionDone(sess, submissions, courseId) {
 }
 
 // When should the next check fire? Returns { when, reason } where `when` is an
-// absolute epoch timestamp, or { when: 0, reason: 'disabled' }.
+// absolute epoch timestamp, or { when: 0, reason: 'disabled' | 'unset' }.
 async function computeNextCheckPlan(nowMs = Date.now()) {
   const store = await chrome.storage.local.get({
-    autoAttendanceEnabled: true,
+    autoAttendanceEnabled: null,
     autoAttendanceInterval: DEFAULT_RESYNC_MINUTES,
     cachedAttendances: [],
     lastAttendanceSubmissions: {},
     attendanceRetryState: {}
   });
 
-  if (store.autoAttendanceEnabled === false) return { when: 0, reason: 'disabled' };
+  if (typeof store.autoAttendanceEnabled !== 'boolean') return { when: 0, reason: 'unset' };
+  if (!store.autoAttendanceEnabled) return { when: 0, reason: 'disabled' };
 
   const retryState = store.attendanceRetryState || {};
   const submissions = store.lastAttendanceSubmissions || {};
@@ -247,12 +269,17 @@ async function computeNextCheckPlan(nowMs = Date.now()) {
 // Arm the single one-shot alarm for the next useful moment.
 async function scheduleNextCheck() {
   try {
-    await chrome.alarms.clear(ALARM_NAME);
     const plan = await computeNextCheckPlan();
+    // Not stored yet: leave any alarm alone, the install/startup step stores it and reschedules.
+    if (plan.reason === 'unset') return { scheduled: false, reason: 'unset' };
+    await chrome.alarms.clear(ALARM_NAME);
 
     if (!plan.when) {
-      await chrome.storage.local.set({ nextAttendanceCheckAt: 0, nextAttendanceCheckReason: 'disabled' });
-      await appendBackgroundLog('Daemon:Schedule', '🛑 Daemon idle: Auto-attendance is disabled in preferences.');
+      const prev = await chrome.storage.local.get({ nextAttendanceCheckReason: '' });
+      if (prev.nextAttendanceCheckReason !== 'disabled') {
+        await chrome.storage.local.set({ nextAttendanceCheckAt: 0, nextAttendanceCheckReason: 'disabled' });
+        await appendBackgroundLog('Daemon:Schedule', '🛑 Daemon idle: Auto-attendance is disabled in preferences.');
+      }
       return { scheduled: false, reason: plan.reason };
     }
 
@@ -335,8 +362,8 @@ setupAlarm(false);
 // SPeCTRUM session keep-alive
 // ---------------------------------------------------------------------------
 // SPeCTRUM (Moodle) signs a user out after 3 idle hours. While the
-// "Stay signed in" preference is on, a separate one-shot alarm fires every
-// 20-30 minutes and calls core_session_touch with the sesskey (kept in
+// "Stay signed in" preference is on and the privacy dialog has been accepted, a
+// separate one-shot alarm fires every 20-30 minutes and calls core_session_touch with the sesskey (kept in
 // chrome.storage.session). It never opens a tab and never follows a redirect:
 // if the session is already gone we record it and slow down, we do not sign in.
 // The outcome of the latest run goes to sessionKeepAliveLast, not to the shared
@@ -351,10 +378,10 @@ let keepAliveLegacyKeyDropped = false;
 
 async function keepAliveIsEnabled() {
   try {
-    const data = await chrome.storage.local.get({ sessionKeepAliveEnabled: true });
-    return data.sessionKeepAliveEnabled !== false;
+    const data = await chrome.storage.local.get({ sessionKeepAliveEnabled: true, privacyConsentAccepted: false });
+    return data.sessionKeepAliveEnabled !== false && data.privacyConsentAccepted === true;
   } catch (e) {
-    return true;
+    return false;  // never contact the site when consent can't be confirmed
   }
 }
 
@@ -507,10 +534,12 @@ chrome.alarms.onAlarm.addListener(async (alarm) => {
   await keepAliveRun();
 });
 
-// Flipping the switch in the popup re-arms or clears the alarm right away.
+// Flipping the switch in the popup, or accepting the privacy dialog, re-arms or
+// clears the alarm right away.
 chrome.storage.onChanged.addListener((changes, area) => {
-  if (area !== 'local' || !changes.sessionKeepAliveEnabled) return;
-  keepAliveArm({ force: true });
+  if (area !== 'local') return;
+  if (changes.privacyConsentAccepted) keepAliveArm({ force: true, delayMinutes: 1 });
+  else if (changes.sessionKeepAliveEnabled) keepAliveArm({ force: true });
 });
 
 // Alarm listener: run one check, then re-arm for the next deadline.
@@ -908,7 +937,7 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
     return true;
   }
   if (message.type === 'CHECK_ATTENDANCE_NOW') {
-    runBackgroundAttendanceCheck()
+    runBackgroundAttendanceCheck({ manual: true })
       .then(async (results) => {
         await scheduleNextCheck();
         sendResponse({ success: true, results });
@@ -1038,8 +1067,7 @@ async function handleFetchFilePreview(fileUrl, retryCount = 0) {
 async function handleFormAttendanceSubmit(formAction, fields, takeUrl) {
   try {
     const postUrl = formAction || takeUrl;
-    console.log('[SPeCTRUM Pro Background] ▶ Submitting attendance form to:', postUrl);
-    console.log('[SPeCTRUM Pro Background] Form fields:', fields);
+    console.log('[SPeCTRUM Pro Background] ▶ Submitting attendance form to:', String(postUrl).split('?')[0]);
 
     const formData = new URLSearchParams();
     for (const key of Object.keys(fields || {})) {
@@ -1058,7 +1086,7 @@ async function handleFormAttendanceSubmit(formAction, fields, takeUrl) {
 
     const resText = await res.text();
     const finalUrl = res.url || '';
-    console.log('[SPeCTRUM Pro Background] POST Response HTTP:', res.status, 'Final URL:', finalUrl);
+    console.log('[SPeCTRUM Pro Background] POST Response HTTP:', res.status, 'Final URL:', finalUrl.split('?')[0]);
 
     const isSuccess = (finalUrl.includes('/mod/attendance/view.php') ||
                       /status:\s*(?:present|hadir)|attendance has been recorded|kehadiran anda telah direkodkan|sudah direkod|attendance has been taken/i.test(resText) ||
@@ -1238,18 +1266,18 @@ async function recordAttendanceSuccess(courseId, session, todayStr, courseName =
 }
 
 // Run background attendance check across enrolled courses
-async function runBackgroundAttendanceCheck() {
+async function runBackgroundAttendanceCheck(opts) {
   try {
     const stored = await chrome.storage.local.get({
       cachedCoursesData: [],
       cachedAttendances: [],
       courseOccs: {},
-      autoAttendanceEnabled: true,
+      autoAttendanceEnabled: false,
       lastAttendanceSubmissions: {},
       hiddenAttendanceIds: []
     });
 
-    if (!stored.autoAttendanceEnabled) return { skipped: true, reason: 'Disabled' };
+    if (stored.autoAttendanceEnabled !== true && !opts?.manual) return { skipped: true, reason: 'Disabled' };
 
     await chrome.storage.local.set({ lastAttendanceCheckTime: Date.now() });
 
