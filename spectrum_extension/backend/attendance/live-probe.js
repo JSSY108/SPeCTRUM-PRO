@@ -13,12 +13,28 @@
     }
   }
 
+  // Same-host test for pages that are read but need not be attendance pages.
+  // Returns the absolute URL to fetch, or ''. Fetch the returned string, never the input:
+  // an extension page resolves values like "https:other.host/x" differently.
+  function spectrumPageUrl(value) {
+    try {
+      const url = new URL(value, SPECTRUM_ORIGIN);
+      if (url.origin !== SPECTRUM_ORIGIN || url.username || url.password) return '';
+      return url.href;
+    } catch (e) {
+      return '';
+    }
+  }
+
   // Parse live attendance form directly from SPeCTRUM
   async function parseAttendanceFormDetails(takeUrl) {
     logDiag('Attendance:Submit', `[Form] Fetching live form from: ${takeUrl}`);
+    const notSpectrum = 'This attendance link does not point to SPeCTRUM, so it was not opened.';
+    const pageUrl = spectrumPageUrl(takeUrl);
+    if (!pageUrl) throw new Error(notSpectrum);
     let res;
     try {
-      res = await fetchWithTimeout(takeUrl, { credentials: 'include' }, 12000);
+      res = await fetchWithTimeout(pageUrl, { credentials: 'include' }, 12000);
     } catch (fetchErr) {
       if (await isSpectrumSsoRedirect()) {
         logDiag('Attendance:Submit', '[Form] 🔒 Redirected to SSO login.');
@@ -44,6 +60,7 @@
       logDiag('Attendance:Submit', `[Form] 🔒 User is NOT logged in. Redirected to: ${res.url}`);
       return { loginRequired: true };
     }
+    if (!spectrumPageUrl(res.url)) throw new Error(notSpectrum);
 
     let form = doc.querySelector('form[action*="attendance.php"], form[action*="take.php"], form.mform');
     if (!form || !form.querySelector('input[name="status"]')) {
@@ -53,10 +70,13 @@
 
     if (!form || !doc.querySelector('input[name="status"]')) {
       // Check if page has a link to submit attendance (e.g. if takeUrl was view.php)
-      const nestedTake = doc.querySelector('a[href*="attendance.php?sessid="], a[href*="take.php?sessid="], a.takeattendance');
-      if (nestedTake) {
-        let nestedUrl = nestedTake.getAttribute('href') || nestedTake.href;
-        if (nestedUrl.startsWith('/')) nestedUrl = `https://spectrum.um.edu.my${nestedUrl}`;
+      const nestedTakes = Array.from(doc.querySelectorAll('a[href*="attendance.php?sessid="], a[href*="take.php?sessid="], a.takeattendance'));
+      if (nestedTakes.length) {
+        // Skip links that are not SPeCTRUM attendance pages and use the first one that is.
+        const nestedUrl = nestedTakes
+          .map(a => spectrumAttendanceUrl(a.getAttribute('href') || a.href, SPECTRUM_ATT_FORM_PAGES))
+          .find(Boolean);
+        if (!nestedUrl) return { formNotFound: true, html };
         logDiag('Attendance:Submit', `[Form] Following nested take attendance link: ${nestedUrl}`);
         return parseAttendanceFormDetails(nestedUrl);
       }
@@ -64,9 +84,8 @@
       return { formNotFound: true, html };
     }
 
-    let formAction = form.getAttribute('action') || takeUrl;
-    if (formAction.startsWith('/')) formAction = `https://spectrum.um.edu.my${formAction}`;
-    else if (!formAction.startsWith('http')) formAction = `https://spectrum.um.edu.my/mod/attendance/${formAction}`;
+    const formAction = spectrumAttendanceUrl(form.getAttribute('action') || pageUrl, SPECTRUM_ATT_FORM_PAGES);
+    if (!formAction) return { formNotFound: true, html };
 
     const hasPasswordInput = form.querySelector('input[type="password"], input[name="studentpassword"], input[name="password"], input[name="qrpass"]') != null;
 
@@ -118,7 +137,7 @@
       fields,
       hasPasswordInput,
       presentValue,
-      sessid: fields['sessid'] || (takeUrl.match(/sessid=(\d+)/) || [])[1] || ''
+      sessid: fields['sessid'] || (pageUrl.match(/sessid=(\d+)/) || [])[1] || ''
     };
   }
 
@@ -168,8 +187,11 @@
   async function probeCourseAttendanceLive(courseId, attUrl, userOcc) {
     const startTime = performance.now();
     const origin = SPECTRUM_ORIGIN;
-    const targetUrl = attUrl || `${origin}/mod/attendance/index.php?id=${courseId}`;
-    logDiag('Attendance:Probe', `▶ [CID: ${courseId}] Probing live SPeCTRUM page: ${targetUrl}`);
+    const rawUrl = attUrl || `${origin}/mod/attendance/index.php?id=${courseId}`;
+    logDiag('Attendance:Probe', `▶ [CID: ${courseId}] Probing live SPeCTRUM page: ${rawUrl}`);
+    const notSpectrum = 'This attendance link does not point to SPeCTRUM, so it was not opened.';
+    const targetUrl = spectrumPageUrl(rawUrl);
+    if (!targetUrl) return { error: notSpectrum, refused: true };
 
     try {
       const res = await fetchWithTimeout(targetUrl, { credentials: 'include' }, 10000);
@@ -180,6 +202,7 @@
         logDiag('Attendance:Probe', `[CID: ${courseId}] 🔒 User is NOT logged in or session expired. Redirected to: ${res.url}`);
         return { loginRequired: true };
       }
+      if (!spectrumPageUrl(res.url)) return { error: notSpectrum, refused: true };
 
       const html = await res.text();
       const parser = new DOMParser();
@@ -195,7 +218,7 @@
         const hasTakeText = /submit attendance|hantar kehadiran|rekod kehadiran|take attendance/i.test(text);
         const hasTakeClass = a.classList.contains('takeattendance');
 
-        if (isTakeHref && (hasTakeText || hasTakeClass)) {
+        if (isTakeHref && (hasTakeText || hasTakeClass) && spectrumAttendanceUrl(href, SPECTRUM_ATT_FORM_PAGES)) {
           takeEl = a;
           break;
         }
@@ -216,13 +239,7 @@
         }
       }
 
-      let rawTakeUrl = takeEl ? (takeEl.getAttribute('href') || takeEl.href || '').replace(/&amp;/g, '&') : '';
-      let fullTakeUrl = '';
-      if (rawTakeUrl) {
-        if (rawTakeUrl.startsWith('/')) fullTakeUrl = `${origin}${rawTakeUrl}`;
-        else if (rawTakeUrl.startsWith('http')) fullTakeUrl = rawTakeUrl;
-        else fullTakeUrl = `${origin}/mod/attendance/${rawTakeUrl}`;
-      }
+      const fullTakeUrl = takeEl ? spectrumAttendanceUrl(takeEl.getAttribute('href') || takeEl.href, SPECTRUM_ATT_FORM_PAGES) : '';
 
       const totalElapsed = Math.round(performance.now() - startTime);
       logDiag('Attendance:Probe', `[CID: ${courseId}] Probe result in ${totalElapsed}ms: activeSession=${Boolean(fullTakeUrl)}, alreadyPresent=${alreadyPresent}, takeUrl="${fullTakeUrl}"`);
@@ -388,6 +405,14 @@
         btn.disabled = false;
         alert('SPeCTRUM session expired. Please log in to SPeCTRUM first.');
         chrome.tabs.create({ url: 'https://spectrum.um.edu.my/login/index.php' });
+        return;
+      }
+
+      // A refused address is not the same as "no session open yet".
+      if (probeRes.refused) {
+        btn.innerHTML = origHtml;
+        btn.disabled = false;
+        alert(probeRes.error);
         return;
       }
 

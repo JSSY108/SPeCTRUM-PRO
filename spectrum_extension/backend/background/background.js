@@ -742,10 +742,32 @@ async function handleFetchFilePreview(fileUrl, retryCount = 0) {
   }
 }
 
+// Attendance pages are only opened, and forms only posted, on SPeCTRUM.
+// Keep in sync with spectrumAttendanceUrl in backend/fetchers/attendance.js.
+const WORKER_ATT_PAGES = ['attendance', 'take', 'view'];
+const WORKER_ATT_FORM_PAGES = ['attendance', 'take'];
+
+// Returns the absolute URL if raw is one of the listed attendance pages, else ''.
+function workerAttendanceUrl(raw, pages) {
+  try {
+    const value = String(raw || '').trim().replace(/&amp;/g, '&');
+    const url = new URL(value, 'https://spectrum.um.edu.my/mod/attendance/');
+    if (url.origin !== 'https://spectrum.um.edu.my' || url.username || url.password) return '';
+    const page = url.pathname.match(/^\/mod\/attendance\/(attendance|take|view)\.php$/);
+    return page && pages.includes(page[1]) ? url.href : '';
+  } catch (e) {
+    return '';
+  }
+}
+
 // Robust Background Attendance Form Submitter (Bypasses popup CORS redirect constraints)
 async function handleFormAttendanceSubmit(formAction, fields, takeUrl) {
   try {
-    const postUrl = formAction || takeUrl;
+    const postUrl = workerAttendanceUrl(formAction || takeUrl, WORKER_ATT_FORM_PAGES);
+    if (!postUrl) {
+      await appendBackgroundLog('Attendance:ManualSubmit', '❌ Attendance form is not on SPeCTRUM; nothing was sent.');
+      return { success: false, error: 'This attendance form does not belong to SPeCTRUM, so nothing was sent.' };
+    }
     console.log('[SPeCTRUM Pro Background] ▶ Submitting attendance form to:', String(postUrl).split('?')[0]);
 
     const formData = new URLSearchParams();
@@ -1294,7 +1316,8 @@ async function checkCourseAttendance(courseId, courseName, userOcc, hiddenAttend
     else if (!u.startsWith('http')) u = `https://spectrum.um.edu.my/mod/attendance/${u}`;
 
     u = u.split('#')[0];
-    if (u.includes('/mod/attendance/') && !attLinks.includes(u)) {
+    u = workerAttendanceUrl(u, WORKER_ATT_PAGES);
+    if (u && !attLinks.includes(u)) {
       attLinks.push(u);
     }
   }
@@ -1316,6 +1339,7 @@ async function checkCourseAttendance(courseId, courseName, userOcc, hiddenAttend
         }
         const attRes = await fetch(fullAttUrl, { credentials: 'include' });
         if (!attRes.ok || attRes.url.includes('/login/')) continue;
+        if (!workerAttendanceUrl(attRes.url, WORKER_ATT_PAGES)) continue;
         const attHtml = await attRes.text();
 
         // Check for genuine "Submit attendance" link
@@ -1343,7 +1367,9 @@ async function checkCourseAttendance(courseId, courseName, userOcc, hiddenAttend
           const hasTakeText = /submit attendance|hantar kehadiran|rekod kehadiran|take attendance/i.test(text);
 
           if (hasTakeClass || hasTakeText) {
-            fullTakeUrl = rawHref;
+            const safeUrl = workerAttendanceUrl(rawHref, WORKER_ATT_FORM_PAGES);
+            if (!safeUrl) continue;
+            fullTakeUrl = safeUrl;
             const sid = rawHref.match(/sessid=(\d+)/);
             if (sid) sessid = sid[1];
 
@@ -1358,14 +1384,6 @@ async function checkCourseAttendance(courseId, courseName, userOcc, hiddenAttend
         }
 
         if (!fullTakeUrl) continue;
-
-        if (fullTakeUrl.startsWith('attendance.php') || fullTakeUrl.startsWith('take.php')) {
-          fullTakeUrl = `https://spectrum.um.edu.my/mod/attendance/${fullTakeUrl}`;
-        } else if (fullTakeUrl.startsWith('/')) {
-          fullTakeUrl = `https://spectrum.um.edu.my${fullTakeUrl}`;
-        } else if (!fullTakeUrl.startsWith('http')) {
-          fullTakeUrl = `https://spectrum.um.edu.my/mod/attendance/${fullTakeUrl}`;
-        }
 
         // Verify scheduled time window: if session has scheduled time, verify class has started!
         if (sessionRowTime && !isSessionWindowActive(sessionRowTime, currentMinutes)) {
@@ -1389,6 +1407,7 @@ async function checkCourseAttendance(courseId, courseName, userOcc, hiddenAttend
           continue;
         }
         if (!formRes.ok || formRes.url.includes('/login/')) continue;
+        if (!workerAttendanceUrl(formRes.url, WORKER_ATT_PAGES)) continue;
         const formHtml = await formRes.text();
 
         // Check if attendance is already recorded on page
@@ -1504,8 +1523,11 @@ async function checkCourseAttendance(courseId, courseName, userOcc, hiddenAttend
 async function submitAttendance(takeUrl, statusId, sesskey, password = '', courseName = '') {
   try {
     if (!takeUrl) return false;
-    let fullTakeUrl = takeUrl.startsWith('http') ? takeUrl : `https://spectrum.um.edu.my/mod/attendance/${takeUrl}`;
-    fullTakeUrl = fullTakeUrl.replace(/&amp;/g, '&');
+    const fullTakeUrl = workerAttendanceUrl(takeUrl, WORKER_ATT_PAGES);
+    if (!fullTakeUrl) {
+      await appendBackgroundLog('Attendance:AutoSubmit', '❌ Attendance link is not on SPeCTRUM; nothing was sent.');
+      return false;
+    }
 
     await appendBackgroundLog('Attendance:AutoSubmit', `[${courseName || 'Class'}] Fetching live form from: ${fullTakeUrl}`);
 
@@ -1513,6 +1535,10 @@ async function submitAttendance(takeUrl, statusId, sesskey, password = '', cours
     const formRes = await fetch(fullTakeUrl, { credentials: 'include', redirect: 'follow' });
     if (!formRes.ok || formRes.url.includes('/login/')) {
       await appendBackgroundLog('Attendance:AutoSubmit', `❌ HTTP ${formRes.status} or login redirect on ${fullTakeUrl}`);
+      return false;
+    }
+    if (!workerAttendanceUrl(formRes.url, WORKER_ATT_PAGES)) {
+      await appendBackgroundLog('Attendance:AutoSubmit', '❌ Attendance link is not on SPeCTRUM; nothing was sent.');
       return false;
     }
 
@@ -1543,9 +1569,11 @@ async function submitAttendance(takeUrl, statusId, sesskey, password = '', cours
 
     // Extract form action URL
     const actionMatch = formSnippet.match(/action=["']([^"']+)["']/i);
-    let postUrl = actionMatch ? actionMatch[1].replace(/&amp;/g, '&') : fullTakeUrl.split('?')[0];
-    if (postUrl.startsWith('/')) postUrl = `https://spectrum.um.edu.my${postUrl}`;
-    else if (!postUrl.startsWith('http')) postUrl = `https://spectrum.um.edu.my/mod/attendance/${postUrl}`;
+    const postUrl = workerAttendanceUrl(actionMatch ? actionMatch[1] : fullTakeUrl.split('?')[0], WORKER_ATT_FORM_PAGES);
+    if (!postUrl) {
+      await appendBackgroundLog('Attendance:AutoSubmit', '❌ Attendance form does not post to SPeCTRUM; nothing was sent.');
+      return false;
+    }
 
     // Extract all hidden inputs (CRITICAL: Moodle QuickForm requires _qf__..., sesskey, sessid, etc.)
     const fields = {};
