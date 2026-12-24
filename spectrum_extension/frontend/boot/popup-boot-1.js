@@ -625,6 +625,16 @@ function popupBoot1() {
     } else if (validModes.includes(currentFullTabMode)) {
       initialMode = currentFullTabMode;
     }
+    // ?item= is read once, then dropped so that a reload doesn't reopen it. It is only compared with known ids.
+    const itemParam = urlParams.get('item');
+    if (itemParam !== null) {
+      if (initialMode === 'due') duPendingItemId = itemParam;
+      try {
+        const url = new URL(window.location.href);
+        url.searchParams.delete('item');
+        window.history.replaceState(window.history.state, '', url.search);
+      } catch (e) {}
+    }
     setFullTabMode(initialMode);
   }
 
@@ -660,6 +670,14 @@ function popupBoot1() {
 
   // Document-level delegation for assignment/attendance deletion and restoration
   document.addEventListener('click', async (e) => {
+    const btnOpenDue = e.target.closest('[data-open-due-item]');
+    if (btnOpenDue) {
+      e.preventDefault();
+      e.stopPropagation();
+      openDueItem(btnOpenDue.dataset.openDueItem);
+      return;
+    }
+
     const btnTestDetails = e.target.closest('.btn-test-details');
     if (btnTestDetails) {
       e.preventDefault();

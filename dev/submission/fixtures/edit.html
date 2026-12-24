@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html><head><title>Edit submission</title></head>
+<body onload="void 0">
+<div role="main">
+<form method="post" action="https://spectrum.um.edu.my/mod/assign/view.php" onsubmit="return true">
+<input type="hidden" name="lastmodified" value="{{MODIFIED}}">
+<input type="hidden" name="id" value="{{CMID}}">
+<input type="hidden" name="userid" value="9001">
+<input type="hidden" name="action" value="savesubmission">
+<input type="hidden" name="sesskey" value="{{SESSKEY}}">
+<input type="hidden" name="_qf__mod_assign_submission_form" value="1">
+<input type="hidden" name="mform_isexpanded_id_submissionheader" value="1">
+{{EXTRA}}{{TEXT}}{{FILEAREA}}{{STATEMENT}}
+<input type="submit" name="submitbutton" value="Save changes" onclick="this.blur()">
+<input type="submit" name="cancel" value="Cancel">
+</form>
+</div>
+{{SCRIPT}}
+</body></html>

@@ -33,6 +33,7 @@ All accessed and collected data is handled **strictly locally on the user's devi
 - **Deadlines & Timetable Visualizer:** Aggregating assignment due dates, forum announcements, and weekly class schedules into unified, accessible calendar views.
 - **Course Material Downloads:** Previewing local course documents (PDF, PPTX, DOCX) and saving selected lecture materials directly into your local Downloads folder via `chrome.downloads`.
 - **Attendance Monitoring:** Detecting open check-in windows, sending optional local desktop notifications (`notifications`), and submitting attendance check-ins on your behalf when initiated by you or configured in Auto-Attendance settings (`alarms`).
+- **Assignment Submission:** When you choose to submit an assignment, the files you pick and any online text you type go straight from your browser to SPeCTRUM. The extension does not store them or send them anywhere else.
 - **No Commercial Exploitation or Telemetry:** User data is **never** used for advertising, marketing, profiling, monetization, credit scoring, or training artificial intelligence models. No analytics, tracking pixels, or third-party telemetry libraries are embedded in the extension.
 - **Limited Use Policy Compliance:** Our use and handling of information received from Chrome APIs adheres strictly to the Chrome Web Store User Data Policy, including the Limited Use requirements.
 
@@ -54,8 +55,9 @@ All accessed and collected data is handled **strictly locally on the user's devi
 ## 4. User Data Sharing and List of All Third Parties
 
 - **Zero Third-Party Sharing:** SPeCTRUM Pro **does not share, sell, rent, license, or disclose user data to any third party**.
+- **Files and Text You Submit:** Assignment files and online text that you choose to submit are sent directly from your browser to SPeCTRUM. They are not stored by the extension or sent anywhere else.
 - **Comprehensive List of All Communicated Parties:**
-  - **Universiti Malaya SPeCTRUM Portal (`https://spectrum.um.edu.my`) — The Only External Endpoint:** The extension communicates **exclusively and directly** with Universiti Malaya's official server over HTTPS to synchronize course content and attendance. No intermediary, proxy, or third-party API is involved.
+  - **Universiti Malaya SPeCTRUM Portal (`https://spectrum.um.edu.my`) — The Only External Endpoint:** The extension communicates **exclusively and directly** with Universiti Malaya's official server over HTTPS to synchronize course content and attendance, and to submit the assignments you choose to submit. No intermediary, proxy, or third-party API is involved.
   - **Third Parties / Vendors / Advertisers / Cloud Hosts:** **None.** No user data is transmitted to any third party.
 
 ---
