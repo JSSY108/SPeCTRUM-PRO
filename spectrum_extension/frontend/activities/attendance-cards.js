@@ -168,9 +168,10 @@
     ];
 
     for (const raw of candidateUrls) {
-      if (raw && typeof raw === 'string' && raw.includes('spectrum.um.edu.my')) {
+      const page = typeof raw === 'string' && raw ? spectrumAttendanceUrl(raw, SPECTRUM_ATT_PAGES) : '';
+      if (page) {
         try {
-          const u = new URL(raw, 'https://spectrum.um.edu.my');
+          const u = new URL(page);
           if (u.pathname.includes('/mod/attendance/view.php')) {
             u.searchParams.set('view', '5');
             return u.toString();
@@ -379,8 +380,9 @@
     // 5. Action / Status Routing
     const rawAttId = att.id || sessionData.cardId || sessionData.attId || (att.cmid ? `att_${att.courseId || ''}_${att.cmid}` : '') || (att.attUrl ? (att.attUrl.match(/id=(\d+)/) || [])[1] : '') || '';
     const cid = att.courseId || sessionData.cid || '';
-    const takeUrl = sessionData.takeUrl || att.activeSession?.takeUrl || att.attUrl || 'https://spectrum.um.edu.my';
-    const attPageUrl = att.attUrl || takeUrl || (cid ? `https://spectrum.um.edu.my/course/view.php?id=${cid}` : 'https://spectrum.um.edu.my');
+    const safeUrl = (raw) => (raw ? spectrumAttendanceUrl(raw, SPECTRUM_ATT_PAGES) : '');
+    const takeUrl = safeUrl(sessionData.takeUrl) || safeUrl(att.activeSession?.takeUrl) || safeUrl(att.attUrl) || 'https://spectrum.um.edu.my';
+    const attPageUrl = safeUrl(att.attUrl) || takeUrl || (cid ? `https://spectrum.um.edu.my/course/view.php?id=${cid}` : 'https://spectrum.um.edu.my');
     const sesskey = sessionData.sesskey || att.activeSession?.sesskey || '';
     const statusId = sessionData.statusId || att.activeSession?.presentStatusId || '';
     const subType = sessionData.subType || att.subType || '';

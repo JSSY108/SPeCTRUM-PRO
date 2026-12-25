@@ -425,9 +425,9 @@ test('C8 a scheme-without-slashes address is only ever requested from SPeCTRUM',
   for (const raw of ['https:evil.example/attendance.php?sessid=1', 'https:/evil.example/attendance.php?sessid=1']) {
     for (const run of [(p) => p.parseAttendanceFormDetails(raw), (p) => p.probeCourseAttendanceLive('10', raw, '')]) {
       const net = network();
-      await run(loadPopup(net));
-      assert.equal(net.requests.length, 1);
-      assert.ok(net.requests[0].url.startsWith(`${MO}/`), `requested ${net.requests[0].url}`);
+      // The form reader takes attendance pages only, so it may refuse without requesting.
+      await run(loadPopup(net)).catch((e) => assert.match(e.message, NOT_SPECTRUM));
+      for (const r of net.requests) assert.ok(r.url.startsWith(`${MO}/`), `requested ${r.url}`);
     }
   }
 });
@@ -468,4 +468,197 @@ test('a refused address is reported, not shown as "not open yet"', async () => {
   assert.equal(alerts.length, 1);
   assert.match(alerts[0], NOT_SPECTRUM);
   assert.equal(btn.innerHTML, 'Attend');
+});
+
+// ---------------------------------------------------------------------------
+// Poisoned cache records, on-page auto-submit, secrets in logs
+// ---------------------------------------------------------------------------
+
+const src = (rel) => fs.readFileSync(path.join(EXT, rel), 'utf8').replace(/\r\n/g, '\n');
+// One function cut out of a file whose other code needs a real page.
+const cut = (text, from, to) => {
+  const start = text.indexOf(from);
+  const end = text.indexOf(to, start);
+  assert.ok(start >= 0 && end > start, `${from} found`);
+  return text.slice(start, end + to.length);
+};
+
+const POISON = [
+  `${EVIL}/mod/attendance/view.php?id=5`,
+  'https://spectrum.um.edu.my.evil.example/mod/attendance/view.php?id=5',
+  'https:evil.example/mod/attendance/view.php?id=5',
+  `${EVIL}/mod/attendance/view.php?x=spectrum.um.edu.my`,
+  `${MO}/user/edit.php?x=/mod/attendance/view.php`,
+  'http://spectrum.um.edu.my/mod/attendance/view.php?id=5'
+];
+const RELATIVE = ['view.php?id=5', '/mod/attendance/view.php?id=5'];
+
+function sanitize(list) {
+  const ctx = vm.createContext({ URL, formatDateKey: () => TODAY, logDiag() {} });
+  vm.runInContext(FETCHER_SRC, ctx);
+  vm.runInContext(cut(src('frontend/preferences/preferences-and-consent.js'),
+    'function sanitizeAttendances(list)', 'return dedupedList;\n  }'), ctx);
+  return ctx.sanitizeAttendances(list);
+}
+
+test('cache: a record with a planted attUrl is dropped', () => {
+  for (const attUrl of POISON) assert.equal(sanitize([{ courseId: '10', attUrl }]).length, 0, attUrl);
+});
+
+test('cache: genuine, relative and address-less records are kept', () => {
+  for (const attUrl of [VIEW, ...RELATIVE, '', undefined]) {
+    assert.equal(sanitize([{ courseId: '10', attUrl }]).length, 1, String(attUrl));
+  }
+});
+
+test('cache: a planted takeUrl clears the open session only', () => {
+  for (const takeUrl of [...POISON, VIEW]) {
+    const [att] = sanitize([{ courseId: '10', attUrl: VIEW, activeSession: { takeUrl } }]);
+    assert.equal(att.activeSession, null, takeUrl);
+  }
+  const [att] = sanitize([{ courseId: '10', attUrl: VIEW, activeSession: { takeUrl: TAKE } }]);
+  assert.equal(att.activeSession.takeUrl, TAKE);
+});
+
+function loadCards() {
+  const ctx = vm.createContext({
+    URL, Date: FakeDate, formatDateKey: () => TODAY, t: (_a, k) => k,
+    popupEscapeHtml: (x) => String(x), popupCleanSingleCourseCode: (x) => x, cleanOccNumber: (x) => x,
+    courseOccs: {}, defaultOcc: '1', MINI_ICONS: {}, getAttendanceTypeInfo: () => ({})
+  });
+  vm.runInContext(FETCHER_SRC, ctx);
+  vm.runInContext(src('frontend/activities/attendance-cards.js'), ctx);
+  return ctx;
+}
+
+test('cards: no link or data attribute carries a planted address', () => {
+  const cards = loadCards();
+  for (const bad of POISON) {
+    const att = { id: 'a', courseId: '10', courseCode: 'WIA1002', attUrl: bad, activeSession: { takeUrl: bad } };
+    for (const extra of [{}, { isLive: true }, { isVerified: true }]) {
+      const html = JSON.stringify(cards.popupComputeAttendanceCardViewModel(att, { takeUrl: bad, attPageUrl: bad, ...extra }));
+      assert.ok(!html.includes(bad), `${bad} in card`);
+    }
+    assert.ok(!cards.resolveAttendanceView5Url(att).includes(bad.split('?')[0] + '?'), bad);
+  }
+  assert.equal(cards.resolveAttendanceView5Url({ attUrl: 'view.php?id=5' }), `${VIEW}&view=5`);
+});
+
+test('openers: a planted takeUrl opens the SPeCTRUM home page instead', async () => {
+  for (const [takeUrl, opened] of [[`${EVIL}/attendance.php`, MO], [TAKE, TAKE]]) {
+    for (const parsed of [{ formNotFound: true }, { presentValue: '7', fields: {} }]) {
+      const tabs = [];
+      const ctx = vm.createContext({
+        URL, logDiag() {}, alert() {}, confirm: () => true,
+        parseAttendanceFormDetails: async () => parsed,
+        submitAttendanceDirect: async () => false,
+        chrome: {
+          tabs: { create: (o) => tabs.push(o.url) },
+          runtime: { sendMessage: (_m, cb) => cb({ success: false }) }
+        }
+      });
+      vm.runInContext(FETCHER_SRC, ctx);
+      vm.runInContext(src('backend/attendance/auto-take-and-submit.js'), ctx);
+      await ctx.submitCourseAttendance({ activeSession: { takeUrl } });
+      assert.deepEqual(tabs, [opened]);
+    }
+  }
+});
+
+test('form reader: only attendance pages are read', async () => {
+  const other = `${MO}/user/edit.php?id=1`;
+  const net = network();
+  await assert.rejects(loadPopup(net).parseAttendanceFormDetails(other), NOT_SPECTRUM);
+  assert.deepEqual(net.requests, []);
+  const moved = network([[get(TAKE), () => response(other, formPage(POST_URL))]]);
+  await assert.rejects(loadPopup(moved).parseAttendanceFormDetails(TAKE), NOT_SPECTRUM);
+});
+
+async function onPage(href, { action = null, formaction = null } = {}) {
+  const result = { clicked: 0, checked: false, lookups: 0 };
+  const attrs = (values) => ({ getAttribute: (n) => (n in values ? values[n] : null) });
+  const radio = { id: 's1', closest: () => null, dispatchEvent() {}, set checked(v) { result.checked = v; } };
+  const button = { ...attrs(formaction === null ? {} : { formaction }), click: () => { result.clicked++; } };
+  const form = {
+    ...attrs(action === null ? {} : { action }),
+    querySelectorAll: (sel) => (sel.includes('formaction') ? (formaction === null ? [] : [button]) : [radio]),
+    querySelector: (sel) => (sel.includes('submit') ? button : null)
+  };
+  const ctx = vm.createContext({
+    URL, Event: class {}, setTimeout: (fn) => fn(), console: { log() {}, warn() {} },
+    window: { location: { href } },
+    document: {
+      querySelector: (sel) => { if (sel.startsWith('label')) return { textContent: 'Present' }; result.lookups++; return form; },
+      querySelectorAll: () => [], createElement: () => ({ style: {} }), body: { appendChild() {}, innerText: '' }
+    },
+    chrome: { storage: { local: { get: (_k, cb) => cb({ autoAttendanceEnabled: true }) } }, runtime: { sendMessage() {} } }
+  });
+  vm.runInContext(cut(src('frontend/content/content.js'),
+    'async function handleAttendancePage()', '\n  // Auto-scroll and highlight module'), ctx);
+  await ctx.handleAttendancePage();
+  return result;
+}
+
+const ON_PAGE = `${MO}/mod/attendance/attendance.php?sessid=42`;
+
+test('content script: genuine pages and form actions still auto-submit', async () => {
+  for (const href of [ON_PAGE, `${MO}/mod/attendance/take.php?id=5`]) {
+    for (const action of [null, '', 'attendance.php', POST_URL]) {
+      assert.equal((await onPage(href, { action })).clicked, 1, `${href} ${action}`);
+    }
+  }
+});
+
+test('content script: other pages that mention attendance.php are left alone', async () => {
+  for (const href of [
+    `${MO}/page.php?x=/mod/attendance/attendance.php`,
+    `${MO}/x/mod/attendance/attendance.php`,
+    `${EVIL}/mod/attendance/attendance.php`,
+    'http://spectrum.um.edu.my/mod/attendance/attendance.php'
+  ]) {
+    assert.deepEqual(await onPage(href), { clicked: 0, checked: false, lookups: 0 }, href);
+  }
+});
+
+test('content script: a form or button that posts elsewhere is never touched', async () => {
+  for (const bad of [`${EVIL}/collect`, `${MO}/user/edit.php`, `${MO}/mod/attendance/view.php?id=5`,
+    'https:evil.example/attendance.php', '//evil.example/mod/attendance/attendance.php']) {
+    for (const where of [{ action: bad }, { action: POST_URL, formaction: bad }]) {
+      const r = await onPage(ON_PAGE, where);
+      assert.equal(r.clicked, 0, JSON.stringify(where));
+      assert.equal(r.checked, false, JSON.stringify(where));
+    }
+  }
+});
+
+const SECRETS = 'sesskey=SK9SECRET&qrpass=QR9SECRET&studentpassword=PIN9SECRET';
+
+test('logs: popup diagnostics mask sesskey, qrpass and the PIN', () => {
+  for (const [file, end] of [['popup/modules/utils.js', 'console.log(`[SPeCTRUM Pro] ${line}`);'],
+    ['frontend/core/csp-diagnostics.js', 'console.log(`[SPeCTRUM Pro] ${line}`);']]) {
+    const lines = [];
+    const ctx = vm.createContext({ diagLogs: [], console: { log: (l) => lines.push(l) } });
+    vm.runInContext(cut(src(file), 'function logDiag(', end) + '\n}', ctx);
+    ctx.logDiag('X', `open ${TAKE}&${SECRETS}`, { studentpassword: 'PIN9SECRET', qrpass: 'QR9SECRET' });
+    assert.ok(!/SECRET|REALKEY123/.test(lines.join()), lines.join());
+  }
+});
+
+test('logs: the worker never prints or stores sesskey, qrpass or the PIN', async () => {
+  const take = `${MO}/mod/attendance/attendance.php?sessid=42&${SECRETS}`;
+  const ends = [
+    [[get(take), () => response(`${MO}/login/index.php`)]],
+    [[get(take), (u) => response(u, '<form><input type="radio" name="status" value="1"></form>')]],
+    [[get(take), (u) => response(u, formPage(`${POST_URL}?${SECRETS}`))], [post(), () => response(`${VIEW}&${SECRETS}`, 'recorded')]]
+  ];
+  for (const [i, routes] of ends.entries()) {
+    const worker = loadWorker(network(routes));
+    const printed = [];
+    for (const k of ['log', 'warn', 'error']) worker.ctx.console[k] = (...a) => printed.push(a.join(' '));
+    await worker.call(`submitAttendance(${JSON.stringify(take)}, '${i === 1 ? '' : '7'}', 'REALKEY123', '', '')`);
+    await worker.call(`appendBackgroundLog('X', ${JSON.stringify(SECRETS)}, { studentpassword: 'PIN9SECRET' })`);
+    const all = printed.join() + JSON.stringify(worker.data.autoAttendanceLogs);
+    assert.ok(!/SECRET|REALKEY123/.test(all), all);
+    assert.ok(all.includes('sessid'), 'the session is still identified');
+  }
 });

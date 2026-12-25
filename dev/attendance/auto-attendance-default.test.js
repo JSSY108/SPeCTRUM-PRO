@@ -254,6 +254,7 @@ async function openAttendancePage(store) {
   assert.ok(start >= 0 && end > start, 'handler found in content.js');
   let formLookups = 0;
   const ctx = vm.createContext({
+    URL,
     window: { location: { href: 'https://spectrum.um.edu.my/mod/attendance/attendance.php?sessid=1' } },
     document: { querySelector: () => { formLookups++; return null; } },
     chrome: { storage: { local: makeArea({ ...store }) }, runtime: { sendMessage() {} } },

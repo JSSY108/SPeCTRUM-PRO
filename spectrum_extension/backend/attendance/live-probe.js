@@ -30,7 +30,7 @@
   async function parseAttendanceFormDetails(takeUrl) {
     logDiag('Attendance:Submit', `[Form] Fetching live form from: ${takeUrl}`);
     const notSpectrum = 'This attendance link does not point to SPeCTRUM, so it was not opened.';
-    const pageUrl = spectrumPageUrl(takeUrl);
+    const pageUrl = spectrumAttendanceUrl(takeUrl, SPECTRUM_ATT_PAGES);
     if (!pageUrl) throw new Error(notSpectrum);
     let res;
     try {
@@ -60,7 +60,7 @@
       logDiag('Attendance:Submit', `[Form] 🔒 User is NOT logged in. Redirected to: ${res.url}`);
       return { loginRequired: true };
     }
-    if (!spectrumPageUrl(res.url)) throw new Error(notSpectrum);
+    if (!spectrumAttendanceUrl(res.url, SPECTRUM_ATT_PAGES)) throw new Error(notSpectrum);
 
     let form = doc.querySelector('form[action*="attendance.php"], form[action*="take.php"], form.mform');
     if (!form || !form.querySelector('input[name="status"]')) {

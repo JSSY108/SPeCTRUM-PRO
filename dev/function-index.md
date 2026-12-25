@@ -18,7 +18,7 @@ Output is deterministic (sorted, no timestamps).
 | metric | count |
 |---|---|
 | files indexed | 85 |
-| functions listed | 616 |
+| functions listed | 617 |
 | window.* exports listed | 141 |
 | parse errors | 0 |
 
@@ -53,20 +53,20 @@ Lines: 564
 
 ### backend/background/background.js
 
-Lines: 1685
+Lines: 1696
 
 | name | line | where |
 |---|---|---|
 | appendBackgroundLog | 33 | top-level |
 | autoAttendanceFillMissing | 63 | top-level |
 | bumpRetryState | 283 | top-level |
-| checkCourseAttendance | 1295 | top-level |
+| checkCourseAttendance | 1306 | top-level |
 | computeNextCheckPlan | 132 | top-level |
-| findPresentStatusIdInHtml | 1246 | top-level |
+| findPresentStatusIdInHtml | 1257 | top-level |
 | handleFetchFilePreview | 642 | top-level |
-| handleFormAttendanceSubmit | 764 | top-level |
+| handleFormAttendanceSubmit | 775 | top-level |
 | isSessionDone | 122 | top-level |
-| isSessionWindowActive | 903 | top-level |
+| isSessionWindowActive | 914 | top-level |
 | keepAliveArm | 370 | top-level |
 | keepAliveClearSesskey | 400 | top-level |
 | keepAliveFetchSesskey | 406 | top-level |
@@ -76,17 +76,18 @@ Lines: 1685
 | keepAliveRun | 456 | top-level |
 | keepAliveTouch | 423 | top-level |
 | localDateKey | 99 | top-level |
-| parseSessionTimeRange | 836 | top-level |
-| recordAttendanceSuccess | 917 | top-level |
+| parseSessionTimeRange | 847 | top-level |
+| recordAttendanceSuccess | 928 | top-level |
 | resyncIntervalMinutes | 111 | top-level |
-| runBackgroundAttendanceCheck | 970 | top-level |
+| runBackgroundAttendanceCheck | 981 | top-level |
 | scheduleNextCheck | 249 | top-level |
 | sessionSlotKey | 118 | top-level |
 | setupAlarm | 325 | top-level |
-| showDesktopNotification | 1673 | top-level |
+| showDesktopNotification | 1684 | top-level |
 | startOfDayMs | 105 | top-level |
-| submitAttendance | 1523 | top-level |
+| submitAttendance | 1534 | top-level |
 | workerAttendanceUrl | 751 | top-level |
+| workerLogUrl | 764 | top-level |
 
 ### backend/background/timeedit-reconnect.js
 
@@ -413,16 +414,16 @@ Lines: 169
 
 ### frontend/activities/attendance-cards.js
 
-Lines: 706
+Lines: 708
 
 | name | line | where |
 |---|---|---|
 | computeFallbackStatsFromSessions | 85 | top-level |
-| getEventStartTimeMinutes | 654 | top-level |
-| popupComputeAttendanceCardViewModel | 209 | top-level |
+| getEventStartTimeMinutes | 656 | top-level |
+| popupComputeAttendanceCardViewModel | 210 | top-level |
 | popupParseTimeRangeRobust | 6 | top-level |
-| popupRenderUnifiedAttendanceCardHtml | 588 | top-level |
-| renderScopedAttendanceCard | 642 | top-level |
+| popupRenderUnifiedAttendanceCardHtml | 590 | top-level |
+| renderScopedAttendanceCard | 644 | top-level |
 | resolveAttendanceTone | 134 | top-level |
 | resolveAttendanceView5Url | 159 | top-level |
 
@@ -657,26 +658,26 @@ Lines: 239
 
 ### frontend/calendar/calendar-and-full-list.js
 
-Lines: 1561
+Lines: 1562
 
 | name | line | where |
 |---|---|---|
 | attachAttendanceActions | 105 | top-level |
-| attachCourseGroupToggle | 256 | top-level |
+| attachCourseGroupToggle | 257 | top-level |
 | findAttendanceForButton | 31 | top-level |
-| getFullListActiveDateKeys | 653 | top-level |
-| getFullListActivitiesForDate | 697 | top-level |
-| goToFullListDay | 1498 | top-level |
+| getFullListActiveDateKeys | 654 | top-level |
+| getFullListActivitiesForDate | 698 | top-level |
+| goToFullListDay | 1499 | top-level |
 | handleAttendancePin | 92 | top-level |
 | handleAttendanceSubmit | 86 | top-level |
-| initFullListMoveHandlers | 1503 | top-level |
-| popupFormatDateKeyToShort | 645 | top-level |
+| initFullListMoveHandlers | 1504 | top-level |
+| popupFormatDateKeyToShort | 646 | top-level |
 | renderAttendanceCardHtml | 19 | top-level |
-| renderCalendarView | 268 | top-level |
-| renderFullListMode | 898 | top-level |
+| renderCalendarView | 269 | top-level |
+| renderFullListMode | 899 | top-level |
 | renderTimelineAttendanceCardHtml | 4 | top-level |
-| showDayAgenda | 492 | top-level |
-| stepFullListDay | 1492 | top-level |
+| showDayAgenda | 493 | top-level |
+| stepFullListDay | 1493 | top-level |
 
 ### frontend/calendar/calendar-month.js
 
@@ -718,12 +719,12 @@ Lines: 544
 
 ### frontend/content/content.js
 
-Lines: 597
+Lines: 615
 
 | name | line | where |
 |---|---|---|
 | handleAttendancePage | 349 | (in IIFE) |
-| handleModuleHashRedirect | 461 | (in IIFE) |
+| handleModuleHashRedirect | 479 | (in IIFE) |
 | injectFloatingButton | 200 | (in IIFE) |
 | toggleFloatingPanel | 14 | (in IIFE) |
 
@@ -1074,7 +1075,7 @@ Lines: 356
 
 ### frontend/preferences/preferences-and-consent.js
 
-Lines: 311
+Lines: 316
 
 | name | line | where |
 |---|---|---|
@@ -1418,7 +1419,7 @@ marker, because duplicate names across files matter here.
 | applyUserOcc | frontend/activities/lists-and-timeline.js:153 |  |
 | assignmentsData | frontend/core/theme-and-bindings.js:136 |  |
 | attachAttendanceActions | frontend/calendar/calendar-and-full-list.js:105 |  |
-| attachCourseGroupToggle | frontend/calendar/calendar-and-full-list.js:256 |  |
+| attachCourseGroupToggle | frontend/calendar/calendar-and-full-list.js:257 |  |
 | attachPdfPanFeature | frontend/materials/materials-preview.js:449 |  |
 | attendancesData | frontend/core/theme-and-bindings.js:137 |  |
 | autoAttendanceFillMissing | backend/background/background.js:63 |  |
@@ -1465,7 +1466,7 @@ marker, because duplicate names across files matter here.
 | calMonthWeekText | frontend/calendar/calendar-month.js:76 |  |
 | canHideAttendanceItem | frontend/activities/deadlines-and-hidden.js:292 |  |
 | checkAndAutoSyncIfLoggedIn | frontend/boot/popup-boot-6.js:435 |  |
-| checkCourseAttendance | backend/background/background.js:1295 |  |
+| checkCourseAttendance | backend/background/background.js:1306 |  |
 | checkInitialLoad | popup/pptx_viewer.js:366 |  |
 | checkIsFullTab | frontend/surfaces/modes-and-windows.js:5 |  |
 | cleanDateText | backend/fetchers/date-parsing.js:102 | dup |
@@ -1636,7 +1637,7 @@ marker, because duplicate names across files matter here.
 | findAnnouncementById | frontend/modals/announcements-and-tests.js:4 |  |
 | findAttendanceForButton | frontend/calendar/calendar-and-full-list.js:31 |  |
 | findCourseModuleAnchor | backend/fetchers/assignments.js:501 |  |
-| findPresentStatusIdInHtml | backend/background/background.js:1246 |  |
+| findPresentStatusIdInHtml | backend/background/background.js:1257 |  |
 | findSpectrumTab | popup/modules/utils.js:573 |  |
 | findSpectrumTab | popup/modules/utils.js:734 |  |
 | findTestOrAssignmentById | frontend/modals/announcements-and-tests.js:64 |  |
@@ -1675,11 +1676,11 @@ marker, because duplicate names across files matter here.
 | getCourseCategoryTag | popup/modules/utils.js:725 |  |
 | getCourseOccState | frontend/activities/lists-and-timeline.js:35 |  |
 | getDeletedSessionsCount | backend/timetable/timetable-data.js:185 |  |
-| getEventStartTimeMinutes | frontend/activities/attendance-cards.js:654 |  |
+| getEventStartTimeMinutes | frontend/activities/attendance-cards.js:656 |  |
 | getFileMetadata | popup/modules/materials.js:195 |  |
 | getFileTopicDetails | popup/modules/materials.js:196 |  |
-| getFullListActiveDateKeys | frontend/calendar/calendar-and-full-list.js:653 |  |
-| getFullListActivitiesForDate | frontend/calendar/calendar-and-full-list.js:697 |  |
+| getFullListActiveDateKeys | frontend/calendar/calendar-and-full-list.js:654 |  |
+| getFullListActivitiesForDate | frontend/calendar/calendar-and-full-list.js:698 |  |
 | getItemTimestamp | frontend/activities/lists-and-timeline.js:1184 |  |
 | getKnownCoursesList | backend/sync/login-helpers.js:59 |  |
 | getMiniCalEvents | frontend/activities/course-feed-and-rail.js:982 |  |
@@ -1697,14 +1698,14 @@ marker, because duplicate names across files matter here.
 | getUniqueHiddenAssignmentCount | frontend/activities/deadlines-and-hidden.js:25 |  |
 | getVenueIconSvg | backend/timetable/timetable-data.js:212 |  |
 | goToDocPage | frontend/materials/materials-preview.js:804 |  |
-| goToFullListDay | frontend/calendar/calendar-and-full-list.js:1498 |  |
+| goToFullListDay | frontend/calendar/calendar-and-full-list.js:1499 |  |
 | handleAttendancePage | frontend/content/content.js:349 |  |
 | handleAttendancePin | frontend/calendar/calendar-and-full-list.js:92 |  |
 | handleAttendanceSubmit | frontend/calendar/calendar-and-full-list.js:86 |  |
 | handleDirectAttendanceTake | backend/attendance/live-probe.js:357 |  |
 | handleFetchFilePreview | backend/background/background.js:642 |  |
-| handleFormAttendanceSubmit | backend/background/background.js:764 |  |
-| handleModuleHashRedirect | frontend/content/content.js:461 |  |
+| handleFormAttendanceSubmit | backend/background/background.js:775 |  |
+| handleModuleHashRedirect | frontend/content/content.js:479 |  |
 | handleOpenAnnouncement | frontend/modals/announcements-and-tests.js:55 |  |
 | handlePostConsentStartup | backend/sync/cache-boot.js:18 |  |
 | hardRescanAll | frontend/core/diagnostics-and-rescan.js:220 |  |
@@ -1718,7 +1719,7 @@ marker, because duplicate names across files matter here.
 | initAboutModal | frontend/modals/about-search-misc.js:7 |  |
 | initAllGlassSliders | frontend/core/diagnostics-and-rescan.js:177 |  |
 | initCardTooltips | frontend/boot/popup-boot-6.js:1070 |  |
-| initFullListMoveHandlers | frontend/calendar/calendar-and-full-list.js:1503 |  |
+| initFullListMoveHandlers | frontend/calendar/calendar-and-full-list.js:1504 |  |
 | initGlassTuner | frontend/preferences/glass-tuner.js:113 |  |
 | initHeaderBrandLogo | frontend/surfaces/header-logo.js:9 |  |
 | initInspectorResizer | frontend/materials/materials-preview.js:1060 |  |
@@ -1753,7 +1754,7 @@ marker, because duplicate names across files matter here.
 | isScanningMaterials | frontend/materials/materials-tree.js:405 |  |
 | isSessionDone | backend/background/background.js:122 |  |
 | isSessionLiveNow | frontend/timetable/timetable-grid.js:508 |  |
-| isSessionWindowActive | backend/background/background.js:903 | dup |
+| isSessionWindowActive | backend/background/background.js:914 | dup |
 | isSessionWindowActive | popup/modules/utils.js:334 | dup |
 | isSessionWindowActive | popup/modules/utils.js:727 | dup |
 | isSpectrumSsoRedirect | backend/attendance/live-probe.js:4 |  |
@@ -1849,7 +1850,7 @@ marker, because duplicate names across files matter here.
 | parseMoodleDate | backend/fetchers/date-parsing.js:165 | dup |
 | parseMoodleDate | backend/fetchers/exports.js:9 | dup |
 | parseOfficePreview | popup/modules/materials.js:206 |  |
-| parseSessionTimeRange | backend/background/background.js:836 |  |
+| parseSessionTimeRange | backend/background/background.js:847 |  |
 | parseStructuredTestDetails | backend/fetchers/date-parsing.js:3 | dup |
 | parseStructuredTestDetails | popup/modules/utils.js:611 | dup |
 | parseStructuredTestDetails | popup/modules/utils.js:713 | dup |
@@ -1869,14 +1870,14 @@ marker, because duplicate names across files matter here.
 | popupCheckAndAutoSyncIfLoggedIn | backend/sync/login-helpers.js:109 |  |
 | popupCleanDisplayCourseName | frontend/activities/deadlines-and-hidden.js:248 |  |
 | popupCleanSingleCourseCode | frontend/activities/deadlines-and-hidden.js:240 |  |
-| popupComputeAttendanceCardViewModel | frontend/activities/attendance-cards.js:209 |  |
+| popupComputeAttendanceCardViewModel | frontend/activities/attendance-cards.js:210 |  |
 | popupDebounceSaveCache | frontend/preferences/preferences-and-consent.js:79 |  |
 | popupDeleteAssignmentActivity | frontend/activities/deadlines-and-hidden.js:563 |  |
 | popupDismissSyncOverlay | frontend/core/diagnostics-and-rescan.js:45 |  |
 | popupExtractOccs | frontend/activities/lists-and-timeline.js:7 |  |
 | popupExtractOnlyTime | frontend/activities/deadlines-and-hidden.js:210 |  |
 | popupFindSpectrumTab | frontend/preferences/preferences-and-consent.js:106 |  |
-| popupFormatDateKeyToShort | frontend/calendar/calendar-and-full-list.js:645 |  |
+| popupFormatDateKeyToShort | frontend/calendar/calendar-and-full-list.js:646 |  |
 | popupGenerateCourseAcronym | frontend/activities/card-views.js:152 |  |
 | popupGetAcademicMonday | frontend/calendar/academic-semester.js:8 |  |
 | popupGetCourseCategoryTag | frontend/modals/about-search-misc.js:81 |  |
@@ -1894,7 +1895,7 @@ marker, because duplicate names across files matter here.
 | popupRenderHiddenAssignmentSettings | frontend/activities/deadlines-and-hidden.js:756 |  |
 | popupRenderHiddenAttendanceSettings | frontend/activities/deadlines-and-hidden.js:498 |  |
 | popupRenderOccPreferencesTable | frontend/modals/about-search-misc.js:98 |  |
-| popupRenderUnifiedAttendanceCardHtml | frontend/activities/attendance-cards.js:588 |  |
+| popupRenderUnifiedAttendanceCardHtml | frontend/activities/attendance-cards.js:590 |  |
 | popupRestoreAllAssignmentActivities | frontend/activities/deadlines-and-hidden.js:726 |  |
 | popupRestoreAssignmentActivity | frontend/activities/deadlines-and-hidden.js:658 |  |
 | popupShowLoginPrompt | backend/sync/login-watcher-and-progress.js:23 |  |
@@ -1906,7 +1907,7 @@ marker, because duplicate names across files matter here.
 | prefUpdateOccSummary | frontend/preferences/preferences-layout.js:16 |  |
 | probeCourseAttendanceLive | backend/attendance/live-probe.js:187 |  |
 | readCoursePageModules | backend/fetchers/course-page-modules.js:6 |  |
-| recordAttendanceSuccess | backend/background/background.js:917 |  |
+| recordAttendanceSuccess | backend/background/background.js:928 |  |
 | refreshActivities | backend/sync/refresh.js:3 |  |
 | refreshDiagLogsDisplay | frontend/boot/popup-boot-1.js:198 |  |
 | removeAttendanceDuplicate | frontend/activities/deadlines-and-hidden.js:325 |  |
@@ -1921,14 +1922,14 @@ marker, because duplicate names across files matter here.
 | renderAttendanceList | frontend/boot/popup-boot-6.js:1068 |  |
 | renderByCourseScopedFeed | frontend/activities/course-feed-and-rail.js:3 |  |
 | renderCachedPreview | frontend/materials/materials-preview.js:1265 |  |
-| renderCalendarView | frontend/calendar/calendar-and-full-list.js:268 |  |
+| renderCalendarView | frontend/calendar/calendar-and-full-list.js:269 |  |
 | renderCourseFilterMatrix | frontend/activities/course-feed-and-rail.js:438 |  |
 | renderCourseTreeShells | popup/modules/materials.js:197 |  |
 | renderDocCard | frontend/materials/materials-preview.js:1211 |  |
 | renderDueView | frontend/due-updates/shared-list.js:698 |  |
 | renderFolderPreview | frontend/materials/materials-preview.js:1247 |  |
 | renderFromCache | backend/sync/cache-boot.js:45 |  |
-| renderFullListMode | frontend/calendar/calendar-and-full-list.js:898 |  |
+| renderFullListMode | frontend/calendar/calendar-and-full-list.js:899 |  |
 | renderHeroNextClassCard | backend/attendance/auto-take-and-submit.js:64 |  |
 | renderHiddenAssignmentSettings | frontend/boot/popup-boot-6.js:1065 |  |
 | renderMiniCalCell | frontend/activities/course-feed-and-rail.js:1183 |  |
@@ -1941,7 +1942,7 @@ marker, because duplicate names across files matter here.
 | renderPopupMonograms | frontend/activities/course-feed-and-rail.js:348 |  |
 | renderPptxWithLibrary | frontend/materials/materials-preview.js:677 |  |
 | renderScopedAssignmentCard | frontend/activities/card-views.js:626 |  |
-| renderScopedAttendanceCard | frontend/activities/attendance-cards.js:642 |  |
+| renderScopedAttendanceCard | frontend/activities/attendance-cards.js:644 |  |
 | renderScopedNoticeCard | frontend/activities/card-views.js:729 |  |
 | renderSpineFocalGuideline | frontend/activities/timeline-spine.js:46 |  |
 | renderSyncProgressElements | backend/sync/login-watcher-and-progress.js:137 |  |
@@ -1969,7 +1970,7 @@ marker, because duplicate names across files matter here.
 | restoreAttendanceActivity | frontend/activities/deadlines-and-hidden.js:416 |  |
 | resyncIntervalMinutes | backend/background/background.js:111 |  |
 | revertPreferencesToSaved | frontend/preferences/preferences-and-consent.js:30 |  |
-| runBackgroundAttendanceCheck | backend/background/background.js:970 |  |
+| runBackgroundAttendanceCheck | backend/background/background.js:981 |  |
 | runWorkCheck | backend/background/work-check-runner.js:201 |  |
 | sanitizeAssignments | frontend/preferences/preferences-and-consent.js:174 |  |
 | sanitizeAttendances | frontend/preferences/preferences-and-consent.js:241 |  |
@@ -1997,8 +1998,8 @@ marker, because duplicate names across files matter here.
 | setupTimetableDragScroll | frontend/timetable/timetable-controls.js:419 |  |
 | setupTimetableExportMenu | frontend/timetable/timetable-controls.js:382 |  |
 | shouldIncludeInTimelineOrCalendar | frontend/activities/lists-and-timeline.js:81 |  |
-| showDayAgenda | frontend/calendar/calendar-and-full-list.js:492 |  |
-| showDesktopNotification | backend/background/background.js:1673 |  |
+| showDayAgenda | frontend/calendar/calendar-and-full-list.js:493 |  |
+| showDesktopNotification | backend/background/background.js:1684 |  |
 | showLoading | popup/pptx_viewer.js:65 |  |
 | showLoginPrompt | frontend/boot/popup-boot-6.js:438 |  |
 | showNotLoggedInState | backend/sync/login-watcher-and-progress.js:102 |  |
@@ -2014,10 +2015,10 @@ marker, because duplicate names across files matter here.
 | startLiveTimeTracker | frontend/timetable/timetable-grid.js:558 |  |
 | startOfDayMs | backend/background/background.js:105 |  |
 | startSyncProgressTicker | backend/sync/login-watcher-and-progress.js:206 |  |
-| stepFullListDay | frontend/calendar/calendar-and-full-list.js:1492 |  |
+| stepFullListDay | frontend/calendar/calendar-and-full-list.js:1493 |  |
 | stopAutoLoginWatcher | frontend/boot/popup-boot-6.js:437 |  |
 | stopSyncProgressTicker | backend/sync/login-watcher-and-progress.js:247 |  |
-| submitAttendance | backend/background/background.js:1523 |  |
+| submitAttendance | backend/background/background.js:1534 |  |
 | submitAttendanceDirect | backend/fetchers/attendance.js:920 | dup |
 | submitAttendanceDirect | backend/fetchers/exports.js:8 | dup |
 | submitCourseAttendance | backend/attendance/auto-take-and-submit.js:176 |  |
@@ -2151,6 +2152,7 @@ marker, because duplicate names across files matter here.
 | workCheckShiftOutOfQuietHours | backend/background/work-check-runner.js:55 |  |
 | workCheckTrustedOccs | backend/background/work-check-runner.js:140 |  |
 | workerAttendanceUrl | backend/background/background.js:751 |  |
+| workerLogUrl | backend/background/background.js:764 |  |
 | wrapCanvasTitle | backend/timetable/timetable-data.js:233 |  |
 | zoomInPreview | frontend/materials/materials-preview.js:946 |  |
 | zoomOutPreview | frontend/materials/materials-preview.js:951 |  |

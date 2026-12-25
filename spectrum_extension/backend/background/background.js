@@ -35,7 +35,7 @@ async function appendBackgroundLog(category, message, details = null) {
   const timeStr = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
   const dateStr = now.toISOString().slice(0, 10);
   // Session keys must never reach the stored log or the console.
-  const redact = (s) => String(s).replace(/(sesskey["']?\s*[=:]\s*["']?)[A-Za-z0-9]+/gi, '$1***');
+  const redact = (s) => String(s).replace(/((?:sesskey|qrpass|studentpassword)["']?\s*[=:]\s*["']?)[^&"'\s,}]+/gi, '$1***');
   const entry = {
     ts: Date.now(),
     timeStr,
@@ -757,6 +757,17 @@ function workerAttendanceUrl(raw, pages) {
     return page && pages.includes(page[1]) ? url.href : '';
   } catch (e) {
     return '';
+  }
+}
+
+// An attendance address as written to logs: the path and the session id, never the rest of the query.
+function workerLogUrl(value) {
+  try {
+    const url = new URL(value, 'https://spectrum.um.edu.my');
+    const sessid = url.searchParams.get('sessid');
+    return url.pathname + (sessid ? `?sessid=${sessid.replace(/\D/g, '')}` : '');
+  } catch (e) {
+    return '(unreadable address)';
   }
 }
 
@@ -1529,12 +1540,12 @@ async function submitAttendance(takeUrl, statusId, sesskey, password = '', cours
       return false;
     }
 
-    await appendBackgroundLog('Attendance:AutoSubmit', `[${courseName || 'Class'}] Fetching live form from: ${fullTakeUrl}`);
+    await appendBackgroundLog('Attendance:AutoSubmit', `[${courseName || 'Class'}] Fetching live form from: ${workerLogUrl(fullTakeUrl)}`);
 
     // 1. Fetch live form HTML from SPeCTRUM
     const formRes = await fetch(fullTakeUrl, { credentials: 'include', redirect: 'follow' });
     if (!formRes.ok || formRes.url.includes('/login/')) {
-      await appendBackgroundLog('Attendance:AutoSubmit', `❌ HTTP ${formRes.status} or login redirect on ${fullTakeUrl}`);
+      await appendBackgroundLog('Attendance:AutoSubmit', `❌ HTTP ${formRes.status} or login redirect on ${workerLogUrl(fullTakeUrl)}`);
       return false;
     }
     if (!workerAttendanceUrl(formRes.url, WORKER_ATT_PAGES)) {
@@ -1611,7 +1622,7 @@ async function submitAttendance(takeUrl, statusId, sesskey, password = '', cours
     }
 
     if (!presentVal) {
-      await appendBackgroundLog('Attendance:AutoSubmit', `❌ Could not unambiguously confirm "Present" status radio in form for ${courseName || fullTakeUrl}. Auto-submit aborted to prevent accidental Absent submission.`);
+      await appendBackgroundLog('Attendance:AutoSubmit', `❌ Could not unambiguously confirm "Present" status radio in form for ${courseName || workerLogUrl(fullTakeUrl)}. Auto-submit aborted to prevent accidental Absent submission.`);
       return false;
     }
 
@@ -1631,7 +1642,7 @@ async function submitAttendance(takeUrl, statusId, sesskey, password = '', cours
       formData.append(k, fields[k]);
     }
 
-    await appendBackgroundLog('Attendance:AutoSubmit', `▶ Submitting POST to ${postUrl} (status: ${presentVal}, tokens: ${Object.keys(fields).filter(k => k.startsWith('_qf__') || k === 'sesskey').join(',')})`);
+    await appendBackgroundLog('Attendance:AutoSubmit', `▶ Submitting POST to ${workerLogUrl(postUrl)} (status: ${presentVal}, tokens: ${Object.keys(fields).filter(k => k.startsWith('_qf__') || k === 'sesskey').join(',')})`);
 
     const res = await fetch(postUrl, {
       method: 'POST',
@@ -1653,7 +1664,7 @@ async function submitAttendance(takeUrl, statusId, sesskey, password = '', cours
                       !finalUrl.includes('/login/');
 
     if (isSuccess) {
-      await appendBackgroundLog('Attendance:AutoSubmit', `✅ Verified attendance recorded on SPeCTRUM! (Redirected to: ${finalUrl})`);
+      await appendBackgroundLog('Attendance:AutoSubmit', `✅ Verified attendance recorded on SPeCTRUM! (Redirected to: ${workerLogUrl(finalUrl)})`);
       return true;
     } else {
       const errorMatch = resText.match(/class=["'][^"']*alert-danger[^"']*["'][^>]*>([\s\S]*?)<\/div>/i) ||

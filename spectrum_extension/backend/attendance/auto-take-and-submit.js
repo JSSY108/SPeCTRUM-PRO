@@ -203,7 +203,7 @@
         logDiag('Attendance:Submit', '⚠️ Form not found on attendance page.');
         const openDirect = confirm('⚠️ Attendance form was not detected automatically on the page.\n\nWould you like to open the attendance page directly in a tab?');
         if (openDirect) {
-          chrome.tabs.create({ url: takeUrl });
+          chrome.tabs.create({ url: spectrumAttendanceUrl(takeUrl, SPECTRUM_ATT_PAGES) || 'https://spectrum.um.edu.my' });
         }
         return false;
       }
@@ -274,7 +274,7 @@
         logDiag('Attendance:Submit', `❌ Attendance submission unsuccessful: ${errorMsg}`);
         const openDirect = confirm(`⚠️ ${errorMsg}\n\nWould you like to open the attendance page in SPeCTRUM now?`);
         if (openDirect && (takeUrl || att.attUrl)) {
-          chrome.tabs.create({ url: takeUrl || att.attUrl });
+          chrome.tabs.create({ url: spectrumAttendanceUrl(takeUrl || att.attUrl, SPECTRUM_ATT_PAGES) || 'https://spectrum.um.edu.my' });
         }
         return false;
       }

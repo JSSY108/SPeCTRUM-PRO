@@ -244,6 +244,11 @@
     const seenAttKeys = new Set();
 
     list.forEach((att, idx) => {
+      // Cached records may hold planted links: only SPeCTRUM attendance pages are kept.
+      if (att.attUrl && !spectrumAttendanceUrl(att.attUrl, SPECTRUM_ATT_PAGES)) return;
+      const takeUrl = att.activeSession?.takeUrl;
+      if (takeUrl && !spectrumAttendanceUrl(takeUrl, SPECTRUM_ATT_FORM_PAGES)) att.activeSession = null;
+
       const urlIdMatch = ((att.attUrl || '').match(/id=(\d+)/) || [])[1];
       if (!att.cmid && urlIdMatch) {
         att.cmid = urlIdMatch;

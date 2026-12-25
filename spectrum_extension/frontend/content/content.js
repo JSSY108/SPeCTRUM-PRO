@@ -348,7 +348,17 @@
   // On-page Auto-Attendance Assistant for attendance.php
   async function handleAttendancePage() {
     const url = window.location.href;
-    if (!url.includes('/mod/attendance/attendance.php') && !url.includes('/mod/attendance/take.php')) {
+    // True only for SPeCTRUM's own attendance form pages; a path inside a query string does not count.
+    const isFormPage = (value) => {
+      try {
+        const u = new URL(value, url);
+        return u.origin === 'https://spectrum.um.edu.my' && !u.username && !u.password &&
+          /^\/mod\/attendance\/(attendance|take)\.php$/.test(u.pathname);
+      } catch (e) {
+        return false;
+      }
+    };
+    if (!isFormPage(url)) {
       if (url.includes('/mod/attendance/view.php') && /present|hadir|recorded/i.test(document.body.innerText)) {
         try { chrome.runtime.sendMessage({ type: 'DATA_UPDATED' }); } catch (e) {}
       }
@@ -378,6 +388,14 @@
 
     const form = document.querySelector('form.mform, form[action*="attendance.php"], form');
     if (!form) return;
+
+    // The form and any button override must post back to an attendance page. getAttribute,
+    // because an input named "action" shadows form.action.
+    const targets = [form.getAttribute('action')].concat(
+      Array.from(form.querySelectorAll('[formaction]')).concat(Array.from(document.querySelectorAll('[form][formaction]')))
+        .map((el) => el.getAttribute('formaction')));
+    // An empty target posts to the page itself; a relative one follows the document's base address.
+    if (!targets.every((t) => !t || isFormPage(new URL(t, document.baseURI || url).href))) return;
 
     const radios = Array.from(form.querySelectorAll('input[type="radio"][name="status"]'));
     if (radios.length === 0) return;

@@ -34,7 +34,7 @@
     const cardId = btn.dataset.cardId;
     const cid = btn.dataset.courseId;
     const subType = btn.dataset.subType;
-    const takeUrl = btn.dataset.takeUrl;
+    const takeUrl = spectrumAttendanceUrl(btn.dataset.takeUrl, SPECTRUM_ATT_PAGES);
 
     // 1. Direct match on attId
     let att = attendancesData.find(a => attId && String(a.id) === String(attId));
@@ -97,7 +97,7 @@
     } else {
       const directUrl = btn.dataset.takeUrl || (att && att.attUrl);
       if (directUrl && directUrl !== '#') {
-        chrome.tabs.create({ url: directUrl });
+        chrome.tabs.create({ url: spectrumAttendanceUrl(directUrl, SPECTRUM_ATT_PAGES) || 'https://spectrum.um.edu.my' });
       }
     }
   }
@@ -125,8 +125,9 @@
         }
         const presentBtn = e.target.closest('.btn-att-present');
         if (presentBtn) {
-          const directUrl = presentBtn.getAttribute('href') || presentBtn.dataset.attUrl;
-          if (directUrl && directUrl !== '#' && !directUrl.startsWith('javascript:')) {
+          const rawUrl = presentBtn.getAttribute('href') || presentBtn.dataset.attUrl;
+          if (rawUrl && rawUrl !== '#' && !rawUrl.startsWith('javascript:')) {
+            const directUrl = spectrumAttendanceUrl(rawUrl, SPECTRUM_ATT_PAGES) || 'https://spectrum.um.edu.my';
             e.preventDefault();
             e.stopPropagation();
             if (typeof chrome !== 'undefined' && chrome.tabs && chrome.tabs.create) {
