@@ -121,6 +121,13 @@ async function loadWorker({ store = {}, failKey, alarmAt, failSets = 0 } = {}) {
     const name = /const ALARM_NAME = '([^']+)'/.exec(SOURCE)[1];
     alarms.set(name, { name, scheduledTime: alarmAt });
   }
+  // Like the real worker: imports resolve from the worker's folder and share its global scope.
+  ctx.importScripts = (...names) => {
+    for (const name of names) {
+      const file = path.join(path.dirname(WORKER), name);
+      vm.runInContext(fs.readFileSync(file, 'utf8'), ctx, { filename: file });
+    }
+  };
   vm.runInContext(SOURCE, ctx, { filename: WORKER });
   await settle();
 

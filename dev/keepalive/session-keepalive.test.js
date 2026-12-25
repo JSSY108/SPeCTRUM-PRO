@@ -106,7 +106,6 @@ async function loadWorker({ store = {}, session = {}, responses = [], alarms: se
 
   const ctx = vm.createContext({
     chrome: chromeStub,
-    importScripts() {}, // background.js pulls in timeedit-reconnect.js; not needed for keep-alive tests
     console: { log() {}, warn() {}, error() {}, info() {}, debug() {} },
     setTimeout,
     clearTimeout,
@@ -125,6 +124,13 @@ async function loadWorker({ store = {}, session = {}, responses = [], alarms: se
       return next();
     }
   });
+  // Like the real worker: imports resolve from the worker's folder and share its global scope.
+  ctx.importScripts = (...names) => {
+    for (const name of names) {
+      const file = path.join(path.dirname(WORKER), name);
+      vm.runInContext(fs.readFileSync(file, 'utf8'), ctx, { filename: file });
+    }
+  };
   vm.runInContext('var __rand = 0.5; Date.now = () => ' + NOW + '; Math.random = () => __rand;', ctx);
   vm.runInContext(SOURCE, ctx, { filename: WORKER });
   // Let the worker's own start-up calls (attendance alarm, keep-alive arm) settle.
