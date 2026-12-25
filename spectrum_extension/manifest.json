@@ -43,7 +43,8 @@
     "https://spectrum.um.edu.my/*"
   ],
   "optional_host_permissions": [
-    "https://cloud.timeedit.net/*"
+    "https://cloud.timeedit.net/*",
+    "https://www.timeedit.net/*"
   ],
   "content_scripts": [
     {

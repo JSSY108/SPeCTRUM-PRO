@@ -240,6 +240,9 @@
     { "from": "spectrum_extension/backend/work-check/", "to": "spectrum_extension/frontend/core/", "type": "includes", "detail": "work-check.html loads state.js, csp-diagnostics.js and helpers.js (fetchWithTimeout, logDiag, currentSyncAbortController)" },
     { "from": "spectrum_extension/backend/work-check/", "to": "spectrum_extension/popup/modules/utils.js", "type": "includes", "detail": "extractTextWithLineBreaks for multi-line OCC labels" },
     { "from": "spectrum_extension/backend/work-check/", "to": "spectrum_extension/backend/background/", "type": "message", "detail": "WORK_CHECK_PROGRESS after each course, so incoming events keep the service worker alive during a run" },
+    { "from": "spectrum_extension/frontend/timetable/", "to": "spectrum_extension/backend/background/", "type": "message", "detail": "TIMEEDIT_RECONNECT: asks the service worker for one background TimeEdit sign-in try" },
+    { "from": "spectrum_extension/frontend/timetable/", "to": "spectrum_extension/backend/background/", "type": "storage", "detail": "timeeditManualSignInAt (set when the user opens TimeEdit's sign-in tab by hand; the background reconnect stays out of the way for 10 minutes)" },
+    { "from": "spectrum_extension/backend/background/", "to": "spectrum_extension/frontend/timetable/", "type": "storage", "detail": "timeeditReconnect (result of the background TimeEdit reconnect; the Timetable tab reads it for the source pill)" },
     { "from": "spectrum_extension/backend/background/", "to": "spectrum_extension/backend/sync/", "type": "storage", "detail": "background work check reads courseOccs, courseOccGuessed, cachedAssignments and lastActivitiesSyncAt, and writes only workCheckState; the popup writes workCheckCourses and the backgroundWorkCheck* preferences" }
   ]
 }

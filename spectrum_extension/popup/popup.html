@@ -514,6 +514,7 @@
               </div>
               <div class="timetable-term-badge" id="tt-week-badge" hidden><span class="tt-term-label" id="tt-week-label">WEEK:</span><div class="tt-term-values"><span class="tt-term-sem" id="tt-header-week"></span></div></div>
               <span class="timetable-badge-pill" id="timetable-session-count">0 classes</span>
+              <button type="button" id="tt-source-pill" class="timetable-badge-pill tt-source-pill" hidden><span class="tt-source-dot"></span><span id="tt-source-text"></span><svg class="tt-source-refresh" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden><path d="M21 12a9 9 0 1 1-3-6.7"/><polyline points="21 3 21 9 15 9"/></svg></button>
             </div>
             <div class="timetable-toolbar-right">
               <!-- Active ICS Capsule (shown only while a previously imported .ics schedule overrides the timetable) -->
@@ -557,6 +558,8 @@
             </div>
           </div>
 
+          <div id="tt-timeedit-card" class="tt-timeedit-card" hidden></div>
+          <div id="tt-timeedit-note" class="tt-timeedit-note" hidden></div>
           <div id="tt-period-banner" class="tt-period-banner" role="status" hidden></div>
 
           <!-- Timetable Scroll Track & Grid Container -->
@@ -2086,6 +2089,7 @@
   <script src="../frontend/timetable/timetable-mode-and-modals.js"></script>
   <script src="../frontend/timetable/timetable-export.js"></script>
   <script src="../frontend/timetable/timetable-controls.js"></script>
+  <script src="../frontend/timetable/timeedit-source.js"></script>
   <script src="modules/timetable.js"></script>
   <script src="../backend/occ/occ-matcher.js"></script>
   <script src="../backend/occ/section-occ.js"></script>

@@ -106,6 +106,7 @@ async function loadWorker({ store = {}, session = {}, responses = [], alarms: se
 
   const ctx = vm.createContext({
     chrome: chromeStub,
+    importScripts() {}, // background.js pulls in timeedit-reconnect.js; not needed for keep-alive tests
     console: { log() {}, warn() {}, error() {}, info() {}, debug() {} },
     setTimeout,
     clearTimeout,

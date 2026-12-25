@@ -1,3 +1,4 @@
+importScripts('timeedit-reconnect.js');
 // SPeCTRUM Pro Background Service Worker (Manifest V3)
 // Handles deadline-driven background auto-attendance checks and desktop notifications
 
@@ -929,6 +930,10 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
   }
   if (message.type === 'UPDATE_ALARM_SETTINGS') {
     setupAlarm(true).then(() => sendResponse({ success: true }));
+    return true;
+  }
+  if (message.type === 'TIMEEDIT_RECONNECT') {
+    timeeditReconnectStart().then((r) => sendResponse(r)).catch(() => sendResponse({ started: false }));
     return true;
   }
   if (message.type === 'WORK_CHECK_PROGRESS') return false;   // keep-alive ping from the offscreen page
