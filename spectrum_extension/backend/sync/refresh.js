@@ -17,6 +17,7 @@
     isSyncingActivities = true;
     syncStartTime = Date.now();
     currentSyncAbortController = new AbortController();
+    const mySyncController = currentSyncAbortController;
     isSyncOverlayDismissed = false;
     if (typeof window !== 'undefined') window.isSyncOverlayDismissed = false;
     syncProgressCurrent = 0;
@@ -39,7 +40,7 @@
         try {
           const mCookie = await chrome.cookies.get({ url: 'https://spectrum.um.edu.my', name: 'MoodleSession' });
           if (mCookie) {
-            logDiag('Auth:Cookie', `✔ Active MoodleSession found (prefix: ${mCookie.value.slice(0, 8)}..., Secure: ${mCookie.secure})`);
+            logDiag('Auth:Cookie', `✔ Active MoodleSession found (Secure: ${mCookie.secure})`);
             setDiagBadge(diagBadgeSession, 'ok', 'Cookie: Active');
           } else {
             logDiag('Auth:Cookie', `⚠️ MoodleSession cookie NOT found in Chrome for spectrum.um.edu.my!`);
@@ -130,15 +131,31 @@
       }
 
       // 1.5. Automatic OCC Discovery for unconfigured courses
-      const missingOccCourses = coursesData.filter(c => !courseOccs || !courseOccs[c.id]);
+      const isGuessedOcc = (cid) => typeof OccTrust !== 'undefined' && OccTrust.isGuessed(cid);
+      const OCC_RETRY_MS = 24 * 60 * 60 * 1000;
+      let occRetryAt = {};
+      try {
+        const got = await chrome.storage.local.get('courseOccGuessRetryAt');
+        if (got && got.courseOccGuessRetryAt && typeof got.courseOccGuessRetryAt === 'object') occRetryAt = got.courseOccGuessRetryAt;
+      } catch (e) { occRetryAt = {}; }
+      const retryGuessed = coursesData.filter(c => courseOccs && courseOccs[c.id] && isGuessedOcc(c.id) && !(Date.now() - (Number(occRetryAt[c.id]) || 0) < OCC_RETRY_MS));
+      const missingOccCourses = coursesData.filter(c => !courseOccs || !courseOccs[c.id]).concat(retryGuessed);
+      if (retryGuessed.length > 0) {
+        retryGuessed.forEach(c => { occRetryAt[c.id] = Date.now(); });
+        try { await chrome.storage.local.set({ courseOccGuessRetryAt: occRetryAt }); } catch (e) { /* best effort */ }
+      }
+      // Only courses with no OCC at all show the OCC overlay; retrying guessed ones stays quiet.
+      const loudOcc = coursesData.some(c => !courseOccs || !courseOccs[c.id]);
       if (missingOccCourses.length > 0 && typeof fetchUserCourseOccs === 'function') {
-        showOccNotification('loading');
-        updateActivitiesFetchProgress(
-          20,
-          (currentLang === 'zh') ? '⚡ 正在自动识别课程 OCC 组别...' : '⚡ Loading OCC groups from SPeCTRUM...',
-          'Loading OCC',
-          'AUTO OCC DISCOVERY'
-        );
+        if (loudOcc) {
+          showOccNotification('loading');
+          updateActivitiesFetchProgress(
+            20,
+            (currentLang === 'zh') ? '⚡ 正在自动识别课程 OCC 组别...' : '⚡ Loading OCC groups from SPeCTRUM...',
+            'Loading OCC',
+            'AUTO OCC DISCOVERY'
+          );
+        }
         logDiag('Sync:OCC', `⚡ Auto-detecting OCCs for ${missingOccCourses.length} unconfigured course(s)...`);
         try {
           const detectedOccs = await fetchUserCourseOccs(missingOccCourses, {
@@ -149,8 +166,9 @@
           let anyNewOcc = false;
           let detectedCount = 0;
           Object.keys(detectedOccs).forEach(cid => {
-            if (detectedOccs[cid]) {
+            if (detectedOccs[cid] && (!courseOccs[cid] || isGuessedOcc(cid))) {
               courseOccs[cid] = String(detectedOccs[cid]);
+              if (typeof OccTrust !== 'undefined') OccTrust.clearGuessed(cid);
               anyNewOcc = true;
               detectedCount++;
               logDiag('Sync:OCC', `✔ Auto-detected OCC ${detectedOccs[cid]} for course [${cid}]`);
@@ -164,11 +182,11 @@
               : `✔ Auto-detected ${detectedCount} course OCC(s)!`;
             showOccNotification('success', msg);
           } else {
-            showOccNotification('success');
+            if (loudOcc) showOccNotification('success');
           }
         } catch (e) {
           logDiag('Sync:OCC', 'Auto OCC detection note: ' + (e?.message || e));
-          showOccNotification('success');
+          if (loudOcc) showOccNotification('success');
         }
       }
 
@@ -176,6 +194,7 @@
       coursesData.forEach(c => {
         if (!courseOccs[c.id]) {
           courseOccs[c.id] = '1';
+          if (typeof OccTrust !== 'undefined') OccTrust.markGuessed(c.id, '1');
         }
       });
       await chrome.storage.local.set({ courseOccs });
@@ -192,6 +211,7 @@
         : (Date.now() - 31 * 24 * 3600 * 1000);
 
       const coursesToScan = filterCoursesByScope(coursesData, courseScope);
+      try { chrome.storage.local.set({ workCheckCourses: coursesToScan.filter(c => c && c.id && /^\d+$/.test(String(c.id))).map(c => ({ id: String(c.id), code: c.code || '', name: c.name || '' })) }).catch(() => {}); } catch (e) {}
       const totalCourses = coursesToScan.length;
       logDiag('Courses:ToScan', `Courses queued to scan (${totalCourses}): ` + coursesToScan.map(c => `[${c.id}] ${c.code || c.name}`).join(', '));
       setDiagBadge(diagBadgeCourses, 'ok', `Courses: ${totalCourses}`);
@@ -288,6 +308,10 @@
         }));
       }
 
+      if (mySyncController && mySyncController.signal.aborted) {
+        logDiag('Sync', 'Preempted sync finished its fetches; discarding its results so the newer sync owns the data.');
+        return;
+      }
       // Non-destructive update: Only overwrite if fresh data was successfully retrieved
       if (allAnnouncements.length > 0) {
         announcementsData = allAnnouncements.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
@@ -307,6 +331,7 @@
       }
 
       logDiag('Sync:Summary', `Sync finished. Total notices: ${allAnnouncements.length}, tasks: ${allAssignments.length}, attendance activities: ${allAttendances.length}`);
+      if (typeof TimeEditFetcher !== 'undefined') { TimeEditFetcher.refreshIfDue(coursesData, courseOccs).catch(() => {}); }
       setDiagBadge(diagBadgeAtt, allAttendances.length > 0 ? 'ok' : 'warn', `Attendance: ${allAttendances.length}`);
       if (allAttendances.length === 0) {
         logDiag('Attendance:Warn', '⚠️ No accessible attendance activities with sessions found across scanned courses.');
@@ -330,6 +355,7 @@
       }
       updateKpiCards();
       popupDebounceSaveCache();
+      try { chrome.storage.local.set({ lastActivitiesSyncAt: Date.now() }).catch(() => {}); } catch (e) {}
 
       updateActivitiesFetchProgress(
         98,
@@ -362,9 +388,11 @@
         console.log('[SPeCTRUM Pro] Activities sync note:', err?.message || err);
       }
     } finally {
-      isSyncingActivities = false;
-      syncStartTime = 0;
-      currentSyncAbortController = null;
+      if (currentSyncAbortController === mySyncController) {
+        isSyncingActivities = false;
+        syncStartTime = 0;
+        currentSyncAbortController = null;
+      }
       updateSyncButtonSpinState(false, 'Sync');
       if (announcementsLoadingEl) announcementsLoadingEl.style.display = 'none';
       if (assignmentsLoadingEl) assignmentsLoadingEl.style.display = 'none';
@@ -375,7 +403,7 @@
 
   // Update KPI Cards and Badges
   function updateKpiCards() {
-    const annCount = announcementsData.length;
+    const annCount = announcementsData.filter(a => !(typeof isOtherOccAnnouncement === 'function' && isOtherOccAnnouncement(a))).length;
     const visibleAssigns = assignmentsData.filter(a => !isAssignmentHidden(a));
     const pendingCount = visibleAssigns.filter(a => !a.isSubmitted).length;
     const overdueCount = visibleAssigns.filter(a => a.isOverdue).length;

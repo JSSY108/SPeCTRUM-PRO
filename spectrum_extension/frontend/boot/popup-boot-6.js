@@ -176,6 +176,19 @@ function popupBoot6() {
     updateKpiCards();
     popupRenderOccPreferencesTable();
 
+    // The OCC guess map may finish loading after this first render; render again once it has.
+    document.addEventListener('occtrust-loaded', () => {
+      try {
+        renderAllActivities();
+        updateKpiCards();
+        if (typeof currentFullTabMode !== 'undefined') {
+          if (currentFullTabMode === 'due' && typeof renderDueView === 'function') renderDueView();
+          else if (currentFullTabMode === 'updates' && typeof renderUpdatesView === 'function') renderUpdatesView();
+        }
+        if (typeof duUpdateRailBadges === 'function') duUpdateRailBadges();
+      } catch (e) { /* the next sync renders again */ }
+    }, { once: true });
+
     // Auto-detect OCC in background if any enrolled course has no configured OCC preference
     const hasUnconfiguredOcc = coursesData.some(c => !courseOccs || !courseOccs[c.id]);
     if (hasUnconfiguredOcc && typeof fetchUserCourseOccs === 'function') {
@@ -188,6 +201,7 @@ function popupBoot6() {
         Object.keys(detected).forEach(cid => {
           if (detected[cid]) {
             courseOccs[cid] = String(detected[cid]);
+            if (typeof OccTrust !== 'undefined') OccTrust.clearGuessed(cid);
             updated = true;
             count++;
           }
@@ -251,6 +265,9 @@ function popupBoot6() {
     }
   }
 
+  // Background check found new work while the popup was closed: run one normal sync.
+  if (typeof maybeRunPendingWorkSync === 'function') maybeRunPendingWorkSync();
+
   // ========================================================
   // REAL-TIME CROSS-WINDOW SYNC (Full Tab Auto-Updates!)
   // ========================================================
@@ -294,6 +311,9 @@ function popupBoot6() {
       }
     }
     if (changes.lastAttendanceCheckTime || changes.autoAttendanceEnabled || changes.autoAttendanceInterval) {
+      if (changes.autoAttendanceEnabled && chkAutoAttendance) {
+        chkAutoAttendance.checked = changes.autoAttendanceEnabled.newValue === true;
+      }
       if (typeof updateAttendanceDaemonStatus === 'function') updateAttendanceDaemonStatus();
       renderNextCheckLabel();
     }
@@ -302,6 +322,15 @@ function popupBoot6() {
     }
     if (changes.appTheme && changes.appTheme.newValue && changes.appTheme.newValue !== currentTheme) {
       setAppTheme(changes.appTheme.newValue, false);
+    }
+    if (changes.workCheckState || changes.backgroundWorkCheckEnabled || changes.backgroundWorkCheckInterval) {
+      if (changes.backgroundWorkCheckEnabled && chkWorkCheck) {
+        chkWorkCheck.checked = changes.backgroundWorkCheckEnabled.newValue !== false;
+      }
+      if (changes.backgroundWorkCheckInterval && selWorkCheckInterval && typeof normalizeWorkCheckInterval === 'function') {
+        selWorkCheckInterval.value = normalizeWorkCheckInterval(changes.backgroundWorkCheckInterval.newValue);
+      }
+      if (typeof renderWorkCheckStatus === 'function') renderWorkCheckStatus();
     }
 
     if (shouldRerender) {
@@ -329,6 +358,15 @@ function popupBoot6() {
       }
     }
   });
+
+  // The worker may have filled the setting in before the listener above existed.
+  chrome.storage.local.get('autoAttendanceEnabled').then((res) => {
+    const value = res.autoAttendanceEnabled;
+    if (typeof value !== 'boolean' || !chkAutoAttendance || chkAutoAttendance.checked === value) return;
+    chkAutoAttendance.checked = value;
+    if (typeof updateAttendanceDaemonStatus === 'function') updateAttendanceDaemonStatus();
+    renderNextCheckLabel();
+  }).catch(() => {});
 
   chrome.runtime.onMessage.addListener((message) => {
     if (message.type === 'DATA_UPDATED') {
@@ -738,6 +776,7 @@ function popupBoot6() {
             const val = detected[cid];
             if (val) {
               courseOccs[cid] = String(val);
+              if (typeof OccTrust !== 'undefined') OccTrust.clearGuessed(cid);
               const inp = document.querySelector(`.occ-modal-course-inp[data-course-id="${cid}"]`);
               if (inp) {
                 inp.value = val;
@@ -926,12 +965,11 @@ function popupBoot6() {
         'cachedAttendances',
         'cachedActivitiesTime'
       ]);
-      const clearIcon = `<svg viewBox="0 0 24 24" class="footer-icon-svg" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>`;
-      btnClearCache.innerHTML = `${clearIcon} <span>✔ Cleared!</span>`;
+      btnClearCache.innerHTML = `<span>${t('settings', 'cacheCleared')}</span>`;
       if (typeof updatePreferencesStorageStats === 'function') updatePreferencesStorageStats();
       if (cacheTimeBadge) cacheTimeBadge.style.display = 'none';
       if (activitiesCacheBadge) activitiesCacheBadge.style.display = 'none';
-      setTimeout(() => { btnClearCache.innerHTML = `${clearIcon} <span>Clear Cache</span>`; }, 1500);
+      setTimeout(() => { btnClearCache.innerHTML = `<span>${t('settings', 'clearCache')}</span>`; }, 1500);
     });
   }
   window.onLanguageChange = applyLanguageUiRefresh;
@@ -1116,7 +1154,7 @@ function initPreferencesGlassSelects() {
   const updaters = [];
 
   selects.forEach(sel => {
-    if (sel.dataset.glassEnhanced === '1') return;
+    if (sel.hidden || sel.dataset.glassEnhanced === '1') return;
     sel.dataset.glassEnhanced = '1';
 
     const wrap = document.createElement('div');

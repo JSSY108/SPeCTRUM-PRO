@@ -1005,6 +1005,7 @@
     if (btnRemove && !btnRemove._hasListener) {
       btnRemove._hasListener = true;
       btnRemove.addEventListener('click', () => {
+        if (!document.documentElement.classList.contains('has-custom-bg')) return;
         removeCustomWallpaper(true);
       });
     }

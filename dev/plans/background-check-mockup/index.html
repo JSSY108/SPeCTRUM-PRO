@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mockup: background check for new work</title>
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; background: #eef0f3; color: #111827; }
+.wrap { max-width: 1240px; margin: 0 auto; padding: 24px; }
+h1 { font-size: 22px; margin: 0 0 6px; }
+.lead { font-size: 14px; color: #374151; line-height: 1.5; margin: 0 0 18px; max-width: 820px; }
+.controls { display: flex; gap: 18px; flex-wrap: wrap; align-items: center; margin-bottom: 16px; font-size: 13px; }
+.controls span { color: #6b7280; margin-right: 6px; }
+.controls button { font: inherit; padding: 6px 12px; border: 1px solid #d1d5db; background: #fff; border-radius: 8px; cursor: pointer; }
+.controls button.on { background: #111827; color: #fff; border-color: #111827; }
+.stage { display: grid; grid-template-columns: 780px 1fr; gap: 24px; align-items: start; }
+.shot { width: 780px; height: 600px; border: 1px solid #d1d5db; border-radius: 10px; overflow: hidden; background: #fff; }
+.shot img { display: block; width: 780px; height: 600px; }
+.notes { font-size: 14px; line-height: 1.55; color: #374151; }
+.notes h2 { font-size: 16px; margin: 0 0 8px; color: #111827; }
+.notes ul { padding-left: 18px; margin: 6px 0 16px; }
+.toast { width: 360px; background: #202020; color: #fff; border-radius: 8px; padding: 12px 14px; font-size: 13px; margin: 8px 0; }
+.toast b { display: block; font-size: 13.5px; margin-bottom: 3px; }
+.toast small { color: #a3a3a3; display: block; margin-bottom: 6px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Background check for new work</h1>
+  <p class="lead">Renders of the real <code>popup.html</code> Preferences tab (smoke fixture, frozen clock), with the new
+  rows added. The dashed outline marks what's new. The switch is <b>on by default</b> in both options.
+  Plan: <code>dev/plans/background-work-check-plan.md</code>.</p>
+
+  <div class="controls">
+    <div><span>Option</span>
+      <button data-v="before">Before</button>
+      <button data-v="a" class="on">A: one row in Courses</button>
+      <button data-v="b">B: own section + frequency</button>
+    </div>
+    <div><span>Theme</span>
+      <button data-t="light" class="on">Light</button>
+      <button data-t="dark">Dark</button>
+    </div>
+  </div>
+
+  <div class="stage">
+    <div class="shot"><img id="shot" alt="Preferences render"></div>
+    <div class="notes">
+      <div id="note"></div>
+      <h2>Desktop notification</h2>
+      <p>One per new item (up to 3); more than 3 become one summary. Clicking opens the full-tab Due view.
+      This is the OS notification, sketched here for wording only.</p>
+      <div class="toast"><small>SPeCTRUM PRO</small><b>New in WIA2001</b>Lab 6: Normalisation · due Fri 23 Oct, 11:59 PM</div>
+      <div class="toast"><small>SPeCTRUM PRO</small><b>5 new assignments and quizzes</b>WIA2001, WIX1002, GIG1012</div>
+    </div>
+  </div>
+</div>
+<script>
+const NOTES = {
+  before: '<h2>Before</h2><p>Current Preferences page. Nothing checks for new work while the popup is closed.</p>',
+  a: '<h2>A: one row in the Courses card (recommended)</h2><ul><li>Fixed every 3 hours, paused 11 PM to 7:45 AM.</li><li>Saves itself on toggle, like Auto-attendance.</li><li>Second line shows the last and next check; after a failed sign-in it says so.</li></ul>',
+  b: '<h2>B: its own section above Attendance</h2><ul><li>Same switch, plus a "How often" select: 1, 2, 3 (default) or 6 hours.</li><li>Takes a second row and a new section title.</li></ul>'
+};
+let v = 'a', t = 'light';
+function show() {
+  document.getElementById('shot').src = 'screens/' + v + '-popup-' + t + '.png';
+  document.getElementById('note').innerHTML = NOTES[v];
+  document.querySelectorAll('[data-v]').forEach(b => b.classList.toggle('on', b.dataset.v === v));
+  document.querySelectorAll('[data-t]').forEach(b => b.classList.toggle('on', b.dataset.t === t));
+}
+document.querySelectorAll('[data-v]').forEach(b => b.onclick = () => { v = b.dataset.v; show(); });
+document.querySelectorAll('[data-t]').forEach(b => b.onclick = () => { t = b.dataset.t; show(); });
+show();
+</script>
+</body>
+</html>

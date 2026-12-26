@@ -452,6 +452,43 @@ async function fetchCourseAssignments(courseId, courseCode, courseName, minTimes
           logDiag('Sync:Assign', `[${courseCode || courseId}] 🎯 Discovered embedded test notice: "${lblTitle}" on ${examInfo.extractedDateStr} -> ${itemUrl}`);
         }
       }
+
+      let occPaths = new Map();
+      let occSpill = new Set();
+      if (assignments.length > 0) {
+        try {
+          let occDoc = doc;
+          if (doc.querySelector('li.section.course-section.section-summary, section.course-section.section-summary')) {
+            occDoc = parser.parseFromString(`<base href="${origin}/">${cleanHtml}`, 'text/html');
+            const filled = await expandSummarySections(occDoc, origin, parser, courseCode || courseId);
+            logDiag('Sync:Assign', `[${courseCode || courseId}] Filled ${filled} one-page sections for OCC matching`);
+          }
+          const mods = readCoursePageModules(occDoc, courseId);
+          occPaths = OccRanges.sections(mods, SectionOcc.paths(mods));
+          occSpill = OccRanges.spilled(mods);
+        } catch (e) {
+          occPaths = new Map();
+          occSpill = new Set();
+        }
+      }
+
+      // Attach the OCC range section path to every item found on this course page
+      for (const item of assignments) {
+        let cmid = 0;
+        const anchorM = String(item.moduleAnchor || '').match(/module-(\d+)/) || String(item.url || '').match(/#module-(\d+)/);
+        if (anchorM) cmid = Number(anchorM[1]);
+        if (!cmid && !/\/course\/view\.php/.test(String(item.url || ''))) {
+          const idM = String(item.url || '').match(/[?&]id=(\d+)/);
+          if (idM) cmid = Number(idM[1]);
+        }
+        if (cmid > 0) {
+          item.occSection = occPaths.has(cmid) ? occPaths.get(cmid) : '';
+          item.occSpill = occSpill.has(cmid);
+        } else {
+          item.occSection = '';
+          item.occSpill = false;
+        }
+      }
     }
   } catch (err) {
     console.log(`[SPeCTRUM Pro] Course view assignments note for course ${courseId}:`, err);

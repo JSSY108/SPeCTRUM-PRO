@@ -34,7 +34,7 @@
     const cardId = btn.dataset.cardId;
     const cid = btn.dataset.courseId;
     const subType = btn.dataset.subType;
-    const takeUrl = btn.dataset.takeUrl;
+    const takeUrl = spectrumAttendanceUrl(btn.dataset.takeUrl, SPECTRUM_ATT_PAGES);
 
     // 1. Direct match on attId
     let att = attendancesData.find(a => attId && String(a.id) === String(attId));
@@ -97,7 +97,7 @@
     } else {
       const directUrl = btn.dataset.takeUrl || (att && att.attUrl);
       if (directUrl && directUrl !== '#') {
-        chrome.tabs.create({ url: directUrl });
+        chrome.tabs.create({ url: spectrumAttendanceUrl(directUrl, SPECTRUM_ATT_PAGES) || 'https://spectrum.um.edu.my' });
       }
     }
   }
@@ -125,8 +125,9 @@
         }
         const presentBtn = e.target.closest('.btn-att-present');
         if (presentBtn) {
-          const directUrl = presentBtn.getAttribute('href') || presentBtn.dataset.attUrl;
-          if (directUrl && directUrl !== '#' && !directUrl.startsWith('javascript:')) {
+          const rawUrl = presentBtn.getAttribute('href') || presentBtn.dataset.attUrl;
+          if (rawUrl && rawUrl !== '#' && !rawUrl.startsWith('javascript:')) {
+            const directUrl = spectrumAttendanceUrl(rawUrl, SPECTRUM_ATT_PAGES) || 'https://spectrum.um.edu.my';
             e.preventDefault();
             e.stopPropagation();
             if (typeof chrome !== 'undefined' && chrome.tabs && chrome.tabs.create) {
@@ -455,6 +456,7 @@
     // 3. Announcements
     if (showAnn) {
       announcementsData.forEach(ann => {
+        if (typeof isOtherOccAnnouncement === 'function' && isOtherOccAnnouncement(ann)) return;
         if (ann.timestamp) {
           const d = (ann.timestamp instanceof Date) ? ann.timestamp : new Date(ann.timestamp);
           if (!isNaN(d.getTime())) {
@@ -682,6 +684,7 @@
 
     if (showAnn) {
       announcementsData.forEach(ann => {
+        if (typeof isOtherOccAnnouncement === 'function' && isOtherOccAnnouncement(ann)) return;
         if (ann.timestamp) {
           const d = (ann.timestamp instanceof Date) ? ann.timestamp : new Date(ann.timestamp);
           if (d && !isNaN(d.getTime())) dateSet.add(formatDateKey(d));
@@ -864,6 +867,7 @@
     // 3. Announcements
     if (showAnn) {
       announcementsData.forEach(ann => {
+        if (typeof isOtherOccAnnouncement === 'function' && isOtherOccAnnouncement(ann)) return;
         if (ann.timestamp) {
           const rawD = ann.timestamp;
           const d = (rawD instanceof Date) ? rawD : (rawD ? new Date(rawD) : null);
@@ -948,7 +952,7 @@
       let totalAllActivities = 0;
 
       courses.forEach(c => {
-        const cAnns = announcementsData.filter(a => isActivityForCourse(a, c)).length;
+        const cAnns = announcementsData.filter(a => isActivityForCourse(a, c) && !(typeof isOtherOccAnnouncement === 'function' && isOtherOccAnnouncement(a))).length;
         const cAssigns = assignmentsData.filter(a => !isAssignmentHidden(a) && isActivityForCourse(a, c) && ((typeof isAssignmentMatchingOcc === 'function') ? isAssignmentMatchingOcc(a, c.userOcc) : true)).length;
         const cAtt = attendancesData.filter(a => (typeof isAttendanceHidden !== 'function' || !isAttendanceHidden(a)) && isActivityForCourse(a, c)).length;
         const count = cAnns + cAssigns + cAtt;
@@ -1019,7 +1023,7 @@
       const showTasks = isActivityActive('tutorial');
       const showAtt = isActivityActive('attendance');
 
-      const matchedAnns = showNotice ? announcementsData.filter(a => isActivityForCourse(a, cInfo)) : [];
+      const matchedAnns = showNotice ? announcementsData.filter(a => isActivityForCourse(a, cInfo) && !(typeof isOtherOccAnnouncement === 'function' && isOtherOccAnnouncement(a))) : [];
       const matchedAssigns = showTasks ? assignmentsData.filter(a => {
         if (typeof isAssignmentHidden === 'function' && isAssignmentHidden(a)) return false;
         if (!isActivityForCourse(a, cInfo)) return false;
@@ -1337,7 +1341,7 @@
       if (dayEl) dayEl.textContent = String(fullListCurrentDate.getDate()).padStart(2, '0');
       if (monthEl) monthEl.textContent = fullListCurrentDate.toLocaleDateString('en-US', { month: 'short' }).toUpperCase();
       if (weekdayEl) weekdayEl.textContent = fullListCurrentDate.toLocaleDateString('en-US', { weekday: 'short' }).toUpperCase();
-      if (semweekEl) semweekEl.textContent = `SEM WK ${umInfo.weekNum}`;
+      if (semweekEl) semweekEl.textContent = umInfo.isTeachingWeek === false ? umInfo.weekShort : `SEM WK ${umInfo.weekNum}`;
 
       // Sticky card updated without reflow thrashing
 

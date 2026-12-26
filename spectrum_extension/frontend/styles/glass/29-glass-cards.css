@@ -525,3 +525,14 @@ body.has-custom-bg .icon-box-notice {
 body.has-custom-bg .card-bounded-icon:hover {
   transform: scale(1.06) !important;
 }
+
+/* OCC "May not be your OCC" amber pill on cards */
+[data-theme="glass"] .occ-maybe-pill,
+body.has-custom-bg .occ-maybe-pill {
+  color: #FDE68A !important;
+  background: rgba(245, 158, 11, 0.22) !important;
+  border-color: rgba(252, 211, 77, 0.55) !important;
+  backdrop-filter: blur(8px) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.75) !important;
+}

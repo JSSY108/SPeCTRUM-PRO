@@ -193,7 +193,7 @@
         if (btnSaveSettings) {
           btnSaveSettings.click();
         }
-        hasUnsavedPreferences = false;
+        prefSetUnsaved(false);
         setTimeout(onProceed, 120);
       };
     }
@@ -204,7 +204,7 @@
         if (typeof revertPreferencesToSaved === 'function') {
           await revertPreferencesToSaved();
         }
-        hasUnsavedPreferences = false;
+        prefSetUnsaved(false);
         onProceed();
       };
     }
@@ -229,7 +229,7 @@
 
     if (currentFullTabMode === 'preferences' && mode !== 'preferences' && hasUnsavedPreferences) {
       confirmUnsavedPreferences(() => {
-        hasUnsavedPreferences = false;
+        prefSetUnsaved(false);
         setFullTabMode(mode);
       });
       return;

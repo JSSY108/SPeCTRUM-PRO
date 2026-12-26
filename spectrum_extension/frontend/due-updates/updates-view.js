@@ -19,6 +19,7 @@ function duUpdItems() {
 
     const code = a.courseCode ? String(a.courseCode).trim() : '';
     if (!duIsCourseVisible(code)) continue;
+    if (typeof isOtherOccAnnouncement === 'function' && isOtherOccAnnouncement(a)) continue;
 
     const rawId = (a.id !== null && a.id !== undefined) ? String(a.id) : '';
     const hasId = rawId !== '';

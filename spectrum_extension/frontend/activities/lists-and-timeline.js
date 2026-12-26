@@ -154,6 +154,7 @@
     const trimmed = cleanOccNumber(occ);
     if (trimmed) {
       courseOccs[cid] = trimmed;
+      if (typeof OccTrust !== 'undefined') OccTrust.clearGuessed(cid);
     } else {
       delete courseOccs[cid];
     }
@@ -498,6 +499,7 @@
       // 3. Announcements
       if (showAnn) {
         announcementsData.forEach(ann => {
+          if (typeof isOtherOccAnnouncement === 'function' && isOtherOccAnnouncement(ann)) return;
           if (ann.timestamp) {
             const rawD = ann.timestamp;
             const d = (rawD instanceof Date) ? rawD : (rawD ? new Date(rawD) : null);
@@ -1288,7 +1290,7 @@
     if (!announcementsListEl) return;
 
     const searchTerm = (activitiesSearchInput && activitiesSearchInput.value.trim().toLowerCase()) || '';
-    let filtered = announcementsData.filter(a => isWithinDateFilter(a.timestamp));
+    let filtered = announcementsData.filter(a => isWithinDateFilter(a.timestamp) && !((typeof isOtherOccAnnouncement === 'function') && isOtherOccAnnouncement(a)));
 
     if (searchTerm) {
       filtered = filtered.filter(a =>

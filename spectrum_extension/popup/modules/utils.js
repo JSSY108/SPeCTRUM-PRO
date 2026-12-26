@@ -39,6 +39,7 @@
         line += ' ' + String(data);
       }
     }
+    line = line.replace(/((?:sesskey|qrpass|studentpassword)["']?\s*[=:]\s*["']?)[^&"'\s,}]+/gi, '$1***');
     diagLogs.push(line);
     if (diagLogs.length > 500) diagLogs.shift();
     console.log(`[SPeCTRUM Pro] ${line}`);
@@ -363,6 +364,29 @@
 
   function getUmAcademicInfo(date = new Date()) {
     const d = (date instanceof Date && !isNaN(date.getTime())) ? date : new Date();
+
+    // UM's hardcoded 2026/2027 calendar wins while the date is inside it
+    const cal = (typeof UmAcademicCalendar !== 'undefined') ? UmAcademicCalendar.on(d) : null;
+    if (cal) {
+      const calSemType = cal.semester === 'II' ? 'SEM II' : 'SEM I';
+      const calIsTeaching = cal.kind === 'teaching' || cal.kind === 'no-classes';
+      const calPillByKind = {
+        'mid-break': 'MID-SEM BREAK',
+        'revision': 'REVISION WK',
+        'exams': 'FINAL EXAMS',
+        'semester-break': 'SEMESTER BREAK',
+        'orientation': 'ORIENTATION'
+      };
+      return {
+        semName: `${cal.session} ${calSemType}`,
+        weekNum: Math.max(1, calIsTeaching ? cal.week : cal.lastTeachingWeek),
+        weekPill: calIsTeaching ? `WK ${cal.week}` : (calPillByKind[cal.kind] || ''),
+        isBreak: !calIsTeaching,
+        semType: calSemType,
+        academicYear: cal.session
+      };
+    }
+
     const year = d.getFullYear();
     const month = d.getMonth() + 1;
 

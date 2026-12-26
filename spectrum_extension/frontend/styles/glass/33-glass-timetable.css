@@ -35,7 +35,7 @@ body.has-custom-bg .timetable-vertical-grid {
 
 [data-theme="glass"] .timetable-grid > .tt-empty-state,
 body.has-custom-bg .timetable-grid > .tt-empty-state {
-  background: rgba(15, 23, 42, var(--glass-card-op, 0.28)) !important;
+  background: rgba(15, 23, 42, var(--glass-tint-op, 0.28)) !important;
   border: 1px solid rgba(255, 255, 255, 0.18) !important;
   backdrop-filter: blur(var(--glass-blur, 18px)) saturate(160%) !important;
   -webkit-backdrop-filter: blur(var(--glass-blur, 18px)) saturate(160%) !important;
@@ -48,7 +48,7 @@ body.has-custom-bg .timetable-grid > .tt-empty-state {
 body.has-custom-bg .tt-header-cell,
 body.has-custom-bg .tt-corner-cell,
 body.has-custom-bg .tt-day-header-cell {
-  background: rgba(15, 23, 42, 0.32) !important;
+  background: rgba(15, 23, 42, var(--glass-tint-op, 0.28)) !important;
   border-color: rgba(255, 255, 255, 0.14) !important;
   backdrop-filter: blur(var(--glass-blur, 18px)) saturate(160%) !important;
   -webkit-backdrop-filter: blur(var(--glass-blur, 18px)) saturate(160%) !important;
@@ -56,7 +56,7 @@ body.has-custom-bg .tt-day-header-cell {
 
 [data-theme="glass"] .tt-day-column,
 body.has-custom-bg .tt-day-column {
-  background: rgba(15, 23, 42, 0.32) !important;
+  background: rgba(15, 23, 42, var(--glass-tint-op, 0.28)) !important;
   border-color: rgba(255, 255, 255, 0.14) !important;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14) !important;
   backdrop-filter: blur(var(--glass-blur, 18px)) saturate(160%) !important;
@@ -185,6 +185,16 @@ body.has-custom-bg .timetable-term-badge {
   backdrop-filter: blur(10px) !important;
   -webkit-backdrop-filter: blur(10px) !important;
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2), inset 0 1px 1px rgba(255, 255, 255, 0.3) !important;
+}
+
+/* Period banner (break, revision, exams, iFest) */
+[data-theme="glass"] .tt-period-banner,
+body.has-custom-bg .tt-period-banner {
+  background: rgba(15, 23, 42, var(--glass-tint-op, 0.28)) !important;
+  border: 1px solid rgba(255, 255, 255, 0.24) !important;
+  backdrop-filter: blur(var(--glass-blur, 16px)) saturate(160%) !important;
+  -webkit-backdrop-filter: blur(var(--glass-blur, 16px)) saturate(160%) !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22), inset 0 1px 1px rgba(255, 255, 255, 0.28) !important;
 }
 
 [data-theme="glass"] .tt-term-label,
@@ -375,4 +385,77 @@ body.has-custom-bg .ics-btn-delete:hover {
   vertical-align: -1.5px;
   margin-right: 3px;
   flex-shrink: 0;
+}
+
+/* TimeEdit source pill, connect/sign-in card & per-course note */
+[data-theme="glass"] .tt-source-pill,
+body.has-custom-bg .tt-source-pill {
+  background: rgba(255, 255, 255, 0.14) !important;
+  border: 1px solid rgba(255, 255, 255, 0.28) !important;
+  color: #FFFFFF !important;
+  backdrop-filter: blur(var(--glass-blur, 12px)) saturate(160%) !important;
+  -webkit-backdrop-filter: blur(var(--glass-blur, 12px)) saturate(160%) !important;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2), inset 0 1px 1px rgba(255, 255, 255, 0.3) !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85) !important;
+}
+
+[data-theme="glass"] .tt-source-pill:hover,
+body.has-custom-bg .tt-source-pill:hover {
+  background: rgba(255, 255, 255, 0.24) !important;
+  border-color: rgba(255, 255, 255, 0.48) !important;
+}
+
+[data-theme="glass"] .tt-source-refresh,
+body.has-custom-bg .tt-source-refresh {
+  color: rgba(255, 255, 255, 0.9) !important;
+}
+
+[data-theme="glass"] .tt-timeedit-card,
+body.has-custom-bg .tt-timeedit-card {
+  background: rgba(15, 23, 42, var(--glass-tint-op, 0.28)) !important;
+  border: 1px solid rgba(255, 255, 255, 0.24) !important;
+  backdrop-filter: blur(var(--glass-blur, 16px)) saturate(160%) !important;
+  -webkit-backdrop-filter: blur(var(--glass-blur, 16px)) saturate(160%) !important;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.24), inset 0 1px 1px rgba(255, 255, 255, 0.28) !important;
+}
+
+[data-theme="glass"] .tt-timeedit-card .tt-te-icon,
+body.has-custom-bg .tt-timeedit-card .tt-te-icon {
+  background: rgba(255, 255, 255, 0.14) !important;
+  border: 1px solid rgba(255, 255, 255, 0.24) !important;
+  color: #FFFFFF !important;
+}
+
+[data-theme="glass"] .tt-timeedit-card .tt-te-btn-secondary,
+body.has-custom-bg .tt-timeedit-card .tt-te-btn-secondary {
+  background: rgba(255, 255, 255, 0.14) !important;
+  border: 1px solid rgba(255, 255, 255, 0.32) !important;
+  color: #FFFFFF !important;
+}
+
+[data-theme="glass"] .tt-timeedit-card .tt-te-btn-secondary:hover,
+body.has-custom-bg .tt-timeedit-card .tt-te-btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.24) !important;
+  border-color: rgba(255, 255, 255, 0.52) !important;
+}
+
+[data-theme="glass"] .tt-timeedit-card .tt-te-dismiss,
+body.has-custom-bg .tt-timeedit-card .tt-te-dismiss {
+  color: rgba(255, 255, 255, 0.8) !important;
+}
+
+[data-theme="glass"] .tt-timeedit-card .tt-te-dismiss:hover,
+body.has-custom-bg .tt-timeedit-card .tt-te-dismiss:hover {
+  background: rgba(255, 255, 255, 0.16) !important;
+  color: #FFFFFF !important;
+}
+
+[data-theme="glass"] .tt-timeedit-card .tt-te-title,
+[data-theme="glass"] .tt-timeedit-card .tt-te-sub,
+[data-theme="glass"] .tt-timeedit-note,
+body.has-custom-bg .tt-timeedit-card .tt-te-title,
+body.has-custom-bg .tt-timeedit-card .tt-te-sub,
+body.has-custom-bg .tt-timeedit-note {
+  color: #FFFFFF !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85) !important;
 }

@@ -123,7 +123,10 @@ function popupBoot1() {
   defaultOccInput = document.getElementById('default-occ-input');
   occCoursesTable = document.getElementById('occ-courses-table');
   chkAutoAttendance = document.getElementById('chk-auto-attendance');
+  chkSessionKeepAlive = document.getElementById('chk-session-keepalive');
   selAttendanceInterval = document.getElementById('sel-attendance-interval');
+  chkWorkCheck = document.getElementById('chk-work-check');
+  selWorkCheckInterval = document.getElementById('sel-work-check-interval');
   chkMaterialsOnly = document.getElementById('chk-materials-only');
   chkExcludeSystem = document.getElementById('chk-exclude-system');
   chkExts = document.querySelectorAll('.chk-ext');
@@ -593,7 +596,7 @@ function popupBoot1() {
   railBtnPref = document.getElementById('rail-btn-pref');
   railBtnMat = document.getElementById('rail-btn-mat');
 
-  hasUnsavedPreferences = false;
+  prefSetUnsaved(false);
 
   if (railModeDue) railModeDue.addEventListener('click', () => setFullTabMode('due'));
   if (railModeCalendar) railModeCalendar.addEventListener('click', () => setFullTabMode('calendar'));

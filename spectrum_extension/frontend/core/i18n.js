@@ -137,6 +137,15 @@ const I18N = {
       submitOnSpectrum: 'Submit on SPeCTRUM',
       openQuiz: 'Open quiz',
       hideFromDue: 'Hide from Due',
+      maybeOcc: 'May not be your OCC',
+      maybeOccTitle: 'This may not be for OCC {occ}',
+      maybeOccWhy: 'It sits in {section}, right after {owner}. It could be shared with everyone, or only for those groups.',
+      maybeOccWhyNoSection: 'It sits right after {owner}. It could be shared with everyone, or only for those groups.',
+      hideIt: 'Hide it',
+      itsForMe: "It's for me",
+      hiddenToast: 'Hidden from Due. You can restore it in Preferences.',
+      keptToast: "Marked as yours. The tag won't show on this item again.",
+      undo: 'Undo',
       loadingDescription: 'Loading description…',
       noDescription: 'No description on SPeCTRUM',
       signInToRead: 'Sign in to SPeCTRUM to read this',
@@ -212,67 +221,97 @@ const I18N = {
       syncingTitle: 'SYNCING ACTIVITIES & ATTENDANCE'
     },
     settings: {
-      occSettingsTitle: 'OCCURRENCE (OCC) SETTINGS',
-      occSettingsDesc: 'Specify cohort occurrence filters for selective biometric check-ins.',
-      defaultOccTitle: 'Default OCC Cohort',
-      defaultOccSub: 'Fallback for unmapped modules',
-      perCourseOverrides: 'PER-COURSE OVERRIDES',
-      resetAll: 'Reset All',
-      resetOccCleared: '✔ All OCC preferences cleared!',
-      academicCalendarTitle: 'ACADEMIC CALENDAR & WEEK 1 START',
-      academicCalendarBadge: 'CALIBRATION',
-      academicCalendarDesc: 'Calibrate the start Monday of Week 1 for accurate academic week numbering across your schedule, timeline, and timetable.',
-      sem1Week1Title: 'Semester 1 Week 1 Monday',
-      sem1Week1Desc: 'Default: First Monday of October (5 Oct 2026)',
-      btnResetSem1: 'Reset',
-      attAutoTitle: 'ATTENDANCE AUTOMATION',
-      attAutoBadgeActive: 'ACTIVE',
-      attAutoBadgeOff: 'STANDBY',
-      attAutoCheckTitle: 'Enable auto-attendance check',
-      attAutoCheckSub: 'Runs periodically in background and marks attendance',
-      cadenceLabel: 'Validation Cadence:',
+      prefPageTitle: 'Preferences',
+      prefUnsaved: 'Unsaved changes',
+      prefAllSaved: 'All changes saved',
+      secCourses: 'Courses',
+      secAttendance: 'Attendance',
+      secCalendar: 'Calendar',
+      secAppearance: 'Appearance',
+      secHidden: 'Hidden items',
+      secAccount: 'Account',
+      keepAliveTitle: 'Stay signed in to SPeCTRUM',
+      keepAliveSub: 'Keeps your session from timing out while Chrome is open. Turn off on a shared computer.',
+      secStorage: 'Storage',
+      occRowTitle: 'Your occurrences',
+      occHint: 'Detected from SPeCTRUM. Change one if you attend a different group.',
+      occNoCourses: 'Courses appear here after the first sync.',
+      occSummaryOne: '{n} course · OCC {list}',
+      occSummaryMany: '{n} courses · OCC {list}',
+      btnDetectAgain: 'Detect again',
+      resetAll: 'Reset all',
+      resetOccCleared: 'All OCC preferences cleared!',
+      segCode: 'Course code',
+      segAcronym: 'Acronym',
+      capsuleStyleRowTitle: 'Filter labels',
+      capsuleStyleRowDesc: 'How course filters are named, e.g. {example}',
+      optCapsuleCode: 'Subject Code (WIA2001)',
+      optCapsuleAcronym: 'Acronym / Initials (DB)',
+      attAutoCheckTitle: 'Auto-attendance',
+      attAutoCheckSub: 'Marks you Present by itself when a class needs no PIN. Only use it for classes you are in.',
+      rescanTitle: 'Safety re-scan',
+      rescanSub: 'Between classes, in case one is added.',
+      nextCheckPrefix: 'Next check:',
+      nextCheckPaused: 'Paused',
+      nextCheckOnNext: 'On next class',
+      nextCheckRescan: 'Re-scan {when}',
+      nextCheckClass: 'Class check {when}',
+      nextCheckInMin: 'in {n} min',
+      nextCheckAt: 'at {time}',
+      nextCheckTomorrow: '(Tomorrow)',
       every30m: 'Every 30 minutes',
       every1h: 'Every 1 hour',
       every2h: 'Every 2 hours',
       every4h: 'Every 4 hours (Recommended)',
       every12h: 'Every 12 hours',
-      hiddenAttTitle: 'HIDDEN DUPLICATE ATTENDANCES',
-      hiddenAttDesc: 'Redundant slots filtered from daily timeline view.',
-      restoreAll: 'Restore All',
-      hiddenCount: '{n} Hidden',
-      noHidden: '✔ No duplicate attendances currently hidden.',
-      timelineFocalTitle: 'TIMELINE DOT TRIGGER POSITION',
-      timelineFocalDesc: 'Adjust the vertical screen position where timeline date dots animate and light up solid black as activities scroll past.',
-      focalHeight: 'Trigger Height',
-      focalMid: 'Middle',
-      presetUpper: 'Upper (30%)',
-      presetMiddle: 'Middle (50% Default)',
-      presetLower: 'Lower (70%)',
-      capsuleStyleTitle: 'COURSE FILTER CAPSULE DISPLAY',
-      capsuleStyleBadgeCode: 'CODE',
-      capsuleStyleBadgeAcronym: 'ACRONYM',
-      capsuleStyleDesc: 'Choose whether calendar course filter capsules display subject course codes or name acronyms (initials).',
-      capsuleStyleRowTitle: 'Capsule Label Format',
-      capsuleStyleRowDesc: 'Select between Course Code (WIA2001) or Course Acronym (DB, SAD)',
-      optCapsuleCode: 'Subject Code (WIA2001)',
-      optCapsuleAcronym: 'Acronym / Initials (DB)',
-      wallpaperTitle: 'CUSTOM WALLPAPER & LIQUID GLASS',
-      wallpaperDesc: 'Personalize your academic companion with a custom wallpaper and refractive liquid glass surfaces.',
-      wallpaperRowTitle: 'Background Image',
-      wallpaperBadgeActive: 'ACTIVE',
-      wallpaperBadgeOff: 'SOLID (OFF)',
-      btnUploadPhoto: '📁 Upload Photo',
-      btnRemoveWallpaper: '✕ Remove',
-      btnApplyUrl: 'Apply',
-      urlPlaceholder: 'Or paste image URL (https://...)',
-      glassStyleTitle: 'Glass Effect Style',
+      secWorkCheck: 'Background check',
+      workCheckTitle: 'Check for new work',
+      workCheckSub: 'Looks for new assignments and quizzes while the popup is closed, and notifies you.',
+      workCheckFreqTitle: 'How often',
+      workCheckFreqSub: 'Paused from 11 PM to 7:45 AM.',
+      every3hRec: 'Every 3 hours (Recommended)',
+      every6h: 'Every 6 hours',
+      workCheckLast: 'Last checked: {time}',
+      workCheckNext: 'Next: {time}',
+      workCheckNever: 'Not checked yet',
+      workCheckLoggedOut: "Last check couldn't sign in. Open SPeCTRUM to sign in again.",
+      workCheckError: 'Last check failed. It will try again at {time}.',
+      workCheckErrorSoon: 'Last check failed. It will try again soon.',
+      workCheckPaused: 'Paused',
+      workCheckNoCourses: 'Waiting for the first sync.',
+      workCheckYesterday: '(Yesterday)',
+      howTitle: 'How it works',
+      howSub: 'What auto-attendance does and when it runs',
+      sem1Week1Title: 'Week 1 starts on',
+      sem1Week1Desc: 'UM default: Monday 5 Oct 2026',
+      btnResetSem1: 'Reset',
+      timelineFocalTitle: 'Timeline highlight point',
+      timelineFocalDesc: 'How far down the screen a date dot lights up as you scroll.',
+      wallpaperRowTitle: 'Wallpaper',
+      wallpaperSub: 'Pick one to turn on the glass look',
+      wallTileNone: 'None',
+      wallAurora: 'Aurora',
+      wallSunset: 'Sunset',
+      wallCyber: 'Cyber',
+      wallMinimal: 'Minimal',
+      btnUploadPhoto: 'Upload',
+      btnApplyUrl: 'Use link',
+      urlPlaceholder: 'Or paste an image link (https://…)',
+      glassStyleTitle: 'Glass style',
+      glassBlurTitle: 'Blur',
+      glassTintTitle: 'Shading',
       optLiquidGlass: 'Liquid Glass (Refractive)',
       optFrostedAcrylic: 'Frosted Acrylic (Smooth)',
-      blurIntensity: 'Blur Intensity:',
-      tintOpacity: 'Glass Tint Opacity:',
-      clearCache: 'Clear Cache',
-      savePreferences: 'Save Preferences',
-      savedToast: 'Preferences Saved'
+      hiddenAttTitle: 'Duplicate attendance slots',
+      hiddenAssignTitle: 'Excluded assignments',
+      noneHidden: 'None hidden',
+      nHidden: '{n} hidden',
+      restoreAll: 'Restore all',
+      storageTitle: 'Downloaded data',
+      storageSub: 'Courses, updates, assignments and attendance. Your settings are kept; the next sync downloads it again.',
+      clearCache: 'Clear cache',
+      cacheCleared: 'Cleared',
+      savePreferences: 'Save Preferences'
     },
     timetable: {
       mainTitle: 'ACADEMIC TIMETABLE',
@@ -303,7 +342,51 @@ const I18N = {
       resetOverrides: 'Reset Overrides',
       venuePlaceholder: '+ Add Location',
       noSessionsFound: 'No Timetable Sessions Found',
-      noSessionsSub: 'Attendance sessions for your enrolled courses will appear here automatically.'
+      noSessionsSub: 'Attendance sessions for your enrolled courses will appear here automatically.',
+      week: 'WEEK:',
+      weekOf: '{n} / {total}',
+      badgeBreak: 'BREAK',
+      badgeRevision: 'REVISION',
+      badgeExams: 'EXAMS',
+      badgeOrientation: 'ORIENTATION',
+      periodMidBreak: 'Mid-semester break',
+      periodRevision: 'Revision week',
+      periodExams: 'Final exams',
+      periodSemBreak: 'Semester break',
+      periodOrientation: 'Orientation week',
+      periodIfest: 'UM iFest',
+      bannerResume: 'No classes this week. Classes resume {date}.',
+      bannerExamsStart: 'Final exams start {date}.',
+      bannerExamsRange: '{start} to {end}. No classes.',
+      bannerNextSem: 'Semester II starts {date}.',
+      bannerNextSemI: 'Semester I starts {date}.',
+      bannerLecturesStart: 'Lectures start {date}.',
+      bannerIfest: 'No classes {start} to {end}.',
+      sourceAttendance: 'From attendance',
+      sourceTimeEdit: 'From TimeEdit · updated {ago}',
+      sourceReconnecting: 'Reconnecting to TimeEdit…',
+      sourceConnecting: 'Connecting to TimeEdit…',
+      sourceUpdating: 'Updating from TimeEdit…',
+      agoNow: 'just now',
+      agoMinutes: '{n}m ago',
+      agoHours: '{n}h ago',
+      agoDays: '{n}d ago',
+      cardConnectTitle: 'Get your exact timetable from TimeEdit',
+      cardConnectSub: 'Right now classes are guessed from your attendance. Sign in to TimeEdit once and SPeCTRUM Pro reads your real times and rooms.',
+      cardConnectBtn: 'Connect TimeEdit',
+      cardDismiss: 'Hide',
+      cardSignInTitle: 'TimeEdit needs a quick sign-in',
+      cardSignInSubSaved: "Showing the last saved times. It couldn't reconnect on its own.",
+      cardSignInSubNone: 'Sign in once and SPeCTRUM Pro reads your real times and rooms.',
+      cardSignInBtn: 'Sign in to TimeEdit',
+      cardNotFoundTitle: 'None of your courses are in TimeEdit yet',
+      cardNotFoundSub: "Classes are guessed from your attendance for now. TimeEdit usually lists a term's classes before it starts.",
+      cardRetryBtn: 'Try again',
+      noteNotFound: "{code} wasn't found in TimeEdit, so it's shown from attendance.",
+      noteNoOcc: '{code} has no OCC set, so it is shown from attendance.',
+      noteKeptSaved: "Couldn't update {code} from TimeEdit, showing the last saved times.",
+      noteFailedAttendance: "Couldn't update {code} from TimeEdit, so it's shown from attendance.",
+      refreshTitle: 'Refresh from TimeEdit'
     },
     materials: {
       searchPlaceholder: 'Search files...',
@@ -500,6 +583,15 @@ const I18N = {
       submitOnSpectrum: 'Hantar di SPeCTRUM',
       openQuiz: 'Buka kuiz',
       hideFromDue: 'Sembunyikan daripada Tarikh Akhir',
+      maybeOcc: 'Mungkin bukan OCC anda',
+      maybeOccTitle: 'Ini mungkin bukan untuk OCC {occ}',
+      maybeOccWhy: 'Ia berada dalam {section}, selepas {owner}. Ia mungkin untuk semua, atau hanya untuk kumpulan tersebut.',
+      maybeOccWhyNoSection: 'Ia berada selepas {owner}. Ia mungkin untuk semua, atau hanya untuk kumpulan tersebut.',
+      hideIt: 'Sembunyikan',
+      itsForMe: 'Ini untuk saya',
+      hiddenToast: 'Disembunyikan daripada Tarikh Akhir. Anda boleh memulihkannya dalam Tetapan.',
+      keptToast: 'Ditanda sebagai milik anda. Tag ini tidak akan dipaparkan lagi pada item ini.',
+      undo: 'Buat asal',
       loadingDescription: 'Memuatkan penerangan…',
       noDescription: 'Tiada penerangan di SPeCTRUM',
       signInToRead: 'Log masuk ke SPeCTRUM untuk membaca ini',
@@ -575,67 +667,97 @@ const I18N = {
       syncingTitle: 'MENYEGERAKKAN DATA'
     },
     settings: {
-      occSettingsTitle: 'TETAPAN KUMPULAN (OCC)',
-      occSettingsDesc: 'Pilih kumpulan OCC untuk menapis aktiviti kehadiran.',
-      defaultOccTitle: 'Kumpulan OCC Lalai',
-      defaultOccSub: 'Nilai sandaran jika belum ditetapkan',
-      perCourseOverrides: 'TETAPAN MENGIKUT KURSUS',
-      resetAll: 'Set Semula',
-      resetOccCleared: '✔ Semua tetapan OCC telah dikosongkan!',
-      academicCalendarTitle: 'KALENDAR AKADEMIK & MINGGU 1',
-      academicCalendarBadge: 'PENENTUKURAN',
-      academicCalendarDesc: 'Tentukur hari Isnin Minggu 1 untuk penomboran minggu akademik yang tepat pada jadual dan garis masa anda.',
-      sem1Week1Title: 'Isnin Minggu 1 Semester 1',
-      sem1Week1Desc: 'Lalai: Isnin pertama Oktober (5 Okt 2026)',
-      btnResetSem1: 'Set Semula',
-      attAutoTitle: 'KEHADIRAN AUTOMATIK',
-      attAutoBadgeActive: 'AKTIF',
-      attAutoBadgeOff: 'JEDA',
-      attAutoCheckTitle: 'Dayakan semakan automatik',
-      attAutoCheckSub: 'Semak dan tanda kehadiran secara berkala di latar belakang',
-      cadenceLabel: 'Kekerapan Semakan:',
+      prefPageTitle: 'Tetapan',
+      prefUnsaved: 'Perubahan belum disimpan',
+      prefAllSaved: 'Semua perubahan telah disimpan',
+      secCourses: 'Kursus',
+      secAttendance: 'Kehadiran',
+      secCalendar: 'Kalendar',
+      secAppearance: 'Penampilan',
+      secHidden: 'Item tersembunyi',
+      secAccount: 'Akaun',
+      keepAliveTitle: 'Kekal log masuk ke SPeCTRUM',
+      keepAliveSub: 'Mengekalkan sesi anda daripada tamat masa semasa Chrome dibuka. Matikan pada komputer kongsi.',
+      secStorage: 'Storan',
+      occRowTitle: 'Kumpulan OCC anda',
+      occHint: 'Dikesan daripada SPeCTRUM. Tukar jika anda menghadiri kumpulan lain.',
+      occNoCourses: 'Kursus akan dipaparkan di sini selepas penyegerakan pertama.',
+      occSummaryOne: '{n} kursus · OCC {list}',
+      occSummaryMany: '{n} kursus · OCC {list}',
+      btnDetectAgain: 'Kesan semula',
+      resetAll: 'Set semula semua',
+      resetOccCleared: 'Semua tetapan OCC telah dikosongkan!',
+      segCode: 'Kod kursus',
+      segAcronym: 'Akronim',
+      capsuleStyleRowTitle: 'Label penapis',
+      capsuleStyleRowDesc: 'Cara penapis kursus dinamakan, cth. {example}',
+      optCapsuleCode: 'Kod Kursus (WIA2001)',
+      optCapsuleAcronym: 'Akronim / Huruf Pertama (DB)',
+      attAutoCheckTitle: 'Kehadiran automatik',
+      attAutoCheckSub: 'Menandakan anda Hadir secara automatik apabila kelas tidak memerlukan PIN. Gunakan hanya untuk kelas yang anda hadiri.',
+      rescanTitle: 'Imbasan semula keselamatan',
+      rescanSub: 'Antara kelas, jika ada kelas baharu ditambah.',
+      nextCheckPrefix: 'Semakan seterusnya:',
+      nextCheckPaused: 'Dijeda',
+      nextCheckOnNext: 'Pada kelas seterusnya',
+      nextCheckRescan: 'Imbas semula {when}',
+      nextCheckClass: 'Semakan kelas {when}',
+      nextCheckInMin: 'dalam {n} min',
+      nextCheckAt: 'pada {time}',
+      nextCheckTomorrow: '(Esok)',
       every30m: 'Setiap 30 minit',
       every1h: 'Setiap 1 jam',
       every2h: 'Setiap 2 jam',
       every4h: 'Setiap 4 jam (Disyorkan)',
       every12h: 'Setiap 12 jam',
-      hiddenAttTitle: 'SESI PENDUA TERSEMBUNYI',
-      hiddenAttDesc: 'Sesi berlebihan yang disembunyikan daripada garis masa.',
-      restoreAll: 'Pulihkan Semua',
-      hiddenCount: '{n} Tersembunyi',
-      noHidden: '✔ Tiada sesi tersembunyi.',
-      timelineFocalTitle: 'TITIK FOKUS GARIS MASA',
-      timelineFocalDesc: 'Laraskan kedudukan menegak untuk titik tarikh diaktifkan semasa skrol.',
-      focalHeight: 'Ketinggian Pemicu',
-      focalMid: 'Tengah Skrin',
-      presetUpper: 'Atas (30%)',
-      presetMiddle: 'Tengah (50% Lalai)',
-      presetLower: 'Bawah (70%)',
-      capsuleStyleTitle: 'PAPARAN KAPSUL PENAPIS KURSUS',
-      capsuleStyleBadgeCode: 'KOD',
-      capsuleStyleBadgeAcronym: 'AKRONIM',
-      capsuleStyleDesc: 'Pilih sama ada kapsul penapis kursus kalendar memaparkan kod kursus atau akronim nama kursus.',
-      capsuleStyleRowTitle: 'Format Label Kapsul',
-      capsuleStyleRowDesc: 'Pilih antara Kod Kursus (WIA2001) atau Akronim Kursus (DB, SAD)',
-      optCapsuleCode: 'Kod Kursus (WIA2001)',
-      optCapsuleAcronym: 'Akronim / Huruf Pertama (DB)',
-      wallpaperTitle: 'KERTAS DINDING & KACA CECAIR',
-      wallpaperDesc: 'Peribadikan teman akademik anda dengan kertas dinding pilihan dan permukaan kaca biasan.',
-      wallpaperRowTitle: 'Imej Latar Belakang',
-      wallpaperBadgeActive: 'AKTIF',
-      wallpaperBadgeOff: 'PEJAL (PADAM)',
-      btnUploadPhoto: '📁 Muat Naik Foto',
-      btnRemoveWallpaper: '✕ Padam',
-      btnApplyUrl: 'Guna',
-      urlPlaceholder: 'Atau tampal URL imej (https://...)',
-      glassStyleTitle: 'Gaya Kesan Kaca',
+      secWorkCheck: 'Semakan latar belakang',
+      workCheckTitle: 'Semak tugasan baharu',
+      workCheckSub: 'Mencari tugasan dan kuiz baharu semasa popup ditutup, dan memaklumkan anda.',
+      workCheckFreqTitle: 'Kekerapan',
+      workCheckFreqSub: 'Dijeda dari 11 PM hingga 7:45 AM.',
+      every3hRec: 'Setiap 3 jam (Disyorkan)',
+      every6h: 'Setiap 6 jam',
+      workCheckLast: 'Semakan terakhir: {time}',
+      workCheckNext: 'Seterusnya: {time}',
+      workCheckNever: 'Belum disemak',
+      workCheckLoggedOut: 'Semakan terakhir gagal log masuk. Buka SPeCTRUM untuk log masuk semula.',
+      workCheckError: 'Semakan terakhir gagal. Akan cuba lagi pada {time}.',
+      workCheckErrorSoon: 'Semakan terakhir gagal. Akan cuba lagi sebentar lagi.',
+      workCheckPaused: 'Dijeda',
+      workCheckNoCourses: 'Menunggu penyegerakan pertama.',
+      workCheckYesterday: '(Semalam)',
+      howTitle: 'Cara ia berfungsi',
+      howSub: 'Apa yang dilakukan kehadiran automatik dan bila ia berjalan',
+      sem1Week1Title: 'Minggu 1 bermula pada',
+      sem1Week1Desc: 'Lalai UM: Isnin 5 Okt 2026',
+      btnResetSem1: 'Set semula',
+      timelineFocalTitle: 'Titik serlahan garis masa',
+      timelineFocalDesc: 'Sejauh mana titik tarikh menyala di skrin semasa anda skrol.',
+      wallpaperRowTitle: 'Kertas dinding',
+      wallpaperSub: 'Pilih satu untuk menghidupkan rupa kaca',
+      wallTileNone: 'Tiada',
+      wallAurora: 'Aurora',
+      wallSunset: 'Senja',
+      wallCyber: 'Siber',
+      wallMinimal: 'Minimal',
+      btnUploadPhoto: 'Muat naik',
+      btnApplyUrl: 'Guna pautan',
+      urlPlaceholder: 'Atau tampal pautan imej (https://…)',
+      glassStyleTitle: 'Gaya kaca',
+      glassBlurTitle: 'Kabur',
+      glassTintTitle: 'Bayang',
       optLiquidGlass: 'Kaca Cecair (Biasan)',
       optFrostedAcrylic: 'Akrilik Kabur (Licin)',
-      blurIntensity: 'Keamatan Kabur:',
-      tintOpacity: 'Kelegapan Warna Kaca:',
-      clearCache: 'Kosongkan Cache',
-      savePreferences: 'Simpan Tetapan',
-      savedToast: 'Tetapan Disimpan'
+      hiddenAttTitle: 'Slot kehadiran pendua',
+      hiddenAssignTitle: 'Tugasan dikecualikan',
+      noneHidden: 'Tiada yang disembunyikan',
+      nHidden: '{n} disembunyikan',
+      restoreAll: 'Pulihkan semua',
+      storageTitle: 'Data dimuat turun',
+      storageSub: 'Kursus, kemas kini, tugasan dan kehadiran. Tetapan anda dikekalkan; penyegerakan seterusnya memuat turunnya semula.',
+      clearCache: 'Kosongkan cache',
+      cacheCleared: 'Dikosongkan',
+      savePreferences: 'Simpan Tetapan'
     },
     timetable: {
       mainTitle: 'JADUAL WAKTU AKADEMIK',
@@ -666,7 +788,51 @@ const I18N = {
       resetOverrides: 'Set Semula',
       venuePlaceholder: '+ Tambah Lokasi',
       noSessionsFound: 'Tiada Sesi Jadual Waktu Ditemui',
-      noSessionsSub: 'Sesi kehadiran kursus anda akan dipaparkan di sini secara automatik.'
+      noSessionsSub: 'Sesi kehadiran kursus anda akan dipaparkan di sini secara automatik.',
+      week: 'MINGGU:',
+      weekOf: '{n} / {total}',
+      badgeBreak: 'CUTI',
+      badgeRevision: 'ULANG KAJI',
+      badgeExams: 'PEPERIKSAAN',
+      badgeOrientation: 'ORIENTASI',
+      periodMidBreak: 'Cuti pertengahan semester',
+      periodRevision: 'Minggu ulang kaji',
+      periodExams: 'Peperiksaan akhir',
+      periodSemBreak: 'Cuti semester',
+      periodOrientation: 'Minggu orientasi',
+      periodIfest: 'UM iFest',
+      bannerResume: 'Tiada kelas minggu ini. Kelas bermula semula {date}.',
+      bannerExamsStart: 'Peperiksaan akhir bermula {date}.',
+      bannerExamsRange: '{start} hingga {end}. Tiada kelas.',
+      bannerNextSem: 'Semester II bermula {date}.',
+      bannerNextSemI: 'Semester I bermula {date}.',
+      bannerLecturesStart: 'Kuliah bermula {date}.',
+      bannerIfest: 'Tiada kelas {start} hingga {end}.',
+      sourceAttendance: 'Daripada kehadiran',
+      sourceTimeEdit: 'Daripada TimeEdit · dikemas kini {ago}',
+      sourceReconnecting: 'Menyambung semula ke TimeEdit…',
+      sourceConnecting: 'Menyambung ke TimeEdit…',
+      sourceUpdating: 'Mengemas kini daripada TimeEdit…',
+      agoNow: 'baru sahaja',
+      agoMinutes: '{n} min lalu',
+      agoHours: '{n} jam lalu',
+      agoDays: '{n} hari lalu',
+      cardConnectTitle: 'Dapatkan jadual tepat anda daripada TimeEdit',
+      cardConnectSub: 'Buat masa ini kelas dianggarkan daripada kehadiran anda. Log masuk ke TimeEdit sekali dan SPeCTRUM Pro akan membaca masa dan bilik sebenar anda.',
+      cardConnectBtn: 'Sambung TimeEdit',
+      cardDismiss: 'Sembunyi',
+      cardSignInTitle: 'TimeEdit memerlukan log masuk sebentar',
+      cardSignInSubSaved: 'Masa terakhir yang disimpan dipaparkan. Ia tidak dapat menyambung semula sendiri.',
+      cardSignInSubNone: 'Log masuk sekali dan SPeCTRUM Pro akan membaca masa dan bilik sebenar anda.',
+      cardSignInBtn: 'Log masuk ke TimeEdit',
+      cardNotFoundTitle: 'Belum ada kursus anda dalam TimeEdit',
+      cardNotFoundSub: 'Buat masa ini kelas dianggarkan daripada kehadiran. TimeEdit biasanya menyenaraikan kelas sesuatu penggal sebelum ia bermula.',
+      cardRetryBtn: 'Cuba lagi',
+      noteNotFound: '{code} tidak ditemui dalam TimeEdit, jadi dipaparkan daripada kehadiran.',
+      noteNoOcc: '{code} belum ditetapkan OCC, jadi dipaparkan daripada kehadiran.',
+      noteKeptSaved: 'Tidak dapat mengemas kini {code} daripada TimeEdit, memaparkan masa terakhir yang disimpan.',
+      noteFailedAttendance: 'Tidak dapat mengemas kini {code} daripada TimeEdit, jadi dipaparkan daripada kehadiran.',
+      refreshTitle: 'Muat semula daripada TimeEdit'
     },
     materials: {
       searchPlaceholder: 'Cari fail...',
@@ -863,6 +1029,15 @@ const I18N = {
       submitOnSpectrum: '前往 SPeCTRUM 提交',
       openQuiz: '打开测验',
       hideFromDue: '从待办中隐藏',
+      maybeOcc: '可能不是你的 OCC',
+      maybeOccTitle: '这可能不是 OCC {occ} 的内容',
+      maybeOccWhy: '它位于 {section}，紧接在 {owner} 之后。它可能适用于所有人，也可能只适用于这些班级。',
+      maybeOccWhyNoSection: '它紧接在 {owner} 之后。它可能适用于所有人，也可能只适用于这些班级。',
+      hideIt: '隐藏',
+      itsForMe: '这是我的',
+      hiddenToast: '已从待办中隐藏。你可以在偏好设置中恢复。',
+      keptToast: '已标记为你的。此项目不会再显示该标签。',
+      undo: '撤销',
       loadingDescription: '正在加载说明…',
       noDescription: 'SPeCTRUM 上暂无说明',
       signInToRead: '请登录 SPeCTRUM 查看此内容',
@@ -938,67 +1113,97 @@ const I18N = {
       syncingTitle: '正在同步数据'
     },
     settings: {
-      occSettingsTitle: '班级分组 (OCC) 设置',
-      occSettingsDesc: '指定 OCC 组别，用于精准筛选签到与课程项。',
-      defaultOccTitle: '默认 OCC 组别',
-      defaultOccSub: '未单独指定时的默认组别',
-      perCourseOverrides: '各课程独立设置',
-      resetAll: '重置全部',
-      resetOccCleared: '✔ 已重置所有 OCC 设置！',
-      academicCalendarTitle: '学期校历与第一周起始',
-      academicCalendarBadge: '校准',
-      academicCalendarDesc: '校准第一周的起始周一，确保日程表、时间轴与课表的学术周次计数准确无误。',
-      sem1Week1Title: '第一学期第一周周一',
-      sem1Week1Desc: '默认：10月第一个周一 (2026年10月5日)',
-      btnResetSem1: '重置',
-      attAutoTitle: '自动签到',
-      attAutoBadgeActive: '运行中',
-      attAutoBadgeOff: '待命',
-      attAutoCheckTitle: '启用自动签到',
-      attAutoCheckSub: '后台定期检测并在开放时自动打卡',
-      cadenceLabel: '检测频率：',
+      prefPageTitle: '偏好设置',
+      prefUnsaved: '有未保存的更改',
+      prefAllSaved: '所有更改已保存',
+      secCourses: '课程',
+      secAttendance: '签到',
+      secCalendar: '日历',
+      secAppearance: '外观',
+      secHidden: '已隐藏项目',
+      secAccount: '账户',
+      keepAliveTitle: '保持登录 SPeCTRUM',
+      keepAliveSub: 'Chrome 打开时保持会话不超时。在共用电脑上请关闭。',
+      secStorage: '存储',
+      occRowTitle: '我的 OCC 分组',
+      occHint: '已从 SPeCTRUM 自动识别。如果你上的是其他分组，可以在此修改。',
+      occNoCourses: '首次同步后，课程会显示在这里。',
+      occSummaryOne: '{n} 门课程 · OCC {list}',
+      occSummaryMany: '{n} 门课程 · OCC {list}',
+      btnDetectAgain: '重新识别',
+      resetAll: '全部重置',
+      resetOccCleared: '已重置所有 OCC 设置！',
+      segCode: '课程代码',
+      segAcronym: '缩写',
+      capsuleStyleRowTitle: '筛选标签',
+      capsuleStyleRowDesc: '课程筛选的命名方式，例如 {example}',
+      optCapsuleCode: '课程代码 (WIA2001)',
+      optCapsuleAcronym: '首字母缩写 (DB)',
+      attAutoCheckTitle: '自动签到',
+      attAutoCheckSub: '课程无需 PIN 时自动为你签到。请仅在你本人到课时使用。',
+      rescanTitle: '安全复查',
+      rescanSub: '课间复查，以防有新增课程。',
+      nextCheckPrefix: '下次检查：',
+      nextCheckPaused: '已暂停',
+      nextCheckOnNext: '下节课时',
+      nextCheckRescan: '{when}复查',
+      nextCheckClass: '{when}检查课程',
+      nextCheckInMin: '{n} 分钟后',
+      nextCheckAt: '{time}',
+      nextCheckTomorrow: '（明天）',
       every30m: '每 30 分钟',
       every1h: '每 1 小时',
       every2h: '每 2 小时',
       every4h: '每 4 小时 (推荐)',
       every12h: '每 12 小时',
-      hiddenAttTitle: '已隐藏重复签到',
-      hiddenAttDesc: '已从日常时间轴中过滤的冗余考勤项。',
-      restoreAll: '全部恢复',
-      hiddenCount: '{n} 项已隐藏',
-      noHidden: '✔ 当前无隐藏签到。',
-      timelineFocalTitle: '时间轴圆点焦点',
-      timelineFocalDesc: '调整滚动时圆点激活变黑的屏幕垂直高度。',
-      focalHeight: '触发高度',
-      focalMid: '居中',
-      presetUpper: '偏上 (30%)',
-      presetMiddle: '居中 (50% 默认)',
-      presetLower: '偏下 (70%)',
-      capsuleStyleTitle: '课程筛选胶囊显示样式',
-      capsuleStyleBadgeCode: '代码',
-      capsuleStyleBadgeAcronym: '缩写',
-      capsuleStyleDesc: '选择日历下方的课程筛选胶囊显示课程代码还是首字母缩写。',
-      capsuleStyleRowTitle: '胶囊标签格式',
-      capsuleStyleRowDesc: '在课程代码（如 WIA2001）与名称缩写（如 DB、SAD）之间切换',
-      optCapsuleCode: '课程代码 (WIA2001)',
-      optCapsuleAcronym: '首字母缩写 (DB)',
-      wallpaperTitle: '自定义壁纸与流体玻璃质感',
-      wallpaperDesc: '自定义你的学习助手背景壁纸，并启用折射物理流体毛玻璃效果。',
-      wallpaperRowTitle: '背景图片',
-      wallpaperBadgeActive: '已启用',
-      wallpaperBadgeOff: '默认纯色',
-      btnUploadPhoto: '📁 上传本地壁纸',
-      btnRemoveWallpaper: '✕ 移除壁纸',
-      btnApplyUrl: '应用',
-      urlPlaceholder: '或粘贴图片链接 (https://...)',
-      glassStyleTitle: '玻璃质感风格',
+      secWorkCheck: '后台检查',
+      workCheckTitle: '检查新作业',
+      workCheckSub: '在弹窗关闭时查找新的作业和测验，并通知你。',
+      workCheckFreqTitle: '检查频率',
+      workCheckFreqSub: '晚上 11 点至早上 7:45 暂停。',
+      every3hRec: '每 3 小时 (推荐)',
+      every6h: '每 6 小时',
+      workCheckLast: '上次检查：{time}',
+      workCheckNext: '下次：{time}',
+      workCheckNever: '尚未检查',
+      workCheckLoggedOut: '上次检查无法登录。请打开 SPeCTRUM 重新登录。',
+      workCheckError: '上次检查失败，将在 {time} 重试。',
+      workCheckErrorSoon: '上次检查失败，稍后将重试。',
+      workCheckPaused: '已暂停',
+      workCheckNoCourses: '等待首次同步。',
+      workCheckYesterday: '（昨天）',
+      howTitle: '工作原理',
+      howSub: '自动签到做什么，何时运行',
+      sem1Week1Title: '第 1 周开始于',
+      sem1Week1Desc: 'UM 默认：2026 年 10 月 5 日（周一）',
+      btnResetSem1: '重置',
+      timelineFocalTitle: '时间轴高亮位置',
+      timelineFocalDesc: '滚动时，日期圆点在屏幕多高处亮起。',
+      wallpaperRowTitle: '壁纸',
+      wallpaperSub: '选择一张即可开启玻璃效果',
+      wallTileNone: '无',
+      wallAurora: '极光',
+      wallSunset: '日落',
+      wallCyber: '赛博',
+      wallMinimal: '极简',
+      btnUploadPhoto: '上传',
+      btnApplyUrl: '使用链接',
+      urlPlaceholder: '或粘贴图片链接 (https://…)',
+      glassStyleTitle: '玻璃样式',
+      glassBlurTitle: '模糊',
+      glassTintTitle: '明暗',
       optLiquidGlass: '物理流体玻璃 (边缘折射)',
       optFrostedAcrylic: '磨砂亚克力 (平滑柔和)',
-      blurIntensity: '模糊强度：',
-      tintOpacity: '玻璃遮罩透明度：',
+      hiddenAttTitle: '重复的签到时段',
+      hiddenAssignTitle: '已排除的作业',
+      noneHidden: '无隐藏项',
+      nHidden: '已隐藏 {n} 项',
+      restoreAll: '全部恢复',
+      storageTitle: '已下载数据',
+      storageSub: '课程、更新、作业和签到记录。你的设置会保留，下次同步会重新下载。',
       clearCache: '清除缓存',
-      savePreferences: '保存设置',
-      savedToast: '设置已保存'
+      cacheCleared: '已清除',
+      savePreferences: '保存设置'
     },
     timetable: {
       mainTitle: '课表',
@@ -1029,7 +1234,51 @@ const I18N = {
       resetOverrides: '重置更改',
       venuePlaceholder: '+ 添加地点',
       noSessionsFound: '未找到课表安排',
-      noSessionsSub: '已选课程的考勤与课表安排将自动显示在此处。'
+      noSessionsSub: '已选课程的考勤与课表安排将自动显示在此处。',
+      week: '周:',
+      weekOf: '{n} / {total}',
+      badgeBreak: '假期',
+      badgeRevision: '复习',
+      badgeExams: '考试',
+      badgeOrientation: '迎新',
+      periodMidBreak: '期中假期',
+      periodRevision: '复习周',
+      periodExams: '期末考试',
+      periodSemBreak: '学期假期',
+      periodOrientation: '迎新周',
+      periodIfest: 'UM iFest',
+      bannerResume: '本周无课。{date} 恢复上课。',
+      bannerExamsStart: '期末考试于 {date} 开始。',
+      bannerExamsRange: '{start} 至 {end}。无课。',
+      bannerNextSem: '第二学期于 {date} 开始。',
+      bannerNextSemI: '第一学期于 {date} 开始。',
+      bannerLecturesStart: '{date} 开始上课。',
+      bannerIfest: '{start} 至 {end} 无课。',
+      sourceAttendance: '来自考勤',
+      sourceTimeEdit: '来自 TimeEdit · {ago}更新',
+      sourceReconnecting: '正在重新连接 TimeEdit…',
+      sourceConnecting: '正在连接 TimeEdit…',
+      sourceUpdating: '正在从 TimeEdit 更新…',
+      agoNow: '刚刚',
+      agoMinutes: '{n} 分钟前',
+      agoHours: '{n} 小时前',
+      agoDays: '{n} 天前',
+      cardConnectTitle: '从 TimeEdit 获取你的准确课表',
+      cardConnectSub: '目前的课程是根据你的考勤推测的。登录一次 TimeEdit，SPeCTRUM Pro 就会读取你真实的上课时间和教室。',
+      cardConnectBtn: '连接 TimeEdit',
+      cardDismiss: '隐藏',
+      cardSignInTitle: 'TimeEdit 需要重新登录',
+      cardSignInSubSaved: '正在显示上次保存的时间。无法自动重新连接。',
+      cardSignInSubNone: '登录一次，SPeCTRUM Pro 就会读取你真实的上课时间和教室。',
+      cardSignInBtn: '登录 TimeEdit',
+      cardNotFoundTitle: 'TimeEdit 中还没有你的任何课程',
+      cardNotFoundSub: '目前的课程是根据考勤推测的。TimeEdit 通常会在学期开始前列出该学期的课程。',
+      cardRetryBtn: '重试',
+      noteNotFound: 'TimeEdit 中找不到 {code}，因此根据考勤显示。',
+      noteNoOcc: '{code} 尚未设置 OCC，因此根据考勤显示。',
+      noteKeptSaved: '无法从 TimeEdit 更新 {code}，显示上次保存的时间。',
+      noteFailedAttendance: '无法从 TimeEdit 更新 {code}，因此根据考勤显示。',
+      refreshTitle: '从 TimeEdit 刷新'
     },
     materials: {
       searchPlaceholder: '搜索文件...',
@@ -1100,7 +1349,7 @@ function t(section, key, params = {}) {
   const dict = I18N[currentLang] || I18N.en;
   let text = (dict[section] && dict[section][key]) || (I18N.en[section] && I18N.en[section][key]) || key;
   for (const [k, v] of Object.entries(params)) {
-    text = text.replace(new RegExp('\\{' + k + '\\}', 'g'), v);
+    text = text.replace(new RegExp('\\{' + k + '\\}', 'g'), () => String(v));
   }
   return text;
 }
@@ -1176,8 +1425,40 @@ function updateTimetableTranslations() {
     ? getUmAcademicInfo
     : ((typeof window !== 'undefined' && typeof window.getUmAcademicInfo === 'function') ? window.getUmAcademicInfo : null);
   const termInfo = termFn ? termFn(new Date()) : (umFn ? umFn(new Date()) : { academicYear: '2026/2027', semType: 'SEM I' });
-  if (acadYearEl && termInfo.academicYear) acadYearEl.textContent = termInfo.academicYear;
-  if (semTypeEl && termInfo.semType) semTypeEl.textContent = formatTimetableSemValue(termInfo.semType);
+  const pillCal = (typeof UmAcademicCalendar !== 'undefined') ? UmAcademicCalendar.on(new Date()) : null;
+  if (pillCal) {
+    if (acadYearEl) acadYearEl.textContent = pillCal.session;
+    if (semTypeEl) semTypeEl.textContent = formatTimetableSemValue(pillCal.semester === 'II' ? 'SEM II' : 'SEM I');
+  } else {
+    if (acadYearEl && termInfo.academicYear) acadYearEl.textContent = termInfo.academicYear;
+    if (semTypeEl && termInfo.semType) semTypeEl.textContent = formatTimetableSemValue(termInfo.semType);
+  }
+
+  // WEEK badge: only while today is inside UM's hardcoded calendar
+  const weekBadge = document.getElementById('tt-week-badge');
+  if (weekBadge) {
+    const weekCal = (typeof UmAcademicCalendar !== 'undefined') ? UmAcademicCalendar.on(new Date()) : null;
+    if (!weekCal) {
+      weekBadge.hidden = true;
+    } else {
+      const weekValueByKind = {
+        'mid-break': 'badgeBreak',
+        'semester-break': 'badgeBreak',
+        'revision': 'badgeRevision',
+        'exams': 'badgeExams',
+        'orientation': 'badgeOrientation'
+      };
+      const weekLabelEl = document.getElementById('tt-week-label');
+      const weekValueEl = document.getElementById('tt-header-week');
+      if (weekLabelEl) weekLabelEl.textContent = t('timetable', 'week');
+      if (weekValueEl) {
+        weekValueEl.textContent = weekCal.week !== null
+          ? t('timetable', 'weekOf', { n: weekCal.week, total: weekCal.weeksInSemester })
+          : (weekValueByKind[weekCal.kind] ? t('timetable', weekValueByKind[weekCal.kind]) : '');
+      }
+      weekBadge.hidden = false;
+    }
+  }
 
   const countEl = document.getElementById('timetable-session-count');
   if (countEl && typeof extractWeeklyTimetableSessions === 'function') {
@@ -1195,6 +1476,9 @@ function updateTimetableTranslations() {
 
   const btnDelManual = document.getElementById('btn-delete-tt-manual');
   if (btnDelManual) btnDelManual.textContent = t('timetable', 'deleteClass') || 'Delete Class';
+
+  if (typeof timetableRenderPeriodBanner === 'function') timetableRenderPeriodBanner();
+  if (typeof timetableRenderTimeEditSource === 'function') timetableRenderTimeEditSource();
 }
 window.updateTimetableTranslations = updateTimetableTranslations;
 window.formatMonthYearHeading = formatMonthYearHeading;
@@ -1238,155 +1522,119 @@ function updatePreferencesTranslations() {
   const prefTab = document.getElementById('tab-filters');
   if (!prefTab) return;
 
-  const occCard = document.getElementById('group-occ-settings') || prefTab.querySelector('.pref-card:nth-of-type(1)');
-  if (occCard) {
-    const title = occCard.querySelector('.pref-card-title');
-    if (title) title.textContent = t('settings', 'occSettingsTitle');
-    const desc = occCard.querySelector('.pref-card-desc');
-    if (desc) desc.textContent = t('settings', 'occSettingsDesc');
-    const rowTitle = occCard.querySelector('.pref-default-occ-box .pref-row-title');
-    if (rowTitle) rowTitle.textContent = t('settings', 'defaultOccTitle');
-    const rowSub = occCard.querySelector('.pref-default-occ-box .pref-row-subtitle');
-    if (rowSub) rowSub.textContent = t('settings', 'defaultOccSub');
-    const subhead = occCard.querySelector('.pref-subhead-title');
-    if (subhead) subhead.textContent = t('settings', 'perCourseOverrides');
-    const btnResetAll = document.getElementById('btn-reset-all-occ');
-    if (btnResetAll) btnResetAll.textContent = (currentLang === 'zh') ? '↺ 重置全部' : ((currentLang === 'bm') ? '↺ Set Semula' : '↺ Reset All');
-    const btnAutoDetect = document.getElementById('btn-autodetect-all-occ');
-    if (btnAutoDetect) {
-      btnAutoDetect.textContent = (currentLang === 'zh') ? '⚡ 自动识别' : ((currentLang === 'bm') ? '⚡ Kesan Automatik' : '⚡ Auto-Detect');
-    }
-    const btnModalAuto = document.getElementById('btn-modal-autodetect-occ');
-    if (btnModalAuto) {
-      btnModalAuto.textContent = (currentLang === 'zh') ? '⚡ 自动识别我的 OCC' : ((currentLang === 'bm') ? '⚡ Kesan Automatik OCC' : '⚡ Auto-Detect My OCCs');
-    }
+  const setText = (id, key) => {
+    const el = document.getElementById(id);
+    if (el) el.textContent = t('settings', key);
+  };
+  [
+    ['pref-page-title', 'prefPageTitle'],
+    ['pref-sec-courses', 'secCourses'],
+    ['pref-sec-work-check', 'secWorkCheck'],
+    ['pref-work-check-title', 'workCheckTitle'],
+    ['pref-work-check-sub', 'workCheckSub'],
+    ['pref-work-check-freq-title', 'workCheckFreqTitle'],
+    ['pref-work-check-freq-sub', 'workCheckFreqSub'],
+    ['pref-sec-attendance', 'secAttendance'],
+    ['pref-sec-calendar', 'secCalendar'],
+    ['pref-sec-appearance', 'secAppearance'],
+    ['pref-sec-hidden', 'secHidden'],
+    ['pref-sec-account', 'secAccount'],
+    ['pref-keepalive-title', 'keepAliveTitle'],
+    ['pref-keepalive-sub', 'keepAliveSub'],
+    ['pref-sec-storage', 'secStorage'],
+    ['pref-occ-title', 'occRowTitle'],
+    ['pref-occ-hint', 'occHint'],
+    ['btn-autodetect-all-occ', 'btnDetectAgain'],
+    ['btn-reset-all-occ', 'resetAll'],
+    ['pref-seg-code', 'segCode'],
+    ['pref-seg-acronym', 'segAcronym'],
+    ['pref-capsule-title', 'capsuleStyleRowTitle'],
+    ['pref-auto-att-title', 'attAutoCheckTitle'],
+    ['pref-auto-att-sub', 'attAutoCheckSub'],
+    ['pref-rescan-title', 'rescanTitle'],
+    ['pref-rescan-sub', 'rescanSub'],
+    ['pref-next-check-prefix', 'nextCheckPrefix'],
+    ['pref-how-title', 'howTitle'],
+    ['pref-how-sub', 'howSub'],
+    ['pref-sem-start-title', 'sem1Week1Title'],
+    ['pref-sem-start-desc', 'sem1Week1Desc'],
+    ['btn-reset-sem-start', 'btnResetSem1'],
+    ['pref-focal-title', 'timelineFocalTitle'],
+    ['pref-focal-sub', 'timelineFocalDesc'],
+    ['pref-wallpaper-title', 'wallpaperRowTitle'],
+    ['pref-wallpaper-sub', 'wallpaperSub'],
+    ['btn-apply-bg-url', 'btnApplyUrl'],
+    ['pref-glass-style-title', 'glassStyleTitle'],
+    ['pref-glass-blur-title', 'glassBlurTitle'],
+    ['pref-glass-tint-title', 'glassTintTitle'],
+    ['pref-hidden-att-title', 'hiddenAttTitle'],
+    ['pref-hidden-assign-title', 'hiddenAssignTitle'],
+    ['btn-restore-all-att', 'restoreAll'],
+    ['btn-restore-all-assign', 'restoreAll'],
+    ['pref-storage-title', 'storageTitle'],
+    ['pref-storage-sub', 'storageSub']
+  ].forEach(([id, key]) => setText(id, key));
+  if (typeof renderNextCheckLabel === 'function') renderNextCheckLabel();
+  if (typeof renderWorkCheckStatus === 'function') renderWorkCheckStatus();
+
+  // The cleared toast shares its element with the auto-detect messages, so only refresh it while hidden.
+  const resetToast = document.getElementById('reset-occ-status');
+  if (resetToast && resetToast.style.display === 'none') resetToast.textContent = t('settings', 'resetOccCleared');
+
+  const btnModalAuto = document.getElementById('btn-modal-autodetect-occ');
+  if (btnModalAuto) {
+    btnModalAuto.textContent = (currentLang === 'zh') ? '⚡ 自动识别我的 OCC' : ((currentLang === 'bm') ? '⚡ Kesan Automatik OCC' : '⚡ Auto-Detect My OCCs');
   }
 
-  const calCard = document.getElementById('group-academic-calendar');
-  if (calCard) {
-    const title = calCard.querySelector('.pref-card-title');
-    if (title) title.textContent = t('settings', 'academicCalendarTitle');
-    const badge = calCard.querySelector('.pref-badge');
-    if (badge) badge.textContent = t('settings', 'academicCalendarBadge');
-    const desc = calCard.querySelector('.pref-card-desc');
-    if (desc) desc.textContent = t('settings', 'academicCalendarDesc');
-    const rowTitle = calCard.querySelector('.pref-row-title');
-    if (rowTitle) rowTitle.textContent = t('settings', 'sem1Week1Title');
-    const rowSub = document.getElementById('pref-sem-start-desc');
-    if (rowSub) rowSub.textContent = t('settings', 'sem1Week1Desc');
-    const btnReset = document.getElementById('btn-reset-sem-start');
-    if (btnReset) btnReset.textContent = t('settings', 'btnResetSem1');
+  const tileNames = [
+    ['#btn-remove-custom-bg .pref-wall-name', 'wallTileNone'],
+    ['.pref-wall-tile[data-preset="aurora"] .pref-wall-name', 'wallAurora'],
+    ['.pref-wall-tile[data-preset="sunset"] .pref-wall-name', 'wallSunset'],
+    ['.pref-wall-tile[data-preset="cyber"] .pref-wall-name', 'wallCyber'],
+    ['.pref-wall-tile[data-preset="minimal"] .pref-wall-name', 'wallMinimal'],
+    ['label[for="input-custom-bg-file"] .pref-wall-name', 'btnUploadPhoto']
+  ];
+  tileNames.forEach(([selector, key]) => {
+    const el = prefTab.querySelector(selector);
+    if (el) el.textContent = t('settings', key);
+  });
+  const urlInput = document.getElementById('input-custom-bg-url');
+  if (urlInput) urlInput.placeholder = t('settings', 'urlPlaceholder');
+
+  const selInterval = document.getElementById('sel-attendance-interval');
+  if (selInterval && selInterval.options) {
+    ['every30m', 'every1h', 'every2h', 'every4h', 'every12h'].forEach((key, i) => {
+      if (selInterval.options[i]) selInterval.options[i].textContent = t('settings', key);
+    });
+  }
+  const selWorkInterval = document.getElementById('sel-work-check-interval');
+  if (selWorkInterval && selWorkInterval.options) {
+    ['every1h', 'every2h', 'every3hRec', 'every6h'].forEach((key, i) => {
+      if (selWorkInterval.options[i]) selWorkInterval.options[i].textContent = t('settings', key);
+    });
+  }
+  const selCapsule = document.getElementById('sel-course-capsule-style');
+  if (selCapsule && selCapsule.options) {
+    if (selCapsule.options[0]) selCapsule.options[0].textContent = t('settings', 'optCapsuleCode');
+    if (selCapsule.options[1]) selCapsule.options[1].textContent = t('settings', 'optCapsuleAcronym');
+  }
+  const selStyle = document.getElementById('sel-glass-effect-style');
+  if (selStyle && selStyle.options) {
+    if (selStyle.options[0]) selStyle.options[0].textContent = t('settings', 'optLiquidGlass');
+    if (selStyle.options[1]) selStyle.options[1].textContent = t('settings', 'optFrostedAcrylic');
   }
 
-  const autoCard = document.getElementById('group-attendance-automation') || prefTab.querySelector('.pref-automation-box')?.closest('.pref-card');
-  if (autoCard) {
-    const title = autoCard.querySelector('.pref-card-title');
-    if (title) title.textContent = t('settings', 'attAutoTitle');
-    const badge = document.getElementById('pref-auto-att-badge');
-    const chk = document.getElementById('chk-auto-attendance');
-    if (badge) badge.textContent = (chk && chk.checked) ? t('settings', 'attAutoBadgeActive') : t('settings', 'attAutoBadgeOff');
-    const rowTitle = autoCard.querySelector('.pref-automation-box .pref-row-title');
-    if (rowTitle) rowTitle.textContent = t('settings', 'attAutoCheckTitle');
-    const rowSub = document.getElementById('pref-auto-att-sub');
-    if (rowSub) rowSub.textContent = t('settings', 'attAutoCheckSub');
-    const cadence = autoCard.querySelector('.pref-interval-label');
-    if (cadence) cadence.textContent = t('settings', 'cadenceLabel');
-    const selInterval = document.getElementById('sel-attendance-interval');
-    if (selInterval && selInterval.options) {
-      if (selInterval.options[0]) selInterval.options[0].textContent = t('settings', 'every30m');
-      if (selInterval.options[1]) selInterval.options[1].textContent = t('settings', 'every1h');
-      if (selInterval.options[2]) selInterval.options[2].textContent = t('settings', 'every2h');
-      if (selInterval.options[3]) selInterval.options[3].textContent = t('settings', 'every4h');
-      if (selInterval.options[4]) selInterval.options[4].textContent = t('settings', 'every12h');
-    }
-  }
+  const clearSpan = document.querySelector('#btn-clear-cache span');
+  if (clearSpan) clearSpan.textContent = t('settings', 'clearCache');
+  const saveSpan = document.querySelector('#btn-save-settings span');
+  if (saveSpan) saveSpan.textContent = t('settings', 'savePreferences');
 
-  const hiddenCard = document.getElementById('group-hidden-attendance');
-  if (hiddenCard) {
-    const title = hiddenCard.querySelector('.pref-card-title');
-    if (title) title.textContent = t('settings', 'hiddenAttTitle');
-    const desc = hiddenCard.querySelector('.pref-card-desc');
-    if (desc) desc.textContent = t('settings', 'hiddenAttDesc');
-    const btnRestore = document.getElementById('btn-restore-all-att');
-    if (btnRestore) btnRestore.textContent = t('settings', 'restoreAll');
-  }
+  if (typeof popupRenderHiddenAttendanceSettings === 'function') popupRenderHiddenAttendanceSettings();
+  if (typeof popupRenderHiddenAssignmentSettings === 'function') popupRenderHiddenAssignmentSettings();
 
-  const focalCard = document.getElementById('group-timeline-focal');
-  if (focalCard) {
-    const title = focalCard.querySelector('.pref-card-title');
-    if (title) title.textContent = t('settings', 'timelineFocalTitle');
-    const desc = focalCard.querySelector('.pref-card-desc');
-    if (desc) desc.textContent = t('settings', 'timelineFocalDesc');
-    const heightLabel = focalCard.querySelector('.pref-row-box div:first-child span:first-child');
-    if (heightLabel) heightLabel.textContent = t('settings', 'focalHeight');
-    const p30 = focalCard.querySelector('.btn-focal-preset[data-val="30"]');
-    if (p30) p30.textContent = t('settings', 'presetUpper');
-    const p50 = focalCard.querySelector('.btn-focal-preset[data-val="50"]');
-    if (p50) p50.textContent = t('settings', 'presetMiddle');
-    const p70 = focalCard.querySelector('.btn-focal-preset[data-val="70"]');
-    if (p70) p70.textContent = t('settings', 'presetLower');
-  }
-
-  const capsuleCard = document.getElementById('group-course-capsules');
-  if (capsuleCard) {
-    const title = capsuleCard.querySelector('.pref-card-title');
-    if (title) title.textContent = t('settings', 'capsuleStyleTitle');
-    const badge = document.getElementById('pref-capsule-style-badge');
-    if (badge) {
-      badge.textContent = (courseFilterLabelStyle === 'acronym') 
-        ? t('settings', 'capsuleStyleBadgeAcronym') 
-        : t('settings', 'capsuleStyleBadgeCode');
-    }
-    const desc = capsuleCard.querySelector('.pref-card-desc');
-    if (desc) desc.textContent = t('settings', 'capsuleStyleDesc');
-    const rowTitle = capsuleCard.querySelector('.pref-row-title');
-    if (rowTitle) rowTitle.textContent = t('settings', 'capsuleStyleRowTitle');
-    const rowSub = document.getElementById('pref-capsule-style-desc');
-    if (rowSub) rowSub.textContent = t('settings', 'capsuleStyleRowDesc');
-    const sel = document.getElementById('sel-course-capsule-style');
-    if (sel && sel.options) {
-      if (sel.options[0]) sel.options[0].textContent = t('settings', 'optCapsuleCode');
-      if (sel.options[1]) sel.options[1].textContent = t('settings', 'optCapsuleAcronym');
-    }
-  }
-
-  const wallpaperCard = document.getElementById('group-custom-wallpaper');
-  if (wallpaperCard) {
-    const title = wallpaperCard.querySelector('.pref-card-title');
-    if (title) title.textContent = t('settings', 'wallpaperTitle');
-    const desc = wallpaperCard.querySelector('.pref-card-desc');
-    if (desc) desc.textContent = t('settings', 'wallpaperDesc');
-    const rowTitle = wallpaperCard.querySelector('.pref-row-title');
-    if (rowTitle) rowTitle.textContent = t('settings', 'wallpaperRowTitle');
-    const badge = document.getElementById('pref-wallpaper-badge');
-    if (badge) {
-      const hasBg = document.body.classList.contains('has-custom-bg');
-      badge.textContent = hasBg ? t('settings', 'wallpaperBadgeActive') : t('settings', 'wallpaperBadgeOff');
-    }
-    const btnUpload = wallpaperCard.querySelector('label[for="input-custom-bg-file"]');
-    if (btnUpload) btnUpload.textContent = t('settings', 'btnUploadPhoto');
-    const btnRemove = document.getElementById('btn-remove-custom-bg');
-    if (btnRemove) btnRemove.textContent = t('settings', 'btnRemoveWallpaper');
-    const btnApply = document.getElementById('btn-apply-bg-url');
-    if (btnApply) btnApply.textContent = t('settings', 'btnApplyUrl');
-    const urlInput = document.getElementById('input-custom-bg-url');
-    if (urlInput) urlInput.placeholder = t('settings', 'urlPlaceholder');
-  }
-
-  const btnClearCache = document.getElementById('btn-clear-cache');
-  if (btnClearCache) {
-    const span = btnClearCache.querySelector('span');
-    if (span) span.textContent = t('settings', 'clearCache');
-  }
-  const btnSaveSettings = document.getElementById('btn-save-settings');
-  if (btnSaveSettings) {
-    const span = btnSaveSettings.querySelector('span');
-    if (span) span.textContent = t('settings', 'savePreferences');
-  }
-
-  if (typeof renderHiddenAttendanceSettings === 'function') {
-    renderHiddenAttendanceSettings();
-  }
+  if (typeof prefSyncCapsuleSegment === 'function') prefSyncCapsuleSegment();
+  if (typeof prefUpdateOccSummary === 'function') prefUpdateOccSummary();
+  if (typeof prefSetUnsaved === 'function') prefSetUnsaved(hasUnsavedPreferences);
 }
 
 function updateMaterialsTranslations() {

@@ -515,16 +515,61 @@ body.has-custom-bg .du-page .du-detail,
 body.has-custom-bg .du-page .du-col,
 body.has-custom-bg .du-page .du-card,
 body.has-custom-bg .du-page .du-fact {
-  background: rgba(15, 23, 42, var(--glass-card-op, 0.28)) !important;
+  background: rgba(15, 23, 42, var(--glass-tint-op, 0.28)) !important;
   backdrop-filter: blur(var(--glass-blur, 18px)) saturate(160%) !important;
   -webkit-backdrop-filter: blur(var(--glass-blur, 18px)) saturate(160%) !important;
   border-color: rgba(255, 255, 255, 0.18) !important;
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.22), 0 4px 16px rgba(0, 0, 0, 0.20) !important;
 }
 
 [data-theme="glass"] .du-page .du-cdrop-panel,
 body.has-custom-bg .du-page .du-cdrop-panel {
-  background: rgba(15, 23, 42, 0.92) !important;
-  border-color: rgba(255, 255, 255, 0.18) !important;
+  background: rgba(15, 23, 42, calc(var(--glass-tint-op, 0.28) * 1.15 + 0.45)) !important;
+  backdrop-filter: blur(var(--glass-blur, 18px)) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(var(--glass-blur, 18px)) saturate(180%) !important;
+  border-color: rgba(255, 255, 255, 0.22) !important;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.28) !important;
+}
+
+[data-theme="glass"] .du-page .du-maybe,
+body.has-custom-bg .du-page .du-maybe {
+  color: #FDE68A !important;
+  background: rgba(245, 158, 11, 0.22) !important;
+  border-color: rgba(252, 211, 77, 0.55) !important;
+  backdrop-filter: blur(8px) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
+}
+
+[data-theme="glass"] .du-page .du-maybe-callout,
+body.has-custom-bg .du-page .du-maybe-callout {
+  color: #FEF3C7 !important;
+  background: rgba(245, 158, 11, 0.16) !important;
+  border-color: rgba(252, 211, 77, 0.45) !important;
+  backdrop-filter: blur(var(--glass-blur, 12px)) saturate(150%) !important;
+  -webkit-backdrop-filter: blur(var(--glass-blur, 12px)) saturate(150%) !important;
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.22) !important;
+}
+
+[data-theme="glass"] .du-page .du-btn.du-btn-amber,
+body.has-custom-bg .du-page .du-btn.du-btn-amber {
+  color: #FDE68A !important;
+  background: rgba(245, 158, 11, 0.14) !important;
+  border-color: rgba(252, 211, 77, 0.55) !important;
+}
+
+[data-theme="glass"] .du-page .du-btn.du-btn-amber:hover,
+body.has-custom-bg .du-page .du-btn.du-btn-amber:hover {
+  background: rgba(245, 158, 11, 0.28) !important;
+  border-color: rgba(253, 224, 71, 0.85) !important;
+}
+
+[data-theme="glass"] .du-toast,
+body.has-custom-bg .du-toast {
+  background: rgba(15, 23, 42, calc(var(--glass-tint-op, 0.28) + 0.52)) !important;
+  border: 1px solid rgba(255, 255, 255, 0.24) !important;
+  backdrop-filter: blur(var(--glass-blur, 18px)) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(var(--glass-blur, 18px)) saturate(180%) !important;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.30) !important;
 }
 
 [data-theme="glass"] .du-page .du-title,

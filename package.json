@@ -6,6 +6,11 @@
     "test": "node -e \"console.log('Testing PPTX engine...'); const p = require('pptx-vanilla-viewer'); console.log('pptx-vanilla-viewer loaded:', Boolean(p.createPptxViewer));\"",
     "check": "node dev/check-structure.js && node dev/function-index.js --check",
     "index": "node dev/function-index.js",
+    "test:occ": "node --test \"dev/occ/*.test.js\"",
+    "test:attendance": "node --test \"dev/attendance/*.test.js\"",
+    "test:keepalive": "node --test \"dev/keepalive/*.test.js\"",
+    "test:timeedit": "node --test \"dev/timeedit/*.test.js\"",
+    "test:semester-weeks": "node --test \"dev/semester-weeks/*.test.js\"",
     "prepare": "git config core.hooksPath .githooks || exit 0"
   },
   "dependencies": {

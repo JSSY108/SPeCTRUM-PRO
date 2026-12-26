@@ -91,9 +91,12 @@
           'timetableSessionOverrides',
           'manualTimetableSessions',
           'activeIcsFilename',
-          'activeIcsSessions'
+          'activeIcsSessions',
+          'timeeditTimetable'
         ]);
         if (res) {
+          const teAllowed = typeof TimeEditFetcher !== 'undefined' && await TimeEditFetcher.hasPermission();
+          timeeditTimetableData = (teAllowed && res.timeeditTimetable && Array.isArray(res.timeeditTimetable.classes)) ? res.timeeditTimetable : null;
           const locs = (res.timetableLocations && typeof res.timetableLocations === 'object') ? res.timetableLocations : {};
           const ovrs = (res.timetableSessionOverrides && typeof res.timetableSessionOverrides === 'object') ? res.timetableSessionOverrides : {};
           customSessionOverrides = Object.assign({}, locs, ovrs);
@@ -399,6 +402,28 @@
     const rawSlots = [];
     const parseTime = getSafeTimeParser();
     const hasActiveIcs = Boolean(activeIcsFilename && Array.isArray(activeIcsSessions) && activeIcsSessions.length > 0);
+    // Only classes the merge below can actually draw count, so a course whose saved classes are all
+    // invalid keeps its attendance sessions.
+    const teClasses = (!hasActiveIcs && timeeditTimetableData && Array.isArray(timeeditTimetableData.classes))
+      ? timeeditTimetableData.classes.filter(c => {
+          if (!c || typeof c !== 'object') return false;
+          if (!Number.isInteger(c.dayIndex) || c.dayIndex < 0 || c.dayIndex > 6) return false;
+          if (![c.startHour, c.startMin, c.endHour, c.endMin].every(Number.isInteger)) return false;
+          if ((c.endHour * 60 + c.endMin) <= (c.startHour * 60 + c.startMin)) return false;
+          // Saved for an OCC the user has since changed: not drawn until the next sync replaces it.
+          if (c.courseId !== undefined && c.courseId !== null && c.courseId !== ''
+              && typeof TimeEditFetcher !== 'undefined' && TimeEditFetcher && typeof TimeEditFetcher.currentOcc === 'function') {
+            const nowOcc = TimeEditFetcher.currentOcc(c.courseId);
+            if (!nowOcc || c.occ !== 'OCC ' + nowOcc) return false;
+          }
+          return Boolean(timetableCleanSingleCourseCode(String(c.courseCode || '')));
+        })
+      : [];
+    const teCodes = new Set();
+    teClasses.forEach(c => {
+      const code = timetableCleanSingleCourseCode(String(c.courseCode || '')).toUpperCase();
+      if (code) teCodes.add(code);
+    });
 
     // If an .ics file is uploaded & active, it completely replaces the SPeCTRUM timetable.
     // Raw SPeCTRUM attendances are bypassed so only authoritative .ics classes are shown.
@@ -406,6 +431,7 @@
       records.forEach(att => {
         const rawCourseCode = att.courseCode || '';
         const courseCode = timetableCleanSingleCourseCode(rawCourseCode);
+        if (courseCode && teCodes.has(courseCode.toUpperCase())) return;
         const courseName = timetableCleanTimetableCourseName(att.courseName || '', rawCourseCode || courseCode);
         const userOcc = att.userOcc || '';
 
@@ -464,10 +490,6 @@
           }
 
           const cleanCode = timetableCleanSingleCourseCode(courseCode);
-          // Specifically filter out fabricated Friday session for Probability and Statistics (WIA2003 / WIB2003)
-          if (dayIndex === 5 && (/WIA2003|WIB2003/i.test(cleanCode) || /probability/i.test(courseName))) {
-            return;
-          }
 
           const dayName = DAY_NAMES[dayIndex];
           const sessTimeDesc = sess.time || sess.dateStr || sess.desc || '';
@@ -634,6 +656,77 @@
           rawEndMin: norm.endMin,
           isCustomTime,
           venue: customLoc
+        }));
+      });
+    }
+
+    // Saved TimeEdit classes (per course) replace the attendance guess for the courses they cover.
+    if (!hasActiveIcs && teClasses.length > 0) {
+      teClasses.forEach(c => {
+        if (!c || typeof c !== 'object') return;
+        const dayIndex = c.dayIndex;
+        const rawStartHour = c.startHour;
+        const rawStartMin = c.startMin;
+        const rawEndHour = c.endHour;
+        const rawEndMin = c.endMin;
+        if (!Number.isInteger(dayIndex) || dayIndex < 0 || dayIndex > 6) return;
+        if (![rawStartHour, rawStartMin, rawEndHour, rawEndMin].every(Number.isInteger)) return;
+        if ((rawEndHour * 60 + rawEndMin) <= (rawStartHour * 60 + rawStartMin)) return;
+
+        const cleanCode = timetableCleanSingleCourseCode(String(c.courseCode || ''));
+        if (!cleanCode) return;
+        const typeLabel = String(c.typeLabel || 'LEC').toUpperCase();
+        const rawKey = `${dayIndex}_${rawStartHour}_${rawStartMin}_${rawEndHour}_${rawEndMin}_${cleanCode}_${typeLabel}`;
+        const fallbackKey = `${cleanCode}_${dayIndex}_${typeLabel}`;
+
+        const override = (customSessionOverrides && (customSessionOverrides[rawKey] || customSessionOverrides[fallbackKey] || customSessionOverrides[`${cleanCode}_${dayIndex}_${rawStartHour}`])) || null;
+        if (override && (override.hidden || override.isDeleted)) return;
+
+        let startHour = rawStartHour;
+        let startMin = rawStartMin;
+        let endHour = rawEndHour;
+        let endMin = rawEndMin;
+        let isCustomTime = false;
+        let customLoc = '';
+
+        if (override) {
+          if (typeof override === 'object') {
+            if (override.venue) customLoc = override.venue.trim();
+            if (override.hasCustomTime && typeof override.startHour === 'number' && typeof override.endHour === 'number') {
+              startHour = override.startHour;
+              startMin = override.startMin;
+              endHour = override.endHour;
+              endMin = override.endMin;
+              isCustomTime = true;
+            }
+          } else if (typeof override === 'string') {
+            customLoc = override.trim();
+          }
+        }
+
+        const venue = customLoc || String(c.room || '').trim();
+        const courseName = timetableCleanTimetableCourseName(c.courseName || '', cleanCode) || cleanCode;
+
+        rawSlots.push(buildFormattedSessionSlot({
+          key: rawKey,
+          fallbackKey,
+          isManual: false,
+          dayIndex,
+          dayName: DAY_NAMES[dayIndex],
+          courseCode: cleanCode,
+          courseName,
+          typeLabel,
+          occ: c.occ || 'OCC 1',
+          startHour,
+          startMin,
+          endHour,
+          endMin,
+          rawStartHour,
+          rawStartMin,
+          rawEndHour,
+          rawEndMin,
+          isCustomTime,
+          venue
         }));
       });
     }

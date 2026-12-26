@@ -442,7 +442,6 @@ body.has-custom-bg .pref-row-box {
 /* Popup Headers & Footers */
 body.has-custom-bg .popup-header,
 body.has-custom-bg .header-container,
-body.has-custom-bg .pref-sticky-footer,
 body.has-custom-bg .popup-tab-bar {
   background: rgba(15, 23, 42, 0.45) !important;
   backdrop-filter: blur(20px) saturate(180%);
@@ -452,7 +451,6 @@ body.has-custom-bg .popup-tab-bar {
 
 [data-theme="light"] body.has-custom-bg .popup-header,
 [data-theme="light"] body.has-custom-bg .header-container,
-[data-theme="light"] body.has-custom-bg .pref-sticky-footer,
 [data-theme="light"] body.has-custom-bg .popup-tab-bar {
   background: rgba(255, 255, 255, 0.55) !important;
   border-color: rgba(255, 255, 255, 0.45) !important;
@@ -830,5 +828,3 @@ body.has-custom-bg .popup-tab-bar {
   border-color: #cbd5e1 !important;
   color: #0f172a !important;
 }
-
-

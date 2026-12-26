@@ -2,6 +2,8 @@
 'use strict';
 
   function timetableRenderTimetableMode() {
+    timetableRenderPeriodBanner();
+    if (typeof timetableRenderTimeEditSource === 'function') timetableRenderTimeEditSource();
     updateOnePageButtonUI();
     updateIcsCapsuleUI();
     const gridEl = document.getElementById('timetable-grid');

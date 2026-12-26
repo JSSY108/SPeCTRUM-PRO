@@ -84,10 +84,8 @@
 
     const prefSlider = document.getElementById('pref-spine-focal-slider');
     const prefVal = document.getElementById('pref-spine-focal-label');
-    const prefBadge = document.getElementById('pref-spine-focal-badge');
     if (prefSlider) prefSlider.value = percent;
-    if (prefVal) prefVal.textContent = `${percent}% ${percent === 50 ? '(Middle of Screen)' : ''}`;
-    if (prefBadge) prefBadge.textContent = `${percent}% ${percent === 50 ? 'MID' : ''}`;
+    if (prefVal) prefVal.textContent = `${percent}%`;
   }
 
   function initSpineFocalControls() {
@@ -108,16 +106,6 @@
         setSpineFocalRatio(parseFloat(e.target.value) / 100, true);
       });
     }
-
-    document.querySelectorAll('.btn-focal-preset').forEach(btn => {
-      if (!btn._hasPresetListener) {
-        btn._hasPresetListener = true;
-        btn.addEventListener('click', () => {
-          const val = parseFloat(btn.dataset.val);
-          if (!isNaN(val)) setSpineFocalRatio(val / 100, true);
-        });
-      }
-    });
   }
 
   function updateActiveSpineNode() {

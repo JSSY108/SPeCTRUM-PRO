@@ -35,6 +35,10 @@ const POPUP_ALLOWED = new Set([
   'popup/modules/liquid-glass.js'
 ]);
 
+// HTML pages allowed under backend/ (paths relative to spectrum_extension/). Approved by the repo
+// owner 2026-12-17: the Chrome offscreen document that parses pages for the background work check.
+const OFFSCREEN_PAGES = new Set(['backend/work-check/work-check.html']);
+
 const AREA_ROOTS = ['frontend', 'backend'];
 const ALLOWED_EXTS = new Set(['.js', '.css', '.woff2', '.png', '.svg']);
 const SCRATCH_TOKENS = new Set(['copy', 'backup', 'temp', 'tmp', 'draft', 'scratch']);
@@ -251,7 +255,7 @@ function checkPlacementAndNaming(files) {
     if (AREA_ROOTS.includes(top) && parts.length >= 2) {
       const ext = path.posix.extname(base);
       const stem = ext ? base.slice(0, -ext.length) : base;
-      if (!ALLOWED_EXTS.has(ext)) {
+      if (!ALLOWED_EXTS.has(ext) && !OFFSCREEN_PAGES.has(rel)) {
         fail('naming', extPath(rel), 'extension "' + ext + '" is not allowed under ' + top + '/ (allowed: ' +
           [...ALLOWED_EXTS].join(' ') + ')', 'rename it or delete it (AGENTS.md rule 4)');
       } else if (parts[0] === 'frontend' && parts[1] === 'styles' && ext === '.css') {
@@ -365,7 +369,7 @@ function checkLoaded(files) {
   const loaded = new Set();
   const pages = {};
 
-  for (const htmlRel of ['popup/popup.html', 'popup/pptx_viewer.html']) {
+  for (const htmlRel of ['popup/popup.html', 'popup/pptx_viewer.html', ...OFFSCREEN_PAGES]) {
     if (!files.includes(htmlRel)) {
       fail('missing-ref', extPath(htmlRel), 'page not found', 'restore it; it loads the extension scripts and stylesheets');
       continue;
@@ -409,12 +413,54 @@ function checkLoaded(files) {
         loaded.add(resolved);
       }
     }
+
+    // Scripts the service worker pulls in with importScripts('x.js'). Approved by the repo owner 2026-12-18:
+    // they count as loaded, and share one global scope with the worker, so duplicate names are checked.
+    const sw = manifest.background && typeof manifest.background.service_worker === 'string'
+      ? path.posix.normalize(manifest.background.service_worker.replace(/^\/+/, ''))
+      : '';
+    if (sw && existsInExt(sw)) {
+      const swDir = path.posix.dirname(sw);
+      const swPage = [sw];
+      let swAst = null;
+      try {
+        swAst = loadAcorn().parse(readText(sw), { ecmaVersion: 'latest', sourceType: 'script' });
+      } catch (e) {
+        swAst = null; // unparseable files are reported by the parse check
+      }
+      // Real importScripts('x.js') calls only: comments and strings never count.
+      const swImports = [];
+      (function walk(node) {
+        if (!node || typeof node.type !== 'string') return;
+        if (node.type === 'CallExpression' && node.callee.type === 'Identifier' && node.callee.name === 'importScripts') {
+          for (const a of node.arguments) {
+            if (a.type === 'Literal' && typeof a.value === 'string') swImports.push(a.value);
+          }
+        }
+        for (const k of Object.keys(node)) {
+          const v = node[k];
+          if (Array.isArray(v)) v.forEach(walk);
+          else if (v && typeof v.type === 'string') walk(v);
+        }
+      })(swAst);
+      for (const spec of swImports) {
+        const resolved = path.posix.normalize(path.posix.join(swDir, spec));
+        if (!existsInExt(resolved)) {
+          fail('missing-ref', extPath(sw), 'importScripts("' + spec + '") points at a missing file (' + extPath(resolved) + ')',
+            'create the file or fix the path');
+          continue;
+        }
+        loaded.add(resolved);
+        swPage.push(resolved);
+      }
+      pages['manifest.json (service worker)'] = swPage;
+    }
   }
 
   for (const rel of files) {
     if (inLibs(rel) || !/\.(js|css)$/.test(rel)) continue;
     if (!loaded.has(rel)) {
-      fail('loaded', extPath(rel), 'nothing loads this file (not in popup.html, pptx_viewer.html or manifest.json)',
+      fail('loaded', extPath(rel), 'nothing loads this file (not in popup.html, pptx_viewer.html, an offscreen page or manifest.json)',
         'add a <script>/<link> tag for it in popup/popup.html after the other files of its folder, or delete it');
     }
   }

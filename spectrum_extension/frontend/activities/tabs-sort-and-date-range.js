@@ -105,7 +105,7 @@
     const isPrefActiveInPopup = prefTab && (prefTab.classList.contains('active') || prefTab.style.display !== 'none');
     if (!isFull && isPrefActiveInPopup && tabId !== 'tab-filters' && hasUnsavedPreferences) {
       confirmUnsavedPreferences(() => {
-        hasUnsavedPreferences = false;
+        prefSetUnsaved(false);
         switchTab(tabId);
       });
       return;

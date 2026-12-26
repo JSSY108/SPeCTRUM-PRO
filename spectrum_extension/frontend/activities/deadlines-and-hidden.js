@@ -36,6 +36,7 @@
   function isAssignmentHidden(assign) {
     if (!assign) return false;
     if (assign._hidden || assign.isDeleted) return true;
+    if (isOtherOccAssignment(assign)) return true;
     if (!Array.isArray(hiddenAssignmentIds) || hiddenAssignmentIds.length === 0) return false;
     const id = String(assign.id || '');
     if (id && hiddenAssignmentIds.includes(id)) return true;
@@ -47,6 +48,72 @@
       if (hiddenAssignmentIds.some(hid => String(hid).includes(cmid))) return true;
     }
     return false;
+  }
+
+  // An assignment, quiz or label test notice that belongs to another OCC (class occurrence).
+  // Only a trusted OCC (user-set or detected, never a guessed fallback) hides anything; an unknown
+  // OCC hides nothing, and verdicts are computed at render time so changing the OCC re-renders.
+  function isOtherOccAssignment(assign) {
+    try {
+      if (!assign || typeof OccTrust === 'undefined' || typeof SectionOcc === 'undefined' || typeof OccMatcher === 'undefined') return false;
+      const occ = OccTrust.occFor(assign.courseId);
+      if (occ === null || occ === undefined) return false;
+      if (assign.occSpill) return SectionOcc.verdict(String(assign.title || ''), '', occ) === OccMatcher.Verdict.OTHER;
+      return SectionOcc.verdict(String(assign.title || ''), String(assign.occSection || ''), occ) === OccMatcher.Verdict.OTHER;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  // True when the item sits after another OCC's section and may not apply to this user.
+  // Such items stay visible; the UI tags them instead of hiding them.
+  function isMaybeOtherOccAssignment(assign) {
+    try {
+      if (!assign || !assign.occSpill || typeof OccTrust === 'undefined' || typeof SectionOcc === 'undefined' || typeof OccMatcher === 'undefined') return false;
+      const occ = OccTrust.occFor(assign.courseId);
+      if (occ === null || occ === undefined) return false;
+      if (typeof OccTrust.isKept === 'function' && OccTrust.isKept(occMaybeKeepKey(assign))) return false;
+      if (OccMatcher.mentions(String(assign.title || '')).size > 0 || OccMatcher.excluded(String(assign.title || '')).size > 0) return false;
+      return SectionOcc.verdict(String(assign.title || ''), String(assign.occSection || ''), occ) === OccMatcher.Verdict.OTHER;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  // Where a "may not be your OCC" item sits: its own section path and the OCC section it follows.
+  // occSection is "<own path> › <owner label>", the owner label always last.
+  function maybeOtherOccPlace(assign) {
+    const sep = (typeof SectionOcc !== 'undefined' && SectionOcc.SEP) ? SectionOcc.SEP : ' › ';
+    const parts = String((assign && assign.occSection) || '').split(sep).map(s => s.trim()).filter(Boolean);
+    if (parts.length === 0) return { section: '', owner: '' };
+    return { section: parts.slice(0, -1).join(sep), owner: parts[parts.length - 1] };
+  }
+
+  // The storage key for an item the user kept ("It's for me"): its id, else its link, else course and title.
+  function occMaybeKeepKey(assign) {
+    if (!assign) return '';
+    const id = (assign.id === null || assign.id === undefined) ? '' : String(assign.id).trim();
+    if (id) return id;
+    const link = String(assign.viewUrl || assign.url || '').trim();
+    if (link) return link;
+    return String(assign.courseId || '') + '|' + String(assign.title || '').trim();
+  }
+
+  function isOtherOccAnnouncement(ann) {
+    try {
+      if (!ann || typeof OccTrust === 'undefined' || typeof OccMatcher === 'undefined') return false;
+      const occ = OccTrust.occFor(ann.courseId);
+      if (occ === null || occ === undefined) return false;
+      return OccMatcher.classify(String(ann.title || ''), '', occ) === OccMatcher.Verdict.OTHER;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  // Callers pass a possibly guessed OCC; the verdict is decided by OccTrust alone, so the second
+  // parameter is ignored on purpose.
+  function isAssignmentMatchingOcc(assign, _occ) {
+    return !isOtherOccAssignment(assign);
   }
 
   function isAttendanceHidden(att) {
@@ -452,7 +519,7 @@
     });
 
     if (countEl) {
-      countEl.textContent = `${items.length} Hidden Activit${items.length === 1 ? 'y' : 'ies'}`;
+      countEl.textContent = items.length === 0 ? t('settings', 'noneHidden') : t('settings', 'nHidden').replace('{n}', items.length);
     }
 
     if (btnRestoreAll) {
@@ -464,11 +531,7 @@
     }
 
     if (items.length === 0) {
-      container.innerHTML = `
-        <div class="pref-hidden-empty">
-          <span>✔ No duplicate attendances currently hidden.</span>
-        </div>
-      `;
+      container.innerHTML = '';
       return;
     }
 
@@ -497,7 +560,7 @@
     });
   }
 
-  async function popupDeleteAssignmentActivity(assignId) {
+  async function popupDeleteAssignmentActivity(assignId, opts) {
     if (!assignId) return;
 
     // Find the assignment in assignmentsData
@@ -516,7 +579,7 @@
         ? 'Padam / sembunyikan tugasan ini?\n\n[{course}] {title}\n\nTugasan ini tidak akan dikira dalam peringatan penyerahan. Anda boleh memulihkannya pada bila-bila masa di Tetapan.'
         : 'Hide / delete this assignment?\n\n[{course}] {title}\n\nIt will no longer count towards pending submissions. You can restore it anytime in Preferences.');
     const confirmMsg = confirmTpl.replace('{course}', courseCode).replace('{title}', title);
-    if (!confirm(confirmMsg)) return;
+    if (!(opts && opts.skipConfirm) && !confirm(confirmMsg)) return false;
 
     const cmid = extractAssignmentCmid(assign?.url) || extractAssignmentCmid(assign?.viewUrl) || extractAssignmentCmid(assignId) || '';
     const canonicalKey = cmid ? `assign_${cmid}` : (fullId || String(assignId));
@@ -587,7 +650,9 @@
       : (currentLang === 'bm'
         ? '✔ Tugasan dipadam (boleh pulih di Tetapan)'
         : '✔ Assignment deleted (can restore in Preferences)');
-    if (typeof showOccNotification === 'function') showOccNotification('success', successMsg);
+    if (!(opts && opts.skipConfirm) && typeof showOccNotification === 'function') showOccNotification('success', successMsg);
+
+    return true;
   }
 
   async function popupRestoreAssignmentActivity(assignId, optionalAllIds) {
@@ -767,7 +832,7 @@
     });
 
     if (countEl) {
-      countEl.textContent = `${items.length} Excluded Assignment${items.length === 1 ? '' : 's'}`;
+      countEl.textContent = items.length === 0 ? t('settings', 'noneHidden') : t('settings', 'nHidden').replace('{n}', items.length);
     }
 
     if (btnRestoreAll) {
@@ -784,11 +849,7 @@
     }
 
     if (items.length === 0) {
-      container.innerHTML = `
-        <div class="pref-hidden-empty">
-          <span>✔ No assignments excluded. All course assignments are active in your feed.</span>
-        </div>
-      `;
+      container.innerHTML = '';
       return;
     }
 

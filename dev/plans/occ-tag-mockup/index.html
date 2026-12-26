@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mockup: "May not be your OCC" tag</title>
+<style>
+@font-face { font-family: 'Plus Jakarta Sans'; font-weight: 400 800; src: url('fonts/plus-jakarta-sans-normal-latin.woff2') format('woff2'); }
+@font-face { font-family: 'JetBrains Mono'; font-weight: 400 800; src: url('fonts/jetbrains-mono-normal-latin.woff2') format('woff2'); }
+:root {
+  --bg: #ffffff; --bg-soft: #f7f7f8; --line: #e5e7eb; --text: #111827; --muted: #6b7280; --faint: #9ca3af;
+  --urgent: #dc2626; --soon: #a16207; --later: #7c3aed;
+  --maybe: #b45309; --maybe-bg: #fffbeb; --maybe-line: #fcd34d;
+  --sans: 'Plus Jakarta Sans', system-ui, sans-serif; --mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: var(--sans); color: var(--text); background: #eef0f3; }
+.note { max-width: 1180px; margin: 20px auto 10px; font-size: 14px; color: #374151; line-height: 1.5; }
+.note b { color: var(--text); }
+.controls { max-width: 1180px; margin: 0 auto 12px; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; font-size: 13px; }
+.controls span { color: var(--muted); margin-right: 4px; }
+.controls button { font: inherit; font-size: 13px; padding: 6px 12px; border: 1px solid var(--line); background: #fff; border-radius: 8px; cursor: pointer; }
+.controls button.on { background: var(--text); color: #fff; border-color: var(--text); }
+.app { max-width: 1180px; margin: 0 auto; background: var(--bg); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; position: relative; }
+.top { display: flex; align-items: baseline; gap: 14px; padding: 22px 26px; border-bottom: 1px solid var(--line); }
+.top h1 { margin: 0; font-size: 24px; font-weight: 800; }
+.top .sum { font-size: 13px; color: var(--muted); }
+.top .sum b { color: var(--text); }
+.split { display: grid; grid-template-columns: 560px 1fr; min-height: 520px; }
+.list { background: var(--bg-soft); border-right: 1px solid var(--line); padding: 8px 0 24px; }
+.grp { display: flex; justify-content: space-between; padding: 18px 24px 8px; font-weight: 800; font-size: 16px; letter-spacing: .02em; }
+.grp small { font-weight: 500; color: var(--faint); font-size: 12px; }
+.g-over { color: var(--urgent); } .g-week { color: var(--soon); } .g-later { color: var(--later); }
+.row { display: grid; grid-template-columns: 100px 1fr auto; gap: 14px; padding: 12px 24px; cursor: pointer; border-left: 3px solid transparent; }
+.row:hover { background: #f0f1f3; }
+.row.sel { background: #fff; }
+.row .when { border-left: 2px solid var(--text); padding-left: 12px; font-size: 14px; }
+.row .when small { display: block; font-family: var(--mono); font-size: 11px; color: var(--faint); margin-top: 2px; }
+.row .t { font-size: 14px; font-weight: 600; }
+.row .meta { font-size: 12px; color: var(--muted); margin-top: 4px; display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.code { font-family: var(--mono); font-size: 11px; border: 1px solid var(--line); border-radius: 4px; padding: 1px 5px; color: #4b5563; background: #fff; }
+.left { font-family: var(--mono); font-size: 12px; align-self: start; padding: 2px 7px; border-radius: 4px; color: #374151; }
+.left.soon { background: #fef3c7; color: #92400e; }
+.maybe { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 700; color: var(--maybe); background: var(--maybe-bg); border: 1px solid var(--maybe-line); border-radius: 999px; padding: 1px 8px 1px 6px; }
+.maybe svg { width: 12px; height: 12px; }
+.row.gone { display: none; }
+.detail { padding: 34px 40px; }
+.crumb { font-size: 13px; color: var(--muted); display: flex; gap: 8px; align-items: center; }
+.detail h2 { font-size: 28px; font-weight: 800; margin: 14px 0 18px; letter-spacing: -.01em; }
+.cards { display: flex; gap: 12px; }
+.card { border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; min-width: 160px; }
+.card small { display: block; font-size: 11px; font-weight: 700; letter-spacing: .06em; color: var(--faint); margin-bottom: 6px; }
+.card div { font-size: 16px; font-weight: 600; }
+.callout { margin-top: 22px; border: 1px solid var(--maybe-line); background: var(--maybe-bg); border-radius: 10px; padding: 16px 18px; max-width: 560px; }
+.callout h3 { margin: 0 0 6px; font-size: 15px; color: #78350f; display: flex; gap: 8px; align-items: center; }
+.callout p { margin: 0 0 12px; font-size: 13.5px; line-height: 1.55; color: #78350f; }
+.callout .why { font-size: 12.5px; color: #92400e; }
+.callout .why b { font-weight: 700; }
+.btns { display: flex; gap: 10px; margin-top: 4px; }
+.btn { font: inherit; font-size: 14px; font-weight: 600; padding: 10px 16px; border-radius: 8px; border: 1px solid var(--line); background: #fff; cursor: pointer; }
+.btn.dark { background: var(--text); color: #fff; border-color: var(--text); }
+.btn.amber { border-color: var(--maybe-line); color: #78350f; background: #fff; }
+.actions { margin-top: 26px; display: flex; gap: 10px; }
+.empty { color: var(--muted); font-size: 14px; padding-top: 80px; text-align: center; }
+.toast { position: absolute; left: 50%; bottom: 22px; transform: translateX(-50%); background: var(--text); color: #fff; font-size: 13px; padding: 10px 14px; border-radius: 10px; display: none; gap: 14px; align-items: center; box-shadow: 0 8px 24px rgba(0,0,0,.18); }
+.toast.show { display: flex; }
+.toast button { font: inherit; font-weight: 700; color: #fcd34d; background: none; border: 0; cursor: pointer; }
+.elsewhere { max-width: 1180px; margin: 22px auto 40px; }
+.elsewhere h4 { font-size: 14px; margin: 0 0 10px; }
+.ew { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.ew > div { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 14px; }
+.ew small { display: block; font-size: 11px; font-weight: 700; letter-spacing: .06em; color: var(--faint); margin-bottom: 10px; }
+.bcard { border: 1px solid var(--line); border-radius: 10px; padding: 12px; }
+.bcard .t { font-weight: 600; font-size: 14px; margin: 6px 0; }
+.cal { border: 1px solid var(--line); border-radius: 8px; overflow: hidden; font-size: 12px; }
+.cal .hd { background: var(--bg-soft); padding: 6px 8px; font-weight: 700; border-bottom: 1px solid var(--line); }
+.cal .ev { margin: 6px; padding: 5px 7px; border-radius: 6px; background: #eef2ff; border-left: 3px solid #6366f1; }
+.cal .ev.mb { background: var(--maybe-bg); border-left-color: #f59e0b; }
+.cal .ev b { display: block; font-size: 12px; }
+.upd { font-size: 13px; }
+.upd .t { font-weight: 600; margin-bottom: 4px; }
+</style>
+</head>
+<body>
+
+<p class="note"><b>What this shows.</b> Your OCC here is 1. "Lab Handbook (Lab 1 to 8)" sits in the "Lab Material" section, straight after Prof Dr. Por Lip Yee's section for OCC 10, 11 and 12. Spectrum Pro can't tell whether it's shared or only for those groups, so it stays on your list with an amber tag. Click the row, then try <b>Hide it</b> and <b>It's for me</b>. Items whose own title names another OCC are still hidden with no tag, as they are now.</p>
+
+<div class="controls"><span>Show state:</span>
+  <button data-state="tagged" class="on">Tagged (default)</button>
+  <button data-state="hidden">After "Hide it"</button>
+  <button data-state="kept">After "It's for me"</button>
+</div>
+
+<div class="app">
+  <div class="top"><h1>Due</h1><span class="sum"><b>4 open</b> · 1 due in 24 h</span></div>
+  <div class="split">
+    <div class="list">
+      <div class="grp g-week">THIS WEEK <small>3</small></div>
+      <div class="row" data-id="a">
+        <div class="when">Wed, Oct 14<small>23:59</small></div>
+        <div><div class="t">Lab 2: Logic gates</div><div class="meta"><span class="code">WIX1003</span>· Not submitted</div></div>
+        <span class="left soon">in 14 h</span>
+      </div>
+      <div class="row sel" data-id="m" id="maybeRow">
+        <div class="when">Fri, Oct 16<small>23:59</small></div>
+        <div><div class="t">Lab Handbook (Lab 1 to 8)</div><div class="meta"><span class="code">WIX1003</span>· Not submitted <span class="maybe" id="rowTag"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 1.8 15 14H1z"/><path d="M8 6.5v3.2M8 11.7v.1"/></svg>May not be your OCC</span></div></div>
+        <span class="left">in 2 d</span>
+      </div>
+      <div class="row" data-id="b">
+        <div class="when">Sat, Oct 17<small>12:00</small></div>
+        <div><div class="t">Quiz 1: Number systems</div><div class="meta"><span class="code">WIX1003</span>· Not submitted</div></div>
+        <span class="left">in 3 d</span>
+      </div>
+      <div class="grp g-later">LATER <small>1</small></div>
+      <div class="row" data-id="c">
+        <div class="when">Wed, Oct 28<small>09:00</small></div>
+        <div><div class="t">Mid-sem test (topics 1–4)</div><div class="meta"><span class="code">WIX1002</span>· Not submitted</div></div>
+        <span class="left">in 13 d</span>
+      </div>
+    </div>
+
+    <div class="detail" id="detail">
+      <div class="crumb"><span class="code">WIX1003</span> Computer System and Organization · OCC 1</div>
+      <h2>Lab Handbook (Lab 1 to 8)</h2>
+      <div class="cards">
+        <div class="card"><small>DUE</small><div>Fri, Oct 16, 23:59</div></div>
+        <div class="card"><small>TIME LEFT</small><div>in 2 d</div></div>
+        <div class="card"><small>STATUS</small><div>Not submitted</div></div>
+      </div>
+      <div class="callout" id="callout">
+        <h3><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 1.8 15 14H1z"/><path d="M8 6.5v3.2M8 11.7v.1"/></svg>This may not be for OCC 1</h3>
+        <p>It sits in <b>Lab Material</b>, right after <b>Prof Dr. Por Lip Yee (Occ 10, 11, 12 ONLY)</b>. It could be shared with everyone, or only for those groups.</p>
+        <div class="btns">
+          <button class="btn amber" id="hideBtn">Hide it</button>
+          <button class="btn" id="keepBtn">It's for me</button>
+        </div>
+      </div>
+      <div class="actions">
+        <button class="btn dark">Submit on SPeCTRUM ↗</button>
+        <button class="btn">Hide from Due</button>
+      </div>
+    </div>
+  </div>
+  <div class="toast" id="toast">Hidden from Due. Find it under Hidden items. <button id="undo">Undo</button></div>
+</div>
+
+<div class="elsewhere">
+  <h4>The same tag elsewhere</h4>
+  <div class="ew">
+    <div><small>DUE · BOARD</small>
+      <div class="bcard"><span class="code">WIX1003</span><div class="t">Lab Handbook (Lab 1 to 8)</div><span class="maybe"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 1.8 15 14H1z"/><path d="M8 6.5v3.2M8 11.7v.1"/></svg>May not be your OCC</span></div>
+    </div>
+    <div><small>CALENDAR · DAY CELL</small>
+      <div class="cal"><div class="hd">Fri 16</div>
+        <div class="ev"><b>Quiz 1</b>WIX1003 · 12:00</div>
+        <div class="ev mb"><b>Lab Handbook ⚠</b>WIX1003 · 23:59</div>
+      </div>
+    </div>
+    <div><small>COURSE VIEW · ACTIVITY ROW</small>
+      <div class="upd"><div class="t">Components List</div><span class="code">WIX1003</span> · Lab Material <span class="maybe"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 1.8 15 14H1z"/><path d="M8 6.5v3.2M8 11.7v.1"/></svg>May not be your OCC</span></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const row = document.getElementById('maybeRow'), tag = document.getElementById('rowTag'), callout = document.getElementById('callout');
+const detail = document.getElementById('detail'), detailHtml = detail.innerHTML, toast = document.getElementById('toast');
+function setState(s) {
+  document.querySelectorAll('.controls button').forEach(b => b.classList.toggle('on', b.dataset.state === s));
+  row.classList.toggle('gone', s === 'hidden');
+  tag.style.display = s === 'kept' ? 'none' : '';
+  toast.classList.toggle('show', s === 'hidden');
+  if (s === 'hidden') detail.innerHTML = '<div class="empty">Select an item to see its details</div>';
+  else { detail.innerHTML = detailHtml; wire(); document.getElementById('callout').style.display = s === 'kept' ? 'none' : ''; }
+}
+function wire() {
+  document.getElementById('hideBtn').onclick = () => setState('hidden');
+  document.getElementById('keepBtn').onclick = () => setState('kept');
+}
+wire();
+document.querySelectorAll('.controls button').forEach(b => b.onclick = () => setState(b.dataset.state));
+document.getElementById('undo').onclick = () => setState('tagged');
+</script>
+</body>
+</html>
