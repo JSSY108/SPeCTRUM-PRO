@@ -613,8 +613,39 @@ body.has-custom-bg #tt-location-modal-meta {
 }
 
 [data-theme="glass"] .tt-modal-section label,
-body.has-custom-bg .tt-modal-section label {
-  color: rgba(255, 255, 255, 0.78) !important;
+body.has-custom-bg .tt-modal-section label,
+[data-theme="glass"] #tt-add-session-modal .modal-body label,
+body.has-custom-bg #tt-add-session-modal .modal-body label,
+[data-theme="glass"] #tt-location-modal .modal-body label,
+body.has-custom-bg #tt-location-modal .modal-body label {
+  color: rgba(255, 255, 255, 0.88) !important;
+  letter-spacing: 0.35px;
+}
+
+[data-theme="glass"] #tt-add-session-modal .modal-card,
+body.has-custom-bg #tt-add-session-modal .modal-card {
+  background: linear-gradient(145deg, rgba(30, 41, 59, 0.78) 0%, rgba(15, 23, 42, 0.86) 100%) !important;
+  backdrop-filter: blur(28px) saturate(160%) !important;
+  -webkit-backdrop-filter: blur(28px) saturate(160%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.24) !important;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.62), inset 0 1px 0 rgba(255, 255, 255, 0.28) !important;
+}
+
+[data-theme="glass"] #tt-add-session-modal .modal-body,
+body.has-custom-bg #tt-add-session-modal .modal-body {
+  color: rgba(255, 255, 255, 0.90) !important;
+}
+
+[data-theme="glass"] #tt-add-session-modal .modal-body [style*="var(--text-muted)"],
+body.has-custom-bg #tt-add-session-modal .modal-body [style*="var(--text-muted)"],
+[data-theme="glass"] #tt-add-session-modal .modal-body [style*="var(--text-secondary)"],
+body.has-custom-bg #tt-add-session-modal .modal-body [style*="var(--text-secondary)"] {
+  color: rgba(226, 232, 240, 0.78) !important;
+}
+
+[data-theme="glass"] #tt-manual-duration-preview,
+body.has-custom-bg #tt-manual-duration-preview {
+  color: #5eead4 !important;
 }
 
 [data-theme="glass"] #tt-location-modal input,
@@ -625,10 +656,35 @@ body.has-custom-bg #tt-location-modal select,
 body.has-custom-bg #tt-add-session-modal input,
 [data-theme="glass"] #tt-add-session-modal select,
 body.has-custom-bg #tt-add-session-modal select {
-  background: rgba(255, 255, 255, 0.10) !important;
-  border: 1px solid rgba(255, 255, 255, 0.28) !important;
+  background: rgba(15, 23, 42, 0.52) !important;
+  border: 1px solid rgba(255, 255, 255, 0.26) !important;
   color: #FFFFFF !important;
   border-radius: 6px !important;
+  color-scheme: dark;
+}
+
+[data-theme="glass"] #tt-add-session-modal input::placeholder,
+body.has-custom-bg #tt-add-session-modal input::placeholder,
+[data-theme="glass"] #tt-location-modal input::placeholder,
+body.has-custom-bg #tt-location-modal input::placeholder {
+  color: rgba(203, 213, 225, 0.56) !important;
+}
+
+[data-theme="glass"] #tt-add-session-modal input:focus,
+body.has-custom-bg #tt-add-session-modal input:focus,
+[data-theme="glass"] #tt-add-session-modal select:focus,
+body.has-custom-bg #tt-add-session-modal select:focus {
+  background: rgba(15, 23, 42, 0.72) !important;
+  border-color: rgba(94, 234, 212, 0.72) !important;
+  box-shadow: 0 0 0 2px rgba(45, 212, 191, 0.20) !important;
+  outline: none !important;
+}
+
+[data-theme="glass"] #tt-add-session-modal input[type="time"]::-webkit-calendar-picker-indicator,
+body.has-custom-bg #tt-add-session-modal input[type="time"]::-webkit-calendar-picker-indicator {
+  filter: invert(1) brightness(1.15);
+  opacity: 0.85;
+  cursor: pointer;
 }
 
 [data-theme="glass"] #tt-location-modal select option,
@@ -639,19 +695,41 @@ body.has-custom-bg #tt-add-session-modal select option {
   color: #FFFFFF !important;
 }
 
+[data-theme="glass"] #tt-add-session-modal .btn-tt-course-chip,
+body.has-custom-bg #tt-add-session-modal .btn-tt-course-chip,
+[data-theme="glass"] #tt-add-session-modal .btn-tt-type-chip,
+body.has-custom-bg #tt-add-session-modal .btn-tt-type-chip,
+[data-theme="glass"] #tt-add-session-modal .btn-manual-dur-quick,
+body.has-custom-bg #tt-add-session-modal .btn-manual-dur-quick,
 [data-theme="glass"] .btn-manual-loc-quick,
 body.has-custom-bg .btn-manual-loc-quick {
   background: rgba(255, 255, 255, 0.10) !important;
   border: 1px solid rgba(255, 255, 255, 0.24) !important;
-  color: rgba(255, 255, 255, 0.88) !important;
+  color: rgba(255, 255, 255, 0.90) !important;
   border-radius: 5px !important;
 }
 
+[data-theme="glass"] #tt-add-session-modal .btn-tt-course-chip:hover,
+body.has-custom-bg #tt-add-session-modal .btn-tt-course-chip:hover,
+[data-theme="glass"] #tt-add-session-modal .btn-tt-type-chip:hover,
+body.has-custom-bg #tt-add-session-modal .btn-tt-type-chip:hover,
+[data-theme="glass"] #tt-add-session-modal .btn-manual-dur-quick:hover,
+body.has-custom-bg #tt-add-session-modal .btn-manual-dur-quick:hover,
 [data-theme="glass"] .btn-manual-loc-quick:hover,
 body.has-custom-bg .btn-manual-loc-quick:hover {
   background: rgba(255, 255, 255, 0.22) !important;
   border-color: rgba(255, 255, 255, 0.45) !important;
   color: #FFFFFF !important;
+}
+
+[data-theme="glass"] #tt-add-session-modal .btn-tt-type-chip.is-selected,
+body.has-custom-bg #tt-add-session-modal .btn-tt-type-chip.is-selected,
+[data-theme="glass"] #tt-add-session-modal .btn-tt-course-chip.is-selected,
+body.has-custom-bg #tt-add-session-modal .btn-tt-course-chip.is-selected {
+  background: rgba(16, 185, 129, 0.28) !important;
+  border-color: rgba(52, 211, 153, 0.85) !important;
+  color: #ecfdf5 !important;
+  box-shadow: 0 0 0 1px rgba(52, 211, 153, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.22) !important;
 }
 
 /* 12. Specific Modal: OCC Setup Modal */

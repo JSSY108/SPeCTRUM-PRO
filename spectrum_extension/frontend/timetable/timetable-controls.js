@@ -161,8 +161,19 @@
       btnAddClass.addEventListener('click', () => timetableOpenManualSessionModal(null));
     }
 
-    // Active .ics capsule: the only way out for a user whose earlier import still overrides the timetable
+    // Import .ics Calendar File & Active Capsule Controls
+    const btnImportIcs = document.getElementById('btn-import-timetable-ics');
+    const inputImportIcs = document.getElementById('input-import-timetable-ics');
     const btnIcsDelete = document.getElementById('btn-ics-delete');
+
+    if (btnImportIcs && inputImportIcs && !btnImportIcs._hasImportListener) {
+      btnImportIcs._hasImportListener = true;
+      btnImportIcs.addEventListener('click', () => {
+        inputImportIcs.value = '';
+        inputImportIcs.click();
+      });
+    }
+
     if (btnIcsDelete && !btnIcsDelete._hasDeleteListener) {
       btnIcsDelete._hasDeleteListener = true;
       btnIcsDelete.addEventListener('click', async (e) => {
@@ -176,6 +187,34 @@
         await chrome.storage.local.remove(['activeIcsFilename', 'activeIcsSessions']);
         updateIcsCapsuleUI();
         timetableRenderTimetableMode();
+      });
+    }
+
+    if (inputImportIcs && !inputImportIcs._hasChangeListener) {
+      inputImportIcs._hasChangeListener = true;
+      inputImportIcs.addEventListener('change', async (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        try {
+          const text = await file.text();
+          const parsed = parseICSCalendarData(text);
+          if (parsed.length === 0) {
+            alert('No valid class schedule events found in the selected .ics file. Please verify that the file contains VEVENT records.');
+            return;
+          }
+          activeIcsFilename = file.name;
+          activeIcsSessions = parsed;
+          await chrome.storage.local.set({
+            activeIcsFilename,
+            activeIcsSessions
+          });
+          updateIcsCapsuleUI();
+          timetableRenderTimetableMode();
+          alert(`✔ Successfully loaded ${parsed.length} class session(s) from "${file.name}"! SPeCTRUM timetable has been replaced with this schedule.`);
+        } catch (err) {
+          console.error('[SPeCTRUM Pro] .ics import error:', err);
+          alert('Failed to parse .ics file: ' + (err?.message || err));
+        }
       });
     }
 
