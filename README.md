@@ -101,7 +101,7 @@ before every commit.
 
 ## 📦 Production Package
 
-The latest production-ready extension package (v1.0.19) is generated at:
+The latest production-ready extension package (v1.0.20) is generated at:
 ```text
 c:\Users\jonat\Projects\Spectrum PRO\spectrum_extension.zip
 ```

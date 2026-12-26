@@ -1,0 +1,814 @@
+/* ==========================================================================
+   SPeCTRUM PRO — Seasonal & Academic Period Monoline Skins (38)
+   Full-surface atmospheric framing + glowing dual-channel monoline art
+   across Light, Dark, and Liquid Glass without breaking semantic signals.
+   ========================================================================== */
+
+:root {
+  --seasonal-c1: #0f172a;
+  --seasonal-c2: #64748b;
+  --seasonal-glow: rgba(15, 23, 42, 0.25);
+  --seasonal-soft: transparent;
+  --seasonal-pill-bg: var(--bg-subtle, #f1f5f9);
+  --seasonal-pill-border: var(--border-subtle, #e2e8f0);
+  --seasonal-header-grad: none;
+  --seasonal-vignette: none;
+  --seasonal-op-header: 0.85;
+  --seasonal-op-bg: 0.30;
+}
+
+:root[data-seasonal-intensity="expressive"] {
+  --seasonal-op-header: 1;
+  --seasonal-op-bg: 0.52;
+}
+
+/* --------------------------------------------------------------------------
+   Per-skin Dual-Color Palette + Ambient Glow Tokens
+   -------------------------------------------------------------------------- */
+
+/* 1. Chinese New Year (朱红 + 暖金) */
+:root[data-seasonal-skin="cny"] {
+  --seasonal-c1: #c81e1e;
+  --seasonal-c2: #d97706;
+  --seasonal-glow: rgba(220, 38, 38, 0.35);
+  --seasonal-soft: rgba(200, 30, 30, 0.09);
+  --seasonal-pill-bg: #fef2f2;
+  --seasonal-pill-border: rgba(200, 30, 30, 0.34);
+  --seasonal-header-grad: linear-gradient(115deg, rgba(200, 30, 30, 0.14) 0%, rgba(217, 119, 6, 0.08) 48%, rgba(200, 30, 30, 0.05) 100%);
+  --seasonal-vignette: radial-gradient(circle at 92% 92%, rgba(220, 38, 38, 0.16) 0%, rgba(217, 119, 6, 0.07) 32%, transparent 62%),
+                       radial-gradient(circle at 8% 4%, rgba(220, 38, 38, 0.10) 0%, transparent 45%);
+}
+:root[data-theme="dark"][data-seasonal-skin="cny"],
+:root[data-theme="glass"][data-seasonal-skin="cny"] {
+  --seasonal-c1: #ff6b6b;
+  --seasonal-c2: #fcd34d;
+  --seasonal-glow: rgba(251, 113, 133, 0.55);
+  --seasonal-soft: rgba(239, 68, 68, 0.18);
+  --seasonal-pill-bg: rgba(185, 28, 28, 0.34);
+  --seasonal-pill-border: rgba(252, 211, 77, 0.52);
+  --seasonal-header-grad: linear-gradient(115deg, rgba(185, 28, 28, 0.36) 0%, rgba(217, 119, 6, 0.18) 52%, rgba(127, 29, 29, 0.24) 100%);
+  --seasonal-vignette: radial-gradient(circle at 92% 90%, rgba(220, 38, 38, 0.34) 0%, rgba(245, 158, 11, 0.14) 30%, transparent 60%),
+                       radial-gradient(circle at 8% 6%, rgba(220, 38, 38, 0.22) 0%, transparent 45%);
+}
+
+/* 2. Deepavali (绛紫 + 藏红金) */
+:root[data-seasonal-skin="deepavali"] {
+  --seasonal-c1: #7e22ce;
+  --seasonal-c2: #d97706;
+  --seasonal-glow: rgba(147, 51, 234, 0.35);
+  --seasonal-soft: rgba(126, 34, 206, 0.09);
+  --seasonal-pill-bg: #faf5ff;
+  --seasonal-pill-border: rgba(126, 34, 206, 0.32);
+  --seasonal-header-grad: linear-gradient(115deg, rgba(126, 34, 206, 0.13) 0%, rgba(217, 119, 6, 0.08) 52%, transparent 100%);
+  --seasonal-vignette: radial-gradient(circle at 92% 92%, rgba(147, 51, 234, 0.16) 0%, rgba(217, 119, 6, 0.08) 32%, transparent 62%);
+}
+:root[data-theme="dark"][data-seasonal-skin="deepavali"],
+:root[data-theme="glass"][data-seasonal-skin="deepavali"] {
+  --seasonal-c1: #d8b4fe;
+  --seasonal-c2: #fcd34d;
+  --seasonal-glow: rgba(192, 132, 252, 0.55);
+  --seasonal-soft: rgba(168, 85, 247, 0.18);
+  --seasonal-pill-bg: rgba(126, 34, 206, 0.34);
+  --seasonal-pill-border: rgba(252, 211, 77, 0.50);
+  --seasonal-header-grad: linear-gradient(115deg, rgba(107, 33, 168, 0.36) 0%, rgba(217, 119, 6, 0.18) 55%, rgba(88, 28, 135, 0.20) 100%);
+  --seasonal-vignette: radial-gradient(circle at 92% 90%, rgba(147, 51, 234, 0.34) 0%, rgba(245, 158, 11, 0.15) 32%, transparent 60%);
+}
+
+/* 3. Christmas Day (松绿 + 暖红) */
+:root[data-seasonal-skin="christmas"] {
+  --seasonal-c1: #15803d;
+  --seasonal-c2: #dc2626;
+  --seasonal-glow: rgba(22, 163, 74, 0.32);
+  --seasonal-soft: rgba(21, 128, 61, 0.09);
+  --seasonal-pill-bg: #f0fdf4;
+  --seasonal-pill-border: rgba(21, 128, 61, 0.32);
+  --seasonal-header-grad: linear-gradient(115deg, rgba(21, 128, 61, 0.13) 0%, rgba(220, 38, 38, 0.07) 55%, transparent 100%);
+  --seasonal-vignette: radial-gradient(circle at 92% 92%, rgba(21, 128, 61, 0.15) 0%, rgba(220, 38, 38, 0.06) 32%, transparent 62%);
+}
+:root[data-theme="dark"][data-seasonal-skin="christmas"],
+:root[data-theme="glass"][data-seasonal-skin="christmas"] {
+  --seasonal-c1: #4ade80;
+  --seasonal-c2: #ff6b6b;
+  --seasonal-glow: rgba(74, 222, 128, 0.50);
+  --seasonal-soft: rgba(34, 197, 94, 0.18);
+  --seasonal-pill-bg: rgba(21, 128, 61, 0.34);
+  --seasonal-pill-border: rgba(248, 113, 113, 0.48);
+  --seasonal-header-grad: linear-gradient(115deg, rgba(21, 128, 61, 0.34) 0%, rgba(185, 28, 28, 0.18) 55%, rgba(20, 83, 45, 0.22) 100%);
+  --seasonal-vignette: radial-gradient(circle at 92% 90%, rgba(22, 163, 74, 0.30) 0%, rgba(220, 38, 38, 0.14) 32%, transparent 60%);
+}
+
+/* 4. New Year (午夜蓝 + 香槟金) */
+:root[data-seasonal-skin="new-year"] {
+  --seasonal-c1: #1e3a8a;
+  --seasonal-c2: #ca8a04;
+  --seasonal-glow: rgba(37, 99, 235, 0.32);
+  --seasonal-soft: rgba(30, 58, 138, 0.09);
+  --seasonal-pill-bg: #eff6ff;
+  --seasonal-pill-border: rgba(30, 58, 138, 0.30);
+  --seasonal-header-grad: linear-gradient(115deg, rgba(30, 58, 138, 0.12) 0%, rgba(202, 138, 4, 0.08) 55%, transparent 100%);
+  --seasonal-vignette: radial-gradient(circle at 92% 92%, rgba(30, 58, 138, 0.15) 0%, rgba(202, 138, 4, 0.07) 32%, transparent 62%);
+}
+:root[data-theme="dark"][data-seasonal-skin="new-year"],
+:root[data-theme="glass"][data-seasonal-skin="new-year"] {
+  --seasonal-c1: #93c5fd;
+  --seasonal-c2: #fde047;
+  --seasonal-glow: rgba(147, 197, 253, 0.55);
+  --seasonal-soft: rgba(59, 130, 246, 0.18);
+  --seasonal-pill-bg: rgba(30, 58, 138, 0.38);
+  --seasonal-pill-border: rgba(253, 224, 71, 0.50);
+  --seasonal-header-grad: linear-gradient(115deg, rgba(30, 58, 138, 0.38) 0%, rgba(202, 138, 4, 0.16) 55%, rgba(15, 23, 42, 0.22) 100%);
+  --seasonal-vignette: radial-gradient(circle at 92% 90%, rgba(37, 99, 235, 0.32) 0%, rgba(234, 179, 8, 0.14) 32%, transparent 60%);
+}
+
+/* 5. Thaipusam (庙宇琥珀 + 孔雀青) */
+:root[data-seasonal-skin="thaipusam"] {
+  --seasonal-c1: #b45309;
+  --seasonal-c2: #0f766e;
+  --seasonal-glow: rgba(217, 119, 6, 0.34);
+  --seasonal-soft: rgba(180, 83, 9, 0.09);
+  --seasonal-pill-bg: #fffbeb;
+  --seasonal-pill-border: rgba(180, 83, 9, 0.32);
+  --seasonal-header-grad: linear-gradient(115deg, rgba(180, 83, 9, 0.13) 0%, rgba(15, 118, 110, 0.08) 55%, transparent 100%);
+  --seasonal-vignette: radial-gradient(circle at 92% 92%, rgba(217, 119, 6, 0.16) 0%, rgba(15, 118, 110, 0.08) 32%, transparent 62%);
+}
+:root[data-theme="dark"][data-seasonal-skin="thaipusam"],
+:root[data-theme="glass"][data-seasonal-skin="thaipusam"] {
+  --seasonal-c1: #fcd34d;
+  --seasonal-c2: #2dd4bf;
+  --seasonal-glow: rgba(251, 191, 36, 0.55);
+  --seasonal-soft: rgba(217, 119, 6, 0.18);
+  --seasonal-pill-bg: rgba(180, 83, 9, 0.34);
+  --seasonal-pill-border: rgba(45, 212, 191, 0.48);
+  --seasonal-header-grad: linear-gradient(115deg, rgba(180, 83, 9, 0.34) 0%, rgba(15, 118, 110, 0.20) 55%, transparent 100%);
+  --seasonal-vignette: radial-gradient(circle at 92% 90%, rgba(217, 119, 6, 0.32) 0%, rgba(20, 184, 166, 0.15) 32%, transparent 60%);
+}
+
+/* 6. Federal Territory Day (皇家蓝 + 金黄) */
+:root[data-seasonal-skin="federal-territory"] {
+  --seasonal-c1: #1d4ed8;
+  --seasonal-c2: #ca8a04;
+  --seasonal-glow: rgba(29, 78, 216, 0.32);
+  --seasonal-soft: rgba(29, 78, 216, 0.09);
+  --seasonal-pill-bg: #eff6ff;
+  --seasonal-pill-border: rgba(29, 78, 216, 0.30);
+  --seasonal-header-grad: linear-gradient(115deg, rgba(29, 78, 216, 0.12) 0%, rgba(202, 138, 4, 0.08) 55%, transparent 100%);
+  --seasonal-vignette: radial-gradient(circle at 92% 92%, rgba(29, 78, 216, 0.15) 0%, rgba(202, 138, 4, 0.07) 32%, transparent 62%);
+}
+:root[data-theme="dark"][data-seasonal-skin="federal-territory"],
+:root[data-theme="glass"][data-seasonal-skin="federal-territory"] {
+  --seasonal-c1: #60a5fa;
+  --seasonal-c2: #fde047;
+  --seasonal-glow: rgba(96, 165, 250, 0.52);
+  --seasonal-soft: rgba(37, 99, 235, 0.18);
+  --seasonal-pill-bg: rgba(29, 78, 216, 0.34);
+  --seasonal-pill-border: rgba(250, 204, 21, 0.48);
+  --seasonal-header-grad: linear-gradient(115deg, rgba(29, 78, 216, 0.34) 0%, rgba(202, 138, 4, 0.16) 55%, transparent 100%);
+  --seasonal-vignette: radial-gradient(circle at 92% 90%, rgba(37, 99, 235, 0.32) 0%, rgba(234, 179, 8, 0.14) 32%, transparent 60%);
+}
+
+/* 7. Nuzul Al-Quran / Awal Muharram / Maulidur Rasul */
+:root[data-seasonal-skin="nuzul-quran"],
+:root[data-seasonal-skin="awal-muharram"],
+:root[data-seasonal-skin="maulidur-rasul"] {
+  --seasonal-c1: #0f766e;
+  --seasonal-c2: #b45309;
+  --seasonal-glow: rgba(15, 118, 110, 0.32);
+  --seasonal-soft: rgba(15, 118, 110, 0.09);
+  --seasonal-pill-bg: #f0fdfa;
+  --seasonal-pill-border: rgba(15, 118, 110, 0.30);
+  --seasonal-header-grad: linear-gradient(115deg, rgba(15, 118, 110, 0.12) 0%, rgba(180, 83, 9, 0.07) 55%, transparent 100%);
+  --seasonal-vignette: radial-gradient(circle at 92% 92%, rgba(15, 118, 110, 0.15) 0%, rgba(180, 83, 9, 0.07) 32%, transparent 62%);
+}
+:root[data-theme="dark"][data-seasonal-skin="nuzul-quran"],
+:root[data-theme="glass"][data-seasonal-skin="nuzul-quran"],
+:root[data-theme="dark"][data-seasonal-skin="awal-muharram"],
+:root[data-theme="glass"][data-seasonal-skin="awal-muharram"],
+:root[data-theme="dark"][data-seasonal-skin="maulidur-rasul"],
+:root[data-theme="glass"][data-seasonal-skin="maulidur-rasul"] {
+  --seasonal-c1: #2dd4bf;
+  --seasonal-c2: #fcd34d;
+  --seasonal-glow: rgba(45, 212, 191, 0.52);
+  --seasonal-soft: rgba(20, 184, 166, 0.18);
+  --seasonal-pill-bg: rgba(15, 118, 110, 0.34);
+  --seasonal-pill-border: rgba(252, 211, 77, 0.46);
+  --seasonal-header-grad: linear-gradient(115deg, rgba(15, 118, 110, 0.34) 0%, rgba(180, 83, 9, 0.16) 55%, transparent 100%);
+  --seasonal-vignette: radial-gradient(circle at 92% 90%, rgba(20, 184, 166, 0.30) 0%, rgba(245, 158, 11, 0.14) 32%, transparent 60%);
+}
+
+/* 8. Eidul Fitri & Eidul Adha (祖母绿 + 香槟金) */
+:root[data-seasonal-skin="eid-fitri"],
+:root[data-seasonal-skin="eid-adha"] {
+  --seasonal-c1: #047857;
+  --seasonal-c2: #ca8a04;
+  --seasonal-glow: rgba(5, 150, 105, 0.34);
+  --seasonal-soft: rgba(4, 120, 87, 0.09);
+  --seasonal-pill-bg: #ecfdf5;
+  --seasonal-pill-border: rgba(4, 120, 87, 0.32);
+  --seasonal-header-grad: linear-gradient(115deg, rgba(4, 120, 87, 0.13) 0%, rgba(202, 138, 4, 0.08) 55%, transparent 100%);
+  --seasonal-vignette: radial-gradient(circle at 92% 92%, rgba(4, 120, 87, 0.16) 0%, rgba(202, 138, 4, 0.08) 32%, transparent 62%);
+}
+:root[data-theme="dark"][data-seasonal-skin="eid-fitri"],
+:root[data-theme="glass"][data-seasonal-skin="eid-fitri"],
+:root[data-theme="dark"][data-seasonal-skin="eid-adha"],
+:root[data-theme="glass"][data-seasonal-skin="eid-adha"] {
+  --seasonal-c1: #34d399;
+  --seasonal-c2: #fde047;
+  --seasonal-glow: rgba(52, 211, 153, 0.55);
+  --seasonal-soft: rgba(16, 185, 129, 0.18);
+  --seasonal-pill-bg: rgba(4, 120, 87, 0.36);
+  --seasonal-pill-border: rgba(253, 224, 71, 0.48);
+  --seasonal-header-grad: linear-gradient(115deg, rgba(4, 120, 87, 0.36) 0%, rgba(202, 138, 4, 0.18) 55%, transparent 100%);
+  --seasonal-vignette: radial-gradient(circle at 92% 90%, rgba(16, 185, 129, 0.32) 0%, rgba(234, 179, 8, 0.15) 32%, transparent 60%);
+}
+
+/* 9. Wesak Day */
+:root[data-seasonal-skin="wesak"] {
+  --seasonal-c1: #b45309;
+  --seasonal-c2: #475569;
+  --seasonal-glow: rgba(217, 119, 6, 0.30);
+  --seasonal-soft: rgba(180, 83, 9, 0.08);
+  --seasonal-pill-bg: #fffbeb;
+  --seasonal-pill-border: rgba(180, 83, 9, 0.28);
+  --seasonal-header-grad: linear-gradient(115deg, rgba(180, 83, 9, 0.12) 0%, rgba(71, 85, 105, 0.05) 55%, transparent 100%);
+  --seasonal-vignette: radial-gradient(circle at 92% 92%, rgba(217, 119, 6, 0.14) 0%, transparent 60%);
+}
+:root[data-theme="dark"][data-seasonal-skin="wesak"],
+:root[data-theme="glass"][data-seasonal-skin="wesak"] {
+  --seasonal-c1: #fde047;
+  --seasonal-c2: #e2e8f0;
+  --seasonal-glow: rgba(253, 224, 71, 0.50);
+  --seasonal-soft: rgba(217, 119, 6, 0.16);
+  --seasonal-pill-bg: rgba(180, 83, 9, 0.32);
+  --seasonal-pill-border: rgba(253, 224, 71, 0.45);
+  --seasonal-header-grad: linear-gradient(115deg, rgba(180, 83, 9, 0.30) 0%, rgba(148, 163, 184, 0.10) 55%, transparent 100%);
+  --seasonal-vignette: radial-gradient(circle at 92% 90%, rgba(234, 179, 8, 0.28) 0%, transparent 58%);
+}
+
+/* 10. Kaamatan & Gawai */
+:root[data-seasonal-skin="kaamatan"],
+:root[data-seasonal-skin="gawai"] {
+  --seasonal-c1: #15803d;
+  --seasonal-c2: #b45309;
+  --seasonal-glow: rgba(21, 128, 61, 0.32);
+  --seasonal-soft: rgba(21, 128, 61, 0.09);
+  --seasonal-pill-bg: #f0fdf4;
+  --seasonal-pill-border: rgba(21, 128, 61, 0.30);
+  --seasonal-header-grad: linear-gradient(115deg, rgba(21, 128, 61, 0.12) 0%, rgba(180, 83, 9, 0.08) 55%, transparent 100%);
+  --seasonal-vignette: radial-gradient(circle at 92% 92%, rgba(21, 128, 61, 0.15) 0%, rgba(180, 83, 9, 0.08) 32%, transparent 62%);
+}
+:root[data-theme="dark"][data-seasonal-skin="kaamatan"],
+:root[data-theme="glass"][data-seasonal-skin="kaamatan"],
+:root[data-theme="dark"][data-seasonal-skin="gawai"],
+:root[data-theme="glass"][data-seasonal-skin="gawai"] {
+  --seasonal-c1: #4ade80;
+  --seasonal-c2: #fcd34d;
+  --seasonal-glow: rgba(74, 222, 128, 0.50);
+  --seasonal-soft: rgba(34, 197, 94, 0.18);
+  --seasonal-pill-bg: rgba(21, 128, 61, 0.34);
+  --seasonal-pill-border: rgba(252, 211, 77, 0.46);
+  --seasonal-header-grad: linear-gradient(115deg, rgba(21, 128, 61, 0.34) 0%, rgba(180, 83, 9, 0.18) 55%, transparent 100%);
+  --seasonal-vignette: radial-gradient(circle at 92% 90%, rgba(34, 197, 94, 0.30) 0%, rgba(245, 158, 11, 0.15) 32%, transparent 60%);
+}
+
+/* 11. Labour Day / King's Birthday / National Day / Malaysia Day */
+:root[data-seasonal-skin="labour-day"],
+:root[data-seasonal-skin="national-day"],
+:root[data-seasonal-skin="malaysia-day"] {
+  --seasonal-c1: #1d4ed8;
+  --seasonal-c2: #dc2626;
+  --seasonal-glow: rgba(29, 78, 216, 0.32);
+  --seasonal-soft: rgba(29, 78, 216, 0.09);
+  --seasonal-pill-bg: #eff6ff;
+  --seasonal-pill-border: rgba(29, 78, 216, 0.30);
+  --seasonal-header-grad: linear-gradient(115deg, rgba(29, 78, 216, 0.12) 0%, rgba(220, 38, 38, 0.08) 55%, transparent 100%);
+  --seasonal-vignette: radial-gradient(circle at 92% 92%, rgba(29, 78, 216, 0.15) 0%, rgba(220, 38, 38, 0.07) 32%, transparent 62%);
+}
+:root[data-seasonal-skin="king-birthday"] {
+  --seasonal-c1: #a16207;
+  --seasonal-c2: #1e293b;
+  --seasonal-glow: rgba(202, 138, 4, 0.34);
+  --seasonal-soft: rgba(161, 98, 7, 0.09);
+  --seasonal-pill-bg: #fefce8;
+  --seasonal-pill-border: rgba(161, 98, 7, 0.32);
+  --seasonal-header-grad: linear-gradient(115deg, rgba(161, 98, 7, 0.14) 0%, rgba(30, 41, 59, 0.05) 55%, transparent 100%);
+  --seasonal-vignette: radial-gradient(circle at 92% 92%, rgba(202, 138, 4, 0.16) 0%, transparent 60%);
+}
+:root[data-theme="dark"][data-seasonal-skin="labour-day"],
+:root[data-theme="glass"][data-seasonal-skin="labour-day"],
+:root[data-theme="dark"][data-seasonal-skin="national-day"],
+:root[data-theme="glass"][data-seasonal-skin="national-day"],
+:root[data-theme="dark"][data-seasonal-skin="malaysia-day"],
+:root[data-theme="glass"][data-seasonal-skin="malaysia-day"] {
+  --seasonal-c1: #60a5fa;
+  --seasonal-c2: #ff6b6b;
+  --seasonal-glow: rgba(96, 165, 250, 0.52);
+  --seasonal-soft: rgba(37, 99, 235, 0.18);
+  --seasonal-pill-bg: rgba(29, 78, 216, 0.34);
+  --seasonal-pill-border: rgba(248, 113, 113, 0.48);
+  --seasonal-header-grad: linear-gradient(115deg, rgba(29, 78, 216, 0.34) 0%, rgba(220, 38, 38, 0.18) 55%, transparent 100%);
+  --seasonal-vignette: radial-gradient(circle at 92% 90%, rgba(37, 99, 235, 0.32) 0%, rgba(220, 38, 38, 0.14) 32%, transparent 60%);
+}
+:root[data-theme="dark"][data-seasonal-skin="king-birthday"],
+:root[data-theme="glass"][data-seasonal-skin="king-birthday"] {
+  --seasonal-c1: #fde047;
+  --seasonal-c2: #e2e8f0;
+  --seasonal-glow: rgba(253, 224, 71, 0.55);
+  --seasonal-soft: rgba(202, 138, 4, 0.18);
+  --seasonal-pill-bg: rgba(161, 98, 7, 0.36);
+  --seasonal-pill-border: rgba(253, 224, 71, 0.50);
+  --seasonal-header-grad: linear-gradient(115deg, rgba(161, 98, 7, 0.34) 0%, rgba(203, 213, 225, 0.08) 55%, transparent 100%);
+  --seasonal-vignette: radial-gradient(circle at 92% 90%, rgba(234, 179, 8, 0.30) 0%, transparent 60%);
+}
+
+/* 12. Academic Periods */
+:root[data-seasonal-skin="exams"] {
+  --seasonal-c1: #4338ca;
+  --seasonal-c2: #475569;
+  --seasonal-glow: rgba(99, 102, 241, 0.34);
+  --seasonal-soft: rgba(67, 56, 202, 0.08);
+  --seasonal-pill-bg: #eef2ff;
+  --seasonal-pill-border: rgba(67, 56, 202, 0.30);
+  --seasonal-header-grad: linear-gradient(115deg, rgba(67, 56, 202, 0.12) 0%, rgba(71, 85, 105, 0.05) 60%, transparent 100%);
+  --seasonal-vignette: radial-gradient(circle at 92% 92%, rgba(99, 102, 241, 0.16) 0%, transparent 60%);
+}
+:root[data-theme="dark"][data-seasonal-skin="exams"],
+:root[data-theme="glass"][data-seasonal-skin="exams"] {
+  --seasonal-c1: #a5b4fc;
+  --seasonal-c2: #cbd5e1;
+  --seasonal-glow: rgba(129, 140, 248, 0.55);
+  --seasonal-soft: rgba(99, 102, 241, 0.18);
+  --seasonal-pill-bg: rgba(67, 56, 202, 0.34);
+  --seasonal-pill-border: rgba(165, 180, 252, 0.48);
+  --seasonal-header-grad: linear-gradient(115deg, rgba(67, 56, 202, 0.34) 0%, rgba(148, 163, 184, 0.10) 60%, transparent 100%);
+  --seasonal-vignette: radial-gradient(circle at 92% 90%, rgba(99, 102, 241, 0.32) 0%, transparent 60%);
+}
+
+:root[data-seasonal-skin="revision"] {
+  --seasonal-c1: #0f766e;
+  --seasonal-c2: #b45309;
+  --seasonal-glow: rgba(20, 184, 166, 0.32);
+  --seasonal-soft: rgba(15, 118, 110, 0.08);
+  --seasonal-pill-bg: #f0fdfa;
+  --seasonal-pill-border: rgba(15, 118, 110, 0.28);
+  --seasonal-header-grad: linear-gradient(115deg, rgba(15, 118, 110, 0.11) 0%, rgba(180, 83, 9, 0.06) 60%, transparent 100%);
+  --seasonal-vignette: radial-gradient(circle at 92% 92%, rgba(15, 118, 110, 0.14) 0%, transparent 60%);
+}
+:root[data-seasonal-skin="mid-break"] {
+  --seasonal-c1: #c2410c;
+  --seasonal-c2: #64748b;
+  --seasonal-glow: rgba(234, 88, 12, 0.30);
+  --seasonal-soft: rgba(194, 65, 12, 0.08);
+  --seasonal-pill-bg: #fff7ed;
+  --seasonal-pill-border: rgba(194, 65, 12, 0.28);
+  --seasonal-header-grad: linear-gradient(115deg, rgba(194, 65, 12, 0.11) 0%, rgba(100, 116, 139, 0.05) 60%, transparent 100%);
+  --seasonal-vignette: radial-gradient(circle at 92% 92%, rgba(234, 88, 12, 0.14) 0%, transparent 60%);
+}
+:root[data-seasonal-skin="semester-break"] {
+  --seasonal-c1: #0284c7;
+  --seasonal-c2: #d97706;
+  --seasonal-glow: rgba(14, 165, 233, 0.32);
+  --seasonal-soft: rgba(2, 132, 199, 0.08);
+  --seasonal-pill-bg: #f0f9ff;
+  --seasonal-pill-border: rgba(2, 132, 199, 0.28);
+  --seasonal-header-grad: linear-gradient(115deg, rgba(2, 132, 199, 0.11) 0%, rgba(217, 119, 6, 0.06) 60%, transparent 100%);
+  --seasonal-vignette: radial-gradient(circle at 92% 92%, rgba(14, 165, 233, 0.14) 0%, transparent 60%);
+}
+:root[data-seasonal-skin="academia-day"],
+:root[data-seasonal-skin="international-week"] {
+  --seasonal-c1: #1d4ed8;
+  --seasonal-c2: #d97706;
+  --seasonal-glow: rgba(59, 130, 246, 0.32);
+  --seasonal-soft: rgba(29, 78, 216, 0.08);
+  --seasonal-pill-bg: #eff6ff;
+  --seasonal-pill-border: rgba(29, 78, 216, 0.28);
+  --seasonal-header-grad: linear-gradient(115deg, rgba(29, 78, 216, 0.11) 0%, rgba(217, 119, 6, 0.06) 60%, transparent 100%);
+  --seasonal-vignette: radial-gradient(circle at 92% 92%, rgba(59, 130, 246, 0.14) 0%, transparent 60%);
+}
+:root[data-theme="dark"][data-seasonal-skin="revision"],
+:root[data-theme="glass"][data-seasonal-skin="revision"] {
+  --seasonal-c1: #2dd4bf;
+  --seasonal-c2: #fcd34d;
+  --seasonal-glow: rgba(45, 212, 191, 0.50);
+  --seasonal-pill-bg: rgba(15, 118, 110, 0.32);
+  --seasonal-pill-border: rgba(45, 212, 191, 0.46);
+  --seasonal-header-grad: linear-gradient(115deg, rgba(15, 118, 110, 0.30) 0%, rgba(180, 83, 9, 0.14) 60%, transparent 100%);
+  --seasonal-vignette: radial-gradient(circle at 92% 90%, rgba(20, 184, 166, 0.28) 0%, transparent 60%);
+}
+:root[data-theme="dark"][data-seasonal-skin="mid-break"],
+:root[data-theme="glass"][data-seasonal-skin="mid-break"] {
+  --seasonal-c1: #fb923c;
+  --seasonal-c2: #e2e8f0;
+  --seasonal-glow: rgba(251, 146, 60, 0.50);
+  --seasonal-pill-bg: rgba(194, 65, 12, 0.32);
+  --seasonal-pill-border: rgba(251, 146, 60, 0.46);
+  --seasonal-header-grad: linear-gradient(115deg, rgba(194, 65, 12, 0.30) 0%, transparent 60%);
+  --seasonal-vignette: radial-gradient(circle at 92% 90%, rgba(234, 88, 12, 0.28) 0%, transparent 60%);
+}
+:root[data-theme="dark"][data-seasonal-skin="semester-break"],
+:root[data-theme="glass"][data-seasonal-skin="semester-break"] {
+  --seasonal-c1: #38bdf8;
+  --seasonal-c2: #fcd34d;
+  --seasonal-glow: rgba(56, 189, 248, 0.50);
+  --seasonal-pill-bg: rgba(2, 132, 199, 0.32);
+  --seasonal-pill-border: rgba(56, 189, 248, 0.46);
+  --seasonal-header-grad: linear-gradient(115deg, rgba(2, 132, 199, 0.30) 0%, rgba(217, 119, 6, 0.14) 60%, transparent 100%);
+  --seasonal-vignette: radial-gradient(circle at 92% 90%, rgba(14, 165, 233, 0.28) 0%, transparent 60%);
+}
+:root[data-theme="dark"][data-seasonal-skin="academia-day"],
+:root[data-theme="glass"][data-seasonal-skin="academia-day"],
+:root[data-theme="dark"][data-seasonal-skin="international-week"],
+:root[data-theme="glass"][data-seasonal-skin="international-week"] {
+  --seasonal-c1: #60a5fa;
+  --seasonal-c2: #fcd34d;
+  --seasonal-glow: rgba(96, 165, 250, 0.50);
+  --seasonal-pill-bg: rgba(29, 78, 216, 0.32);
+  --seasonal-pill-border: rgba(96, 165, 250, 0.46);
+  --seasonal-header-grad: linear-gradient(115deg, rgba(29, 78, 216, 0.30) 0%, rgba(217, 119, 6, 0.14) 60%, transparent 100%);
+  --seasonal-vignette: radial-gradient(circle at 92% 90%, rgba(59, 130, 246, 0.28) 0%, transparent 60%);
+}
+
+/* --------------------------------------------------------------------------
+   1. Full-Surface Atmospheric Framing & Harmonized Accents
+   -------------------------------------------------------------------------- */
+.seasonal-atmosphere-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 88;
+  background-image: var(--seasonal-vignette);
+  box-shadow: inset 0 0 0 1.5px var(--seasonal-pill-border);
+}
+
+:root[data-seasonal-skin] .popup-header,
+:root[data-seasonal-skin] .fulltab-top-header {
+  position: relative;
+  background-image: var(--seasonal-header-grad) !important;
+  box-shadow: inset 0 2.5px 0 var(--seasonal-c1), 0 1px 0 var(--seasonal-pill-border);
+  border-bottom-color: var(--seasonal-pill-border) !important;
+}
+
+/* Harmonize active navigation pills & Today highlight with seasonal accent */
+:root[data-seasonal-skin] .tab-btn.active,
+:root[data-seasonal-skin] .nav-pill.active,
+:root[data-seasonal-skin] .cal-day.today,
+:root[data-seasonal-skin] .cm-day-cell.is-today {
+  border-color: var(--seasonal-c1) !important;
+  box-shadow: 0 0 0 1px var(--seasonal-pill-border), 0 0 12px var(--seasonal-soft);
+}
+
+:root[data-seasonal-skin] .tab-btn.active {
+  color: var(--seasonal-c1) !important;
+  background: var(--seasonal-soft) !important;
+}
+
+/* --------------------------------------------------------------------------
+   2. Staggered Hanging Top Ornaments (Cords + High/Low Offset, Button-Safe)
+   -------------------------------------------------------------------------- */
+.seasonal-hanging-art {
+  position: fixed;
+  top: 52px;
+  right: 268px;
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+  pointer-events: none;
+  z-index: 89;
+  opacity: var(--seasonal-op-header);
+}
+
+html:not(.is-full-tab) .seasonal-hanging-art {
+  top: 46px;
+  right: 128px;
+  gap: 12px;
+}
+
+.seasonal-hang-drop {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform-origin: 50% 0%;
+}
+
+.seasonal-cord {
+  width: 1px;
+  background: linear-gradient(to bottom, var(--seasonal-c2), var(--seasonal-c1));
+  opacity: 0.55;
+  flex-shrink: 0;
+}
+
+/* --------------------------------------------------------------------------
+   3. Diagonal Bleed Hero & Companion Anchors (Poster-Style Edge Bleed)
+   -------------------------------------------------------------------------- */
+.seasonal-bleed-hero {
+  position: fixed;
+  bottom: -30px;
+  right: -26px;
+  pointer-events: none;
+  z-index: 89;
+  opacity: var(--seasonal-op-bg);
+  transform: rotate(-7deg);
+}
+
+html:not(.is-full-tab) .seasonal-bleed-hero {
+  bottom: -24px;
+  right: -22px;
+}
+
+.seasonal-bleed-companion {
+  position: fixed;
+  bottom: 10px;
+  left: 56px;
+  pointer-events: none;
+  z-index: 89;
+  opacity: calc(var(--seasonal-op-bg) * 0.82);
+  transform: rotate(6deg);
+}
+
+html:not(.is-full-tab) .seasonal-bleed-companion {
+  left: -14px;
+  bottom: 6px;
+}
+
+/* --------------------------------------------------------------------------
+   4. Far-Ground Seeded Scatter Field (Varied Size, Angle, Depth & Float)
+   -------------------------------------------------------------------------- */
+.seasonal-scatter-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 87;
+  overflow: hidden;
+}
+
+.seasonal-scatter-item {
+  position: absolute;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.seasonal-scatter-inner {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  animation: seasonalFloat var(--float-dur, 9s) ease-in-out infinite;
+  animation-delay: var(--float-delay, 0s);
+}
+
+.seasonal-sparkle {
+  color: var(--seasonal-c2);
+  display: block;
+}
+
+:root[data-theme="dark"] .seasonal-hanging-art,
+:root[data-theme="glass"] .seasonal-hanging-art,
+:root[data-theme="dark"] .seasonal-bleed-hero,
+:root[data-theme="glass"] .seasonal-bleed-hero,
+:root[data-theme="dark"] .seasonal-bleed-companion,
+:root[data-theme="glass"] .seasonal-bleed-companion,
+:root[data-theme="dark"] .seasonal-scatter-layer,
+:root[data-theme="glass"] .seasonal-scatter-layer {
+  filter: drop-shadow(0 0 9px var(--seasonal-glow));
+}
+
+/* --------------------------------------------------------------------------
+   5. Card-Level Embedded Line Art (Big Background Cards & Small Foreground Cards)
+   -------------------------------------------------------------------------- */
+:root[data-seasonal-has-art="1"] .pref-card,
+:root[data-seasonal-has-art="1"] .du-col,
+:root[data-seasonal-has-art="1"] .du-detail,
+:root[data-seasonal-has-art="1"] .du-card,
+:root[data-seasonal-has-art="1"] .spectrum-card,
+:root[data-seasonal-has-art="1"] .scoped-card {
+  position: relative;
+}
+
+/* Big background cards: subtle corner bleed motif */
+:root[data-seasonal-has-art="1"] .pref-card,
+:root[data-seasonal-has-art="1"] .du-col {
+  overflow: hidden;
+}
+
+:root[data-seasonal-has-art="1"] .pref-card::after,
+:root[data-seasonal-has-art="1"] .du-col::after {
+  content: "";
+  position: absolute;
+  right: -12px;
+  bottom: -10px;
+  width: 96px;
+  height: 76px;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.12;
+  transform: rotate(-8deg);
+  background-color: var(--seasonal-c1);
+  -webkit-mask-image: var(--seasonal-mask-sub);
+  mask-image: var(--seasonal-mask-sub);
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+}
+
+:root[data-seasonal-has-art="1"][data-seasonal-intensity="expressive"] .pref-card::after,
+:root[data-seasonal-has-art="1"][data-seasonal-intensity="expressive"] .du-col::after {
+  opacity: 0.22;
+}
+
+/* Small foreground cards: alternating rotated corner motifs (3n+1 / 3n+2 / 3n) */
+:root[data-seasonal-has-art="1"] .du-card,
+:root[data-seasonal-has-art="1"] .spectrum-card,
+:root[data-seasonal-has-art="1"] .scoped-card {
+  border-color: color-mix(in srgb, var(--border-subtle, #e2e8f0) 72%, var(--seasonal-c1) 28%);
+}
+
+:root[data-seasonal-has-art="1"] .du-card::after,
+:root[data-seasonal-has-art="1"] .spectrum-card::after,
+:root[data-seasonal-has-art="1"] .scoped-card::after {
+  content: "";
+  position: absolute;
+  right: 8px;
+  bottom: 4px;
+  width: 44px;
+  height: 44px;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.13;
+  transform: rotate(-10deg);
+  background-color: var(--seasonal-c1);
+  -webkit-mask-image: var(--seasonal-mask-h1);
+  mask-image: var(--seasonal-mask-h1);
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+}
+
+:root[data-seasonal-has-art="1"] .du-card:nth-child(3n+2)::after,
+:root[data-seasonal-has-art="1"] .spectrum-card:nth-child(3n+2)::after,
+:root[data-seasonal-has-art="1"] .scoped-card:nth-child(3n+2)::after {
+  width: 54px;
+  height: 36px;
+  transform: rotate(7deg);
+  background-color: var(--seasonal-c2);
+  -webkit-mask-image: var(--seasonal-mask-sub);
+  mask-image: var(--seasonal-mask-sub);
+}
+
+:root[data-seasonal-has-art="1"] .du-card:nth-child(3n)::after,
+:root[data-seasonal-has-art="1"] .spectrum-card:nth-child(3n)::after,
+:root[data-seasonal-has-art="1"] .scoped-card:nth-child(3n)::after {
+  width: 38px;
+  height: 46px;
+  transform: rotate(11deg);
+  background-color: var(--seasonal-c2);
+  -webkit-mask-image: var(--seasonal-mask-h2);
+  mask-image: var(--seasonal-mask-h2);
+}
+
+:root[data-seasonal-has-art="1"][data-seasonal-intensity="expressive"] .du-card::after,
+:root[data-seasonal-has-art="1"][data-seasonal-intensity="expressive"] .spectrum-card::after,
+:root[data-seasonal-has-art="1"][data-seasonal-intensity="expressive"] .scoped-card::after {
+  opacity: 0.24;
+}
+
+@keyframes seasonalFloat {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-7px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .seasonal-scatter-inner {
+    animation: none;
+  }
+}
+
+.seasonal-pill-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 700;
+  font-family: var(--font-mono);
+  background: var(--seasonal-pill-bg);
+  color: var(--seasonal-c1);
+  border: 1px solid var(--seasonal-pill-border);
+  white-space: nowrap;
+  flex-shrink: 0;
+  z-index: 4;
+  box-shadow: 0 0 10px var(--seasonal-soft);
+}
+
+/* Dual-channel CSS Mask Renderer */
+.seasonal-motif {
+  position: relative;
+  display: inline-block;
+  flex-shrink: 0;
+  pointer-events: none;
+}
+
+.seasonal-motif-layer {
+  position: absolute;
+  inset: 0;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  transition: background-color 0.25s ease;
+}
+
+.seasonal-motif-p1 {
+  background-color: var(--seasonal-c1);
+}
+
+.seasonal-motif-p2 {
+  background-color: var(--seasonal-c2);
+}
+
+@keyframes seasonalSway {
+  0%, 100% { transform: rotate(-2.4deg); }
+  50% { transform: rotate(2.4deg); }
+}
+
+.seasonal-motif-sway {
+  transform-origin: 50% 0%;
+  animation: seasonalSway 5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .seasonal-motif-sway {
+    animation: none;
+  }
+}
+
+/* Preferences Seasonal Skin Live Preview Bar */
+.seasonal-pref-preview {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 8px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--seasonal-pill-border);
+  background: var(--seasonal-soft);
+}
+
+.seasonal-pref-status {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-primary, #0f172a);
+}
+
+:root[data-theme="dark"] .seasonal-pref-preview {
+  background: rgba(15, 23, 42, 0.48);
+}
+
+:root[data-theme="dark"] .seasonal-pref-status {
+  color: rgba(248, 250, 252, 0.92);
+}
+
+:root[data-theme="glass"] .seasonal-pref-preview {
+  background: rgba(10, 14, 24, 0.56);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+:root[data-theme="glass"] .seasonal-pref-status {
+  color: rgba(255, 255, 255, 0.94);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
+}
+
+:root[data-theme="glass"] #btn-seasonal-shuffle {
+  color: rgba(255, 255, 255, 0.92);
+  border-color: rgba(255, 255, 255, 0.28);
+  background: rgba(255, 255, 255, 0.10);
+}
+
+.seasonal-pref-motifs {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.seasonal-pref-swatches {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.seasonal-swatch-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 1px solid rgba(128, 128, 128, 0.35);
+}

@@ -607,9 +607,27 @@ body.has-custom-bg #pin-input:focus {
 [data-theme="glass"] #tt-location-modal-meta,
 body.has-custom-bg #tt-location-modal-meta {
   background: rgba(255, 255, 255, 0.08) !important;
-  border: 1px solid rgba(255, 255, 255, 0.20) !important;
-  color: rgba(255, 255, 255, 0.90) !important;
+  border: 1px solid rgba(255, 255, 255, 0.24) !important;
+  color: #FFFFFF !important;
   border-radius: 8px !important;
+}
+
+[data-theme="glass"] #tt-location-modal-meta *,
+body.has-custom-bg #tt-location-modal-meta * {
+  color: rgba(248, 250, 252, 0.96) !important;
+}
+
+[data-theme="glass"] #tt-location-modal-meta #tt-location-course-code,
+body.has-custom-bg #tt-location-modal-meta #tt-location-course-code,
+[data-theme="glass"] #tt-location-modal-meta #tt-location-course-name,
+body.has-custom-bg #tt-location-modal-meta #tt-location-course-name {
+  color: #FFFFFF !important;
+  font-weight: 700 !important;
+}
+
+[data-theme="glass"] #tt-location-modal-meta #tt-location-course-sub,
+body.has-custom-bg #tt-location-modal-meta #tt-location-course-sub {
+  color: rgba(226, 232, 240, 0.82) !important;
 }
 
 [data-theme="glass"] .tt-modal-section label,
@@ -623,7 +641,9 @@ body.has-custom-bg #tt-location-modal .modal-body label {
 }
 
 [data-theme="glass"] #tt-add-session-modal .modal-card,
-body.has-custom-bg #tt-add-session-modal .modal-card {
+body.has-custom-bg #tt-add-session-modal .modal-card,
+[data-theme="glass"] #tt-location-modal .modal-card,
+body.has-custom-bg #tt-location-modal .modal-card {
   background: linear-gradient(145deg, rgba(30, 41, 59, 0.78) 0%, rgba(15, 23, 42, 0.86) 100%) !important;
   backdrop-filter: blur(28px) saturate(160%) !important;
   -webkit-backdrop-filter: blur(28px) saturate(160%) !important;
@@ -632,19 +652,27 @@ body.has-custom-bg #tt-add-session-modal .modal-card {
 }
 
 [data-theme="glass"] #tt-add-session-modal .modal-body,
-body.has-custom-bg #tt-add-session-modal .modal-body {
+body.has-custom-bg #tt-add-session-modal .modal-body,
+[data-theme="glass"] #tt-location-modal .modal-body,
+body.has-custom-bg #tt-location-modal .modal-body {
   color: rgba(255, 255, 255, 0.90) !important;
 }
 
 [data-theme="glass"] #tt-add-session-modal .modal-body [style*="var(--text-muted)"],
 body.has-custom-bg #tt-add-session-modal .modal-body [style*="var(--text-muted)"],
 [data-theme="glass"] #tt-add-session-modal .modal-body [style*="var(--text-secondary)"],
-body.has-custom-bg #tt-add-session-modal .modal-body [style*="var(--text-secondary)"] {
-  color: rgba(226, 232, 240, 0.78) !important;
+body.has-custom-bg #tt-add-session-modal .modal-body [style*="var(--text-secondary)"],
+[data-theme="glass"] #tt-location-modal .modal-body [style*="var(--text-muted)"],
+body.has-custom-bg #tt-location-modal .modal-body [style*="var(--text-muted)"],
+[data-theme="glass"] #tt-location-modal .modal-body [style*="var(--text-secondary)"],
+body.has-custom-bg #tt-location-modal .modal-body [style*="var(--text-secondary)"] {
+  color: rgba(226, 232, 240, 0.80) !important;
 }
 
 [data-theme="glass"] #tt-manual-duration-preview,
-body.has-custom-bg #tt-manual-duration-preview {
+body.has-custom-bg #tt-manual-duration-preview,
+[data-theme="glass"] #tt-location-duration-preview,
+body.has-custom-bg #tt-location-duration-preview {
   color: #5eead4 !important;
 }
 

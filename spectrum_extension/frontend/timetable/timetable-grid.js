@@ -202,6 +202,40 @@
       });
       pending = pending.filter((p, idx) => !results[idx]);
     }
+    timetableUpdateGlassCutouts();
+  }
+
+  // Computes an evenodd clip-path for each day column's ::before frosted glass layer,
+  // punching out each .tt-session-card's rounded rect so column glass and card glass never stack.
+  function timetableUpdateGlassCutouts() {
+    const grid = document.getElementById('timetable-grid');
+    if (!grid) return;
+    grid.querySelectorAll('.tt-day-column').forEach(col => {
+      const w = col.offsetWidth;
+      const h = col.offsetHeight;
+      if (!w || !h) {
+        col.style.removeProperty('--tt-col-cutout');
+        return;
+      }
+      const cards = col.querySelectorAll('.tt-session-card');
+      if (!cards.length) {
+        col.style.setProperty('--tt-col-cutout', 'none');
+        return;
+      }
+      const parts = [`M 0 0 H ${w} V ${h} H 0 Z`];
+      cards.forEach(card => {
+        const cw = card.offsetWidth;
+        const ch = card.offsetHeight;
+        if (!cw || !ch) return;
+        const x = card.offsetLeft;
+        const y = card.offsetTop;
+        const r = Math.min(8, cw / 2, ch / 2);
+        parts.push(
+          `M ${x + r} ${y} H ${x + cw - r} A ${r} ${r} 0 0 1 ${x + cw} ${y + r} V ${y + ch - r} A ${r} ${r} 0 0 1 ${x + cw - r} ${y + ch} H ${x + r} A ${r} ${r} 0 0 1 ${x} ${y + ch - r} V ${y + r} A ${r} ${r} 0 0 1 ${x + r} ${y} Z`
+        );
+      });
+      col.style.setProperty('--tt-col-cutout', `path(evenodd, "${parts.join(' ')}")`);
+    });
   }
 
   function renderVerticalGrid(gridEl, sessions) {
@@ -226,7 +260,7 @@
       if (s.endMin > 0 && typeof s.endHour === 'number' && !isNaN(s.endHour) && s.endHour >= maxHour) maxHour = s.endHour + 1;
     });
 
-    let hourHeight = 72;
+    let hourHeight = 104;
     try {
       if (typeof document !== 'undefined') {
         const rootVal = getComputedStyle(document.documentElement).getPropertyValue('--tt-hour-row-height') ||
@@ -239,13 +273,45 @@
     } catch (e) { }
 
     const HOUR_HEIGHT = hourHeight;
-    const totalHeight = (maxHour - minHour) * HOUR_HEIGHT;
+    const EMPTY_HOUR_HEIGHT = Math.max(28, Math.round(HOUR_HEIGHT * 0.5));
     const pad = n => String(n).padStart(2, '0');
 
-    // Every day column is the same width (Sunday joins only when it has sessions)
+    // Empty hour across the whole week shrinks to half height
+    const isHourEmpty = h => !sessions.some(s => {
+      if (!s) return false;
+      const sStart = (typeof s.startHour === 'number' ? s.startHour : 0) + (s.startMin || 0) / 60;
+      const sEnd = (typeof s.endHour === 'number' ? s.endHour : 0) + (s.endMin || 0) / 60;
+      return sStart < (h + 1) && sEnd > h;
+    });
+
+    const hourHeights = {};
+    const hourTops = {};
+    let runningTop = 0;
+    for (let h = minHour; h < maxHour; h++) {
+      hourTops[h] = runningTop;
+      const hh = isHourEmpty(h) ? EMPTY_HOUR_HEIGHT : HOUR_HEIGHT;
+      hourHeights[h] = hh;
+      runningTop += hh;
+    }
+    hourTops[maxHour] = runningTop;
+    const totalHeight = runningTop;
+
+    // Empty day with zero sessions shrinks to half width (0.5fr)
     const TIME_COL_W = 75;
     const DAY_COL_MIN_W = 140;
-    const totalMinWidth = TIME_COL_W + DAY_COL_MIN_W * activeDayIndices.length;
+    const EMPTY_DAY_MIN_W = Math.round(DAY_COL_MIN_W * 0.5);
+    const hasDaySession = dIdx => sessions.some(s => s && s.dayIndex === dIdx);
+    const colTracks = [`${TIME_COL_W}px`];
+    let totalMinWidth = TIME_COL_W;
+    activeDayIndices.forEach(dIdx => {
+      if (hasDaySession(dIdx)) {
+        colTracks.push(`minmax(${DAY_COL_MIN_W}px, 1fr)`);
+        totalMinWidth += DAY_COL_MIN_W;
+      } else {
+        colTracks.push(`minmax(${EMPTY_DAY_MIN_W}px, 0.5fr)`);
+        totalMinWidth += EMPTY_DAY_MIN_W;
+      }
+    });
 
     // One hue per course: position of the cleaned code in the sorted list of unique codes, mod 8
     const uniqueCodes = Array.from(new Set(
@@ -255,11 +321,13 @@
 
     function getVerticalTop(h, m) {
       const fraction = Math.min(60, Math.max(0, m || 0)) / 60;
-      return Math.round(((h - minHour) + fraction) * HOUR_HEIGHT);
+      if (h < minHour) return 0;
+      if (h >= maxHour) return totalHeight;
+      return Math.round(hourTops[h] + fraction * hourHeights[h]);
     }
 
     gridEl.className = 'timetable-grid timetable-vertical-grid' + (timetableIsOnePageMode ? ' is-one-page-grid' : '');
-    gridEl.style.gridTemplateColumns = `${TIME_COL_W}px repeat(${activeDayIndices.length}, minmax(${DAY_COL_MIN_W}px, 1fr))`;
+    gridEl.style.gridTemplateColumns = colTracks.join(' ');
     gridEl.style.gridTemplateRows = 'none';
     gridEl.style.minWidth = `${totalMinWidth}px`;
 
@@ -299,7 +367,7 @@
     `;
     for (let h = minHour; h < maxHour; h++) {
       html += `
-        <div class="tt-time-cell" data-hour="${h}" style="height: ${HOUR_HEIGHT}px;">
+        <div class="tt-time-cell" data-hour="${h}" style="height: ${hourHeights[h]}px;">
           <span class="tt-time-text">${pad(h)}:00</span>
         </div>
       `;
@@ -329,7 +397,7 @@
 
       // Background hourly grid lines
       for (let h = minHour; h < maxHour; h++) {
-        html += `<div class="tt-grid-hour-line" style="height: ${HOUR_HEIGHT}px;"></div>`;
+        html += `<div class="tt-grid-hour-line" style="height: ${hourHeights[h]}px;"></div>`;
       }
 
       if (daySess.length > 0) {
@@ -351,12 +419,11 @@
           // Never taller than its slot: the 26px floor shrinks for very short sessions
           const heightPx = Math.min(Math.max(Math.min(26, slotPx - 4), slotPx - 8, 8), Math.max(slotPx - 2, 4));
           const durMinutes = (s.endHour * 60 + (s.endMin || 0)) - (s.startHour * 60 + (s.startMin || 0));
-          // Header only below 40 minutes; 40-89 minutes use the one-line layout
+          // Header only below 40 minutes; use compact one-line layout only when height < 84px (or narrow non-tall)
           const isShort = durMinutes < 40;
           const isTall = heightPx >= 120;
           const showTitle = heightPx >= 58;
-          // Side-by-side cards are narrow, so anything under a tall slot uses the one-line layout
-          const isCompact = !isShort && (durMinutes < 90 || (isNarrowCard && !isTall));
+          const isCompact = !isShort && (heightPx < 84 || (isNarrowCard && !isTall));
           const sizeClass = (isShort ? ' is-short' : '') + (isCompact ? ' is-compact' : '') + (isTall ? ' is-tall' : '') + (isNarrowCard ? ' is-narrow' : '') + (s._totalCols >= 3 ? ' is-very-narrow' : '');
 
           let posStyle = '';

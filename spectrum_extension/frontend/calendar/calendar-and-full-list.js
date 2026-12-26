@@ -571,8 +571,9 @@
         : `${uniqueEvents.length} item${uniqueEvents.length === 1 ? '' : 's'}`);
 
     if (sidebar && sidebarList) {
-      if (calSection) calSection.classList.add('has-sidebar');
-      sidebar.style.display = 'flex';
+      const open = (typeof calMonthPanelOpen === 'undefined') ? true : !!calMonthPanelOpen;
+      if (calSection) calSection.classList.toggle('has-sidebar', open);
+      sidebar.style.display = open ? '' : 'none';
       // Header and grouped rows live in frontend/calendar/calendar-month.js
       calMonthRenderDayPanel(dateKey, uniqueEvents);
     }

@@ -839,6 +839,22 @@ body.has-custom-bg #rail-toggle-notice.active .icon-svg {
   filter: drop-shadow(0 0 5px rgba(56, 189, 248, 0.9)) !important;
 }
 
+[data-theme="glass"] #rail-toggle-rem.active,
+body.has-custom-bg #rail-toggle-rem.active {
+  background: rgba(250, 204, 21, 0.24) !important;
+  border: 1.5px solid rgba(250, 204, 21, 0.78) !important;
+  border-radius: 10px !important;
+  opacity: 1 !important;
+  box-shadow: 0 0 14px rgba(250, 204, 21, 0.42) !important;
+}
+
+[data-theme="glass"] #rail-toggle-rem.active .icon-svg,
+body.has-custom-bg #rail-toggle-rem.active .icon-svg {
+  stroke: #FFFFFF !important;
+  fill: none !important;
+  filter: drop-shadow(0 0 5px rgba(250, 204, 21, 0.88)) !important;
+}
+
 /* Bottom View Mode Switcher Stadium & Top Calendar/Courses Toggle */
 [data-theme="glass"] .rail-mode-switcher,
 [data-theme="glass"] .rail-mode-menu,

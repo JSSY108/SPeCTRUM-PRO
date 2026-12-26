@@ -390,31 +390,33 @@ body.mode-list #btn-cal-next {
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
 }
 
-/* Popup Header Language Switcher - 1.25x Enlarge Scale */
+/* Popup Header Language Switcher (Compact single-row fit) */
 .popup-lang-switcher {
   display: inline-flex;
   align-items: center;
-  gap: 3px;
+  gap: 2px;
   background: var(--bg-surface);
   border: 1px solid var(--border-hairline);
   border-radius: 9999px;
-  padding: 3px 4px;
+  padding: 2px 3px;
+  flex-shrink: 0;
 }
 
 .popup-lang-btn {
-  height: 25px;
-  padding: 0 8px;
+  height: 20px;
+  padding: 0 6px;
   border-radius: 9999px;
   border: none;
   background: transparent;
   color: var(--text-muted);
   font-family: var(--font-mono);
-  font-size: 12.5px;
+  font-size: 11px;
   font-weight: 700;
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
+  white-space: nowrap;
   transition: all 0.18s ease;
   line-height: 1;
 }

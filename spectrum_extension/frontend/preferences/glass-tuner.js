@@ -121,8 +121,8 @@ function initGlassTuner() {
     iconOp: 0.24,
     iconBorderOp: 0.3,
     iconGlow: 0.22,
-    backlightOp: 0.24,
-    backlightSize: 330,
+    backlightOp: 0.44,
+    backlightSize: 450,
     tintOp: 0.40,
     blur: 9
   };

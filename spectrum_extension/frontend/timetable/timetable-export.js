@@ -98,6 +98,39 @@
   }
 
   /**
+   * Read live Glass Tuner CSS custom properties so PNG/PDF exports match the
+   * user's active tint, backlight opacity/size, and blur settings.
+   */
+  function getGlassTimetableExportOptics() {
+    const defaults = {
+      tintOp: 0.44,
+      backlightOp: 0.44,
+      backlightSize: 450,
+      blurRadius: 9
+    };
+    if (typeof document === 'undefined' || typeof getComputedStyle !== 'function') {
+      return defaults;
+    }
+    try {
+      const style = getComputedStyle(document.documentElement);
+      const parseNum = (prop, fallback, min, max) => {
+        const raw = style.getPropertyValue(prop);
+        const val = parseFloat(raw);
+        if (!Number.isFinite(val)) return fallback;
+        return Math.min(max, Math.max(min, val));
+      };
+      return {
+        tintOp: parseNum('--glass-tint-op', defaults.tintOp, 0.10, 0.85),
+        backlightOp: parseNum('--glass-backlight-op', defaults.backlightOp, 0.0, 0.85),
+        backlightSize: parseNum('--glass-backlight-size', defaults.backlightSize, 120, 800),
+        blurRadius: parseNum('--glass-blur', defaults.blurRadius, 0, 32)
+      };
+    } catch (e) {
+      return defaults;
+    }
+  }
+
+  /**
    * Draw linear gradient background for canvas.
    */
   function drawCanvasGradient(ctx, width, height, gradStr) {
@@ -527,14 +560,16 @@
     }
 
     // Grid outer border & fill
-    ctx.fillStyle = theme.gridBg;
+    const glassOptics = (theme.mode === 'glass') ? getGlassTimetableExportOptics() : null;
+    const glassGridTintOp = glassOptics ? Math.min(0.44, Math.max(0.26, glassOptics.tintOp * 0.82)) : 0.42;
+    ctx.fillStyle = glassOptics ? `rgba(15, 23, 42, ${glassGridTintOp.toFixed(3)})` : theme.gridBg;
     ctx.fillRect(gridX, gridY, gridW, gridH);
     ctx.strokeStyle = theme.gridBorder;
     ctx.lineWidth = 2;
     ctx.strokeRect(gridX, gridY, gridW, gridH);
 
     // Header Row background
-    ctx.fillStyle = theme.headerBg;
+    ctx.fillStyle = glassOptics ? `rgba(15, 23, 42, ${Math.min(0.56, glassGridTintOp + 0.10).toFixed(3)})` : theme.headerBg;
     ctx.fillRect(gridX, gridY, gridW, headerH);
     ctx.beginPath();
     ctx.moveTo(gridX, gridY + headerH);
@@ -603,6 +638,25 @@
     }
     ctx.textAlign = 'left';
 
+    // Per-course glow hues matching 33-glass-timetable.css (.tt-color-0..7)
+    const GLASS_COURSE_GLOWS = [
+      '207, 95, 63',   // 0: Coral / Terracotta
+      '91, 167, 119',  // 1: Emerald / Sage
+      '158, 102, 198', // 2: Violet / Lavender
+      '224, 122, 138', // 3: Rose / Blush
+      '160, 174, 192', // 4: Cool Silver / Slate
+      '79, 146, 224',  // 5: Sky Blue
+      '224, 170, 56',  // 6: Amber / Gold
+      '56, 178, 172'   // 7: Teal / Cyan
+    ];
+    const uniqueCourseCodes = Array.from(new Set(
+      sessions.filter(Boolean).map(s => timetableCleanSingleCourseCode(s.courseCode))
+    )).sort();
+    const getGlassGlowRgb = code => {
+      const idx = Math.max(0, uniqueCourseCodes.indexOf(timetableCleanSingleCourseCode(code)));
+      return GLASS_COURSE_GLOWS[idx % GLASS_COURSE_GLOWS.length];
+    };
+
     // Day Columns Content
     dayCols.forEach(colInfo => {
       const { dIdx, x: colX, w: dayColW } = colInfo;
@@ -621,6 +675,7 @@
           const isTall = cardH >= 140;
 
           const isGlassTheme = (theme && theme.mode === 'glass');
+          const glassGlowRgb = isGlassTheme ? getGlassGlowRgb(s.courseCode) : null;
           const vCardRadius = isGlassTheme ? 13 : 8;
           const vCardMarginX = isGlassTheme ? 11 : 10;
           let cardX = colX + vCardMarginX;
@@ -632,7 +687,13 @@
           }
 
           // Card Background & Border
-          if (theme.mode === 'glass') {
+          if (isGlassTheme) {
+            const blOp = glassOptics ? glassOptics.backlightOp : 0.44;
+            const blSize = glassOptics ? glassOptics.backlightSize : 450;
+            const tintOp = glassOptics ? glassOptics.tintOp : 0.44;
+            const blurRad = glassOptics ? glassOptics.blurRadius : 9;
+            const hasImageBg = Boolean(bgData && bgData.type === 'image' && bgData.img && bgDrawBounds && 'filter' in ctx);
+
             ctx.save();
             ctx.beginPath();
             if (typeof ctx.roundRect === 'function') {
@@ -641,49 +702,69 @@
               ctx.rect(cardX, cardY, cardW, cardH);
             }
 
-            // 1. Drop shadow behind floating glass card
-            ctx.shadowColor = 'rgba(0, 0, 0, 0.28)';
-            ctx.shadowBlur = 10;
-            ctx.shadowOffsetY = 4;
-            ctx.fillStyle = 'rgba(15, 23, 42, 0.10)';
+            // 1. Elevation shadow + soft per-course outer glow behind floating glass card
+            ctx.shadowColor = 'rgba(0, 0, 0, 0.34)';
+            ctx.shadowBlur = 18;
+            ctx.shadowOffsetY = 8;
+            ctx.fillStyle = 'rgba(15, 23, 42, 0.24)';
             ctx.fill();
+
+            if (blOp > 0.01) {
+              ctx.shadowColor = `rgba(${glassGlowRgb}, ${Math.min(0.60, blOp * 1.05).toFixed(3)})`;
+              ctx.shadowBlur = 22;
+              ctx.shadowOffsetY = 0;
+              ctx.fill();
+            }
 
             // Clear shadow for clipped interior
             ctx.shadowColor = 'transparent';
             ctx.shadowBlur = 0;
             ctx.shadowOffsetY = 0;
 
-            // 2. Backdrop blur of wallpaper
+            // 2. Backdrop blur of wallpaper (if custom image wallpaper)
             ctx.clip();
-            const blurRad = (theme.blurRadius !== undefined) ? theme.blurRadius : 9;
-            const satBoost = (theme.saturateBoost !== undefined) ? theme.saturateBoost : 165;
-            if (bgData && bgData.type === 'image' && bgData.img && bgDrawBounds && 'filter' in ctx) {
+            const satBoost = (theme.saturateBoost !== undefined) ? theme.saturateBoost : 160;
+            if (hasImageBg) {
               ctx.filter = `blur(${blurRad}px) saturate(${satBoost}%)`;
               ctx.drawImage(bgData.img, bgDrawBounds.x, bgDrawBounds.y, bgDrawBounds.w, bgDrawBounds.h);
               ctx.filter = 'none';
             }
 
-            // 3. Frosted white glass translucent body fill
-            const frostAlpha = (theme.cardFrostAlpha !== undefined) ? theme.cardFrostAlpha : 0.08;
-            const cardGrad = ctx.createLinearGradient(cardX, cardY, cardX, cardY + cardH);
-            cardGrad.addColorStop(0, `rgba(255, 255, 255, ${frostAlpha})`);
-            cardGrad.addColorStop(0.35, `rgba(255, 255, 255, ${frostAlpha * 0.5})`);
-            cardGrad.addColorStop(1, `rgba(255, 255, 255, ${frostAlpha * 0.2})`);
-            ctx.fillStyle = cardGrad;
+            // 3. Dark frosted slate glass base (darker than empty grid cells for high legibility)
+            const cardBaseAlpha = hasImageBg
+              ? Math.min(0.84, Math.max(0.58, tintOp + 0.16))
+              : Math.min(0.60, Math.max(0.32, tintOp * 0.85));
+            ctx.fillStyle = `rgba(15, 23, 42, ${cardBaseAlpha.toFixed(3)})`;
             ctx.fill();
 
-            // 4. Crisp semi-translucent glass border
-            ctx.strokeStyle = theme.cardBorder || 'rgba(255, 255, 255, 0.14)';
-            ctx.lineWidth = 1.4;
+            // 4. Per-course top-left elliptical radial backlight (matches 33-glass-timetable.css)
+            if (blOp > 0.005) {
+              const rx = Math.max(cardW * 1.35, blSize * 1.45);
+              const ry = Math.max(cardH * 1.15, 310);
+              ctx.save();
+              ctx.translate(cardX, cardY);
+              ctx.scale(rx / ry, 1);
+              const blGrad = ctx.createRadialGradient(0, 0, 0, 0, 0, ry);
+              blGrad.addColorStop(0, `rgba(${glassGlowRgb}, ${Math.min(0.85, blOp).toFixed(3)})`);
+              blGrad.addColorStop(0.5, `rgba(${glassGlowRgb}, ${(blOp * 0.35).toFixed(3)})`);
+              blGrad.addColorStop(1, `rgba(${glassGlowRgb}, 0)`);
+              ctx.fillStyle = blGrad;
+              ctx.fillRect(0, 0, cardW * (ry / rx) + 2, cardH + 2);
+              ctx.restore();
+            }
+
+            // 5. Same-hue glass rim border
+            ctx.strokeStyle = `rgba(${glassGlowRgb}, 0.62)`;
+            ctx.lineWidth = 1.8;
             ctx.stroke();
 
-            // 5. Inset top specular highlight reflection
-            const sheen = (theme.specularSheen !== undefined) ? theme.specularSheen : 0.14;
+            // 6. Inset top specular highlight reflection
+            const sheen = (theme.specularSheen !== undefined) ? theme.specularSheen : 0.45;
             ctx.beginPath();
             ctx.moveTo(cardX + vCardRadius, cardY + 1.2);
             ctx.lineTo(cardX + cardW - vCardRadius, cardY + 1.2);
             ctx.strokeStyle = `rgba(255, 255, 255, ${sheen})`;
-            ctx.lineWidth = 1.2;
+            ctx.lineWidth = 1.4;
             ctx.stroke();
 
             ctx.restore();
@@ -757,28 +838,49 @@
           }
 
           const headerY = isTall ? (cardY + 30) : (cardY + 26);
+          if (isGlassTheme) {
+            ctx.save();
+            ctx.shadowColor = 'rgba(0, 0, 0, 0.60)';
+            ctx.shadowBlur = 3;
+            ctx.shadowOffsetY = 1;
+          }
           ctx.fillStyle = theme.codeText;
           ctx.fillText(displayCodeText, cardX + 16, headerY);
 
           // Type Tag Pill
           const tagY = isTall ? (cardY + 14) : (cardY + 11);
-          ctx.fillStyle = theme.tagBg;
+          if (isGlassTheme) {
+            ctx.shadowColor = 'transparent';
+            ctx.shadowBlur = 0;
+            ctx.shadowOffsetY = 0;
+          }
+          ctx.fillStyle = isGlassTheme ? `rgba(${glassGlowRgb}, 0.28)` : theme.tagBg;
           ctx.beginPath();
           if (typeof ctx.roundRect === 'function') {
-            ctx.roundRect(tagX, tagY, tagW, 22, 3);
+            ctx.roundRect(tagX, tagY, tagW, 22, 4);
           } else {
             ctx.rect(tagX, tagY, tagW, 22);
           }
           ctx.fill();
-          ctx.strokeStyle = theme.tagBorder;
+          ctx.strokeStyle = isGlassTheme ? `rgba(${glassGlowRgb}, 0.72)` : theme.tagBorder;
           ctx.lineWidth = 1;
           ctx.stroke();
 
+          if (isGlassTheme) {
+            ctx.shadowColor = 'rgba(0, 0, 0, 0.50)';
+            ctx.shadowBlur = 2;
+            ctx.shadowOffsetY = 1;
+          }
           ctx.fillStyle = theme.tagText;
           ctx.font = '700 12.5px "JetBrains Mono", monospace';
           ctx.textAlign = 'center';
           ctx.fillText(s.typeLabel, tagX + tagW / 2, tagY + 15.5);
           ctx.textAlign = 'left';
+          if (isGlassTheme) {
+            ctx.shadowColor = 'rgba(0, 0, 0, 0.60)';
+            ctx.shadowBlur = 3;
+            ctx.shadowOffsetY = 1;
+          }
 
           const footerY = isTall ? (cardY + cardH - 16) : (cardY + cardH - 14);
 
@@ -866,6 +968,9 @@
             ctx.textAlign = 'right';
             ctx.fillText(s.timeStr, cardX + cardW - 14, headerY);
             ctx.textAlign = 'left';
+          }
+          if (isGlassTheme) {
+            ctx.restore();
           }
         });
       }

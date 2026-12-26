@@ -666,7 +666,7 @@ body:not(.is-full-tab) .timetable-grid.is-one-page-grid .tt-session-card.is-comp
    Recommended: 60px - 90px (Default: 72px)
    ========================================================================== */
 :root {
-  --tt-hour-row-height: 72px;
+  --tt-hour-row-height: 104px;
 }
 
 /* ==========================================================================

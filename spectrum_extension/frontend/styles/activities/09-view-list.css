@@ -441,6 +441,42 @@
 .fulllist-cards-page .spectrum-card:nth-child(6) { animation-delay: 0.17s; }
 
 /* Empty Day State Card */
+.popup-empty-card {
+  text-align: center;
+  padding: 36px 16px;
+  color: var(--text-muted);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: 8px;
+}
+
+.popup-empty-card.popup-empty-compact {
+  padding: 30px 10px;
+}
+
+.popup-empty-title {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+}
+
+.popup-empty-sub {
+  font-size: 11.5px;
+  margin-top: 6px;
+  color: var(--text-muted);
+}
+
+.popup-empty-reset-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #2563EB;
+  font-size: 11.5px;
+  font-weight: 600;
+  text-decoration: underline;
+}
+
 .fulllist-empty-day-card {
   display: flex;
   flex-direction: column;

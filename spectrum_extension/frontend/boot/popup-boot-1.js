@@ -1,6 +1,7 @@
 // Moved from popup/popup.js (DOMContentLoaded handler) in the file split; edit it here.
 function popupBoot1() {
     if (typeof initGlassTuner === "function") initGlassTuner();
+    if (typeof initSeasonalSkins === "function") initSeasonalSkins();
 
   // Bind instant reactive language refresh immediately on DOM ready
   window.onLanguageChange = applyLanguageUiRefresh;
