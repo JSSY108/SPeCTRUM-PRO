@@ -779,6 +779,10 @@ async function renderDueView() {
       if (boardEl) boardEl.innerHTML = empty;
       if (detailEl) detailEl.innerHTML = '';
     } else if (courses.length > 0 && !anyVisibleCourse) {
+      if (duPendingItemId) {
+        duPendingItemId = '';
+        duShowToast(t('dueUpdates', 'notInList'));
+      }
       const empty = duEmptyStateHtml('nocourses');
       if (listEl) listEl.innerHTML = empty;
       if (boardEl) boardEl.innerHTML = empty;

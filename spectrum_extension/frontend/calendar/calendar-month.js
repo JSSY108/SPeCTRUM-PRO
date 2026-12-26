@@ -736,7 +736,13 @@ function calMonthTaskRowHtml(ev, group) {
     action = `<span class="cm-st">${calMonthSvg('tick')}${calMonthText(t('calendarMonth', 'submitted'))}</span>`;
   } else {
     const label = t('calendarMonth', vm.stateClass === 'is-overdue' ? 'submitLate' : 'submit');
-    action = `<a class="cm-mini" href="${calMonthAttr(vm.submitUrl)}" target="_blank" rel="noopener">${calMonthText(label)}</a>`;
+    if (vm.opensCard) {
+      const extLabel = calMonthAttr(t('dueUpdates', 'openOnSpectrum'));
+      action = `<button type="button" class="cm-mini" data-open-due-item="${calMonthAttr(vm.rawId)}">${calMonthText(label)}</button>` +
+        `<a class="cm-mini cm-ext" href="${calMonthAttr(vm.submitUrl)}" target="_blank" rel="noopener noreferrer" title="${extLabel}" aria-label="${extLabel}">↗</a>`;
+    } else {
+      action = `<a class="cm-mini" href="${calMonthAttr(vm.submitUrl)}" target="_blank" rel="noopener">${calMonthText(label)}</a>`;
+    }
   }
   const hideBtn = `<button type="button" class="cm-x btn-delete-assignment" data-assign-id="${calMonthAttr(vm.rawId)}" title="${calMonthAttr(t('cards', 'deleteAssignmentTip'))}" aria-label="${calMonthAttr(t('cards', 'deleteAssignmentTip'))}">×</button>`;
   if (vm && vm.maybeOcc) action = `<span class="occ-maybe-pill">⚠ ${calMonthText(t('dueUpdates', 'maybeOcc'))}</span>` + action;

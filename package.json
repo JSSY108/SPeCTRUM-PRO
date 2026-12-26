@@ -11,6 +11,7 @@
     "test:keepalive": "node --test \"dev/keepalive/*.test.js\"",
     "test:timeedit": "node --test \"dev/timeedit/*.test.js\"",
     "test:semester-weeks": "node --test \"dev/semester-weeks/*.test.js\"",
+    "test:submission": "node --test \"dev/submission/*.test.js\"",
     "prepare": "git config core.hooksPath .githooks || exit 0"
   },
   "dependencies": {

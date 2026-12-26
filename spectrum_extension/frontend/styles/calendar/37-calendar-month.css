@@ -1530,3 +1530,9 @@ body.has-custom-bg #cal-detail-sidebar .cm-mini.btn-open-notice:hover,
 body.has-custom-bg #calendar-section .cm-chip.cm-maybe {
   --cm-fill: color-mix(in srgb, #f59e0b var(--cx-chip-mix), var(--cx-chip-base));
 }
+
+#cal-detail-sidebar .cm-ra .cm-ext {
+  justify-content: center;
+  margin-left: 4px;
+  padding: 0 8px;
+}

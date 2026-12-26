@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html><head><title>Confirm submission</title></head>
+<body>
+<div role="main">
+<form method="post" action="https://spectrum.um.edu.my/mod/assign/view.php" onsubmit="return true">
+<input type="hidden" name="id" value="{{CMID}}">
+<input type="hidden" name="action" value="confirmsubmit">
+<input type="hidden" name="sesskey" value="{{SESSKEY}}">
+<input type="hidden" name="_qf__mod_assign_confirm_submission_form" value="1">
+{{STATEMENT}}
+<input type="submit" name="submitbutton" value="Continue" onclick="this.blur()">
+<input type="submit" name="cancel" value="Cancel">
+</form>
+</div>
+</body></html>
