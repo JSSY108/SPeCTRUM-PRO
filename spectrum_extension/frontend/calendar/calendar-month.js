@@ -4,16 +4,14 @@
 
 let calMonthState = { eventsByDate: new Map() };
 let calMonthObserver = null;
+let calMonthPanelOpen = true;
+let calMonthActiveNotice = null;
+let calMonthViewYear = null;
+let calMonthViewMonth = null;
 
-const CAL_MONTH_FILTERS = [
-  { key: 'assign', type: 'tutorial', rail: 'rail-toggle-assign', label: 'filterAssign', cls: 'cm-t-task' },
-  { key: 'test', type: 'test', rail: 'rail-toggle-test', label: 'filterTest', cls: 'cm-t-test' },
-  { key: 'att', type: 'attendance', rail: 'rail-toggle-att', label: 'filterAtt', cls: 'cm-t-att' },
-  { key: 'notice', type: 'notice', rail: 'rail-toggle-notice', label: 'filterNotice', cls: 'cm-t-ann' }
-];
-
-// Per event type: sort rank (tests, tutorials, notices, then classes), colour class, icon, label key.
+// Per event type: sort rank (reminders, tests, tutorials, notices, then classes), colour class, icon, label key.
 const CAL_MONTH_TYPES = {
+  reminder: { rank: -1, cls: 'cm-t-rem', icon: '', label: 'reminders' },
   test: { rank: 0, cls: 'cm-t-test', icon: 'test', label: 'filterTest' },
   task: { rank: 1, cls: 'cm-t-task', icon: 'assignment', label: 'filterAssign' },
   ann: { rank: 2, cls: 'cm-t-ann', icon: 'notice', label: 'filterNotice' },
@@ -50,12 +48,7 @@ function calMonthEnsureToolbar() {
     '<button type="button" class="cm-pill" data-cm-act="today" id="cm-today"></button>' +
     '<span class="cm-pill cm-pill-wk" id="cm-week"></span>' +
     '<span class="cm-count" id="cm-count"></span>' +
-    '<div class="cm-cats" id="cm-cats">' +
-    CAL_MONTH_FILTERS.map(f =>
-      '<button type="button" class="cm-cat ' + f.cls + '" data-cm-act="filter" data-cm-rail="' + f.rail + '" data-cm-type="' + f.type + '" aria-pressed="true">' +
-      '<span class="cm-cb">' + calMonthSvg('tick') + '</span><span class="cm-cat-label"></span></button>'
-    ).join('') +
-    '</div>';
+    '<button type="button" class="cm-add-rem" data-cm-act="add-rem" id="cm-add-rem">+ Reminder</button>';
 
   // One state: the toolbar only clicks the controls that already own it.
   bar.addEventListener('click', (ev) => {
@@ -63,21 +56,73 @@ function calMonthEnsureToolbar() {
     if (!btn || !bar.contains(btn)) return;
     const act = btn.dataset.cmAct;
     let target = null;
-    if (act === 'prev') target = document.getElementById('btn-cal-prev');
-    else if (act === 'next') target = document.getElementById('btn-cal-next');
-    else if (act === 'today') target = document.getElementById('btn-cal-today');
-    else if (act === 'filter') target = document.getElementById(btn.dataset.cmRail);
+    if (act === 'prev' || act === 'next') {
+      calMonthActiveNotice = null;
+      calMonthPanelOpen = false;
+      const sidebar = document.getElementById('cal-detail-sidebar');
+      if (sidebar) sidebar.classList.remove('cm-showing-notice');
+      target = document.getElementById(act === 'prev' ? 'btn-cal-prev' : 'btn-cal-next');
+    } else if (act === 'today') {
+      calMonthActiveNotice = null;
+      calMonthPanelOpen = true;
+      const sidebar = document.getElementById('cal-detail-sidebar');
+      if (sidebar) sidebar.classList.remove('cm-showing-notice');
+      target = document.getElementById('btn-cal-today');
+    } else if (act === 'add-rem') {
+      if (typeof calRemOpenModal === 'function') calRemOpenModal({ dateKey: calSelectedDateKey || '' });
+      return;
+    }
     if (target) target.click();
   });
   return bar;
 }
 
-// Week pill follows the selected day (today when nothing is selected).
+function calMonthRangeText(year, month) {
+  if (year == null || month == null) return '';
+  const lastDate = new Date(year, month + 1, 0).getDate();
+  const seen = new Set();
+  const pills = [];
+  const sample = (day) => {
+    const info = popupGetUmAcademicInfo(new Date(year, month, day));
+    const pill = (info && info.weekPill) ? String(info.weekPill).trim() : '';
+    if (pill && !seen.has(pill)) {
+      seen.add(pill);
+      pills.push(pill);
+    }
+  };
+  sample(1);
+  for (let d = 2; d < lastDate; d += 3) sample(d);
+  sample(lastDate);
+  if (!pills.length) return '';
+  if (pills.length === 1) return pills[0];
+
+  const first = pills[0];
+  const last = pills[pills.length - 1];
+  const wkRe = /^(.+?)\s*·\s*WK\s*(\d+)$/i;
+  const m1 = first.match(wkRe);
+  const m2 = last.match(wkRe);
+  if (m1 && m2 && m1[1].trim() === m2[1].trim()) {
+    return `${m1[1].trim()} · WK ${m1[2]} – ${m2[2]}`;
+  }
+  const semiRe = /^(.+?)\s*·\s*(.+)$/;
+  const s1 = first.match(semiRe);
+  const s2 = last.match(semiRe);
+  if (s1 && s2 && s1[1].trim() === s2[1].trim()) {
+    return `${s1[1].trim()} · ${s1[2].trim()} – ${s2[2].trim()}`;
+  }
+  return `${first} – ${last}`;
+}
+
+// Week pill: selected day's week when a cell is open, otherwise the displayed month's week range.
 function calMonthWeekText() {
-  let d = calSelectedDateKey ? new Date(calSelectedDateKey + 'T00:00:00') : new Date();
-  if (isNaN(d.getTime())) d = new Date();
-  const info = popupGetUmAcademicInfo(d);
-  return (info && info.weekPill) || '';
+  if (calMonthPanelOpen && calSelectedDateKey) {
+    const d = new Date(calSelectedDateKey + 'T00:00:00');
+    if (!isNaN(d.getTime())) {
+      const info = popupGetUmAcademicInfo(d);
+      if (info && info.weekPill) return info.weekPill;
+    }
+  }
+  return calMonthRangeText(calMonthViewYear, calMonthViewMonth);
 }
 
 function calMonthUpdateToolbar(year, month, monthNames, monthCount) {
@@ -97,13 +142,8 @@ function calMonthUpdateToolbar(year, month, monthNames, monthCount) {
   if (week) week.textContent = calMonthWeekText();
   const count = document.getElementById('cm-count');
   if (count) count.textContent = t('calendarMonth', monthCount === 1 ? 'eventThisMonth' : 'eventsThisMonth', { n: monthCount });
-  document.querySelectorAll('#cm-cats .cm-cat').forEach(btn => {
-    const f = CAL_MONTH_FILTERS.find(x => x.type === btn.dataset.cmType);
-    const on = (typeof isActivityActive === 'function') ? !!isActivityActive(btn.dataset.cmType) : true;
-    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
-    const label = btn.querySelector('.cm-cat-label');
-    if (label && f) label.textContent = t('calendarMonth', f.label);
-  });
+  const addRemBtn = document.getElementById('cm-add-rem');
+  if (addRemBtn && typeof calRemL === 'function') addRemBtn.textContent = calRemL('addBtn');
 }
 
 // Same signature rules as showDayAgenda, so a cell and the day panel always agree on the count.
@@ -208,6 +248,7 @@ function calMonthClassHtml(ev) {
 }
 
 function calMonthLineHtml(ev) {
+  if (ev.type === 'reminder' && typeof calRemChipHtml === 'function') return calRemChipHtml(ev);
   return ev.type === 'att' ? calMonthClassHtml(ev) : calMonthChipHtml(ev);
 }
 
@@ -217,19 +258,233 @@ function calMonthDateLabel(date) {
   return date.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' });
 }
 
+function calMonthSyncPanelState() {
+  const sec = document.getElementById('calendar-section');
+  if (sec) sec.classList.toggle('cm-panel-open', !!calMonthPanelOpen);
+  const sidebar = document.getElementById('cal-detail-sidebar');
+  if (sidebar) sidebar.style.display = calMonthPanelOpen ? '' : 'none';
+  const grid = document.getElementById('cal-grid');
+  if (grid) {
+    grid.querySelectorAll('.cal-grid-cell').forEach(c => {
+      const on = !!calMonthPanelOpen && c.dataset.dateKey === calSelectedDateKey;
+      c.classList.toggle('is-selected', on);
+      c.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+  const week = document.getElementById('cm-week');
+  if (week) week.textContent = calMonthWeekText();
+  calMonthFit();
+  if (typeof requestAnimationFrame === 'function') {
+    requestAnimationFrame(() => calMonthFit());
+  }
+}
+
+function calMonthClosePanel() {
+  if (!calMonthPanelOpen) return;
+  calMonthPanelOpen = false;
+  calMonthSyncPanelState();
+}
+
+function calMonthDotsHtml(evs) {
+  if (!evs || !evs.length) return '';
+  const stats = {
+    reminder: { count: 0, done: 0, live: false },
+    test: { count: 0, done: 0, live: false },
+    task: { count: 0, done: 0, live: false },
+    att: { count: 0, done: 0, live: false },
+    ann: { count: 0, done: 0, live: false }
+  };
+  evs.forEach(ev => {
+    const s = stats[ev.type];
+    if (!s) return;
+    s.count += 1;
+    if (ev.type === 'reminder') {
+      if (ev.done) s.done += 1;
+    } else if (ev.type === 'att') {
+      if (ev.status === 'active') s.live = true;
+      if (ev.status === 'present' || ev.status === 'submitted' || ev.sessObj?.isPresent) s.done += 1;
+    } else if (ev.type === 'task') {
+      if (ev.status === 'submitted' || ev.obj?.submitted || ev.obj?.isSubmitted) s.done += 1;
+    }
+  });
+  const order = ['reminder', 'test', 'task', 'ann', 'att'];
+  let html = '';
+  order.forEach(type => {
+    const s = stats[type];
+    if (!s || !s.count) return;
+    const info = CAL_MONTH_TYPES[type];
+    if (!info) return;
+    const allDone = (type === 'reminder' || type === 'att' || type === 'task') && s.done >= s.count;
+    const cls = `${info.cls}${allDone ? ' is-done' : ''}${s.live ? ' is-live' : ''}`;
+    const labelText = type === 'reminder' && typeof calRemL === 'function' ? calRemL('reminders') : t('calendarMonth', info.label);
+    const tip = `${labelText}: ${s.count}`;
+    html += `<span class="cm-dot ${cls}" title="${calMonthAttr(tip)}">${s.count}</span>`;
+  });
+  return html;
+}
+
+function calMonthBuildUpdItem(a) {
+  const rawId = (a && a.id !== null && a.id !== undefined) ? String(a.id) : '';
+  const hasId = rawId !== '';
+  const code = a && a.courseCode ? String(a.courseCode).trim() : '';
+  const title = a && a.title ? String(a.title).trim() : '';
+  const rawTs = a && a.timestamp;
+  const numTs = typeof rawTs === 'number' ? rawTs : Number(rawTs);
+  const ts = (rawTs !== null && rawTs !== undefined && rawTs !== '' && Number.isFinite(numTs)) ? numTs : null;
+  const st = (typeof duState !== 'undefined' && duState) ? duState : null;
+  return {
+    id: hasId ? rawId : `cm_ann_${Date.now()}`,
+    hasId,
+    code,
+    courseName: a && a.courseName ? String(a.courseName).trim() : '',
+    title: title || t('dueUpdates', 'announcement'),
+    author: a && a.author ? String(a.author).trim() : '',
+    ts,
+    isNew: !!(st && Number.isFinite(numTs) && numTs > st.lastSeenAt && !(hasId && st.seenIds && st.seenIds.has(rawId))),
+    starred: !!(st && hasId && st.starred && st.starred.has(rawId)),
+    src: a || {}
+  };
+}
+
+function calMonthOpenNoticeInPanel(ann) {
+  const sidebar = document.getElementById('cal-detail-sidebar');
+  const list = document.getElementById('cal-sidebar-cards-list');
+  if (!sidebar || !list || !ann || typeof duUpdRenderDetail !== 'function') return false;
+  calMonthActiveNotice = ann;
+  sidebar.classList.add('cm-showing-notice');
+
+  const dateTitle = document.getElementById('cal-sidebar-date-title')?.textContent || t('calendarMonth', 'selectedDay');
+  const backLabel = (currentLang === 'zh') ? `返回 ${dateTitle}` : (currentLang === 'bm' ? `Kembali ke ${dateTitle}` : `Back to ${dateTitle}`);
+  const popLabel = (currentLang === 'zh') ? '弹窗打开' : 'Open popup';
+
+  list.innerHTML =
+    `<div class="cm-notice-nav">` +
+    `<button type="button" class="cm-notice-back" id="cm-notice-back">${calMonthSvg('prev')}<span>${calMonthText(backLabel)}</span></button>` +
+    `<button type="button" class="cm-notice-pop" id="cm-notice-pop" title="${calMonthAttr(popLabel)}">${calMonthText(popLabel)} ↗</button>` +
+    `</div>` +
+    `<div class="du-page cm-notice-detail" id="cm-notice-detail"></div>`;
+  list.scrollTop = 0;
+
+  const backBtn = document.getElementById('cm-notice-back');
+  if (backBtn) backBtn.addEventListener('click', () => calMonthCloseNoticeInPanel());
+  const popBtn = document.getElementById('cm-notice-pop');
+  if (popBtn) popBtn.addEventListener('click', () => {
+    if (typeof openAnnouncementModal === 'function') openAnnouncementModal(ann);
+  });
+
+  const detailEl = document.getElementById('cm-notice-detail');
+  if (detailEl) {
+    if (typeof duUpdBindDetail === 'function') duUpdBindDetail(detailEl);
+    duUpdRenderDetail(detailEl, calMonthBuildUpdItem(ann));
+  }
+  return true;
+}
+
+function calMonthCloseNoticeInPanel() {
+  if (!calMonthActiveNotice) return false;
+  calMonthActiveNotice = null;
+  const sidebar = document.getElementById('cal-detail-sidebar');
+  if (sidebar) sidebar.classList.remove('cm-showing-notice');
+  if (calSelectedDateKey && typeof showDayAgenda === 'function') {
+    showDayAgenda(calSelectedDateKey, calMonthState.eventsByDate.get(calSelectedDateKey) || []);
+  }
+  return true;
+}
+
 function calMonthSelectCell(cell) {
   const grid = document.getElementById('cal-grid');
   if (!grid || !cell) return;
   const key = cell.dataset.dateKey;
+  if (calMonthPanelOpen && key === calSelectedDateKey && !calMonthActiveNotice) {
+    calMonthClosePanel();
+    return;
+  }
+  calMonthActiveNotice = null;
+  const sidebar = document.getElementById('cal-detail-sidebar');
+  if (sidebar) sidebar.classList.remove('cm-showing-notice');
+  calMonthPanelOpen = true;
   calSelectedDateKey = key;
-  grid.querySelectorAll('.cal-grid-cell').forEach(c => {
-    const on = c === cell;
-    c.classList.toggle('is-selected', on);
-    c.setAttribute('aria-pressed', on ? 'true' : 'false');
-  });
+  calMonthSyncPanelState();
   const week = document.getElementById('cm-week');
   if (week) week.textContent = calMonthWeekText();
   if (typeof showDayAgenda === 'function') showDayAgenda(key, calMonthState.eventsByDate.get(key) || []);
+}
+
+function calMonthBindPanelClose() {
+  const closeBtn = document.getElementById('cm-panel-close');
+  if (closeBtn && closeBtn.dataset.cmBound !== '1') {
+    closeBtn.dataset.cmBound = '1';
+    closeBtn.addEventListener('click', () => {
+      calMonthActiveNotice = null;
+      const sidebar = document.getElementById('cal-detail-sidebar');
+      if (sidebar) sidebar.classList.remove('cm-showing-notice');
+      calMonthClosePanel();
+    });
+  }
+  const addRemBtn = document.getElementById('cm-panel-add-rem');
+  if (addRemBtn && addRemBtn.dataset.cmBound !== '1') {
+    addRemBtn.dataset.cmBound = '1';
+    addRemBtn.addEventListener('click', () => {
+      if (typeof calRemOpenModal === 'function') calRemOpenModal({ dateKey: calSelectedDateKey || '' });
+    });
+  }
+  const list = document.getElementById('cal-sidebar-cards-list');
+  if (list && list.dataset.cmNoticeBound !== '1') {
+    list.dataset.cmNoticeBound = '1';
+    list.addEventListener('click', (ev) => {
+      const remActEl = ev.target.closest('[data-rem-act]');
+      if (remActEl && list.contains(remActEl)) {
+        const remRow = remActEl.closest('.cm-rem-row');
+        if (remRow) {
+          const remId = remRow.dataset.remId;
+          const remDate = remRow.dataset.remDate;
+          if (remActEl.dataset.remAct === 'toggle' && typeof calRemToggleDone === 'function') {
+            ev.preventDefault();
+            ev.stopPropagation();
+            calRemToggleDone(remId, remDate);
+            return;
+          }
+          if (remActEl.dataset.remAct === 'edit' && typeof calRemOpenModal === 'function' && typeof calRemList !== 'undefined') {
+            const remObj = calRemList.find(r => r.id === remId);
+            if (remObj) {
+              ev.preventDefault();
+              ev.stopPropagation();
+              calRemOpenModal({ rem: remObj, dateKey: remDate });
+              return;
+            }
+          }
+        }
+      }
+      if (!calMonthPanelOpen || window.innerWidth <= 1000) return;
+      if (typeof duUpdRenderDetail !== 'function') return;
+      const openBtn = ev.target.closest('.btn-open-notice');
+      const card = ev.target.closest('.announcement-card');
+      if (!openBtn && !card) return;
+      if (!openBtn && ev.target.closest('a, button, input, select, textarea, .btn-card-delete')) return;
+      const targetCard = openBtn ? openBtn.closest('.announcement-card') : card;
+      const annId = (openBtn && openBtn.dataset.annId) || (targetCard ? targetCard.dataset.annId : '');
+      const ann = (typeof findAnnouncementById === 'function' ? findAnnouncementById(annId, targetCard) : null) ||
+        (Array.isArray(announcementsData) ? announcementsData : []).find(a => String(a.id) === String(annId));
+      if (!ann) return;
+      ev.preventDefault();
+      ev.stopPropagation();
+      calMonthOpenNoticeInPanel(ann);
+    }, true);
+  }
+  if (!document.body.dataset.cmEscBound) {
+    document.body.dataset.cmEscBound = '1';
+    document.addEventListener('keydown', (ev) => {
+      if (ev.key !== 'Escape' || !calMonthPanelOpen) return;
+      const sec = document.getElementById('calendar-section');
+      if (!sec || sec.style.display === 'none' || sec.offsetParent === null) return;
+      if (document.querySelector('.modal-overlay.show, .modal-backdrop.show, [role="dialog"]:not([hidden])')) return;
+      if (calMonthActiveNotice) {
+        calMonthCloseNoticeInPanel();
+        return;
+      }
+      calMonthClosePanel();
+    });
+  }
 }
 
 function calMonthBindGrid(grid) {
@@ -290,9 +545,12 @@ function calMonthEnsureObserver(grid) {
 function calMonthRender(eventsByDate, year, month, umInfo, monthNames) {
   const grid = document.getElementById('cal-grid');
   if (!grid) return;
+  calMonthViewYear = year;
+  calMonthViewMonth = month;
   calMonthState = { eventsByDate };
   calMonthEnsureToolbar();
   calMonthBindGrid(grid);
+  calMonthBindPanelClose();
 
   const firstDay = new Date(year, month, 1);
   const lastDate = new Date(year, month + 1, 0).getDate();
@@ -308,16 +566,18 @@ function calMonthRender(eventsByDate, year, month, umInfo, monthNames) {
     const date = new Date(year, month, 1 - startingDay + i);
     const key = formatDateKey(date);
     const isOther = date.getMonth() !== month;
-    const evs = calMonthSortDay(calMonthDedupeDay(eventsByDate.get(key) || []));
+    const rems = (typeof calRemEventsForDate === 'function') ? calRemEventsForDate(key) : [];
+    const evs = calMonthSortDay(rems.concat(calMonthDedupeDay(eventsByDate.get(key) || [])));
     if (!isOther) monthCount += evs.length;
     cellLines.push(evs.map(calMonthLineHtml));
     const isToday = key === nowKey;
-    const isSel = key === selKey;
+    const isSel = calMonthPanelOpen && key === selKey;
     const countLabel = evs.length === 0
       ? t('calendarMonth', 'noItems')
       : t('calendarMonth', evs.length === 1 ? 'itemsOne' : 'itemsN', { n: evs.length });
     html += `<div class="cal-grid-cell cm-cell${isOther ? ' other-month' : ''}${isToday ? ' is-today' : ''}${isSel ? ' is-selected' : ''}${evs.length ? '' : ' cm-empty'}" data-date-key="${key}" role="button" tabindex="0" aria-pressed="${isSel ? 'true' : 'false'}" aria-label="${calMonthAttr(calMonthDateLabel(date) + ', ' + countLabel)}">` +
       `<div class="cm-ch"><span class="cm-dn">${date.getDate()}</span>${evs.length ? `<span class="cm-ct">${evs.length}</span>` : ''}</div>` +
+      `<div class="cm-dots" aria-hidden="true">${calMonthDotsHtml(evs)}</div>` +
       '<div class="cm-chips"></div></div>';
   }
 
@@ -339,9 +599,9 @@ function calMonthRender(eventsByDate, year, month, umInfo, monthNames) {
 
   calMonthUpdateToolbar(year, month, monthNames, monthCount);
   calMonthEnsureObserver(grid);
-  calMonthFit();
+  calMonthSyncPanelState();
 
-  if (calSelectedDateKey && typeof showDayAgenda === 'function') {
+  if (calMonthPanelOpen && calSelectedDateKey && typeof showDayAgenda === 'function') {
     showDayAgenda(calSelectedDateKey, eventsByDate.get(calSelectedDateKey) || []);
   }
 }
@@ -355,6 +615,7 @@ function calMonthRender(eventsByDate, year, month, umInfo, monthNames) {
 let calMonthPanelKey = '';
 
 const CAL_MONTH_GROUPS = [
+  { key: 'reminder', cls: 'cm-t-rem', label: 'reminders' },
   { key: 'att', cls: 'cm-t-att', label: 'groupClasses' },
   { key: 'task', cls: 'cm-t-task', label: 'groupTutorials' },
   { key: 'test', cls: 'cm-t-test', label: 'groupTests' },
@@ -371,6 +632,7 @@ function calMonthJoin(parts) {
 
 function calMonthGroupOf(ev) {
   const type = ev.type;
+  if (type === 'reminder') return 'reminder';
   if (type === 'att' || type === 'attendance') return 'att';
   if (type === 'task' || type === 'assignment') return 'task';
   if (type === 'test') return 'test';
@@ -499,10 +761,28 @@ function calMonthNoticeRowHtml(ev) {
   return calMonthRowHtml('cm-t-ann announcement-card', `data-ann-id="${calMonthAttr(vm.rawId)}"`, '', vm.title, sub, action, '', '');
 }
 
+function calMonthAttCardHtml(ev, dateKey) {
+  if (typeof popupRenderUnifiedAttendanceCardHtml !== 'function' || typeof popupComputeAttendanceCardViewModel !== 'function') {
+    return calMonthAttRowHtml(ev, dateKey);
+  }
+  const att = ev.obj || {};
+  const vm = popupComputeAttendanceCardViewModel(att, {
+    session: ev.sessObj,
+    timeStr: ev.timeStr || ev.sessObj?.time || ev.sessObj?.dateStr,
+    isLive: ev.status === 'active',
+    isVerified: ev.status === 'present' || ev.status === 'submitted',
+    dateKey: ev.dateKey || dateKey || ev.sessObj?.dateKey,
+    date: ev.date || ev.sessObj?.date,
+    cid: ev.courseId || att.courseId
+  });
+  return popupRenderUnifiedAttendanceCardHtml(vm);
+}
+
 function calMonthRenderDayPanel(dateKey, events) {
   const list = document.getElementById('cal-sidebar-cards-list');
   if (!list) return;
-  const evs = events || [];
+  const rems = (typeof calRemEventsForDate === 'function') ? calRemEventsForDate(dateKey) : [];
+  const evs = rems.concat((events || []).filter(e => e.type !== 'reminder'));
   const date = new Date(dateKey + 'T00:00:00');
   const valid = !isNaN(date.getTime());
 
@@ -528,7 +808,8 @@ function calMonthRenderDayPanel(dateKey, events) {
     evs.forEach(ev => {
       if (calMonthGroupOf(ev) !== g.key) return;
       try {
-        if (g.key === 'att') rows.push(calMonthAttRowHtml(ev, dateKey));
+        if (g.key === 'reminder' && typeof calRemRowHtml === 'function') rows.push(calRemRowHtml(ev));
+        else if (g.key === 'att') rows.push(calMonthAttCardHtml(ev, dateKey));
         else if (g.key === 'ann') rows.push(calMonthNoticeRowHtml(ev));
         else rows.push(calMonthTaskRowHtml(ev, g.key));
       } catch (err) {
@@ -536,7 +817,8 @@ function calMonthRenderDayPanel(dateKey, events) {
       }
     });
     if (!rows.length) return;
-    html += `<section class="cm-gsec"><div class="cm-gh">${calMonthText(t('calendarMonth', g.label))} <span>${rows.length}</span></div>` +
+    const gLabel = (g.key === 'reminder' && typeof calRemL === 'function') ? calRemL('reminders') : t('calendarMonth', g.label);
+    html += `<section class="cm-gsec"><div class="cm-gh">${calMonthText(gLabel)} <span>${rows.length}</span></div>` +
       `<div class="cm-rows">${rows.join('')}</div></section>`;
   });
   if (!html) html = `<div class="cm-empty-msg">${calMonthText(t('calendarMonth', 'nothingOnDay'))}</div>`;

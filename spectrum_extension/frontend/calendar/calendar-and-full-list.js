@@ -34,7 +34,7 @@
     const cardId = btn.dataset.cardId;
     const cid = btn.dataset.courseId;
     const subType = btn.dataset.subType;
-    const takeUrl = btn.dataset.takeUrl;
+    const takeUrl = spectrumAttendanceUrl(btn.dataset.takeUrl, SPECTRUM_ATT_PAGES);
 
     // 1. Direct match on attId
     let att = attendancesData.find(a => attId && String(a.id) === String(attId));
@@ -97,7 +97,7 @@
     } else {
       const directUrl = btn.dataset.takeUrl || (att && att.attUrl);
       if (directUrl && directUrl !== '#') {
-        chrome.tabs.create({ url: directUrl });
+        chrome.tabs.create({ url: spectrumAttendanceUrl(directUrl, SPECTRUM_ATT_PAGES) || 'https://spectrum.um.edu.my' });
       }
     }
   }
@@ -125,8 +125,9 @@
         }
         const presentBtn = e.target.closest('.btn-att-present');
         if (presentBtn) {
-          const directUrl = presentBtn.getAttribute('href') || presentBtn.dataset.attUrl;
-          if (directUrl && directUrl !== '#' && !directUrl.startsWith('javascript:')) {
+          const rawUrl = presentBtn.getAttribute('href') || presentBtn.dataset.attUrl;
+          if (rawUrl && rawUrl !== '#' && !rawUrl.startsWith('javascript:')) {
+            const directUrl = spectrumAttendanceUrl(rawUrl, SPECTRUM_ATT_PAGES) || 'https://spectrum.um.edu.my';
             e.preventDefault();
             e.stopPropagation();
             if (typeof chrome !== 'undefined' && chrome.tabs && chrome.tabs.create) {
@@ -570,8 +571,9 @@
         : `${uniqueEvents.length} item${uniqueEvents.length === 1 ? '' : 's'}`);
 
     if (sidebar && sidebarList) {
-      if (calSection) calSection.classList.add('has-sidebar');
-      sidebar.style.display = 'flex';
+      const open = (typeof calMonthPanelOpen === 'undefined') ? true : !!calMonthPanelOpen;
+      if (calSection) calSection.classList.toggle('has-sidebar', open);
+      sidebar.style.display = open ? '' : 'none';
       // Header and grouped rows live in frontend/calendar/calendar-month.js
       calMonthRenderDayPanel(dateKey, uniqueEvents);
     }

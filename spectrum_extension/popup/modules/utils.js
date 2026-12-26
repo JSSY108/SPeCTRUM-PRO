@@ -39,6 +39,7 @@
         line += ' ' + String(data);
       }
     }
+    line = line.replace(/((?:sesskey|qrpass|studentpassword)["']?\s*[=:]\s*["']?)[^&"'\s,}]+/gi, '$1***');
     diagLogs.push(line);
     if (diagLogs.length > 500) diagLogs.shift();
     console.log(`[SPeCTRUM Pro] ${line}`);

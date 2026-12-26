@@ -141,7 +141,71 @@
 .hero-card-right {
   display: flex;
   align-items: center;
+  gap: 6px;
   flex-shrink: 0;
+}
+
+.btn-hero-collapse {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border-radius: 6px;
+  border: 1px solid #E4E4E7;
+  background: #F4F4F5;
+  color: #52525B;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: all 0.15s ease;
+}
+
+.btn-hero-collapse:hover {
+  background: #E4E4E7;
+  color: #18181B;
+  border-color: #D4D4D8;
+}
+
+[data-theme="dark"] .btn-hero-collapse {
+  background: #27272A;
+  border-color: #3F3F46;
+  color: #D4D4D8;
+}
+
+[data-theme="dark"] .btn-hero-collapse:hover {
+  background: #3F3F46;
+  border-color: #52525B;
+  color: #FFFFFF;
+}
+
+.btn-hero-collapse .icon-svg {
+  width: 14px;
+  height: 14px;
+}
+
+.btn-hero-collapse .hero-collapse-icon-down {
+  display: none;
+}
+
+.hero-next-class-card.is-collapsed {
+  padding: 6px 12px;
+  margin-bottom: 8px;
+}
+
+.hero-next-class-card.is-collapsed .hero-course-name,
+.hero-next-class-card.is-collapsed .hero-course-meta,
+.hero-next-class-card.is-collapsed #btn-hero-attendance,
+.hero-next-class-card.is-collapsed .btn-hero-take-attendance {
+  display: none !important;
+}
+
+.hero-next-class-card.is-collapsed .btn-hero-collapse .hero-collapse-icon-up {
+  display: none;
+}
+
+.hero-next-class-card.is-collapsed .btn-hero-collapse .hero-collapse-icon-down {
+  display: block;
 }
 
 /* High Contrast Minimalist Fallback Take Attendance Button */

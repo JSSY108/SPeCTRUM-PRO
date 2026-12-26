@@ -666,7 +666,7 @@ body:not(.is-full-tab) .timetable-grid.is-one-page-grid .tt-session-card.is-comp
    Recommended: 60px - 90px (Default: 72px)
    ========================================================================== */
 :root {
-  --tt-hour-row-height: 72px;
+  --tt-hour-row-height: 104px;
 }
 
 /* ==========================================================================
@@ -1066,3 +1066,35 @@ body:not(.is-full-tab) .timetable-grid.is-one-page-grid .tt-session-card.is-very
   }
 }
 
+
+/* TimeEdit source pill, connect/sign-in card and per-course note */
+.tt-source-pill { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
+.tt-source-pill[hidden] { display: none; }
+.tt-source-pill:hover { background: var(--bg-surface, var(--bg-hover)); }
+.tt-source-dot { width: 7px; height: 7px; border-radius: 50%; background: #9ca3af; flex-shrink: 0; }
+.tt-source-pill[data-tone="green"] .tt-source-dot { background: #16a34a; }
+.tt-source-pill[data-tone="orange"] .tt-source-dot { background: #ea580c; }
+.tt-source-pill[data-tone="grey"] .tt-source-dot { background: #9ca3af; }
+.tt-source-refresh { width: 12px; height: 12px; flex-shrink: 0; color: var(--text-muted); }
+.tt-source-refresh[hidden] { display: none; }
+
+.tt-timeedit-card { display: flex; align-items: center; gap: 12px; margin: 8px 20px 0; padding: 12px 14px; border: 1px solid var(--border-hairline); border-radius: 10px; background: var(--bg-surface, #fff); color: var(--text-primary); }
+.tt-timeedit-card[hidden] { display: none; }
+.tt-te-icon { width: 32px; height: 32px; border-radius: 8px; background: var(--bg-hover); display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: var(--text-secondary); }
+.tt-te-body { flex: 1; min-width: 0; }
+.tt-te-title { font-size: 14px; font-weight: 600; line-height: 1.3; }
+.tt-te-sub { font-size: 12.5px; color: var(--text-muted); line-height: 1.4; margin-top: 2px; }
+.tt-te-btn { flex-shrink: 0; padding: 7px 14px; font-size: 12px; }
+.tt-te-btn-secondary { background: var(--bg-hover); color: var(--text-primary); border: 1px solid var(--border-hairline); }
+.tt-te-btn-secondary:hover { background: var(--bg-hover); filter: brightness(0.96); }
+.tt-te-dismiss { flex-shrink: 0; border: none; background: transparent; color: var(--text-muted); font-size: 18px; line-height: 1; cursor: pointer; padding: 2px 6px; border-radius: 6px; }
+.tt-te-dismiss:hover { background: var(--bg-hover); }
+
+.tt-timeedit-note { margin: 6px 20px 0; font-size: 12.5px; color: var(--text-muted); line-height: 1.4; }
+.tt-timeedit-note[hidden] { display: none; }
+.tt-timeedit-note .tt-te-note-line { display: flex; align-items: center; gap: 6px; }
+.tt-timeedit-note svg { flex-shrink: 0; }
+
+body:not(.is-full-tab) .tt-timeedit-card { margin: 6px 10px 0; }
+body:not(.is-full-tab) .tt-timeedit-note { margin: 6px 10px 0; }
+.tt-te-btn-secondary { display: inline-flex; align-items: center; border-radius: var(--radius-xs); font-weight: 700; cursor: pointer; white-space: nowrap; }

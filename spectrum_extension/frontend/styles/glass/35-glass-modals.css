@@ -1,57 +1,810 @@
-/* ==========================================================================
-   ABOUT / INFO MODAL & UNIVERSAL MODAL SUITE (LIQUID GLASS MATERIAL)
+   UNIVERSAL MODALS & POPUPS SUITE (LIQUID GLASS MATERIAL)
+   Applied in Glass Mode ([data-theme="glass"]) and Custom Wallpaper (body.has-custom-bg)
    ========================================================================== */
 
-/* Universal modal backdrop overlay in Glass Mode */
+/* 1. Backdrop Overlay (Universal) */
 [data-theme="glass"] .modal-overlay,
 body.has-custom-bg .modal-overlay {
-  background: rgba(0, 0, 0, 0.55) !important;
-  backdrop-filter: blur(12px) !important;
-  -webkit-backdrop-filter: blur(12px) !important;
+  background: rgba(0, 0, 0, 0.45) !important;
+  backdrop-filter: blur(14px) saturate(140%) !important;
+  -webkit-backdrop-filter: blur(14px) saturate(140%) !important;
+  z-index: 100000 !important;
 }
 
-/* Universal modal card container */
+/* Sync Cinematic HUD Overlay & Card in Glass Mode: Cutout to clear wallpaper inside triangle, synced S inside */
+[data-theme="glass"] .sync-cinematic-overlay,
+body.has-custom-bg .sync-cinematic-overlay {
+  background: transparent !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  z-index: 100000 !important;
+}
+
+[data-theme="glass"] .sync-cinematic-overlay > *,
+body.has-custom-bg .sync-cinematic-overlay > * {
+  position: relative;
+  z-index: 1;
+}
+
+[data-theme="glass"] .sync-cinematic-overlay::before,
+body.has-custom-bg .sync-cinematic-overlay::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  clip-path: var(--logo-tri-cutout, none);
+  -webkit-clip-path: var(--logo-tri-cutout, none);
+}
+
+[data-theme="glass"] .sync-cinematic-overlay::after,
+body.has-custom-bg .sync-cinematic-overlay::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  clip-path: var(--logo-s-cutout, polygon(0px 0px, 0px 0px, 0px 0px));
+  -webkit-clip-path: var(--logo-s-cutout, polygon(0px 0px, 0px 0px, 0px 0px));
+}
+
+/* 2. Modal Card Container (Universal Liquid Glass Surface) */
 [data-theme="glass"] .modal-card,
-body.has-custom-bg .modal-card {
-  background: rgba(15, 23, 42, 0.72) !important;
-  backdrop-filter: blur(var(--glass-blur, 20px)) saturate(180%) !important;
-  -webkit-backdrop-filter: blur(var(--glass-blur, 20px)) saturate(180%) !important;
-  border: 1px solid rgba(255, 255, 255, 0.28) !important;
-  border-radius: 14px !important;
-  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.45), inset 0 1px 1.5px rgba(255, 255, 255, 0.35) !important;
-  color: #FFFFFF !important;
-}
-
-/* Specific About / Info Modal Card (Overrides .about-modal-card !important) */
+body.has-custom-bg .modal-card,
+[data-theme="glass"] .auth-modal-card,
+body.has-custom-bg .auth-modal-card,
 [data-theme="glass"] .about-modal-card,
-body.has-custom-bg .about-modal-card {
-  background: rgba(15, 23, 42, 0.72) !important;
-  backdrop-filter: blur(var(--glass-blur, 20px)) saturate(180%) !important;
-  -webkit-backdrop-filter: blur(var(--glass-blur, 20px)) saturate(180%) !important;
+body.has-custom-bg .about-modal-card,
+[data-theme="glass"] .privacy-consent-card,
+body.has-custom-bg .privacy-consent-card {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.12) 0%, rgba(15, 23, 42, 0.45) 100%) !important;
+  backdrop-filter: blur(var(--glass-blur, 20px)) saturate(180%) brightness(105%) !important;
+  -webkit-backdrop-filter: blur(var(--glass-blur, 20px)) saturate(180%) brightness(105%) !important;
   border: 1px solid rgba(255, 255, 255, 0.28) !important;
   border-radius: 14px !important;
-  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.45), inset 0 1px 1.5px rgba(255, 255, 255, 0.4) !important;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), inset 0 1.5px 2px rgba(255, 255, 255, 0.38) !important;
   color: #FFFFFF !important;
 }
 
-/* About Modal Header */
+[data-theme="glass"] .sync-cinematic-card,
+body.has-custom-bg .sync-cinematic-card {
+  position: relative !important;
+  overflow: hidden !important;
+  background: transparent !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border: 1px solid rgba(255, 255, 255, 0.28) !important;
+  border-radius: 14px !important;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), inset 0 1.5px 2px rgba(255, 255, 255, 0.38) !important;
+  color: #FFFFFF !important;
+  transform: none !important;
+}
+
+[data-theme="glass"] .sync-cinematic-card > *,
+body.has-custom-bg .sync-cinematic-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+[data-theme="glass"] .sync-cinematic-card::before,
+body.has-custom-bg .sync-cinematic-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.12) 0%, rgba(15, 23, 42, var(--glass-tint-op, 0.45)) 100%);
+  backdrop-filter: blur(var(--glass-blur, 9px)) saturate(180%) brightness(105%);
+  -webkit-backdrop-filter: blur(var(--glass-blur, 9px)) saturate(180%) brightness(105%);
+  clip-path: var(--logo-tri-cutout, none);
+  -webkit-clip-path: var(--logo-tri-cutout, none);
+}
+
+[data-theme="glass"] .sync-cinematic-card::after,
+body.has-custom-bg .sync-cinematic-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: 0;
+  pointer-events: none;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.12) 0%, rgba(15, 23, 42, var(--glass-tint-op, 0.45)) 100%);
+  /* Rely on .sync-cinematic-overlay::after for S backdrop blur; nested card::after backdrop-filter leaks to the S bounding-box rectangle in Chromium */
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  clip-path: var(--logo-s-cutout, polygon(0px 0px, 0px 0px, 0px 0px));
+  -webkit-clip-path: var(--logo-s-cutout, polygon(0px 0px, 0px 0px, 0px 0px));
+}
+
+/* Sync HUD Prism uses the exact Header Logo Propagating Light Wave in Glass Mode */
+[data-theme="glass"] .sync-cinematic-prism-stage,
+body.has-custom-bg .sync-cinematic-prism-stage {
+  background: transparent !important;
+}
+
+[data-theme="glass"] .sync-cinematic-prism-svg,
+body.has-custom-bg .sync-cinematic-prism-svg {
+  animation: logoWhiteBacklightSurge var(--logo-anim-duration, 1.8s) linear infinite !important;
+}
+
+[data-theme="glass"] .sync-cinematic-prism-svg .art-subline,
+[data-theme="glass"] .sync-cinematic-prism-svg .art-score-track,
+[data-theme="glass"] .sync-cinematic-prism-svg .art-score-cap,
+[data-theme="glass"] .sync-cinematic-prism-svg .flash-spark,
+body.has-custom-bg .sync-cinematic-prism-svg .art-subline,
+body.has-custom-bg .sync-cinematic-prism-svg .art-score-track,
+body.has-custom-bg .sync-cinematic-prism-svg .art-score-cap,
+body.has-custom-bg .sync-cinematic-prism-svg .flash-spark {
+  display: none !important;
+}
+
+[data-theme="glass"] .sync-cinematic-prism-svg .art-score-poly,
+body.has-custom-bg .sync-cinematic-prism-svg .art-score-poly {
+  display: inline !important;
+  fill: url(#s-backlight-conduction) !important;
+  stroke: rgba(255, 255, 255, var(--logo-poly-stroke-op, 0.22)) !important;
+  stroke-width: 0.85px !important;
+  animation: logoWhiteBacklightSurge var(--logo-anim-duration, 1.8s) linear infinite !important;
+}
+
+[data-theme="glass"] .sync-cinematic-prism-svg .art-beam-incident,
+body.has-custom-bg .sync-cinematic-prism-svg .art-beam-incident {
+  clip-path: none !important;
+  opacity: 1 !important;
+  fill: url(#incident-conduction-grad) !important;
+  animation: logoWhiteBacklightSurge var(--logo-anim-duration, 1.8s) linear infinite !important;
+}
+
+[data-theme="glass"] .sync-cinematic-prism-svg .art-beam-ray1,
+[data-theme="glass"] .sync-cinematic-prism-svg .art-beam-ray2,
+[data-theme="glass"] .sync-cinematic-prism-svg .art-beam-ray3,
+body.has-custom-bg .sync-cinematic-prism-svg .art-beam-ray1,
+body.has-custom-bg .sync-cinematic-prism-svg .art-beam-ray2,
+body.has-custom-bg .sync-cinematic-prism-svg .art-beam-ray3 {
+  clip-path: none !important;
+  opacity: 1 !important;
+  fill: url(#rays-conduction-grad) !important;
+  animation: logoWhiteBacklightSurge var(--logo-anim-duration, 1.8s) linear infinite !important;
+}
+
+/* 3. Modal Header (Universal) */
+[data-theme="glass"] .modal-header,
+body.has-custom-bg .modal-header,
+[data-theme="glass"] .auth-modal-header,
+body.has-custom-bg .auth-modal-header,
 [data-theme="glass"] .about-modal-header,
-body.has-custom-bg .about-modal-header {
+body.has-custom-bg .about-modal-header,
+[data-theme="glass"] .privacy-consent-header,
+body.has-custom-bg .privacy-consent-header {
   background: rgba(255, 255, 255, 0.05) !important;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.15) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14) !important;
+  color: #FFFFFF !important;
 }
 
-[data-theme="glass"] .about-logo-wrap,
-body.has-custom-bg .about-logo-wrap {
-  background: rgba(255, 255, 255, 0.14) !important;
-  border: 1px solid rgba(255, 255, 255, 0.35) !important;
-}
-
+[data-theme="glass"] .modal-header h3,
+body.has-custom-bg .modal-header h3,
+[data-theme="glass"] .auth-modal-header-title h3,
+body.has-custom-bg .auth-modal-header-title h3,
+[data-theme="glass"] #auth-modal-title,
+body.has-custom-bg #auth-modal-title,
+[data-theme="glass"] #privacy-consent-title,
+body.has-custom-bg #privacy-consent-title,
+[data-theme="glass"] #occ-modal-title,
+body.has-custom-bg #occ-modal-title,
+[data-theme="glass"] #pin-modal-title,
+body.has-custom-bg #pin-modal-title,
+[data-theme="glass"] #tt-location-modal-title,
+body.has-custom-bg #tt-location-modal-title,
+[data-theme="glass"] #tt-manual-modal-title,
+body.has-custom-bg #tt-manual-modal-title,
 [data-theme="glass"] .about-title,
 body.has-custom-bg .about-title {
   color: #FFFFFF !important;
   font-weight: 800 !important;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.7) !important;
+}
+
+/* 4. Modal Close Button */
+[data-theme="glass"] .modal-close-btn,
+body.has-custom-bg .modal-close-btn,
+[data-theme="glass"] #btn-close-about-modal,
+body.has-custom-bg #btn-close-about-modal {
+  color: rgba(255, 255, 255, 0.8) !important;
+  background: rgba(255, 255, 255, 0.10) !important;
+  border: 1px solid rgba(255, 255, 255, 0.22) !important;
+  border-radius: 6px !important;
+  transition: all 0.15s ease !important;
+}
+
+[data-theme="glass"] .modal-close-btn:hover,
+body.has-custom-bg .modal-close-btn:hover,
+[data-theme="glass"] #btn-close-about-modal:hover,
+body.has-custom-bg #btn-close-about-modal:hover {
+  color: #FFFFFF !important;
+  background: rgba(255, 255, 255, 0.25) !important;
+  border-color: rgba(255, 255, 255, 0.55) !important;
+  transform: scale(1.05) !important;
+}
+
+/* 5. Modal Body (Universal) */
+[data-theme="glass"] .modal-body,
+body.has-custom-bg .modal-body,
+[data-theme="glass"] .auth-modal-body,
+body.has-custom-bg .auth-modal-body,
+[data-theme="glass"] .about-modal-body,
+body.has-custom-bg .about-modal-body,
+[data-theme="glass"] .privacy-consent-body,
+body.has-custom-bg .privacy-consent-body {
+  color: rgba(255, 255, 255, 0.92) !important;
+}
+
+[data-theme="glass"] .modal-body p,
+body.has-custom-bg .modal-body p,
+[data-theme="glass"] .modal-body span,
+body.has-custom-bg .modal-body span,
+[data-theme="glass"] .auth-modal-desc,
+body.has-custom-bg .auth-modal-desc,
+[data-theme="glass"] #pin-modal-desc,
+body.has-custom-bg #pin-modal-desc,
+[data-theme="glass"] .about-dev-desc,
+body.has-custom-bg .about-dev-desc {
+  color: rgba(255, 255, 255, 0.88) !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5) !important;
+}
+
+/* 6. Modal Footer (Universal - Eliminates Stark Solid Canvas White) */
+[data-theme="glass"] .modal-footer,
+body.has-custom-bg .modal-footer,
+[data-theme="glass"] .auth-modal-footer,
+body.has-custom-bg .auth-modal-footer,
+[data-theme="glass"] .about-modal-footer,
+body.has-custom-bg .about-modal-footer,
+[data-theme="glass"] .privacy-consent-footer,
+body.has-custom-bg .privacy-consent-footer {
+  background: rgba(15, 23, 42, 0.35) !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.14) !important;
+  color: #FFFFFF !important;
+}
+
+/* 7. Modal Buttons (Universal) */
+[data-theme="glass"] .modal-card .btn-cta-solid,
+body.has-custom-bg .modal-card .btn-cta-solid,
+[data-theme="glass"] .modal-footer .btn-cta-solid,
+body.has-custom-bg .modal-footer .btn-cta-solid,
+[data-theme="glass"] .btn-auth-primary,
+body.has-custom-bg .btn-auth-primary,
+[data-theme="glass"] #btn-dismiss-about-modal,
+body.has-custom-bg #btn-dismiss-about-modal,
+[data-theme="glass"] #btn-unsaved-save,
+body.has-custom-bg #btn-unsaved-save,
+[data-theme="glass"] #btn-privacy-consent-agree,
+body.has-custom-bg #btn-privacy-consent-agree,
+[data-theme="glass"] #btn-save-occ-modal,
+body.has-custom-bg #btn-save-occ-modal,
+[data-theme="glass"] #btn-save-tt-manual,
+body.has-custom-bg #btn-save-tt-manual,
+[data-theme="glass"] #btn-submit-pin-modal,
+body.has-custom-bg #btn-submit-pin-modal {
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.90) 0%, rgba(5, 150, 105, 0.90) 100%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.35) !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25), inset 0 1px 1px rgba(255, 255, 255, 0.4) !important;
+  font-weight: 700 !important;
+  border-radius: 6px !important;
+  transition: all 0.15s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+}
+
+[data-theme="glass"] .modal-card .btn-cta-solid:hover,
+body.has-custom-bg .modal-card .btn-cta-solid:hover,
+[data-theme="glass"] .modal-footer .btn-cta-solid:hover,
+body.has-custom-bg .modal-footer .btn-cta-solid:hover,
+[data-theme="glass"] .btn-auth-primary:hover,
+body.has-custom-bg .btn-auth-primary:hover,
+[data-theme="glass"] #btn-dismiss-about-modal:hover,
+body.has-custom-bg #btn-dismiss-about-modal:hover,
+[data-theme="glass"] #btn-unsaved-save:hover,
+body.has-custom-bg #btn-unsaved-save:hover,
+[data-theme="glass"] #btn-privacy-consent-agree:hover,
+body.has-custom-bg #btn-privacy-consent-agree:hover,
+[data-theme="glass"] #btn-save-occ-modal:hover,
+body.has-custom-bg #btn-save-occ-modal:hover,
+[data-theme="glass"] #btn-save-tt-manual:hover,
+body.has-custom-bg #btn-save-tt-manual:hover,
+[data-theme="glass"] #btn-submit-pin-modal:hover,
+body.has-custom-bg #btn-submit-pin-modal:hover {
+  background: linear-gradient(135deg, rgba(16, 185, 129, 1) 0%, rgba(5, 150, 105, 1) 100%) !important;
+  border-color: rgba(255, 255, 255, 0.55) !important;
+  box-shadow: 0 4px 14px rgba(16, 185, 129, 0.45), inset 0 1px 1.5px rgba(255, 255, 255, 0.5) !important;
+  transform: translateY(-1px) scale(1.02) !important;
+}
+
+[data-theme="glass"] .modal-card .btn-wireframe,
+body.has-custom-bg .modal-card .btn-wireframe,
+[data-theme="glass"] .modal-footer .btn-wireframe,
+body.has-custom-bg .modal-footer .btn-wireframe,
+[data-theme="glass"] .btn-auth-secondary,
+body.has-custom-bg .btn-auth-secondary,
+[data-theme="glass"] #btn-unsaved-discard,
+body.has-custom-bg #btn-unsaved-discard,
+[data-theme="glass"] #btn-cancel-pin-modal,
+body.has-custom-bg #btn-cancel-pin-modal,
+[data-theme="glass"] #btn-cancel-tt-manual,
+body.has-custom-bg #btn-cancel-tt-manual {
+  background: rgba(255, 255, 255, 0.12) !important;
+  border: 1px solid rgba(255, 255, 255, 0.28) !important;
+  color: #FFFFFF !important;
+  border-radius: 6px !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15), inset 0 1px 1px rgba(255, 255, 255, 0.25) !important;
+  transition: all 0.15s ease !important;
+}
+
+[data-theme="glass"] .modal-card .btn-wireframe:hover,
+body.has-custom-bg .modal-card .btn-wireframe:hover,
+[data-theme="glass"] .modal-footer .btn-wireframe:hover,
+body.has-custom-bg .modal-footer .btn-wireframe:hover,
+[data-theme="glass"] .btn-auth-secondary:hover,
+body.has-custom-bg .btn-auth-secondary:hover,
+[data-theme="glass"] #btn-unsaved-discard:hover,
+body.has-custom-bg #btn-unsaved-discard:hover,
+[data-theme="glass"] #btn-cancel-pin-modal:hover,
+body.has-custom-bg #btn-cancel-pin-modal:hover,
+[data-theme="glass"] #btn-cancel-tt-manual:hover,
+body.has-custom-bg #btn-cancel-tt-manual:hover {
+  background: rgba(255, 255, 255, 0.22) !important;
+  border-color: rgba(255, 255, 255, 0.50) !important;
+  color: #FFFFFF !important;
+  transform: translateY(-1px) scale(1.02) !important;
+}
+
+/* 8. Specific Modal: Auth Prompt Modal (SPeCTRUM Login Required) */
+[data-theme="glass"] .auth-modal-info-box,
+body.has-custom-bg .auth-modal-info-box {
+  background: rgba(16, 185, 129, 0.14) !important;
+  border: 1px solid rgba(52, 211, 153, 0.38) !important;
+  border-radius: 8px !important;
+  backdrop-filter: blur(8px) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
+}
+
+[data-theme="glass"] .auth-info-badge,
+body.has-custom-bg .auth-info-badge {
+  background: rgba(16, 185, 129, 0.85) !important;
+  color: #FFFFFF !important;
+  border: 1px solid rgba(255, 255, 255, 0.25) !important;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25) !important;
+}
+
+[data-theme="glass"] .auth-info-text,
+body.has-custom-bg .auth-info-text {
+  color: rgba(255, 255, 255, 0.92) !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5) !important;
+}
+
+/* 9. Specific Modal: Announcement & Quiz Full View */
+[data-theme="glass"] #modal-ann-course-badge,
+body.has-custom-bg #modal-ann-course-badge {
+  background: rgba(255, 255, 255, 0.18) !important;
+  border: 1px solid rgba(255, 255, 255, 0.35) !important;
+  color: #FFFFFF !important;
+  border-radius: 5px !important;
+  font-weight: 800 !important;
+}
+
+[data-theme="glass"] #modal-ann-date,
+body.has-custom-bg #modal-ann-date,
+[data-theme="glass"] #modal-ann-author,
+body.has-custom-bg #modal-ann-author {
+  color: rgba(255, 255, 255, 0.78) !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5) !important;
+}
+
+[data-theme="glass"] #modal-ann-title,
+body.has-custom-bg #modal-ann-title {
+  color: #FFFFFF !important;
+  font-weight: 800 !important;
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85) !important;
+}
+
+[data-theme="glass"] #modal-ann-link,
+body.has-custom-bg #modal-ann-link {
+  color: #38BDF8 !important;
+  text-decoration: none !important;
+  font-weight: 600 !important;
+}
+
+[data-theme="glass"] #modal-ann-link:hover,
+body.has-custom-bg #modal-ann-link:hover {
+  text-decoration: underline !important;
+  color: #7DD3FC !important;
+}
+
+/* Quiz Navigation Toggle & Metadata Chips */
+[data-theme="glass"] .test-modal-nav,
+body.has-custom-bg .test-modal-nav {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15) !important;
+}
+
+[data-theme="glass"] .test-view-toggle,
+body.has-custom-bg .test-view-toggle {
+  background: rgba(15, 23, 42, calc(var(--glass-tint-op, 0.40) * 0.55)) !important;
+  border: 1px solid rgba(255, 255, 255, 0.20) !important;
+  border-radius: 8px !important;
+  padding: 3px !important;
+  backdrop-filter: blur(var(--glass-blur, 9px)) saturate(160%) !important;
+  -webkit-backdrop-filter: blur(var(--glass-blur, 9px)) saturate(160%) !important;
+}
+
+[data-theme="glass"] .test-toggle-btn,
+body.has-custom-bg .test-toggle-btn {
+  color: rgba(255, 255, 255, 0.78) !important;
+  background: transparent !important;
+  border: none !important;
+}
+
+[data-theme="glass"] .test-toggle-btn.active,
+body.has-custom-bg .test-toggle-btn.active {
+  background: rgba(255, 255, 255, 0.22) !important;
+  color: #FFFFFF !important;
+  border-radius: 6px !important;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25), inset 0 1px 1px rgba(255, 255, 255, 0.35) !important;
+}
+
+[data-theme="glass"] .test-meta-grid,
+body.has-custom-bg .test-meta-grid {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)) !important;
+  gap: 8px !important;
+  padding: 10px !important;
+  background: rgba(15, 23, 42, calc(var(--glass-tint-op, 0.40) * 0.65)) !important;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+  border-radius: 12px !important;
+  backdrop-filter: blur(var(--glass-blur, 9px)) saturate(160%) !important;
+  -webkit-backdrop-filter: blur(var(--glass-blur, 9px)) saturate(160%) !important;
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.16), 0 4px 16px rgba(0, 0, 0, 0.18) !important;
+}
+
+[data-theme="glass"] .test-meta-card,
+body.has-custom-bg .test-meta-card {
+  background: rgba(255, 255, 255, 0.09) !important;
+  border: 1px solid rgba(255, 255, 255, 0.22) !important;
+  border-radius: 8px !important;
+  padding: 8px 12px !important;
+  backdrop-filter: blur(var(--glass-blur, 9px)) saturate(150%) !important;
+  -webkit-backdrop-filter: blur(var(--glass-blur, 9px)) saturate(150%) !important;
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.24), 0 2px 8px rgba(0, 0, 0, 0.14) !important;
+}
+
+[data-theme="glass"] .modal-body .test-meta-label,
+body.has-custom-bg .modal-body .test-meta-label,
+[data-theme="glass"] .test-meta-label,
+body.has-custom-bg .test-meta-label,
+[data-theme="glass"] .test-meta-label svg,
+body.has-custom-bg .test-meta-label svg {
+  color: rgba(255, 255, 255, 0.72) !important;
+  font-size: 10px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.5px !important;
+  font-family: 'JetBrains Mono', monospace !important;
+}
+
+[data-theme="glass"] .modal-body .test-meta-val,
+body.has-custom-bg .modal-body .test-meta-val,
+[data-theme="glass"] .test-meta-val,
+body.has-custom-bg .test-meta-val {
+  color: #FFFFFF !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45) !important;
+}
+
+[data-theme="glass"] .test-summary-view > div,
+body.has-custom-bg .test-summary-view > div {
+  border-top-color: rgba(255, 255, 255, 0.22) !important;
+}
+
+[data-theme="glass"] .test-summary-view > div > div:first-child,
+body.has-custom-bg .test-summary-view > div > div:first-child {
+  color: rgba(255, 255, 255, 0.75) !important;
+}
+
+[data-theme="glass"] .test-content-html,
+body.has-custom-bg .test-content-html,
+[data-theme="glass"] .test-content-body,
+body.has-custom-bg .test-content-body,
+[data-theme="glass"] #modal-ann-content,
+body.has-custom-bg #modal-ann-content {
+  color: rgba(255, 255, 255, 0.95) !important;
+  line-height: 1.6 !important;
+}
+
+[data-theme="glass"] .test-content-html strong,
+body.has-custom-bg .test-content-html strong,
+[data-theme="glass"] .test-content-html b,
+body.has-custom-bg .test-content-html b,
+[data-theme="glass"] .test-content-html h1,
+body.has-custom-bg .test-content-html h1,
+[data-theme="glass"] .test-content-html h2,
+body.has-custom-bg .test-content-html h2,
+[data-theme="glass"] .test-content-html h3,
+body.has-custom-bg .test-content-html h3,
+[data-theme="glass"] .test-content-html h4,
+body.has-custom-bg .test-content-html h4 {
+  color: #FFFFFF !important;
+  font-weight: 700 !important;
+}
+
+[data-theme="glass"] .test-content-html :not(a):not(img):not(table):not(thead):not(tbody):not(tr):not(th):not(td),
+body.has-custom-bg .test-content-html :not(a):not(img):not(table):not(thead):not(tbody):not(tr):not(th):not(td) {
+  color: rgba(255, 255, 255, 0.95) !important;
+  background-color: transparent !important;
+}
+
+[data-theme="glass"] .test-content-html strong,
+body.has-custom-bg .test-content-html strong,
+[data-theme="glass"] .test-content-html b,
+body.has-custom-bg .test-content-html b {
+  color: #FFFFFF !important;
+}
+
+[data-theme="glass"] #modal-ann-content a,
+body.has-custom-bg #modal-ann-content a,
+[data-theme="glass"] #modal-ann-content a *,
+body.has-custom-bg #modal-ann-content a * {
+  color: #7DD3FC !important;
+}
+
+[data-theme="glass"] #modal-ann-content table,
+body.has-custom-bg #modal-ann-content table {
+  border-collapse: collapse !important;
+  border-color: rgba(255, 255, 255, 0.18) !important;
+}
+
+[data-theme="glass"] #modal-ann-content th,
+body.has-custom-bg #modal-ann-content th,
+[data-theme="glass"] #modal-ann-content td,
+body.has-custom-bg #modal-ann-content td {
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+  background: rgba(255, 255, 255, 0.04) !important;
+  color: rgba(255, 255, 255, 0.90) !important;
+  padding: 6px 10px !important;
+}
+
+[data-theme="glass"] .ann-attachments,
+body.has-custom-bg .ann-attachments {
+  border-top: 1px solid rgba(255, 255, 255, 0.15) !important;
+}
+
+/* 10. Specific Modal: Attendance PIN Prompt */
+[data-theme="glass"] #pin-input,
+body.has-custom-bg #pin-input {
+  background: rgba(255, 255, 255, 0.12) !important;
+  border: 1px solid rgba(255, 255, 255, 0.30) !important;
+  border-radius: 8px !important;
+  color: #FFFFFF !important;
+  font-family: 'JetBrains Mono', monospace !important;
+  font-size: 16px !important;
+  letter-spacing: 2px !important;
+  text-align: center !important;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.25) !important;
+}
+
+[data-theme="glass"] #pin-input:focus,
+body.has-custom-bg #pin-input:focus {
+  background: rgba(255, 255, 255, 0.18) !important;
+  border-color: #34D399 !important;
+  outline: none !important;
+  box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.3), inset 0 2px 4px rgba(0, 0, 0, 0.25) !important;
+}
+
+/* 11. Specific Modal: Timetable Location & Add Session */
+[data-theme="glass"] #tt-location-modal-meta,
+body.has-custom-bg #tt-location-modal-meta {
+  background: rgba(255, 255, 255, 0.08) !important;
+  border: 1px solid rgba(255, 255, 255, 0.24) !important;
+  color: #FFFFFF !important;
+  border-radius: 8px !important;
+}
+
+[data-theme="glass"] #tt-location-modal-meta *,
+body.has-custom-bg #tt-location-modal-meta * {
+  color: rgba(248, 250, 252, 0.96) !important;
+}
+
+[data-theme="glass"] #tt-location-modal-meta #tt-location-course-code,
+body.has-custom-bg #tt-location-modal-meta #tt-location-course-code,
+[data-theme="glass"] #tt-location-modal-meta #tt-location-course-name,
+body.has-custom-bg #tt-location-modal-meta #tt-location-course-name {
+  color: #FFFFFF !important;
+  font-weight: 700 !important;
+}
+
+[data-theme="glass"] #tt-location-modal-meta #tt-location-course-sub,
+body.has-custom-bg #tt-location-modal-meta #tt-location-course-sub {
+  color: rgba(226, 232, 240, 0.82) !important;
+}
+
+[data-theme="glass"] .tt-modal-section label,
+body.has-custom-bg .tt-modal-section label,
+[data-theme="glass"] #tt-add-session-modal .modal-body label,
+body.has-custom-bg #tt-add-session-modal .modal-body label,
+[data-theme="glass"] #tt-location-modal .modal-body label,
+body.has-custom-bg #tt-location-modal .modal-body label {
+  color: rgba(255, 255, 255, 0.88) !important;
+  letter-spacing: 0.35px;
+}
+
+[data-theme="glass"] #tt-add-session-modal .modal-card,
+body.has-custom-bg #tt-add-session-modal .modal-card,
+[data-theme="glass"] #tt-location-modal .modal-card,
+body.has-custom-bg #tt-location-modal .modal-card {
+  background: linear-gradient(145deg, rgba(30, 41, 59, 0.78) 0%, rgba(15, 23, 42, 0.86) 100%) !important;
+  backdrop-filter: blur(28px) saturate(160%) !important;
+  -webkit-backdrop-filter: blur(28px) saturate(160%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.24) !important;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.62), inset 0 1px 0 rgba(255, 255, 255, 0.28) !important;
+}
+
+[data-theme="glass"] #tt-add-session-modal .modal-body,
+body.has-custom-bg #tt-add-session-modal .modal-body,
+[data-theme="glass"] #tt-location-modal .modal-body,
+body.has-custom-bg #tt-location-modal .modal-body {
+  color: rgba(255, 255, 255, 0.90) !important;
+}
+
+[data-theme="glass"] #tt-add-session-modal .modal-body [style*="var(--text-muted)"],
+body.has-custom-bg #tt-add-session-modal .modal-body [style*="var(--text-muted)"],
+[data-theme="glass"] #tt-add-session-modal .modal-body [style*="var(--text-secondary)"],
+body.has-custom-bg #tt-add-session-modal .modal-body [style*="var(--text-secondary)"],
+[data-theme="glass"] #tt-location-modal .modal-body [style*="var(--text-muted)"],
+body.has-custom-bg #tt-location-modal .modal-body [style*="var(--text-muted)"],
+[data-theme="glass"] #tt-location-modal .modal-body [style*="var(--text-secondary)"],
+body.has-custom-bg #tt-location-modal .modal-body [style*="var(--text-secondary)"] {
+  color: rgba(226, 232, 240, 0.80) !important;
+}
+
+[data-theme="glass"] #tt-manual-duration-preview,
+body.has-custom-bg #tt-manual-duration-preview,
+[data-theme="glass"] #tt-location-duration-preview,
+body.has-custom-bg #tt-location-duration-preview {
+  color: #5eead4 !important;
+}
+
+[data-theme="glass"] #tt-location-modal input,
+body.has-custom-bg #tt-location-modal input,
+[data-theme="glass"] #tt-location-modal select,
+body.has-custom-bg #tt-location-modal select,
+[data-theme="glass"] #tt-add-session-modal input,
+body.has-custom-bg #tt-add-session-modal input,
+[data-theme="glass"] #tt-add-session-modal select,
+body.has-custom-bg #tt-add-session-modal select {
+  background: rgba(15, 23, 42, 0.52) !important;
+  border: 1px solid rgba(255, 255, 255, 0.26) !important;
+  color: #FFFFFF !important;
+  border-radius: 6px !important;
+  color-scheme: dark;
+}
+
+[data-theme="glass"] #tt-add-session-modal input::placeholder,
+body.has-custom-bg #tt-add-session-modal input::placeholder,
+[data-theme="glass"] #tt-location-modal input::placeholder,
+body.has-custom-bg #tt-location-modal input::placeholder {
+  color: rgba(203, 213, 225, 0.56) !important;
+}
+
+[data-theme="glass"] #tt-add-session-modal input:focus,
+body.has-custom-bg #tt-add-session-modal input:focus,
+[data-theme="glass"] #tt-add-session-modal select:focus,
+body.has-custom-bg #tt-add-session-modal select:focus {
+  background: rgba(15, 23, 42, 0.72) !important;
+  border-color: rgba(94, 234, 212, 0.72) !important;
+  box-shadow: 0 0 0 2px rgba(45, 212, 191, 0.20) !important;
+  outline: none !important;
+}
+
+[data-theme="glass"] #tt-add-session-modal input[type="time"]::-webkit-calendar-picker-indicator,
+body.has-custom-bg #tt-add-session-modal input[type="time"]::-webkit-calendar-picker-indicator {
+  filter: invert(1) brightness(1.15);
+  opacity: 0.85;
+  cursor: pointer;
+}
+
+[data-theme="glass"] #tt-location-modal select option,
+body.has-custom-bg #tt-location-modal select option,
+[data-theme="glass"] #tt-add-session-modal select option,
+body.has-custom-bg #tt-add-session-modal select option {
+  background: #0F172A !important;
+  color: #FFFFFF !important;
+}
+
+[data-theme="glass"] #tt-add-session-modal .btn-tt-course-chip,
+body.has-custom-bg #tt-add-session-modal .btn-tt-course-chip,
+[data-theme="glass"] #tt-add-session-modal .btn-tt-type-chip,
+body.has-custom-bg #tt-add-session-modal .btn-tt-type-chip,
+[data-theme="glass"] #tt-add-session-modal .btn-manual-dur-quick,
+body.has-custom-bg #tt-add-session-modal .btn-manual-dur-quick,
+[data-theme="glass"] .btn-manual-loc-quick,
+body.has-custom-bg .btn-manual-loc-quick {
+  background: rgba(255, 255, 255, 0.10) !important;
+  border: 1px solid rgba(255, 255, 255, 0.24) !important;
+  color: rgba(255, 255, 255, 0.90) !important;
+  border-radius: 5px !important;
+}
+
+[data-theme="glass"] #tt-add-session-modal .btn-tt-course-chip:hover,
+body.has-custom-bg #tt-add-session-modal .btn-tt-course-chip:hover,
+[data-theme="glass"] #tt-add-session-modal .btn-tt-type-chip:hover,
+body.has-custom-bg #tt-add-session-modal .btn-tt-type-chip:hover,
+[data-theme="glass"] #tt-add-session-modal .btn-manual-dur-quick:hover,
+body.has-custom-bg #tt-add-session-modal .btn-manual-dur-quick:hover,
+[data-theme="glass"] .btn-manual-loc-quick:hover,
+body.has-custom-bg .btn-manual-loc-quick:hover {
+  background: rgba(255, 255, 255, 0.22) !important;
+  border-color: rgba(255, 255, 255, 0.45) !important;
+  color: #FFFFFF !important;
+}
+
+[data-theme="glass"] #tt-add-session-modal .btn-tt-type-chip.is-selected,
+body.has-custom-bg #tt-add-session-modal .btn-tt-type-chip.is-selected,
+[data-theme="glass"] #tt-add-session-modal .btn-tt-course-chip.is-selected,
+body.has-custom-bg #tt-add-session-modal .btn-tt-course-chip.is-selected {
+  background: rgba(16, 185, 129, 0.28) !important;
+  border-color: rgba(52, 211, 153, 0.85) !important;
+  color: #ecfdf5 !important;
+  box-shadow: 0 0 0 1px rgba(52, 211, 153, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.22) !important;
+}
+
+/* 12. Specific Modal: OCC Setup Modal */
+[data-theme="glass"] #occ-modal-course-list,
+body.has-custom-bg #occ-modal-course-list {
+  background: rgba(0, 0, 0, 0.15) !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  border-radius: 8px !important;
+  padding: 8px !important;
+}
+
+[data-theme="glass"] #occ-modal-course-list select,
+body.has-custom-bg #occ-modal-course-list select,
+[data-theme="glass"] #occ-modal-course-list input,
+body.has-custom-bg #occ-modal-course-list input {
+  background: rgba(255, 255, 255, 0.12) !important;
+  border: 1px solid rgba(255, 255, 255, 0.28) !important;
+  color: #FFFFFF !important;
+  border-radius: 6px !important;
+}
+
+[data-theme="glass"] #occ-modal-course-list select option,
+body.has-custom-bg #occ-modal-course-list select option {
+  background: #0F172A !important;
+  color: #FFFFFF !important;
+}
+
+/* 13. Specific Modal: Privacy Consent Modal */
+[data-theme="glass"] .privacy-consent-item,
+body.has-custom-bg .privacy-consent-item {
+  background: rgba(255, 255, 255, 0.06) !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  border-radius: 8px !important;
+  color: rgba(255, 255, 255, 0.88) !important;
+  padding: 10px 12px !important;
+}
+
+[data-theme="glass"] .privacy-consent-lead,
+body.has-custom-bg .privacy-consent-lead {
+  color: rgba(255, 255, 255, 0.92) !important;
+}
+
+/* 14. Specific Modal: About SPeCTRUM PRO */
+[data-theme="glass"] .about-logo-wrap,
+body.has-custom-bg .about-logo-wrap {
+  background: rgba(255, 255, 255, 0.14) !important;
+  border: 1px solid rgba(255, 255, 255, 0.35) !important;
 }
 
 [data-theme="glass"] .about-version-badge,
@@ -60,31 +813,6 @@ body.has-custom-bg .about-version-badge {
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85) !important;
 }
 
-[data-theme="glass"] #btn-close-about-modal,
-body.has-custom-bg #btn-close-about-modal,
-[data-theme="glass"] .about-modal-card .modal-close-btn,
-body.has-custom-bg .about-modal-card .modal-close-btn,
-[data-theme="glass"] .modal-card .modal-close-btn,
-body.has-custom-bg .modal-card .modal-close-btn {
-  color: rgba(255, 255, 255, 0.8) !important;
-  background: rgba(255, 255, 255, 0.1) !important;
-  border: 1px solid rgba(255, 255, 255, 0.22) !important;
-  border-radius: 6px !important;
-  transition: all 0.15s ease !important;
-}
-
-[data-theme="glass"] #btn-close-about-modal:hover,
-body.has-custom-bg #btn-close-about-modal:hover,
-[data-theme="glass"] .about-modal-card .modal-close-btn:hover,
-body.has-custom-bg .about-modal-card .modal-close-btn:hover,
-[data-theme="glass"] .modal-card .modal-close-btn:hover,
-body.has-custom-bg .modal-card .modal-close-btn:hover {
-  color: #FFFFFF !important;
-  background: rgba(255, 255, 255, 0.25) !important;
-  border-color: rgba(255, 255, 255, 0.5) !important;
-}
-
-/* Developer Profile Banner */
 [data-theme="glass"] .about-dev-box,
 body.has-custom-bg .about-dev-box {
   background: rgba(255, 255, 255, 0.08) !important;
@@ -117,13 +845,6 @@ body.has-custom-bg .about-dev-name {
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85) !important;
 }
 
-[data-theme="glass"] .about-dev-desc,
-body.has-custom-bg .about-dev-desc {
-  color: rgba(255, 255, 255, 0.88) !important;
-  line-height: 1.5 !important;
-}
-
-/* Action Rows Group (Store, GitHub, Privacy, Tip Jar) */
 [data-theme="glass"] .about-action-row,
 body.has-custom-bg .about-action-row {
   background: rgba(255, 255, 255, 0.10) !important;
@@ -181,7 +902,6 @@ body.has-custom-bg .about-action-row:hover .about-action-arrow {
   transform: translateX(2px) !important;
 }
 
-/* Tip Jar DuitNow Box */
 [data-theme="glass"] .about-duitnow-section,
 body.has-custom-bg .about-duitnow-section {
   border-top: 1px dashed rgba(255, 255, 255, 0.20) !important;
@@ -199,33 +919,920 @@ body.has-custom-bg .about-qr-note {
   color: rgba(255, 255, 255, 0.8) !important;
 }
 
-/* About Modal Footer */
-[data-theme="glass"] .about-modal-footer,
-body.has-custom-bg .about-modal-footer {
-  background: rgba(15, 23, 42, 0.4) !important;
-  border-top: 1px solid rgba(255, 255, 255, 0.15) !important;
-}
-
 [data-theme="glass"] .about-footer-legal,
 body.has-custom-bg .about-footer-legal {
   color: rgba(255, 255, 255, 0.7) !important;
 }
 
-[data-theme="glass"] #btn-dismiss-about-modal,
-body.has-custom-bg #btn-dismiss-about-modal {
-  background: rgba(255, 255, 255, 0.22) !important;
-  border: 1px solid rgba(255, 255, 255, 0.45) !important;
+/* 15. Diagnostics Panel & Floating Popovers */
+[data-theme="glass"] .diag-panel,
+body.has-custom-bg .diag-panel {
+  background: rgba(15, 23, 42, 0.60) !important;
+  backdrop-filter: blur(18px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(180%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.28) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5), inset 0 1px 1.5px rgba(255, 255, 255, 0.35) !important;
   color: #FFFFFF !important;
-  font-weight: 800 !important;
-  border-radius: 8px !important;
-  padding: 6px 18px !important;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2), inset 0 1px 1px rgba(255, 255, 255, 0.35) !important;
-  transition: all 0.15s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
 }
 
-[data-theme="glass"] #btn-dismiss-about-modal:hover,
-body.has-custom-bg #btn-dismiss-about-modal:hover {
+[data-theme="glass"] .diag-header,
+body.has-custom-bg .diag-header {
+  background: rgba(255, 255, 255, 0.06) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15) !important;
+  color: #FFFFFF !important;
+}
+
+[data-theme="glass"] #diag-log-view,
+body.has-custom-bg #diag-log-view {
+  background: rgba(0, 0, 0, 0.35) !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  border-radius: 6px !important;
+  color: rgba(255, 255, 255, 0.92) !important;
+}
+
+[data-theme="glass"] .matrix-course-popover,
+body.has-custom-bg .matrix-course-popover,
+[data-theme="glass"] .attendance-rate-popover,
+body.has-custom-bg .attendance-rate-popover,
+[data-theme="glass"] #attendance-rate-popover,
+body.has-custom-bg #attendance-rate-popover,
+[data-theme="glass"] #rail-tooltip-overlay,
+body.has-custom-bg #rail-tooltip-overlay {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.16) 0%, rgba(15, 23, 42, 0.40) 100%) !important;
+  backdrop-filter: blur(var(--glass-blur, 20px)) saturate(190%) brightness(105%) !important;
+  -webkit-backdrop-filter: blur(var(--glass-blur, 20px)) saturate(190%) brightness(105%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.32) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45), inset 0 1.5px 2px rgba(255, 255, 255, 0.40) !important;
+  color: #FFFFFF !important;
+}
+
+/* Attendance Popover Glass Styling */
+[data-theme="glass"] .attendance-rate-popover .att-pop-header,
+body.has-custom-bg .attendance-rate-popover .att-pop-header {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.18) !important;
+  padding-bottom: 7px !important;
+  margin-bottom: 8px !important;
+}
+
+[data-theme="glass"] .attendance-rate-popover .att-pop-title,
+body.has-custom-bg .attendance-rate-popover .att-pop-title {
+  color: #FFFFFF !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.6px !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8) !important;
+}
+
+[data-theme="glass"] .attendance-rate-popover .att-pop-status-badge.tone-good,
+body.has-custom-bg .attendance-rate-popover .att-pop-status-badge.tone-good {
+  background: rgba(16, 185, 129, 0.24) !important;
+  border: 1px solid rgba(52, 211, 153, 0.60) !important;
+  color: #34D399 !important;
+  box-shadow: 0 2px 8px rgba(16, 185, 129, 0.30), inset 0 1px 1px rgba(255, 255, 255, 0.35) !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8) !important;
+}
+
+[data-theme="glass"] .attendance-rate-popover .att-pop-status-badge.tone-warn,
+body.has-custom-bg .attendance-rate-popover .att-pop-status-badge.tone-warn {
+  background: rgba(245, 158, 11, 0.24) !important;
+  border: 1px solid rgba(251, 191, 36, 0.60) !important;
+  color: #FBBF24 !important;
+  box-shadow: 0 2px 8px rgba(245, 158, 11, 0.30), inset 0 1px 1px rgba(255, 255, 255, 0.35) !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8) !important;
+}
+
+[data-theme="glass"] .attendance-rate-popover .att-pop-status-badge.tone-danger,
+body.has-custom-bg .attendance-rate-popover .att-pop-status-badge.tone-danger {
+  background: rgba(239, 68, 68, 0.26) !important;
+  border: 1px solid rgba(248, 113, 113, 0.60) !important;
+  color: #F87171 !important;
+  box-shadow: 0 2px 8px rgba(239, 68, 68, 0.30), inset 0 1px 1px rgba(255, 255, 255, 0.35) !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8) !important;
+}
+
+[data-theme="glass"] .attendance-rate-popover .att-pop-label,
+body.has-custom-bg .attendance-rate-popover .att-pop-label {
+  color: rgba(255, 255, 255, 0.88) !important;
+  font-weight: 600 !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.7) !important;
+}
+
+[data-theme="glass"] .attendance-rate-popover .att-pop-val,
+body.has-custom-bg .attendance-rate-popover .att-pop-val {
+  color: #FFFFFF !important;
+  font-weight: 800 !important;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85) !important;
+}
+
+[data-theme="glass"] .attendance-rate-popover .att-pop-val-sub,
+body.has-custom-bg .attendance-rate-popover .att-pop-val-sub {
+  color: rgba(255, 255, 255, 0.75) !important;
+  font-weight: 500 !important;
+}
+
+[data-theme="glass"] .attendance-rate-popover .att-pop-footer,
+body.has-custom-bg .attendance-rate-popover .att-pop-footer {
+  border-top: 1px solid rgba(255, 255, 255, 0.15) !important;
+  color: #38BDF8 !important;
+  font-weight: 700 !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8) !important;
+  padding-top: 7px !important;
+  margin-top: 7px !important;
+}
+
+/* Matrix Course Popover Glass Details */
+[data-theme="glass"] .matrix-course-popover .mcp-header,
+body.has-custom-bg .matrix-course-popover .mcp-header {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.18) !important;
+}
+
+[data-theme="glass"] .matrix-course-popover .mcp-code,
+body.has-custom-bg .matrix-course-popover .mcp-code,
+[data-theme="glass"] .matrix-course-popover .mcp-title,
+body.has-custom-bg .matrix-course-popover .mcp-title {
+  color: #FFFFFF !important;
+}
+
+[data-theme="glass"] .matrix-course-popover .mcp-instructor,
+body.has-custom-bg .matrix-course-popover .mcp-instructor {
+  color: rgba(255, 255, 255, 0.85) !important;
+}
+
+[data-theme="glass"] .matrix-course-popover .mcp-counter,
+body.has-custom-bg .matrix-course-popover .mcp-counter {
+  color: #34D399 !important;
+  font-weight: 700 !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8) !important;
+}
+
+
+/* ==========================================================================
+   EXTENSION POPUP (SURFACE B): COMPREHENSIVE LIQUID GLASS THEME STYLING
+   Covers Left Sidebar Rail (Mini Calendar, Course Matrix, Docked Filters)
+   and Right Stream (Hero Next Class Card, Focused Scope Bar, Mode Switchers)
+   ========================================================================== */
+
+/* 1. Left Sidebar Rail Container (Hide sidebar base in Extension Glass Mode for pure transparency across Calendar & Courses modes) */
+[data-theme="glass"] .split-date-sticky-box.popup-sidebar-rail,
+body.has-custom-bg .split-date-sticky-box.popup-sidebar-rail,
+[data-theme="glass"] aside.popup-sidebar-rail,
+body.has-custom-bg aside.popup-sidebar-rail {
+  background: transparent !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border-right: none !important;
+  box-shadow: none !important;
+}
+
+/* 2. Monthly Mini-Calendar Card Container (Follows --glass-tint-op & --glass-blur over transparent rail) */
+[data-theme="glass"] .mini-cal-card,
+body.has-custom-bg .mini-cal-card {
+  background: rgba(15, 23, 42, var(--glass-tint-op, 0.28)) !important;
+  backdrop-filter: blur(var(--glass-blur, 18px)) saturate(160%) !important;
+  -webkit-backdrop-filter: blur(var(--glass-blur, 18px)) saturate(160%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+  border-radius: 10px !important;
+  box-shadow: inset 0 1px 1.5px rgba(255, 255, 255, 0.35), 0 8px 24px rgba(0, 0, 0, 0.25) !important;
+  color: #FFFFFF !important;
+}
+
+/* Mini-Calendar Date Hero Header */
+[data-theme="glass"] .cal-hero-numeral,
+body.has-custom-bg .cal-hero-numeral {
+  color: #FFFFFF !important;
+  font-weight: 800 !important;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8) !important;
+}
+
+[data-theme="glass"] .cal-hero-day,
+body.has-custom-bg .cal-hero-day {
+  color: #FFFFFF !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.5px !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8) !important;
+}
+
+[data-theme="glass"] .cal-hero-sub,
+body.has-custom-bg .cal-hero-sub {
+  color: rgba(255, 255, 255, 0.78) !important;
+  font-weight: 600 !important;
+}
+
+[data-theme="glass"] .cal-hero-today-badge,
+body.has-custom-bg .cal-hero-today-badge {
+  background: rgba(255, 255, 255, 0.14) !important;
+  border: 1px solid rgba(255, 255, 255, 0.35) !important;
+  color: #FFFFFF !important;
+  border-radius: 9999px !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.5px !important;
+  backdrop-filter: blur(8px) !important;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2), inset 0 1px 1px rgba(255, 255, 255, 0.3) !important;
+  transition: all 0.18s ease !important;
+}
+
+[data-theme="glass"] .cal-hero-today-badge:hover,
+body.has-custom-bg .cal-hero-today-badge:hover {
+  background: rgba(255, 255, 255, 0.26) !important;
+  border-color: rgba(255, 255, 255, 0.6) !important;
+  transform: translateY(-1px) scale(1.02) !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3), inset 0 1px 1.5px rgba(255, 255, 255, 0.5) !important;
+}
+
+/* Mini-Calendar Month & Navigation */
+[data-theme="glass"] .mini-cal-month-title,
+body.has-custom-bg .mini-cal-month-title {
+  color: #FFFFFF !important;
+  font-weight: 700 !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8) !important;
+}
+
+[data-theme="glass"] .mini-cal-arrow-btn,
+body.has-custom-bg .mini-cal-arrow-btn {
+  background: rgba(255, 255, 255, 0.12) !important;
+  border: 1px solid rgba(255, 255, 255, 0.25) !important;
+  color: #FFFFFF !important;
+  border-radius: 4px !important;
+  font-weight: 700 !important;
+  transition: all 0.15s ease !important;
+}
+
+[data-theme="glass"] .mini-cal-arrow-btn:hover,
+body.has-custom-bg .mini-cal-arrow-btn:hover {
+  background: rgba(255, 255, 255, 0.25) !important;
+  border-color: rgba(255, 255, 255, 0.5) !important;
+  transform: scale(1.06) !important;
+}
+
+/* Mini-Calendar Segmented Indicator (Dots vs Count) */
+[data-theme="glass"] .mini-cal-segmented-control,
+body.has-custom-bg .mini-cal-segmented-control {
+  background: rgba(0, 0, 0, 0.32) !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  border-radius: 6px !important;
+  padding: 2px !important;
+}
+
+[data-theme="glass"] .mini-cal-segmented-control .seg-btn,
+body.has-custom-bg .mini-cal-segmented-control .seg-btn {
+  background: transparent !important;
+  border: none !important;
+  color: rgba(255, 255, 255, 0.65) !important;
+  font-weight: 600 !important;
+  border-radius: 4px !important;
+  transition: all 0.15s ease !important;
+}
+
+[data-theme="glass"] .mini-cal-segmented-control .seg-btn:hover,
+body.has-custom-bg .mini-cal-segmented-control .seg-btn:hover {
+  color: #FFFFFF !important;
+  background: rgba(255, 255, 255, 0.12) !important;
+}
+
+[data-theme="glass"] .mini-cal-segmented-control .seg-btn.active,
+body.has-custom-bg .mini-cal-segmented-control .seg-btn.active {
+  background: rgba(255, 255, 255, 0.25) !important;
+  border: 1px solid rgba(255, 255, 255, 0.45) !important;
+  color: #FFFFFF !important;
+  font-weight: 700 !important;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25), inset 0 1px 1px rgba(255, 255, 255, 0.35) !important;
+}
+
+/* Mini-Calendar Day Headers */
+[data-theme="glass"] .mini-cal-day-headers span,
+body.has-custom-bg .mini-cal-day-headers span {
+  color: rgba(255, 255, 255, 0.70) !important;
+  font-weight: 700 !important;
+}
+
+/* Mini-Calendar Day Cells */
+[data-theme="glass"] .mini-cal-day-cell,
+body.has-custom-bg .mini-cal-day-cell {
+  color: #FFFFFF !important;
+  font-weight: 600 !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8) !important;
+  border-radius: 4px !important;
+  transition: all 0.15s ease !important;
+}
+
+[data-theme="glass"] .mini-cal-day-cell:hover,
+body.has-custom-bg .mini-cal-day-cell:hover {
+  background: rgba(255, 255, 255, 0.16) !important;
+}
+
+[data-theme="glass"] .mini-cal-day-cell.adjacent-month,
+body.has-custom-bg .mini-cal-day-cell.adjacent-month {
+  color: rgba(255, 255, 255, 0.32) !important;
+  opacity: 0.6 !important;
+}
+
+[data-theme="glass"] .mini-cal-day-cell.is-today,
+body.has-custom-bg .mini-cal-day-cell.is-today {
+  background: rgba(56, 189, 248, 0.22) !important;
+  border: 1.5px solid rgba(56, 189, 248, 0.75) !important;
+  color: #FFFFFF !important;
+  font-weight: 800 !important;
+  box-shadow: 0 0 12px rgba(56, 189, 248, 0.40) !important;
+  border-radius: 5px !important;
+}
+
+[data-theme="glass"] .mini-cal-day-cell.is-today:hover:not(.selected-day),
+body.has-custom-bg .mini-cal-day-cell.is-today:hover:not(.selected-day) {
+  background: rgba(56, 189, 248, 0.32) !important;
+}
+
+[data-theme="glass"] .mini-cal-day-cell.selected-day,
+body.has-custom-bg .mini-cal-day-cell.selected-day {
+  background: rgba(255, 255, 255, 0.30) !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.85) !important;
+  color: #FFFFFF !important;
+  font-weight: 900 !important;
+  box-shadow: 0 0 14px rgba(255, 255, 255, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.5) !important;
+  border-radius: 5px !important;
+}
+
+[data-theme="glass"] .mini-cal-day-cell .cell-count-badge,
+body.has-custom-bg .mini-cal-day-cell .cell-count-badge {
+  background: rgba(255, 255, 255, 0.20) !important;
+  color: #FFFFFF !important;
+  border: 1px solid rgba(255, 255, 255, 0.32) !important;
+}
+
+/* Mini-Calendar Legend */
+[data-theme="glass"] .mini-cal-legend,
+body.has-custom-bg .mini-cal-legend {
+  border-top: 1px solid rgba(255, 255, 255, 0.14) !important;
+  color: rgba(255, 255, 255, 0.75) !important;
+}
+
+[data-theme="glass"] .mini-cal-legend .legend-item,
+body.has-custom-bg .mini-cal-legend .legend-item {
+  color: rgba(255, 255, 255, 0.78) !important;
+  font-weight: 600 !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8) !important;
+}
+
+[data-theme="glass"] .legend-today-btn,
+body.has-custom-bg .legend-today-btn {
+  background: transparent !important;
+  border: none !important;
+  color: #FFFFFF !important;
+  font-weight: 700 !important;
+}
+
+[data-theme="glass"] .rect-today,
+body.has-custom-bg .rect-today {
+  background: rgba(56, 189, 248, 0.85) !important;
+  border: 1px solid rgba(255, 255, 255, 0.6) !important;
+  box-shadow: 0 0 6px rgba(56, 189, 248, 0.6) !important;
+}
+
+/* 3. Course Filter Matrix Card (Follows --glass-tint-op & --glass-blur over transparent rail) */
+[data-theme="glass"] .rail-course-matrix-card,
+body.has-custom-bg .rail-course-matrix-card {
+  background: rgba(15, 23, 42, var(--glass-tint-op, 0.28)) !important;
+  backdrop-filter: blur(var(--glass-blur, 18px)) saturate(160%) !important;
+  -webkit-backdrop-filter: blur(var(--glass-blur, 18px)) saturate(160%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+  border-radius: 10px !important;
+  box-shadow: inset 0 1px 1.5px rgba(255, 255, 255, 0.35), 0 8px 24px rgba(0, 0, 0, 0.25) !important;
+}
+
+[data-theme="glass"] .matrix-header-title,
+body.has-custom-bg .matrix-header-title {
+  color: #FFFFFF !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.5px !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8) !important;
+}
+
+[data-theme="glass"] .matrix-header-badge,
+body.has-custom-bg .matrix-header-badge {
+  background: rgba(255, 255, 255, 0.18) !important;
+  border: 1px solid rgba(255, 255, 255, 0.35) !important;
+  color: #FFFFFF !important;
+  font-weight: 800 !important;
+  border-radius: 9999px !important;
+}
+
+[data-theme="glass"] .matrix-monogram-btn,
+body.has-custom-bg .matrix-monogram-btn,
+body:not(.is-full-tab)[data-theme="glass"] .matrix-monogram-btn,
+body:not(.is-full-tab).has-custom-bg .matrix-monogram-btn {
+  background: rgba(255, 255, 255, 0.10) !important;
+  border: 1px solid rgba(255, 255, 255, 0.22) !important;
+  color: #FFFFFF !important;
+  border-radius: 6px !important;
+  backdrop-filter: blur(8px) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15), inset 0 1px 1px rgba(255, 255, 255, 0.25) !important;
+  transition: all 0.18s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+}
+
+[data-theme="glass"] .matrix-monogram-btn .matrix-btn-text,
+[data-theme="glass"] .matrix-monogram-btn .matrix-btn-code,
+body.has-custom-bg .matrix-monogram-btn .matrix-btn-text,
+body.has-custom-bg .matrix-monogram-btn .matrix-btn-code {
+  color: rgba(255, 255, 255, 0.90) !important;
+  font-weight: 700 !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.7) !important;
+}
+
+[data-theme="glass"] .matrix-monogram-btn:hover:not(.active),
+body.has-custom-bg .matrix-monogram-btn:hover:not(.active),
+body:not(.is-full-tab)[data-theme="glass"] .matrix-monogram-btn:hover:not(.active),
+body:not(.is-full-tab).has-custom-bg .matrix-monogram-btn:hover:not(.active) {
+  background: rgba(255, 255, 255, 0.20) !important;
+  border-color: rgba(255, 255, 255, 0.45) !important;
+  transform: translateY(-1px) scale(1.02) !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25) !important;
+}
+
+[data-theme="glass"] .matrix-monogram-btn.active,
+body.has-custom-bg .matrix-monogram-btn.active,
+body:not(.is-full-tab)[data-theme="glass"] .matrix-monogram-btn.active,
+body:not(.is-full-tab).has-custom-bg .matrix-monogram-btn.active {
+  background: rgba(255, 255, 255, 0.28) !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.85) !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 0 12px rgba(255, 255, 255, 0.35), inset 0 1px 1.5px rgba(255, 255, 255, 0.50) !important;
+  transform: none !important;
+}
+
+[data-theme="glass"] .matrix-monogram-btn.active .matrix-btn-text,
+[data-theme="glass"] .matrix-monogram-btn.active .matrix-btn-code,
+body.has-custom-bg .matrix-monogram-btn.active .matrix-btn-text,
+body.has-custom-bg .matrix-monogram-btn.active .matrix-btn-code {
+  color: #FFFFFF !important;
+  font-weight: 800 !important;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85) !important;
+}
+
+[data-theme="glass"] .matrix-monogram-btn .matrix-btn-count,
+body.has-custom-bg .matrix-monogram-btn .matrix-btn-count {
+  background: rgba(255, 255, 255, 0.16) !important;
+  border: 1px solid rgba(255, 255, 255, 0.25) !important;
+  color: #FFFFFF !important;
+}
+
+[data-theme="glass"] .matrix-monogram-btn.active .matrix-btn-count,
+body.has-custom-bg .matrix-monogram-btn.active .matrix-btn-count {
   background: rgba(255, 255, 255, 0.35) !important;
-  border-color: rgba(255, 255, 255, 0.7) !important;
-  transform: scale(1.02) !important;
+  border-color: rgba(255, 255, 255, 0.6) !important;
+  color: #FFFFFF !important;
+}
+
+/* Sidebar Course Filter Small Dot: Pure White in Glass Mode */
+[data-theme="glass"] .matrix-btn-dot,
+[data-theme="glass"] .matrix-btn-dot.has-urgent,
+[data-theme="glass"] .matrix-btn-dot.has-normal,
+body.has-custom-bg .matrix-btn-dot,
+body.has-custom-bg .matrix-btn-dot.has-urgent,
+body.has-custom-bg .matrix-btn-dot.has-normal,
+[data-theme="glass"] .matrix-monogram-btn.active .matrix-btn-dot,
+body.has-custom-bg .matrix-monogram-btn.active .matrix-btn-dot {
+  background: #FFFFFF !important;
+  box-shadow: 0 0 4px rgba(255, 255, 255, 0.90) !important;
+}
+
+/* 4. Docked Activity Filter Buttons & Badges (Calendar and Courses Rail Mode) */
+[data-theme="glass"] .dock-filter-btn,
+body.has-custom-bg .dock-filter-btn,
+body:not(.is-full-tab)[data-theme="glass"] .dock-filter-btn,
+body:not(.is-full-tab).has-custom-bg .dock-filter-btn,
+body:not(.is-full-tab)[data-theme="glass"] .rail-mode-courses .dock-filter-btn,
+body:not(.is-full-tab).has-custom-bg .rail-mode-courses .dock-filter-btn {
+  background: rgba(255, 255, 255, 0.10) !important;
+  border: 1px solid rgba(255, 255, 255, 0.22) !important;
+  color: rgba(255, 255, 255, 0.70) !important;
+  border-radius: 6px !important;
+  backdrop-filter: blur(8px) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
+  transition: all 0.18s ease !important;
+}
+
+[data-theme="glass"] .dock-filter-btn .icon-svg,
+body.has-custom-bg .dock-filter-btn .icon-svg,
+body:not(.is-full-tab)[data-theme="glass"] .dock-filter-btn .icon-svg,
+body:not(.is-full-tab).has-custom-bg .dock-filter-btn .icon-svg {
+  stroke: rgba(255, 255, 255, 0.85) !important;
+  color: rgba(255, 255, 255, 0.85) !important;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.8)) !important;
+}
+
+[data-theme="glass"] .dock-filter-btn:hover:not(.active),
+body.has-custom-bg .dock-filter-btn:hover:not(.active),
+body:not(.is-full-tab)[data-theme="glass"] .dock-filter-btn:hover:not(.active),
+body:not(.is-full-tab).has-custom-bg .dock-filter-btn:hover:not(.active) {
+  background: rgba(255, 255, 255, 0.20) !important;
+  border-color: rgba(255, 255, 255, 0.45) !important;
+  color: #FFFFFF !important;
+  transform: translateY(-1px) scale(1.03) !important;
+}
+
+/* Docked Filter Buttons Active: Liquid Frosted Glass with Signature Glow */
+[data-theme="glass"] .dock-filter-btn#dock-btn-notice.active,
+body.has-custom-bg .dock-filter-btn#dock-btn-notice.active,
+body:not(.is-full-tab)[data-theme="glass"] .dock-filter-btn#dock-btn-notice.active,
+body:not(.is-full-tab).has-custom-bg .dock-filter-btn#dock-btn-notice.active {
+  background: rgba(14, 165, 233, 0.26) !important;
+  border: 1.5px solid rgba(56, 189, 248, 0.75) !important;
+  box-shadow: 0 0 12px rgba(14, 165, 233, 0.45) !important;
+}
+[data-theme="glass"] .dock-filter-btn#dock-btn-notice.active .icon-svg,
+body.has-custom-bg .dock-filter-btn#dock-btn-notice.active .icon-svg {
+  stroke: #FFFFFF !important;
+  color: #FFFFFF !important;
+  filter: drop-shadow(0 0 5px rgba(56, 189, 248, 0.9)) !important;
+}
+[data-theme="glass"] .dock-filter-btn#dock-btn-notice .dock-badge,
+body.has-custom-bg .dock-filter-btn#dock-btn-notice .dock-badge,
+body:not(.is-full-tab)[data-theme="glass"] .dock-filter-btn#dock-btn-notice .dock-badge,
+body:not(.is-full-tab).has-custom-bg .dock-filter-btn#dock-btn-notice .dock-badge {
+  background: #0284C7 !important;
+  border: 1px solid rgba(255, 255, 255, 0.6) !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3) !important;
+}
+
+[data-theme="glass"] .dock-filter-btn#dock-btn-tutorial.active,
+body.has-custom-bg .dock-filter-btn#dock-btn-tutorial.active,
+body:not(.is-full-tab)[data-theme="glass"] .dock-filter-btn#dock-btn-tutorial.active,
+body:not(.is-full-tab).has-custom-bg .dock-filter-btn#dock-btn-tutorial.active {
+  background: rgba(249, 115, 22, 0.26) !important;
+  border: 1.5px solid rgba(251, 146, 60, 0.75) !important;
+  box-shadow: 0 0 12px rgba(249, 115, 22, 0.45) !important;
+}
+[data-theme="glass"] .dock-filter-btn#dock-btn-tutorial.active .icon-svg,
+body.has-custom-bg .dock-filter-btn#dock-btn-tutorial.active .icon-svg {
+  stroke: #FFFFFF !important;
+  color: #FFFFFF !important;
+  filter: drop-shadow(0 0 5px rgba(251, 146, 60, 0.9)) !important;
+}
+[data-theme="glass"] .dock-filter-btn#dock-btn-tutorial .dock-badge,
+body.has-custom-bg .dock-filter-btn#dock-btn-tutorial .dock-badge,
+body:not(.is-full-tab)[data-theme="glass"] .dock-filter-btn#dock-btn-tutorial .dock-badge,
+body:not(.is-full-tab).has-custom-bg .dock-filter-btn#dock-btn-tutorial .dock-badge {
+  background: #EA580C !important;
+  border: 1px solid rgba(255, 255, 255, 0.6) !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3) !important;
+}
+
+[data-theme="glass"] .dock-filter-btn#dock-btn-test.active,
+body.has-custom-bg .dock-filter-btn#dock-btn-test.active,
+body:not(.is-full-tab)[data-theme="glass"] .dock-filter-btn#dock-btn-test.active,
+body:not(.is-full-tab).has-custom-bg .dock-filter-btn#dock-btn-test.active {
+  background: rgba(139, 92, 246, 0.26) !important;
+  border: 1.5px solid rgba(192, 132, 252, 0.75) !important;
+  box-shadow: 0 0 12px rgba(139, 92, 246, 0.45) !important;
+}
+[data-theme="glass"] .dock-filter-btn#dock-btn-test.active .icon-svg,
+body.has-custom-bg .dock-filter-btn#dock-btn-test.active .icon-svg {
+  stroke: #FFFFFF !important;
+  color: #FFFFFF !important;
+  fill: none !important;
+  filter: drop-shadow(0 0 5px rgba(192, 132, 252, 0.9)) !important;
+}
+[data-theme="glass"] .dock-filter-btn#dock-btn-test.active .icon-svg text,
+[data-theme="glass"] .dock-filter-btn#dock-btn-test.active .icon-svg rect,
+body.has-custom-bg .dock-filter-btn#dock-btn-test.active .icon-svg text,
+body.has-custom-bg .dock-filter-btn#dock-btn-test.active .icon-svg rect {
+  fill: #FFFFFF !important;
+  stroke: #FFFFFF !important;
+}
+[data-theme="glass"] .dock-filter-btn#dock-btn-test .dock-badge,
+body.has-custom-bg .dock-filter-btn#dock-btn-test .dock-badge,
+body:not(.is-full-tab)[data-theme="glass"] .dock-filter-btn#dock-btn-test .dock-badge,
+body:not(.is-full-tab).has-custom-bg .dock-filter-btn#dock-btn-test .dock-badge {
+  background: #7C3AED !important;
+  border: 1px solid rgba(255, 255, 255, 0.6) !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3) !important;
+}
+
+[data-theme="glass"] .dock-filter-btn#dock-btn-attendance.active,
+body.has-custom-bg .dock-filter-btn#dock-btn-attendance.active,
+body:not(.is-full-tab)[data-theme="glass"] .dock-filter-btn#dock-btn-attendance.active,
+body:not(.is-full-tab).has-custom-bg .dock-filter-btn#dock-btn-attendance.active {
+  background: rgba(16, 185, 129, 0.26) !important;
+  border: 1.5px solid rgba(52, 211, 153, 0.75) !important;
+  box-shadow: 0 0 12px rgba(16, 185, 129, 0.45) !important;
+}
+[data-theme="glass"] .dock-filter-btn#dock-btn-attendance.active .icon-svg,
+body.has-custom-bg .dock-filter-btn#dock-btn-attendance.active .icon-svg {
+  fill: #FFFFFF !important;
+  stroke: none !important;
+  filter: drop-shadow(0 0 5px rgba(52, 211, 153, 0.9)) !important;
+}
+[data-theme="glass"] .dock-filter-btn#dock-btn-attendance .dock-badge,
+body.has-custom-bg .dock-filter-btn#dock-btn-attendance .dock-badge,
+body:not(.is-full-tab)[data-theme="glass"] .dock-filter-btn#dock-btn-attendance .dock-badge,
+body:not(.is-full-tab).has-custom-bg .dock-filter-btn#dock-btn-attendance .dock-badge {
+  background: #059669 !important;
+  border: 1px solid rgba(255, 255, 255, 0.6) !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3) !important;
+}
+
+[data-theme="glass"] .rail-docked-filters,
+body.has-custom-bg .rail-docked-filters,
+body:not(.is-full-tab)[data-theme="glass"] .rail-docked-filters,
+body:not(.is-full-tab).has-custom-bg .rail-docked-filters {
+  border-top: 1px solid rgba(255, 255, 255, 0.18) !important;
+}
+
+[data-theme="glass"] .dock-badge,
+body.has-custom-bg .dock-badge,
+body:not(.is-full-tab)[data-theme="glass"] .dock-badge,
+body:not(.is-full-tab).has-custom-bg .dock-badge {
+  border: 1px solid rgba(255, 255, 255, 0.50) !important;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.40) !important;
+}
+
+/* 5. Hero Next / Ongoing Class Card */
+[data-theme="glass"] .hero-next-class-card,
+body.has-custom-bg .hero-next-class-card {
+  background: rgba(15, 23, 42, var(--glass-tint-op, 0.28)) !important;
+  backdrop-filter: blur(var(--glass-blur, 18px)) saturate(160%) !important;
+  -webkit-backdrop-filter: blur(var(--glass-blur, 18px)) saturate(160%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.22) !important;
+  border-radius: 12px !important;
+  box-shadow: inset 0 1px 1.5px rgba(255, 255, 255, 0.40), 0 8px 32px rgba(0, 0, 0, 0.35) !important;
+}
+
+[data-theme="glass"] .hero-status-pill,
+body.has-custom-bg .hero-status-pill {
+  background: rgba(255, 255, 255, 0.16) !important;
+  border: 1px solid rgba(255, 255, 255, 0.35) !important;
+  color: #FFFFFF !important;
+  font-weight: 800 !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8) !important;
+  border-radius: 4px !important;
+}
+
+[data-theme="glass"] .hero-status-pill.is-live,
+body.has-custom-bg .hero-status-pill.is-live {
+  background: rgba(16, 185, 129, 0.28) !important;
+  border: 1px solid rgba(52, 211, 153, 0.75) !important;
+  color: #34D399 !important;
+  box-shadow: 0 0 12px rgba(16, 185, 129, 0.45) !important;
+}
+
+[data-theme="glass"] .hero-course-code,
+body.has-custom-bg .hero-course-code {
+  color: #FFFFFF !important;
+  font-weight: 800 !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8) !important;
+}
+
+[data-theme="glass"] .hero-course-type,
+body.has-custom-bg .hero-course-type {
+  background: rgba(255, 255, 255, 0.18) !important;
+  border: 1px solid rgba(255, 255, 255, 0.35) !important;
+  color: #FFFFFF !important;
+  font-weight: 700 !important;
+  border-radius: 4px !important;
+}
+
+[data-theme="glass"] .hero-course-name,
+body.has-custom-bg .hero-course-name {
+  color: #FFFFFF !important;
+  font-weight: 700 !important;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85) !important;
+  font-size: 13.5px !important;
+}
+
+[data-theme="glass"] .hero-course-meta,
+body.has-custom-bg .hero-course-meta,
+[data-theme="glass"] .hero-course-meta span,
+body.has-custom-bg .hero-course-meta span {
+  color: rgba(255, 255, 255, 0.85) !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.7) !important;
+}
+
+[data-theme="glass"] .hero-meta-sep,
+body.has-custom-bg .hero-meta-sep {
+  color: rgba(255, 255, 255, 0.45) !important;
+}
+
+[data-theme="glass"] .hero-countdown,
+body.has-custom-bg .hero-countdown {
+  color: #38BDF8 !important;
+  font-weight: 700 !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8) !important;
+}
+
+[data-theme="glass"] .btn-hero-take-attendance,
+body.has-custom-bg .btn-hero-take-attendance,
+[data-theme="glass"] #btn-hero-attendance,
+body.has-custom-bg #btn-hero-attendance {
+  background: rgba(255, 255, 255, 0.16) !important;
+  border: 1px solid rgba(255, 255, 255, 0.35) !important;
+  color: #FFFFFF !important;
+  border-radius: 9999px !important;
+  font-weight: 700 !important;
+  backdrop-filter: blur(10px) !important;
+  -webkit-backdrop-filter: blur(10px) !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25), inset 0 1px 1px rgba(255, 255, 255, 0.35) !important;
+  transition: all 0.18s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+}
+
+[data-theme="glass"] .btn-hero-take-attendance:hover,
+body.has-custom-bg .btn-hero-take-attendance:hover,
+[data-theme="glass"] #btn-hero-attendance:hover,
+body.has-custom-bg #btn-hero-attendance:hover {
+  background: rgba(255, 255, 255, 0.28) !important;
+  border-color: rgba(255, 255, 255, 0.65) !important;
+  color: #FFFFFF !important;
+  transform: translateY(-1px) scale(1.02) !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35), inset 0 1px 1.5px rgba(255, 255, 255, 0.5) !important;
+}
+
+[data-theme="glass"] .btn-hero-take-attendance .icon-svg,
+body.has-custom-bg .btn-hero-take-attendance .icon-svg,
+[data-theme="glass"] #btn-hero-attendance .icon-svg,
+body.has-custom-bg #btn-hero-attendance .icon-svg {
+  stroke: #FFFFFF !important;
+  color: #FFFFFF !important;
+}
+
+[data-theme="glass"] .hero-next-class-card.is-collapsed,
+body.has-custom-bg .hero-next-class-card.is-collapsed {
+  padding: 6px 12px !important;
+}
+
+[data-theme="glass"] .btn-hero-collapse,
+body.has-custom-bg .btn-hero-collapse {
+  background: rgba(255, 255, 255, 0.14) !important;
+  border: 1px solid rgba(255, 255, 255, 0.32) !important;
+  color: #FFFFFF !important;
+  border-radius: 7px !important;
+  backdrop-filter: blur(10px) !important;
+  -webkit-backdrop-filter: blur(10px) !important;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.22), inset 0 1px 1px rgba(255, 255, 255, 0.30) !important;
+}
+
+[data-theme="glass"] .btn-hero-collapse:hover,
+body.has-custom-bg .btn-hero-collapse:hover {
+  background: rgba(255, 255, 255, 0.28) !important;
+  border-color: rgba(255, 255, 255, 0.65) !important;
+  color: #FFFFFF !important;
+  transform: translateY(-1px) scale(1.04) !important;
+}
+
+[data-theme="glass"] .btn-hero-collapse .icon-svg,
+body.has-custom-bg .btn-hero-collapse .icon-svg {
+  stroke: #FFFFFF !important;
+  color: #FFFFFF !important;
+}
+
+/* 6. Focused Scope Bar */
+[data-theme="glass"] .popup-focused-scope-bar,
+body.has-custom-bg .popup-focused-scope-bar {
+  background: rgba(15, 23, 42, var(--glass-tint-op, 0.28)) !important;
+  backdrop-filter: blur(var(--glass-blur, 18px)) saturate(160%) !important;
+  -webkit-backdrop-filter: blur(var(--glass-blur, 18px)) saturate(160%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.20) !important;
+  border-radius: 10px !important;
+  box-shadow: inset 0 1px 1.5px rgba(255, 255, 255, 0.35), 0 6px 20px rgba(0, 0, 0, 0.25) !important;
+}
+
+[data-theme="glass"] .scope-bar-breadcrumb,
+body.has-custom-bg .scope-bar-breadcrumb {
+  color: rgba(255, 255, 255, 0.75) !important;
+}
+
+[data-theme="glass"] .scope-crumb-label,
+body.has-custom-bg .scope-crumb-label {
+  color: rgba(255, 255, 255, 0.70) !important;
+  font-weight: 700 !important;
+}
+
+[data-theme="glass"] .scope-crumb-code,
+body.has-custom-bg .scope-crumb-code {
+  color: #FFFFFF !important;
+  font-weight: 800 !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8) !important;
+}
+
+[data-theme="glass"] .scope-crumb-occ,
+body.has-custom-bg .scope-crumb-occ {
+  background: rgba(255, 255, 255, 0.18) !important;
+  border: 1px solid rgba(255, 255, 255, 0.32) !important;
+  color: #FFFFFF !important;
+  border-radius: 4px !important;
+}
+
+[data-theme="glass"] .popup-focused-scope-name,
+body.has-custom-bg .popup-focused-scope-name {
+  color: #FFFFFF !important;
+  font-weight: 800 !important;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85) !important;
+}
+
+/* 7. Active Date Filter Bar in Right Stream */
+[data-theme="glass"] .popup-date-filter-bar,
+body.has-custom-bg .popup-date-filter-bar {
+  background: rgba(15, 23, 42, var(--glass-tint-op, 0.28)) !important;
+  backdrop-filter: blur(var(--glass-blur, 18px)) saturate(160%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.20) !important;
+  border-radius: 8px !important;
+  color: #FFFFFF !important;
+  box-shadow: inset 0 1px 1.5px rgba(255, 255, 255, 0.35), 0 4px 16px rgba(0, 0, 0, 0.25) !important;
+}
+
+[data-theme="glass"] .date-filter-label,
+body.has-custom-bg .date-filter-label {
+  color: #FFFFFF !important;
+  font-weight: 700 !important;
+}
+
+[data-theme="glass"] .date-filter-bullet,
+body.has-custom-bg .date-filter-bullet {
+  color: #38BDF8 !important;
+}
+
+[data-theme="glass"] .date-filter-reset-link,
+body.has-custom-bg .date-filter-reset-link {
+  color: #38BDF8 !important;
+  font-weight: 700 !important;
+  text-decoration: none !important;
+  border-bottom: 1px dashed rgba(56, 189, 248, 0.6) !important;
+}
+
+/* 8. Tactical First-Letter Course Monograms in Collapsed Courses Mode (40x40 Separated Glass Squares) */
+[data-theme="glass"] .rail-monogram-btn,
+body.has-custom-bg .rail-monogram-btn,
+body[data-theme="glass"] .rail-monogram-btn,
+body:not(.is-full-tab)[data-theme="glass"] .rail-monogram-btn,
+body:not(.is-full-tab).has-custom-bg .rail-monogram-btn,
+body:not(.is-full-tab)[data-theme="glass"] .rail-mode-courses .rail-monogram-btn,
+body:not(.is-full-tab).has-custom-bg .rail-mode-courses .rail-monogram-btn {
+  width: 40px !important;
+  height: 40px !important;
+  min-width: 40px !important;
+  min-height: 40px !important;
+  padding: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-shrink: 0 !important;
+  box-sizing: border-box !important;
+  position: relative !important;
+  cursor: pointer !important;
+  font-family: var(--font-mono, 'JetBrains Mono', monospace) !important;
+  font-size: 11.5px !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.02em !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85) !important;
+  background: rgba(15, 23, 42, var(--glass-tint-op, 0.36)) !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.28) !important;
+  color: #FFFFFF !important;
+  border-radius: 8px !important;
+  backdrop-filter: blur(10px) saturate(160%) !important;
+  -webkit-backdrop-filter: blur(10px) saturate(160%) !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.24), inset 0 1px 1px rgba(255, 255, 255, 0.28) !important;
+  transition: all 0.16s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+}
+
+[data-theme="glass"] .rail-monogram-btn:hover:not(.active),
+body.has-custom-bg .rail-monogram-btn:hover:not(.active),
+body[data-theme="glass"] .rail-monogram-btn:hover:not(.active),
+body:not(.is-full-tab)[data-theme="glass"] .rail-monogram-btn:hover:not(.active),
+body:not(.is-full-tab).has-custom-bg .rail-monogram-btn:hover:not(.active),
+body:not(.is-full-tab)[data-theme="glass"] .rail-mode-courses .rail-monogram-btn:hover:not(.active),
+body:not(.is-full-tab).has-custom-bg .rail-mode-courses .rail-monogram-btn:hover:not(.active) {
+  background: rgba(255, 255, 255, 0.20) !important;
+  border-color: rgba(255, 255, 255, 0.58) !important;
+  color: #FFFFFF !important;
+  transform: translateY(-1px) !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.32), inset 0 1px 1.5px rgba(255, 255, 255, 0.45) !important;
+}
+
+[data-theme="glass"] .rail-monogram-btn.active,
+body.has-custom-bg .rail-monogram-btn.active,
+body[data-theme="glass"] .rail-monogram-btn.active,
+body:not(.is-full-tab)[data-theme="glass"] .rail-monogram-btn.active,
+body:not(.is-full-tab).has-custom-bg .rail-monogram-btn.active,
+body:not(.is-full-tab)[data-theme="glass"] .rail-mode-courses .rail-monogram-btn.active,
+body:not(.is-full-tab).has-custom-bg .rail-mode-courses .rail-monogram-btn.active {
+  background: rgba(255, 255, 255, 0.30) !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.92) !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 0 14px rgba(255, 255, 255, 0.42), inset 0 1px 1.5px rgba(255, 255, 255, 0.70) !important;
+  backdrop-filter: blur(12px) saturate(170%) !important;
+  -webkit-backdrop-filter: blur(12px) saturate(170%) !important;
+  transform: none !important;
+}
+
+/* 9. Progress Card inside Activities */
+[data-theme="glass"] .activities-progress-card,
+body.has-custom-bg .activities-progress-card {
+  background: rgba(15, 23, 42, var(--glass-tint-op, 0.28)) !important;
+  backdrop-filter: blur(var(--glass-blur, 18px)) saturate(160%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.20) !important;
+  border-radius: 10px !important;
+  color: #FFFFFF !important;
 }

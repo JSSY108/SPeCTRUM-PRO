@@ -25,17 +25,19 @@ body.has-custom-bg .timetable-scaler {
 [data-theme="glass"] .timetable-vertical-grid,
 body.has-custom-bg .timetable-grid,
 body.has-custom-bg .timetable-vertical-grid {
+  row-gap: 0 !important;
   background: transparent !important;
-  border: none !important;
-  box-shadow: none !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.28) !important;
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
-  overflow: visible !important;
+  overflow: hidden !important;
 }
 
 [data-theme="glass"] .timetable-grid > .tt-empty-state,
 body.has-custom-bg .timetable-grid > .tt-empty-state {
-  background: rgba(15, 23, 42, var(--glass-card-op, 0.28)) !important;
+  background: rgba(15, 23, 42, var(--glass-tint-op, 0.28)) !important;
   border: 1px solid rgba(255, 255, 255, 0.18) !important;
   backdrop-filter: blur(var(--glass-blur, 18px)) saturate(160%) !important;
   -webkit-backdrop-filter: blur(var(--glass-blur, 18px)) saturate(160%) !important;
@@ -48,28 +50,84 @@ body.has-custom-bg .timetable-grid > .tt-empty-state {
 body.has-custom-bg .tt-header-cell,
 body.has-custom-bg .tt-corner-cell,
 body.has-custom-bg .tt-day-header-cell {
-  background: rgba(15, 23, 42, 0.32) !important;
-  border-color: rgba(255, 255, 255, 0.14) !important;
+  background: rgba(15, 23, 42, var(--glass-tint-op, 0.28)) !important;
+  border-top: none !important;
+  border-right: none !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.16) !important;
+  border-left: 1px solid rgba(255, 255, 255, 0.14) !important;
+  border-radius: 0 !important;
   backdrop-filter: blur(var(--glass-blur, 18px)) saturate(160%) !important;
   -webkit-backdrop-filter: blur(var(--glass-blur, 18px)) saturate(160%) !important;
+}
+
+[data-theme="glass"] .tt-corner-cell,
+body.has-custom-bg .tt-corner-cell {
+  border-left: none !important;
+  border-radius: 11px 0 0 0 !important;
+}
+
+[data-theme="glass"] .tt-day-header-cell.is-last-day,
+body.has-custom-bg .tt-day-header-cell.is-last-day {
+  border-radius: 0 11px 0 0 !important;
 }
 
 [data-theme="glass"] .tt-day-column,
 body.has-custom-bg .tt-day-column {
-  background: rgba(15, 23, 42, 0.32) !important;
-  border-color: rgba(255, 255, 255, 0.14) !important;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14) !important;
+  position: relative !important;
+  background: transparent !important;
+  border-top: none !important;
+  border-right: none !important;
+  border-bottom: none !important;
+  border-left: 1px solid rgba(255, 255, 255, 0.14) !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+[data-theme="glass"] .tt-day-column.is-last-day,
+body.has-custom-bg .tt-day-column.is-last-day {
+  border-right: none !important;
+  border-radius: 0 0 11px 0 !important;
+}
+
+/* Punch-out glass layer: full frosted day-column card outside class cards,
+   with exact rounded cutouts behind each .tt-session-card so blur & tint never stack. */
+[data-theme="glass"] .tt-day-column::before,
+body.has-custom-bg .tt-day-column::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: rgba(15, 23, 42, var(--glass-tint-op, 0.28));
+  box-shadow: none;
+  backdrop-filter: blur(var(--glass-blur, 18px)) saturate(160%);
+  -webkit-backdrop-filter: blur(var(--glass-blur, 18px)) saturate(160%);
+  clip-path: var(--tt-col-cutout, none);
+  -webkit-clip-path: var(--tt-col-cutout, none);
+}
+
+/* Left time track carries the same frosted glass backing as the day columns for readability */
+[data-theme="glass"] .tt-time-track,
+body.has-custom-bg .tt-time-track {
+  background: rgba(15, 23, 42, var(--glass-tint-op, 0.28)) !important;
+  border: none !important;
+  border-radius: 0 0 0 11px !important;
   backdrop-filter: blur(var(--glass-blur, 18px)) saturate(160%) !important;
   -webkit-backdrop-filter: blur(var(--glass-blur, 18px)) saturate(160%) !important;
 }
 
-/* The time labels float on the wallpaper, no box behind them */
-[data-theme="glass"] .tt-time-track,
 [data-theme="glass"] .tt-time-cell,
-body.has-custom-bg .tt-time-track,
 body.has-custom-bg .tt-time-cell {
   background: transparent !important;
-  border-color: transparent !important;
+  border: none !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12) !important;
+  padding: 6px 10px 0 0 !important;
+}
+
+[data-theme="glass"] .tt-time-cell:last-child,
+body.has-custom-bg .tt-time-cell:last-child {
+  border-bottom: none !important;
 }
 
 /* Corner Cell Typography (TIME MYT / UTC+8) */
@@ -92,9 +150,10 @@ body.has-custom-bg .tt-corner-label {
   font-weight: 700 !important;
 }
 
-/* Time labels (08:00, 09:00, 10:00, etc.) */
+/* Time labels (08:00, 09:00, 10:00, etc.) sit cleanly inside each row */
 [data-theme="glass"] .tt-time-text,
 body.has-custom-bg .tt-time-text {
+  transform: none !important;
   color: #FFFFFF !important;
   font-weight: 700 !important;
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85) !important;
@@ -123,30 +182,38 @@ body.has-custom-bg .tt-today-indicator {
   filter: drop-shadow(0 0 6px #38BDF8) !important;
 }
 
-/* Hour lines inside the day columns */
+/* Both horizontal hour lines and vertical column dividers (matching original layout) */
 [data-theme="glass"] .tt-grid-hour-line,
 body.has-custom-bg .tt-grid-hour-line {
+  position: relative !important;
+  z-index: 1 !important;
   background: transparent !important;
-  border-color: rgba(255, 255, 255, 0.12) !important;
+  border: none !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12) !important;
 }
 
-/* 6.3 SESSION CARDS keep the shared pastel; only the live tracker is themed here */
+[data-theme="glass"] .tt-grid-hour-line:last-of-type,
+body.has-custom-bg .tt-grid-hour-line:last-of-type {
+  border-bottom: none !important;
+}
+
+/* 6.3 Live time tracker (red glow) */
 [data-theme="glass"] .tt-tracker-line,
 body.has-custom-bg .tt-tracker-line {
-  background: #38BDF8 !important;
-  box-shadow: 0 0 10px #38BDF8 !important;
+  background: #EF4444 !important;
+  box-shadow: 0 0 10px rgba(239, 68, 68, 0.85) !important;
 }
 
 [data-theme="glass"] .tt-tracker-pulse-dot,
 body.has-custom-bg .tt-tracker-pulse-dot {
-  background: #38BDF8 !important;
-  box-shadow: 0 0 12px #38BDF8 !important;
+  background: #EF4444 !important;
+  box-shadow: 0 0 12px rgba(239, 68, 68, 0.95) !important;
 }
 
 [data-theme="glass"] .tt-tracker-badge,
 body.has-custom-bg .tt-tracker-badge {
   background: rgba(15, 23, 42, 0.88) !important;
-  border: 1px solid rgba(56, 189, 248, 0.7) !important;
+  border: 1px solid rgba(248, 113, 113, 0.80) !important;
   color: #FFFFFF !important;
   font-weight: 800 !important;
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85) !important;
@@ -190,11 +257,11 @@ body.has-custom-bg .timetable-term-badge {
 /* Period banner (break, revision, exams, iFest) */
 [data-theme="glass"] .tt-period-banner,
 body.has-custom-bg .tt-period-banner {
-  background: rgba(255, 255, 255, 0.14) !important;
-  border: 1px solid rgba(255, 255, 255, 0.28) !important;
-  backdrop-filter: blur(10px) !important;
-  -webkit-backdrop-filter: blur(10px) !important;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2), inset 0 1px 1px rgba(255, 255, 255, 0.3) !important;
+  background: rgba(15, 23, 42, var(--glass-tint-op, 0.28)) !important;
+  border: 1px solid rgba(255, 255, 255, 0.24) !important;
+  backdrop-filter: blur(var(--glass-blur, 16px)) saturate(160%) !important;
+  -webkit-backdrop-filter: blur(var(--glass-blur, 16px)) saturate(160%) !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22), inset 0 1px 1px rgba(255, 255, 255, 0.28) !important;
 }
 
 [data-theme="glass"] .tt-term-label,
@@ -385,4 +452,186 @@ body.has-custom-bg .ics-btn-delete:hover {
   vertical-align: -1.5px;
   margin-right: 3px;
   flex-shrink: 0;
+}
+
+/* TimeEdit source pill, connect/sign-in card & per-course note */
+[data-theme="glass"] .tt-source-pill,
+body.has-custom-bg .tt-source-pill {
+  background: rgba(255, 255, 255, 0.14) !important;
+  border: 1px solid rgba(255, 255, 255, 0.28) !important;
+  color: #FFFFFF !important;
+  backdrop-filter: blur(var(--glass-blur, 12px)) saturate(160%) !important;
+  -webkit-backdrop-filter: blur(var(--glass-blur, 12px)) saturate(160%) !important;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2), inset 0 1px 1px rgba(255, 255, 255, 0.3) !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85) !important;
+}
+
+[data-theme="glass"] .tt-source-pill:hover,
+body.has-custom-bg .tt-source-pill:hover {
+  background: rgba(255, 255, 255, 0.24) !important;
+  border-color: rgba(255, 255, 255, 0.48) !important;
+}
+
+[data-theme="glass"] .tt-source-refresh,
+body.has-custom-bg .tt-source-refresh {
+  color: rgba(255, 255, 255, 0.9) !important;
+}
+
+[data-theme="glass"] .tt-timeedit-card,
+body.has-custom-bg .tt-timeedit-card {
+  background: rgba(15, 23, 42, var(--glass-tint-op, 0.28)) !important;
+  border: 1px solid rgba(255, 255, 255, 0.24) !important;
+  backdrop-filter: blur(var(--glass-blur, 16px)) saturate(160%) !important;
+  -webkit-backdrop-filter: blur(var(--glass-blur, 16px)) saturate(160%) !important;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.24), inset 0 1px 1px rgba(255, 255, 255, 0.28) !important;
+}
+
+[data-theme="glass"] .tt-timeedit-card .tt-te-icon,
+body.has-custom-bg .tt-timeedit-card .tt-te-icon {
+  background: rgba(255, 255, 255, 0.14) !important;
+  border: 1px solid rgba(255, 255, 255, 0.24) !important;
+  color: #FFFFFF !important;
+}
+
+[data-theme="glass"] .tt-timeedit-card .tt-te-btn-secondary,
+body.has-custom-bg .tt-timeedit-card .tt-te-btn-secondary {
+  background: rgba(255, 255, 255, 0.14) !important;
+  border: 1px solid rgba(255, 255, 255, 0.32) !important;
+  color: #FFFFFF !important;
+}
+
+[data-theme="glass"] .tt-timeedit-card .tt-te-btn-secondary:hover,
+body.has-custom-bg .tt-timeedit-card .tt-te-btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.24) !important;
+  border-color: rgba(255, 255, 255, 0.52) !important;
+}
+
+[data-theme="glass"] .tt-timeedit-card .tt-te-dismiss,
+body.has-custom-bg .tt-timeedit-card .tt-te-dismiss {
+  color: rgba(255, 255, 255, 0.8) !important;
+}
+
+[data-theme="glass"] .tt-timeedit-card .tt-te-dismiss:hover,
+body.has-custom-bg .tt-timeedit-card .tt-te-dismiss:hover {
+  background: rgba(255, 255, 255, 0.16) !important;
+  color: #FFFFFF !important;
+}
+
+[data-theme="glass"] .tt-timeedit-card .tt-te-title,
+[data-theme="glass"] .tt-timeedit-card .tt-te-sub,
+[data-theme="glass"] .tt-timeedit-note,
+body.has-custom-bg .tt-timeedit-card .tt-te-title,
+body.has-custom-bg .tt-timeedit-card .tt-te-sub,
+body.has-custom-bg .tt-timeedit-note {
+  color: #FFFFFF !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85) !important;
+}
+
+/* ==========================================================================
+   Timetable Session Cards: Per-Course Color Distinction + Liquid Glass Backlight
+   Reuses .tt-color-0..7 hue assignment from 18-timetable.css with translucent
+   frosted glass, top-left radial backlight, same-hue edge rim & Tuner sync.
+   ========================================================================== */
+[data-theme="glass"] .tt-session-card.tt-color-0,
+body.has-custom-bg .tt-session-card.tt-color-0 { --tt-glow: 207, 95, 63; }   /* Coral / Terracotta */
+[data-theme="glass"] .tt-session-card.tt-color-1,
+body.has-custom-bg .tt-session-card.tt-color-1 { --tt-glow: 91, 167, 119; }  /* Emerald / Sage */
+[data-theme="glass"] .tt-session-card.tt-color-2,
+body.has-custom-bg .tt-session-card.tt-color-2 { --tt-glow: 158, 102, 198; } /* Violet / Lavender */
+[data-theme="glass"] .tt-session-card.tt-color-3,
+body.has-custom-bg .tt-session-card.tt-color-3 { --tt-glow: 224, 122, 138; } /* Rose / Blush */
+[data-theme="glass"] .tt-session-card.tt-color-4,
+body.has-custom-bg .tt-session-card.tt-color-4 { --tt-glow: 160, 174, 192; } /* Cool Silver / Slate */
+[data-theme="glass"] .tt-session-card.tt-color-5,
+body.has-custom-bg .tt-session-card.tt-color-5 { --tt-glow: 79, 146, 224; }  /* Sky Blue */
+[data-theme="glass"] .tt-session-card.tt-color-6,
+body.has-custom-bg .tt-session-card.tt-color-6 { --tt-glow: 224, 170, 56; }  /* Amber / Gold */
+[data-theme="glass"] .tt-session-card.tt-color-7,
+body.has-custom-bg .tt-session-card.tt-color-7 { --tt-glow: 56, 178, 172; }  /* Teal / Cyan */
+
+[data-theme="glass"] .tt-session-card,
+body.has-custom-bg .tt-session-card {
+  --tt-glow: 148, 163, 184;
+  --ct: #FFFFFF;
+  --cs: rgba(241, 245, 249, 0.88);
+  color: #FFFFFF !important;
+  background:
+    radial-gradient(
+      ellipse var(--glass-backlight-size, 340px) 220px at 0% 0%,
+      rgba(var(--tt-glow), var(--glass-backlight-op, 0.24)) 0%,
+      rgba(var(--tt-glow), calc(var(--glass-backlight-op, 0.24) * 0.35)) 50%,
+      transparent 100%
+    ),
+    rgba(15, 23, 42, var(--glass-tint-op, 0.28)) !important;
+  backdrop-filter: blur(var(--glass-blur, 18px)) saturate(160%) !important;
+  -webkit-backdrop-filter: blur(var(--glass-blur, 18px)) saturate(160%) !important;
+  border: 1px solid rgba(var(--tt-glow), 0.52) !important;
+  box-shadow:
+    inset 0 1px 1.5px rgba(255, 255, 255, 0.50),
+    0 8px 32px rgba(0, 0, 0, 0.28),
+    0 0 20px -4px rgba(var(--tt-glow), calc(var(--glass-backlight-op, 0.24) * 1.15)) !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.55);
+  transition: box-shadow 0.18s ease, border-color 0.18s ease, background 0.18s ease, filter 0.18s ease;
+}
+
+[data-theme="glass"] .tt-session-card:hover,
+body.has-custom-bg .tt-session-card:hover {
+  filter: none !important;
+  border-color: rgba(var(--tt-glow), 0.82) !important;
+  background:
+    radial-gradient(
+      ellipse calc(var(--glass-backlight-size, 340px) + 20px) 240px at 0% 0%,
+      rgba(var(--tt-glow), calc(var(--glass-backlight-op, 0.24) + 0.10)) 0%,
+      rgba(var(--tt-glow), calc(var(--glass-backlight-op, 0.24) * 0.50)) 55%,
+      transparent 100%
+    ),
+    rgba(15, 23, 42, calc(var(--glass-tint-op, 0.28) + 0.08)) !important;
+  box-shadow:
+    inset 0 1px 1.5px rgba(255, 255, 255, 0.72),
+    0 12px 36px rgba(0, 0, 0, 0.35),
+    0 0 26px -2px rgba(var(--tt-glow), calc(var(--glass-backlight-op, 0.24) * 1.5)) !important;
+}
+
+[data-theme="glass"] .tt-session-card .tt-code,
+[data-theme="glass"] .tt-session-card .tt-code-dot,
+[data-theme="glass"] .tt-session-card .tt-code-acronym,
+[data-theme="glass"] .tt-session-card .tt-card-title,
+body.has-custom-bg .tt-session-card .tt-code,
+body.has-custom-bg .tt-session-card .tt-code-dot,
+body.has-custom-bg .tt-session-card .tt-code-acronym,
+body.has-custom-bg .tt-session-card .tt-card-title {
+  color: #FFFFFF !important;
+}
+
+[data-theme="glass"] .tt-session-card .tt-type-tag,
+body.has-custom-bg .tt-session-card .tt-type-tag {
+  color: #FFFFFF !important;
+  background: rgba(var(--tt-glow), 0.24) !important;
+  border: 1px solid rgba(var(--tt-glow), 0.68) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.45);
+}
+
+[data-theme="glass"] .tt-session-card .tt-time-range,
+[data-theme="glass"] .tt-session-card .tt-venue-text,
+[data-theme="glass"] .tt-session-card .tt-occ-text,
+[data-theme="glass"] .tt-session-card .tt-card-meta,
+[data-theme="glass"] .tt-session-card .tt-venue-icon,
+body.has-custom-bg .tt-session-card .tt-time-range,
+body.has-custom-bg .tt-session-card .tt-venue-text,
+body.has-custom-bg .tt-session-card .tt-occ-text,
+body.has-custom-bg .tt-session-card .tt-card-meta,
+body.has-custom-bg .tt-session-card .tt-venue-icon {
+  color: rgba(241, 245, 249, 0.90) !important;
+  stroke: rgba(241, 245, 249, 0.90) !important;
+}
+
+[data-theme="glass"] .tt-session-card.is-live-session,
+body.has-custom-bg .tt-session-card.is-live-session {
+  border-color: rgba(var(--tt-glow), 0.96) !important;
+  box-shadow:
+    inset 0 1px 2px rgba(255, 255, 255, 0.50),
+    inset 0 0 24px rgba(var(--tt-glow), 0.34),
+    0 8px 24px rgba(0, 0, 0, 0.38),
+    0 0 30px 0 rgba(var(--tt-glow), 0.55) !important;
 }

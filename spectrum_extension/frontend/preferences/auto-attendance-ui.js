@@ -39,7 +39,7 @@
   function renderNextCheckLabel() {
     const el = document.getElementById('pref-next-check-label');
     if (!el) return;
-    const enabled = chkAutoAttendance ? chkAutoAttendance.checked : true;
+    const enabled = chkAutoAttendance ? chkAutoAttendance.checked : false;
     if (!enabled) {
       el.textContent = t('settings', 'nextCheckPaused');
       return;

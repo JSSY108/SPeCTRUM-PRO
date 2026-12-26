@@ -878,8 +878,8 @@
           ? '📅 该时段暂无活动或安排。'
           : ((currentLang === 'bm') ? '📅 Tiada aktiviti dijadualkan dalam tempoh ini.' : '📅 No events or activities scheduled in this period.');
         timelineTrack.innerHTML = `
-          <div style="padding: 32px; color: var(--text-muted); font-size: 13px; text-align: center; width: 100%;">
-            ${noEvText}
+          <div class="popup-empty-card" style="width: 100%;">
+            <p class="popup-empty-title" style="margin-bottom:0;">${noEvText}</p>
           </div>
         `;
       } else {
@@ -1303,9 +1303,9 @@
 
     if (filtered.length === 0) {
       announcementsListEl.innerHTML = `
-        <div style="text-align:center;padding:32px 16px;color:var(--text-muted);">
-          <p style="font-size:14px;margin-bottom:6px;">📢 No announcements found</p>
-          <p style="font-size:11.5px;">Click "Refresh" to fetch latest posts from your course forums.</p>
+        <div class="popup-empty-card">
+          <p class="popup-empty-title">📢 No announcements found</p>
+          <p class="popup-empty-sub">Click "Refresh" to fetch latest posts from your course forums.</p>
         </div>
       `;
       return;
@@ -1424,9 +1424,9 @@
 
     if (filtered.length === 0) {
       assignmentsListEl.innerHTML = `
-        <div style="text-align:center;padding:32px 16px;color:var(--text-muted);">
-          <p style="font-size:14px;margin-bottom:6px;">✨ No assignments match your filter</p>
-          <p style="font-size:11.5px;">All caught up or click "Refresh" to update.</p>
+        <div class="popup-empty-card">
+          <p class="popup-empty-title">✨ No assignments match your filter</p>
+          <p class="popup-empty-sub">All caught up or click "Refresh" to update.</p>
           ${restoreBarHtml}
         </div>
       `;

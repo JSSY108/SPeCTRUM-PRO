@@ -268,7 +268,7 @@ describe('submitting from the Due page', { concurrency: 4 }, () => {
 
   test('C3 calendar row: Submit opens the Due card, the arrow goes to SPeCTRUM', async (t) => {
     const { page, moodle } = await open(t, { query: '?mode=full&view=calendar' });
-    await page.click('#calendar-section .cm-cell[data-date-key="2026-10-14"]');
+    // Today's panel is open on load; clicking the selected day would close it.
     const line = page.locator(`#cal-detail-sidebar .cm-row[data-assign-id="${A}"]`);
     const ext = line.locator('a.cm-ext');
     assert.equal(await ext.getAttribute('href'), A_PAGE);

@@ -4,6 +4,7 @@
 // nothing here throws to the caller.
 const TimeEditFetcher = (() => {
   const ORIGIN = 'https://cloud.timeedit.net/*';
+  const WWW_ORIGIN = 'https://www.timeedit.net/*';
   const BASE = 'https://cloud.timeedit.net/my_um/web/students/';
   const TIMEOUT_MS = 10000;
   const CONCURRENCY = 3;
@@ -314,7 +315,8 @@ const TimeEditFetcher = (() => {
         previous &&
         typeof previous.fetchedAt === 'number' &&
         Date.now() - previous.fetchedAt < (previous.partial ? RETRY_MS : MAX_AGE_MS) &&
-        previous.courseKey === key
+        previous.courseKey === key &&
+        (!lastStatus || lastStatus.status === 'ok')
       ) {
         return false;
       }
@@ -389,5 +391,5 @@ const TimeEditFetcher = (() => {
     return inFlight;
   }
 
-  return { ORIGIN, hasPermission, fetchTimetable, refreshIfDue, courseKey, currentOcc };
+  return { ORIGIN, WWW_ORIGIN, BASE, hasPermission, fetchTimetable, refreshIfDue, courseKey, currentOcc };
 })();

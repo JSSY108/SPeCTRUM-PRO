@@ -1,3 +1,5 @@
+importScripts('timeedit-reconnect.js');
+importScripts('work-check-runner.js');
 // SPeCTRUM Pro Background Service Worker (Manifest V3)
 // Handles deadline-driven background auto-attendance checks and desktop notifications
 
@@ -23,29 +25,6 @@ const MAX_ATTEMPTS_PER_SESSION = 8;
 const MAX_SLEEP_MINUTES = 720;          // upper bound on any single sleep (see note below)
 const MIN_SLEEP_SECONDS = 30;           // never arm an alarm in the past
 
-// Background work check: while the popup is closed, look for new assignments and quizzes.
-const WORK_CHECK_ALARM = 'spectrum_work_check';
-const WORK_CHECK_DEFAULT_MINUTES = 180;
-const WORK_CHECK_INTERVALS = [60, 120, 180, 360];
-const WORK_CHECK_RECENT_SYNC_MS = 30 * 60000;   // a popup sync this recent already covers it
-const WORK_CHECK_TIMEOUT_MS = 3 * 60000;
-const WORK_CHECK_KNOWN_CAP = 3000;
-const WORK_CHECK_NEW_CAP = 20;
-const WORK_CHECK_DEFAULTS = {
-  backgroundWorkCheckEnabled: true,
-  backgroundWorkCheckInterval: WORK_CHECK_DEFAULT_MINUTES,
-  workCheckCourses: [],
-  workCheckState: {},
-  cachedAssignments: [],
-  lastActivitiesSyncAt: 0,
-  courseOccs: {},
-  courseOccGuessed: {}
-};
-// Not an assessment: course material that happens to sit in an assign/quiz-like row.
-// Keep in sync with isNonAssessmentItem (frontend/activities/card-views.js).
-const WORK_CHECK_NON_ASSESSMENT = /\b(?:sketchpad|example of|query example|recursive query|ted intros|effective openings|good\/bad examples|skills survey|sample code|proforma|reading list)\b/i;
-let workCheckRunning = false;
-
 // MAX_SLEEP_MINUTES doubles as the "discovery" cadence: even when the cache
 // knows about a class three days out, we still wake at least twice a day and
 // run a full scan, so sessions created after the last sync get picked up.
@@ -55,13 +34,15 @@ async function appendBackgroundLog(category, message, details = null) {
   const now = new Date();
   const timeStr = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
   const dateStr = now.toISOString().slice(0, 10);
+  // Session keys must never reach the stored log or the console.
+  const redact = (s) => String(s).replace(/((?:sesskey|qrpass|studentpassword)["']?\s*[=:]\s*["']?)[^&"'\s,}]+/gi, '$1***');
   const entry = {
     ts: Date.now(),
     timeStr,
     dateStr,
     category,
-    message,
-    details: details ? (typeof details === 'object' ? JSON.stringify(details) : String(details)) : ''
+    message: redact(message),
+    details: details ? redact(typeof details === 'object' ? JSON.stringify(details) : details) : ''
   };
 
   try {
@@ -73,19 +54,38 @@ async function appendBackgroundLog(category, message, details = null) {
   } catch (e) {
     console.warn('[SPeCTRUM Pro Background] Log write warning:', e);
   }
-  console.log(`[SPeCTRUM Pro Background] [${category}] ${message}`, details || '');
+  console.log(`[SPeCTRUM Pro Background] [${category}] ${entry.message}`, entry.details);
 }
 
+
+// A missing value on update or browser start can only come from an install made
+// before auto-attendance became off by default, when missing meant on.
+async function autoAttendanceFillMissing(isNewInstall) {
+  for (let attempt = 1; attempt <= 2; attempt++) {
+    try {
+      const stored = await chrome.storage.local.get(['autoAttendanceEnabled', 'privacyConsentAccepted']);
+      if (typeof stored.autoAttendanceEnabled === 'boolean') return;
+      // 'install' can be reported while stored data survived; accepted consent means an existing user.
+      const off = isNewInstall && stored.privacyConsentAccepted !== true;
+      await chrome.storage.local.set({ autoAttendanceEnabled: !off });
+      return;
+    } catch (e) {
+      if (attempt === 2) console.warn('[SPeCTRUM Pro] Could not fill the auto-attendance setting:', e?.message || e);
+    }
+  }
+}
 
 // Initialize alarms on install or startup
 chrome.runtime.onInstalled.addListener(async (details) => {
   console.log('[SPeCTRUM Pro] Extension installed/updated:', details.reason);
+  await autoAttendanceFillMissing(details.reason === 'install');
   await setupAlarm(true);
   await scheduleWorkCheck(true);
   await keepAliveArm({ force: true, delayMinutes: 1 });
 });
 
 chrome.runtime.onStartup.addListener(async () => {
+  await autoAttendanceFillMissing(false);
   await setupAlarm(true);
   await scheduleWorkCheck(true);
   await keepAliveArm({ force: true, delayMinutes: 1 });
@@ -128,17 +128,18 @@ function isSessionDone(sess, submissions, courseId) {
 }
 
 // When should the next check fire? Returns { when, reason } where `when` is an
-// absolute epoch timestamp, or { when: 0, reason: 'disabled' }.
+// absolute epoch timestamp, or { when: 0, reason: 'disabled' | 'unset' }.
 async function computeNextCheckPlan(nowMs = Date.now()) {
   const store = await chrome.storage.local.get({
-    autoAttendanceEnabled: true,
+    autoAttendanceEnabled: null,
     autoAttendanceInterval: DEFAULT_RESYNC_MINUTES,
     cachedAttendances: [],
     lastAttendanceSubmissions: {},
     attendanceRetryState: {}
   });
 
-  if (store.autoAttendanceEnabled === false) return { when: 0, reason: 'disabled' };
+  if (typeof store.autoAttendanceEnabled !== 'boolean') return { when: 0, reason: 'unset' };
+  if (!store.autoAttendanceEnabled) return { when: 0, reason: 'disabled' };
 
   const retryState = store.attendanceRetryState || {};
   const submissions = store.lastAttendanceSubmissions || {};
@@ -247,12 +248,17 @@ async function computeNextCheckPlan(nowMs = Date.now()) {
 // Arm the single one-shot alarm for the next useful moment.
 async function scheduleNextCheck() {
   try {
-    await chrome.alarms.clear(ALARM_NAME);
     const plan = await computeNextCheckPlan();
+    // Not stored yet: leave any alarm alone, the install/startup step stores it and reschedules.
+    if (plan.reason === 'unset') return { scheduled: false, reason: 'unset' };
+    await chrome.alarms.clear(ALARM_NAME);
 
     if (!plan.when) {
-      await chrome.storage.local.set({ nextAttendanceCheckAt: 0, nextAttendanceCheckReason: 'disabled' });
-      await appendBackgroundLog('Daemon:Schedule', '🛑 Daemon idle: Auto-attendance is disabled in preferences.');
+      const prev = await chrome.storage.local.get({ nextAttendanceCheckReason: '' });
+      if (prev.nextAttendanceCheckReason !== 'disabled') {
+        await chrome.storage.local.set({ nextAttendanceCheckAt: 0, nextAttendanceCheckReason: 'disabled' });
+        await appendBackgroundLog('Daemon:Schedule', '🛑 Daemon idle: Auto-attendance is disabled in preferences.');
+      }
       return { scheduled: false, reason: plan.reason };
     }
 
@@ -335,8 +341,8 @@ setupAlarm(false);
 // SPeCTRUM session keep-alive
 // ---------------------------------------------------------------------------
 // SPeCTRUM (Moodle) signs a user out after 3 idle hours. While the
-// "Stay signed in" preference is on, a separate one-shot alarm fires every
-// 20-30 minutes and calls core_session_touch with the sesskey (kept in
+// "Stay signed in" preference is on and the privacy dialog has been accepted, a
+// separate one-shot alarm fires every 20-30 minutes and calls core_session_touch with the sesskey (kept in
 // chrome.storage.session). It never opens a tab and never follows a redirect:
 // if the session is already gone we record it and slow down, we do not sign in.
 // The outcome of the latest run goes to sessionKeepAliveLast, not to the shared
@@ -351,10 +357,10 @@ let keepAliveLegacyKeyDropped = false;
 
 async function keepAliveIsEnabled() {
   try {
-    const data = await chrome.storage.local.get({ sessionKeepAliveEnabled: true });
-    return data.sessionKeepAliveEnabled !== false;
+    const data = await chrome.storage.local.get({ sessionKeepAliveEnabled: true, privacyConsentAccepted: false });
+    return data.sessionKeepAliveEnabled !== false && data.privacyConsentAccepted === true;
   } catch (e) {
-    return true;
+    return false;  // never contact the site when consent can't be confirmed
   }
 }
 
@@ -507,10 +513,12 @@ chrome.alarms.onAlarm.addListener(async (alarm) => {
   await keepAliveRun();
 });
 
-// Flipping the switch in the popup re-arms or clears the alarm right away.
+// Flipping the switch in the popup, or accepting the privacy dialog, re-arms or
+// clears the alarm right away.
 chrome.storage.onChanged.addListener((changes, area) => {
-  if (area !== 'local' || !changes.sessionKeepAliveEnabled) return;
-  keepAliveArm({ force: true });
+  if (area !== 'local') return;
+  if (changes.privacyConsentAccepted) keepAliveArm({ force: true, delayMinutes: 1 });
+  else if (changes.sessionKeepAliveEnabled) keepAliveArm({ force: true });
 });
 
 // Alarm listener: run one check, then re-arm for the next deadline.
@@ -558,310 +566,6 @@ chrome.storage.onChanged.addListener((changes, area) => {
   }, 2000);
 });
 
-// ---------------------------------------------------------------------------
-// Background work check
-// ---------------------------------------------------------------------------
-// Every few hours the worker opens an offscreen document (service workers have no DOMParser),
-// asks it to read each course's assignments and quizzes, and notifies for anything new. It only
-// ever writes workCheckState; the popup's cache keys (cachedAssignments, ...) stay the popup's.
-let workCheckRescheduleTimer = null;
-let workCheckPatchChain = Promise.resolve();
-
-// Read-modify-write of workCheckState, one at a time, so two writers never drop each other's fields.
-// patch is an object, or a function (currentState) => patchObject | null that runs inside the queue
-// (null = no write), for read-compare-write steps that must not race another writer.
-function workCheckPatchState(patch) {
-  const run = workCheckPatchChain.then(async () => {
-    const data = await chrome.storage.local.get({ workCheckState: {} });
-    const cur = data.workCheckState && typeof data.workCheckState === 'object' ? data.workCheckState : {};
-    const change = typeof patch === 'function' ? patch(cur) : patch;
-    if (!change) return cur;
-    const next = Object.assign({}, cur, change);
-    await chrome.storage.local.set({ workCheckState: next });
-    return next;
-  });
-  workCheckPatchChain = run.catch(() => {});
-  return run;
-}
-
-// Same quiet-hours rule as computeNextCheckPlan: 23:00-07:30 pushes the run to 07:45.
-function workCheckShiftOutOfQuietHours(when, nowMs) {
-  const d = new Date(when);
-  const h = d.getHours();
-  const m = d.getMinutes();
-  if (h >= 23 || h < 7 || (h === 7 && m < 30)) {
-    const morning = new Date(when);
-    if (h >= 23) morning.setDate(morning.getDate() + 1);
-    morning.setHours(7, 45, 0, 0);
-    if (morning.getTime() > nowMs) return morning.getTime();
-  }
-  return when;
-}
-
-function workCheckIntervalMinutes(value) {
-  const n = Number(value);
-  return WORK_CHECK_INTERVALS.includes(n) ? n : WORK_CHECK_DEFAULT_MINUTES;
-}
-
-// Pure next-run computation, kept apart from storage so it can be checked on its own.
-function workCheckNextRunAt(lastAttemptAt, intervalMin, nowMs) {
-  const intervalMs = intervalMin * 60000;
-  const base = Math.min(Number(lastAttemptAt) || (nowMs - intervalMs + 2 * 60000), nowMs);
-  const when = Math.max(base + intervalMs, nowMs + MIN_SLEEP_SECONDS * 1000);
-  return workCheckShiftOutOfQuietHours(when, nowMs);
-}
-
-// Arm (or clear) the one-shot work-check alarm. force=false keeps an existing future alarm.
-async function scheduleWorkCheck(force = true) {
-  try {
-    const store = await chrome.storage.local.get({
-      backgroundWorkCheckEnabled: true,
-      backgroundWorkCheckInterval: WORK_CHECK_DEFAULT_MINUTES,
-      workCheckCourses: [],
-      workCheckState: {}
-    });
-    const state = store.workCheckState && typeof store.workCheckState === 'object' ? store.workCheckState : {};
-    const now = Date.now();
-    const enabled = store.backgroundWorkCheckEnabled !== false;
-    const hasCourses = Array.isArray(store.workCheckCourses) && store.workCheckCourses.length > 0;
-
-    if (!enabled || (state.lastResult === 'no-courses' && !hasCourses)) {
-      await chrome.alarms.clear(WORK_CHECK_ALARM);
-      if (state.nextRunAt) await workCheckPatchState({ nextRunAt: 0 });
-      return { scheduled: false };
-    }
-
-    if (!force) {
-      const existing = await chrome.alarms.get(WORK_CHECK_ALARM);
-      if (existing && existing.scheduledTime > now) return { scheduled: true, when: existing.scheduledTime };
-    }
-
-    const intervalMin = workCheckIntervalMinutes(store.backgroundWorkCheckInterval);
-    // The last attempt found no courses and some have appeared since: check soon, not a full interval later.
-    const last = state.lastResult === 'no-courses' ? 0 : state.lastAttemptAt;
-    const when = workCheckNextRunAt(last, intervalMin, now);
-    await chrome.alarms.create(WORK_CHECK_ALARM, { when });
-    await workCheckPatchState({ nextRunAt: when });
-    return { scheduled: true, when };
-  } catch (err) {
-    console.warn('[SPeCTRUM Pro] Failed to schedule work check:', err?.message || err);
-    return { scheduled: false };
-  }
-}
-
-// Decides whether the "popup has not seen these yet" flag can drop. cachedIds is the id list of
-// the popup's new cachedAssignments (null when only the age rule applies). Returns a patch or null.
-// The flag drops when every pending id is in the popup's cache, or after 7 days (an id the popup
-// sanitizes away must not keep it set forever).
-function workCheckPendingPatch(st, cachedIds, nowMs) {
-  if (!st || !st.pendingPopupSync) return null;
-  const pending = Array.isArray(st.pendingIds) ? st.pendingIds : [];
-  const tooOld = nowMs - Number(st.pendingSince || 0) > 7 * 86400000;
-  const seen = cachedIds !== null && pending.every((id) => cachedIds.has(id));
-  return tooOld || seen ? { pendingPopupSync: false, pendingIds: [] } : null;
-}
-
-// The popup saved a new cachedAssignments: if it now holds everything the work check found, the popup has it.
-async function workCheckClearPendingFlag(newAssignments) {
-  try {
-    const ids = new Set((Array.isArray(newAssignments) ? newAssignments : []).map((a) => a && a.id).filter(Boolean));
-    await workCheckPatchState((cur) => workCheckPendingPatch(cur, ids, Date.now()));
-  } catch (e) {}
-}
-
-// Only a course's own trusted OCC counts (mirrors OccTrust.occFor): a guessed OCC hides nothing.
-function workCheckTrustedOccs(courses, courseOccs, courseOccGuessed) {
-  const out = {};
-  const occs = courseOccs && typeof courseOccs === 'object' ? courseOccs : {};
-  const guessed = courseOccGuessed && typeof courseOccGuessed === 'object' ? courseOccGuessed : {};
-  for (const c of courses) {
-    const id = String(c.id);
-    const raw = occs[id];
-    if (raw === undefined || raw === null || String(raw).trim() === '') continue;
-    if (guessed[id] !== undefined && String(guessed[id]).trim() === String(raw).trim()) continue;
-    const digits = (String(raw).match(/\d+/) || [])[0];
-    if (digits) out[id] = digits;
-  }
-  return out;
-}
-
-function workCheckIsNewCandidate(item) {
-  if (!item || item.isSubmitted || item.stale || item.otherOcc) return false;
-  const url = String(item.url || '');
-  if (!(url.includes('/mod/assign/') || url.includes('/mod/quiz/'))) return false;
-  if (url.includes('/mod/url/') || url.includes('/mod/page/')) return false;
-  return !WORK_CHECK_NON_ASSESSMENT.test(String(item.title || ''));
-}
-
-// Opens the offscreen page, asks it to fetch, and always closes it again.
-async function workCheckFetchViaOffscreen(courses, trustedOccs) {
-  const opts = {
-    url: 'backend/work-check/work-check.html',
-    reasons: ['DOM_PARSER'],
-    justification: 'Read SPeCTRUM pages to find new assignments and quizzes'
-  };
-  try {
-    await chrome.offscreen.createDocument(opts);
-  } catch (e) {
-    // A document left over from a killed worker: close it and start clean.
-    try { await chrome.offscreen.closeDocument(); } catch (e2) {}
-    await chrome.offscreen.createDocument(opts);
-  }
-  let timer;
-  try {
-    const send = () => chrome.runtime.sendMessage({
-      target: 'work-check', type: 'WORK_CHECK_RUN', courses, trustedOccs, budgetMs: 150000
-    }).catch(() => undefined);
-    const attempt = (async () => {
-      let reply = await send();
-      if (reply === undefined) {
-        await new Promise((r) => setTimeout(r, 500));
-        reply = await send();
-      }
-      return reply;
-    })();
-    attempt.catch(() => {});
-    const timeout = new Promise((_, reject) => {
-      timer = setTimeout(() => reject(new Error('work check timed out')), WORK_CHECK_TIMEOUT_MS);
-    });
-    return await Promise.race([attempt, timeout]);
-  } finally {
-    clearTimeout(timer);
-    try { await chrome.offscreen.closeDocument(); } catch (e) {}
-  }
-}
-
-async function runWorkCheck() {
-  if (workCheckRunning) return;
-  workCheckRunning = true;
-  const now = Date.now();
-  let result = 'error';
-  let detail = {};
-  try {
-    await workCheckPatchState({ lastAttemptAt: now });
-    // Arm the next run now: if the worker is killed mid-run there is still an alarm.
-    await scheduleWorkCheck(true);
-    await workCheckPatchState((cur) => workCheckPendingPatch(cur, null, now));
-    const store = await chrome.storage.local.get(WORK_CHECK_DEFAULTS);
-    if (store.backgroundWorkCheckEnabled === false) {
-      result = 'disabled';
-      return;
-    }
-    const state = store.workCheckState && typeof store.workCheckState === 'object' ? store.workCheckState : {};
-
-    if (Number(store.lastActivitiesSyncAt) > now - WORK_CHECK_RECENT_SYNC_MS) {
-      result = 'skipped-recent';
-      await workCheckPatchState({ lastResult: result });
-      return;
-    }
-    const courses = (Array.isArray(store.workCheckCourses) ? store.workCheckCourses : [])
-      .filter((c) => c && c.id !== undefined && c.id !== null && String(c.id) !== '')
-      .map((c) => ({ id: c.id, code: c.code || '', name: c.name || '' }));
-    if (courses.length === 0) {
-      result = 'no-courses';
-      await workCheckPatchState({ lastResult: result });
-      return;
-    }
-
-    const trustedOccs = workCheckTrustedOccs(courses, store.courseOccs, store.courseOccGuessed);
-    let reply;
-    try {
-      reply = await workCheckFetchViaOffscreen(courses, trustedOccs);
-    } catch (err) {
-      detail = { error: err?.message || String(err) };
-      reply = null;
-    }
-
-    if (!reply || reply.ok !== true) {
-      result = reply && reply.reason === 'logged-out' ? 'logged-out' : 'error';
-      if (reply && reply.message) detail = { error: reply.message };
-      await workCheckPatchState({ lastResult: result });
-      return;
-    }
-
-    const failed = new Set((Array.isArray(reply.failedCourses) ? reply.failedCourses : []).map(String));
-    const okCourses = courses.filter((c) => !failed.has(String(c.id)));
-    if (okCourses.length === 0) {
-      result = 'error';
-      detail = { failed: failed.size };
-      await workCheckPatchState({ lastResult: result });
-      return;
-    }
-
-    const byCourse = new Map();
-    for (const it of Array.isArray(reply.items) ? reply.items : []) {
-      if (!it || it.id === undefined || it.id === null) continue;
-      const key = String(it.courseId);
-      if (!byCourse.has(key)) byCourse.set(key, []);
-      byCourse.get(key).push(it);
-    }
-    const known = new Set(Array.isArray(state.knownIds) ? state.knownIds : []);
-    const seeded = new Set((Array.isArray(state.seededCourseIds) ? state.seededCourseIds : []).map(String));
-    const cachedIds = new Set((Array.isArray(store.cachedAssignments) ? store.cachedAssignments : [])
-      .map((a) => a && a.id).filter(Boolean));
-
-    const found = [];
-    for (const course of okCourses) {
-      const cid = String(course.id);
-      const list = byCourse.get(cid) || [];
-      if (!seeded.has(cid)) {
-        for (const it of list) { known.delete(it.id); known.add(it.id); }   // first look: remember, never notify
-        seeded.add(cid);
-        continue;
-      }
-      for (const it of list) {
-        if (!known.has(it.id) && !cachedIds.has(it.id) && workCheckIsNewCandidate(it)) found.push(it);
-        known.delete(it.id);   // re-add so the cap drops the least recently seen
-        known.add(it.id);
-      }
-    }
-
-    const slim = found.map((it) => ({
-      id: it.id, title: it.title, courseCode: it.courseCode, dueDateStr: it.dueDateStr, url: it.url
-    }));
-    const patch = {
-      lastSuccessAt: now,
-      lastResult: 'ok',
-      knownIds: [...known].slice(-WORK_CHECK_KNOWN_CAP),
-      seededCourseIds: [...seeded],
-      newItems: slim.concat(Array.isArray(state.newItems) ? state.newItems : []).slice(0, WORK_CHECK_NEW_CAP)
-    };
-    if (found.length > 0) {
-      patch.pendingPopupSync = true;
-      const newIds = found.map((it) => it.id);
-      if (state.pendingPopupSync === true) {
-        const oldIds = Array.isArray(state.pendingIds) ? state.pendingIds : [];
-        patch.pendingSince = state.pendingSince || now;
-        patch.pendingIds = [...new Set(newIds.concat(oldIds))].slice(0, 50);
-      } else {
-        patch.pendingSince = now;
-        patch.pendingIds = newIds.slice(0, 50);
-      }
-    }
-    await workCheckPatchState(patch);
-    result = 'ok';
-    detail = { courses: okCourses.length, failed: failed.size, fetched: (reply.items || []).length, new: found.length };
-
-    if (found.length > 0 && found.length <= 3) {
-      for (const it of found) {
-        const hasDue = it.dueDateStr && !/^no deadline$/i.test(String(it.dueDateStr).trim());
-        const title = String(it.title || '').trim() || 'New item';
-        showDesktopNotification(
-          'workcheck_' + it.id,
-          'New in ' + (it.courseCode || it.courseName || 'a course'),
-          title + ' · ' + (hasDue ? 'due ' + it.dueDateStr : 'no due date')
-        );
-      }
-    } else if (found.length > 3) {
-      const codes = [...new Set(found.map((it) => it.courseCode || it.courseName).filter(Boolean))];
-      showDesktopNotification('workcheck_summary_' + now, found.length + ' new assignments and quizzes', codes.join(', '));
-    }
-  } finally {
-    workCheckRunning = false;
-    await appendBackgroundLog('WorkCheck', 'Background check finished: ' + result, detail);
-  }
-}
-
 // Ensure the work-check alarm is armed on worker start (non-forcing).
 scheduleWorkCheck(false);
 
@@ -902,13 +606,17 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
     setupAlarm(true).then(() => sendResponse({ success: true }));
     return true;
   }
+  if (message.type === 'TIMEEDIT_RECONNECT') {
+    timeeditReconnectStart().then((r) => sendResponse(r)).catch(() => sendResponse({ started: false }));
+    return true;
+  }
   if (message.type === 'WORK_CHECK_PROGRESS') return false;   // keep-alive ping from the offscreen page
   if (message.type === 'UPDATE_WORK_CHECK') {
     scheduleWorkCheck(true).then(() => sendResponse({ success: true }));
     return true;
   }
   if (message.type === 'CHECK_ATTENDANCE_NOW') {
-    runBackgroundAttendanceCheck()
+    runBackgroundAttendanceCheck({ manual: true })
       .then(async (results) => {
         await scheduleNextCheck();
         sendResponse({ success: true, results });
@@ -938,11 +646,35 @@ async function handleFetchFilePreview(fileUrl, retryCount = 0) {
       targetUrl += (targetUrl.includes('?') ? '&' : '?') + 'redirect=1';
     }
 
+    // 8-second safety timeout to avoid indefinite hanging on disconnected sessions
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 8000);
+
     const res = await fetch(targetUrl, {
       credentials: 'include',
-      redirect: 'follow'
+      redirect: 'follow',
+      signal: controller.signal
     });
+    clearTimeout(timeoutId);
+
+    // Check if redirected to login page
+    const finalUrl = res.url || targetUrl;
+    if (finalUrl.includes('/login/') || finalUrl.includes('login.microsoftonline.com')) {
+      return {
+        success: false,
+        isAuthRequired: true,
+        message: 'SPeCTRUM login required to preview this course material.'
+      };
+    }
+
     if (!res.ok) {
+      if (res.status === 401 || res.status === 403) {
+        return {
+          success: false,
+          isAuthRequired: true,
+          message: `SPeCTRUM login required (HTTP ${res.status}).`
+        };
+      }
       throw new Error(`HTTP ${res.status} ${res.statusText}`);
     }
     const contentType = (res.headers.get('content-type') || '').toLowerCase();
@@ -976,6 +708,22 @@ async function handleFetchFilePreview(fileUrl, retryCount = 0) {
         } catch (oidcErr) {
           console.warn('[SPeCTRUM Pro Background] OIDC auto-submit error:', oidcErr);
         }
+      }
+
+      // Check if this HTML is an unauthenticated SPeCTRUM / Microsoft login page
+      const isLoginHtml = textSnippet.includes('/login/index.php') ||
+                          textSnippet.includes('login.microsoftonline.com') ||
+                          textSnippet.includes('Log in to the site') ||
+                          textSnippet.includes('name="username"') ||
+                          textSnippet.includes('id="login"') ||
+                          textSnippet.includes('Sign in to your account') ||
+                          (textSnippet.includes('auth/oidc') && !textSnippet.includes('name="code"'));
+      if (isLoginHtml) {
+        return {
+          success: false,
+          isAuthRequired: true,
+          message: 'SPeCTRUM session expired or login required.'
+        };
       }
 
       // Check for Moodle resource link to pluginfile.php (Specifically matching /mod_resource/content/ or resource containers, NEVER course summary / CIF)
@@ -1030,16 +778,64 @@ async function handleFetchFilePreview(fileUrl, retryCount = 0) {
       totalBytes: arrayBuffer.byteLength
     };
   } catch (err) {
+    let isAuth = false;
+    try {
+      if (typeof chrome !== 'undefined' && chrome.cookies) {
+        const cookie = await chrome.cookies.get({ url: 'https://spectrum.um.edu.my', name: 'MoodleSession' });
+        if (!cookie || !cookie.value) isAuth = true;
+      }
+    } catch (e) {}
+
+    if (isAuth || String(err).includes('Failed to fetch') || err?.name === 'AbortError') {
+      return {
+        success: false,
+        isAuthRequired: isAuth,
+        error: err.message || String(err),
+        message: isAuth ? 'SPeCTRUM login required.' : (err.message || String(err))
+      };
+    }
     return { success: false, error: err.message || String(err) };
+  }
+}
+
+// Attendance pages are only opened, and forms only posted, on SPeCTRUM.
+// Keep in sync with spectrumAttendanceUrl in backend/fetchers/attendance.js.
+const WORKER_ATT_PAGES = ['attendance', 'take', 'view'];
+const WORKER_ATT_FORM_PAGES = ['attendance', 'take'];
+
+// Returns the absolute URL if raw is one of the listed attendance pages, else ''.
+function workerAttendanceUrl(raw, pages) {
+  try {
+    const value = String(raw || '').trim().replace(/&amp;/g, '&');
+    const url = new URL(value, 'https://spectrum.um.edu.my/mod/attendance/');
+    if (url.origin !== 'https://spectrum.um.edu.my' || url.username || url.password) return '';
+    const page = url.pathname.match(/^\/mod\/attendance\/(attendance|take|view)\.php$/);
+    return page && pages.includes(page[1]) ? url.href : '';
+  } catch (e) {
+    return '';
+  }
+}
+
+// An attendance address as written to logs: the path and the session id, never the rest of the query.
+function workerLogUrl(value) {
+  try {
+    const url = new URL(value, 'https://spectrum.um.edu.my');
+    const sessid = url.searchParams.get('sessid');
+    return url.pathname + (sessid ? `?sessid=${sessid.replace(/\D/g, '')}` : '');
+  } catch (e) {
+    return '(unreadable address)';
   }
 }
 
 // Robust Background Attendance Form Submitter (Bypasses popup CORS redirect constraints)
 async function handleFormAttendanceSubmit(formAction, fields, takeUrl) {
   try {
-    const postUrl = formAction || takeUrl;
-    console.log('[SPeCTRUM Pro Background] ▶ Submitting attendance form to:', postUrl);
-    console.log('[SPeCTRUM Pro Background] Form fields:', fields);
+    const postUrl = workerAttendanceUrl(formAction || takeUrl, WORKER_ATT_FORM_PAGES);
+    if (!postUrl) {
+      await appendBackgroundLog('Attendance:ManualSubmit', '❌ Attendance form is not on SPeCTRUM; nothing was sent.');
+      return { success: false, error: 'This attendance form does not belong to SPeCTRUM, so nothing was sent.' };
+    }
+    console.log('[SPeCTRUM Pro Background] ▶ Submitting attendance form to:', String(postUrl).split('?')[0]);
 
     const formData = new URLSearchParams();
     for (const key of Object.keys(fields || {})) {
@@ -1058,7 +854,7 @@ async function handleFormAttendanceSubmit(formAction, fields, takeUrl) {
 
     const resText = await res.text();
     const finalUrl = res.url || '';
-    console.log('[SPeCTRUM Pro Background] POST Response HTTP:', res.status, 'Final URL:', finalUrl);
+    console.log('[SPeCTRUM Pro Background] POST Response HTTP:', res.status, 'Final URL:', finalUrl.split('?')[0]);
 
     const isSuccess = (finalUrl.includes('/mod/attendance/view.php') ||
                       /status:\s*(?:present|hadir)|attendance has been recorded|kehadiran anda telah direkodkan|sudah direkod|attendance has been taken/i.test(resText) ||
@@ -1238,18 +1034,18 @@ async function recordAttendanceSuccess(courseId, session, todayStr, courseName =
 }
 
 // Run background attendance check across enrolled courses
-async function runBackgroundAttendanceCheck() {
+async function runBackgroundAttendanceCheck(opts) {
   try {
     const stored = await chrome.storage.local.get({
       cachedCoursesData: [],
       cachedAttendances: [],
       courseOccs: {},
-      autoAttendanceEnabled: true,
+      autoAttendanceEnabled: false,
       lastAttendanceSubmissions: {},
       hiddenAttendanceIds: []
     });
 
-    if (!stored.autoAttendanceEnabled) return { skipped: true, reason: 'Disabled' };
+    if (stored.autoAttendanceEnabled !== true && !opts?.manual) return { skipped: true, reason: 'Disabled' };
 
     await chrome.storage.local.set({ lastAttendanceCheckTime: Date.now() });
 
@@ -1587,7 +1383,8 @@ async function checkCourseAttendance(courseId, courseName, userOcc, hiddenAttend
     else if (!u.startsWith('http')) u = `https://spectrum.um.edu.my/mod/attendance/${u}`;
 
     u = u.split('#')[0];
-    if (u.includes('/mod/attendance/') && !attLinks.includes(u)) {
+    u = workerAttendanceUrl(u, WORKER_ATT_PAGES);
+    if (u && !attLinks.includes(u)) {
       attLinks.push(u);
     }
   }
@@ -1609,6 +1406,7 @@ async function checkCourseAttendance(courseId, courseName, userOcc, hiddenAttend
         }
         const attRes = await fetch(fullAttUrl, { credentials: 'include' });
         if (!attRes.ok || attRes.url.includes('/login/')) continue;
+        if (!workerAttendanceUrl(attRes.url, WORKER_ATT_PAGES)) continue;
         const attHtml = await attRes.text();
 
         // Check for genuine "Submit attendance" link
@@ -1636,7 +1434,9 @@ async function checkCourseAttendance(courseId, courseName, userOcc, hiddenAttend
           const hasTakeText = /submit attendance|hantar kehadiran|rekod kehadiran|take attendance/i.test(text);
 
           if (hasTakeClass || hasTakeText) {
-            fullTakeUrl = rawHref;
+            const safeUrl = workerAttendanceUrl(rawHref, WORKER_ATT_FORM_PAGES);
+            if (!safeUrl) continue;
+            fullTakeUrl = safeUrl;
             const sid = rawHref.match(/sessid=(\d+)/);
             if (sid) sessid = sid[1];
 
@@ -1651,14 +1451,6 @@ async function checkCourseAttendance(courseId, courseName, userOcc, hiddenAttend
         }
 
         if (!fullTakeUrl) continue;
-
-        if (fullTakeUrl.startsWith('attendance.php') || fullTakeUrl.startsWith('take.php')) {
-          fullTakeUrl = `https://spectrum.um.edu.my/mod/attendance/${fullTakeUrl}`;
-        } else if (fullTakeUrl.startsWith('/')) {
-          fullTakeUrl = `https://spectrum.um.edu.my${fullTakeUrl}`;
-        } else if (!fullTakeUrl.startsWith('http')) {
-          fullTakeUrl = `https://spectrum.um.edu.my/mod/attendance/${fullTakeUrl}`;
-        }
 
         // Verify scheduled time window: if session has scheduled time, verify class has started!
         if (sessionRowTime && !isSessionWindowActive(sessionRowTime, currentMinutes)) {
@@ -1682,6 +1474,7 @@ async function checkCourseAttendance(courseId, courseName, userOcc, hiddenAttend
           continue;
         }
         if (!formRes.ok || formRes.url.includes('/login/')) continue;
+        if (!workerAttendanceUrl(formRes.url, WORKER_ATT_PAGES)) continue;
         const formHtml = await formRes.text();
 
         // Check if attendance is already recorded on page
@@ -1797,15 +1590,22 @@ async function checkCourseAttendance(courseId, courseName, userOcc, hiddenAttend
 async function submitAttendance(takeUrl, statusId, sesskey, password = '', courseName = '') {
   try {
     if (!takeUrl) return false;
-    let fullTakeUrl = takeUrl.startsWith('http') ? takeUrl : `https://spectrum.um.edu.my/mod/attendance/${takeUrl}`;
-    fullTakeUrl = fullTakeUrl.replace(/&amp;/g, '&');
+    const fullTakeUrl = workerAttendanceUrl(takeUrl, WORKER_ATT_PAGES);
+    if (!fullTakeUrl) {
+      await appendBackgroundLog('Attendance:AutoSubmit', '❌ Attendance link is not on SPeCTRUM; nothing was sent.');
+      return false;
+    }
 
-    await appendBackgroundLog('Attendance:AutoSubmit', `[${courseName || 'Class'}] Fetching live form from: ${fullTakeUrl}`);
+    await appendBackgroundLog('Attendance:AutoSubmit', `[${courseName || 'Class'}] Fetching live form from: ${workerLogUrl(fullTakeUrl)}`);
 
     // 1. Fetch live form HTML from SPeCTRUM
     const formRes = await fetch(fullTakeUrl, { credentials: 'include', redirect: 'follow' });
     if (!formRes.ok || formRes.url.includes('/login/')) {
-      await appendBackgroundLog('Attendance:AutoSubmit', `❌ HTTP ${formRes.status} or login redirect on ${fullTakeUrl}`);
+      await appendBackgroundLog('Attendance:AutoSubmit', `❌ HTTP ${formRes.status} or login redirect on ${workerLogUrl(fullTakeUrl)}`);
+      return false;
+    }
+    if (!workerAttendanceUrl(formRes.url, WORKER_ATT_PAGES)) {
+      await appendBackgroundLog('Attendance:AutoSubmit', '❌ Attendance link is not on SPeCTRUM; nothing was sent.');
       return false;
     }
 
@@ -1836,9 +1636,11 @@ async function submitAttendance(takeUrl, statusId, sesskey, password = '', cours
 
     // Extract form action URL
     const actionMatch = formSnippet.match(/action=["']([^"']+)["']/i);
-    let postUrl = actionMatch ? actionMatch[1].replace(/&amp;/g, '&') : fullTakeUrl.split('?')[0];
-    if (postUrl.startsWith('/')) postUrl = `https://spectrum.um.edu.my${postUrl}`;
-    else if (!postUrl.startsWith('http')) postUrl = `https://spectrum.um.edu.my/mod/attendance/${postUrl}`;
+    const postUrl = workerAttendanceUrl(actionMatch ? actionMatch[1] : fullTakeUrl.split('?')[0], WORKER_ATT_FORM_PAGES);
+    if (!postUrl) {
+      await appendBackgroundLog('Attendance:AutoSubmit', '❌ Attendance form does not post to SPeCTRUM; nothing was sent.');
+      return false;
+    }
 
     // Extract all hidden inputs (CRITICAL: Moodle QuickForm requires _qf__..., sesskey, sessid, etc.)
     const fields = {};
@@ -1876,7 +1678,7 @@ async function submitAttendance(takeUrl, statusId, sesskey, password = '', cours
     }
 
     if (!presentVal) {
-      await appendBackgroundLog('Attendance:AutoSubmit', `❌ Could not unambiguously confirm "Present" status radio in form for ${courseName || fullTakeUrl}. Auto-submit aborted to prevent accidental Absent submission.`);
+      await appendBackgroundLog('Attendance:AutoSubmit', `❌ Could not unambiguously confirm "Present" status radio in form for ${courseName || workerLogUrl(fullTakeUrl)}. Auto-submit aborted to prevent accidental Absent submission.`);
       return false;
     }
 
@@ -1896,7 +1698,7 @@ async function submitAttendance(takeUrl, statusId, sesskey, password = '', cours
       formData.append(k, fields[k]);
     }
 
-    await appendBackgroundLog('Attendance:AutoSubmit', `▶ Submitting POST to ${postUrl} (status: ${presentVal}, tokens: ${Object.keys(fields).filter(k => k.startsWith('_qf__') || k === 'sesskey').join(',')})`);
+    await appendBackgroundLog('Attendance:AutoSubmit', `▶ Submitting POST to ${workerLogUrl(postUrl)} (status: ${presentVal}, tokens: ${Object.keys(fields).filter(k => k.startsWith('_qf__') || k === 'sesskey').join(',')})`);
 
     const res = await fetch(postUrl, {
       method: 'POST',
@@ -1918,7 +1720,7 @@ async function submitAttendance(takeUrl, statusId, sesskey, password = '', cours
                       !finalUrl.includes('/login/');
 
     if (isSuccess) {
-      await appendBackgroundLog('Attendance:AutoSubmit', `✅ Verified attendance recorded on SPeCTRUM! (Redirected to: ${finalUrl})`);
+      await appendBackgroundLog('Attendance:AutoSubmit', `✅ Verified attendance recorded on SPeCTRUM! (Redirected to: ${workerLogUrl(finalUrl)})`);
       return true;
     } else {
       const errorMatch = resText.match(/class=["'][^"']*alert-danger[^"']*["'][^>]*>([\s\S]*?)<\/div>/i) ||

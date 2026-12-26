@@ -70,8 +70,8 @@ body.has-custom-bg .session-card:hover {
   --glass-icon-border-op: 0.3;
   --glass-icon-glow: 0.22;
   --glass-icon-radius: 9px;
-  --glass-backlight-op: 0.24;
-  --glass-backlight-size: 330px;
+  --glass-backlight-op: 0.44;
+  --glass-backlight-size: 450px;
   --glass-tint-op: 0.44;
   --glass-blur: 8px;
 }

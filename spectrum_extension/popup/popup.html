@@ -43,6 +43,7 @@
   <link rel="stylesheet" href="../frontend/styles/due-updates/36-due-updates.css">
   <link rel="stylesheet" href="../frontend/styles/due-updates/38-submission-panel.css">
   <link rel="stylesheet" href="../frontend/styles/calendar/37-calendar-month.css">
+  <link rel="stylesheet" href="../frontend/styles/surfaces/38-seasonal-skins.css">
 </head>
 <body>
   <!-- Fixed Custom Wallpaper Layer -->
@@ -56,6 +57,29 @@
         <feColorMatrix in="blurred_source" type="saturate" values="1.6" result="displaced_sat" />
         <feBlend in="displaced_sat" in2="SourceGraphic" mode="normal" />
       </filter>
+    </defs>
+    <defs id="prism-glass-static-defs">
+      <!-- S-Channel Backlight Conduction: Light source at left of S (50.1, 122.3) propagating to right of S (123, 74.6) -->
+      <radialGradient id="s-backlight-conduction" gradientUnits="userSpaceOnUse" cx="50.1" cy="122.3" r="94" fx="50.1" fy="122.3">
+        <stop class="s-stop-0" offset="0%" stop-color="#FFFFFF" />
+        <stop class="s-stop-25" offset="25%" stop-color="#FFFFFF" />
+        <stop class="s-stop-50" offset="50%" stop-color="#FFFFFF" />
+        <stop class="s-stop-75" offset="75%" stop-color="#FFFFFF" />
+        <stop class="s-stop-100" offset="100%" stop-color="#FFFFFF" />
+      </radialGradient>
+      <!-- 3 Dispersion Rays exiting right side of S/triangle (122.4, 74.6 -> 200, 51.3) -->
+      <linearGradient id="rays-conduction-grad" gradientUnits="userSpaceOnUse" x1="122" y1="75" x2="200" y2="51">
+        <stop class="ray-stop-0" offset="0%" stop-color="#FFFFFF" />
+        <stop class="ray-stop-33" offset="33%" stop-color="#FFFFFF" />
+        <stop class="ray-stop-66" offset="66%" stop-color="#FFFFFF" />
+        <stop class="ray-stop-100" offset="100%" stop-color="#FFFFFF" />
+      </linearGradient>
+      <!-- Incident Beam entering left side of S (0, 140.8 -> 50.1, 122.3) -->
+      <linearGradient id="incident-conduction-grad" gradientUnits="userSpaceOnUse" x1="0" y1="140.8" x2="50.1" y2="122.3">
+        <stop class="inc-stop-0" offset="0%" stop-color="#FFFFFF" />
+        <stop class="inc-stop-50" offset="50%" stop-color="#FFFFFF" />
+        <stop class="inc-stop-100" offset="100%" stop-color="#FFFFFF" />
+      </linearGradient>
     </defs>
   </svg>
 
@@ -96,7 +120,7 @@
           </svg>
         </button>
       </div>
-      <div class="popup-header-actions" style="display:flex;align-items:center;gap:6px;">
+      <div class="popup-header-actions">
         <div class="popup-lang-switcher" id="popup-lang-switcher" aria-label="Language">
           <button type="button" class="popup-lang-btn active" data-lang="en" aria-label="English">En</button>
           <button type="button" class="popup-lang-btn" data-lang="bm" aria-label="Bahasa Melayu">BM</button>
@@ -392,6 +416,16 @@
                   <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
                   <span id="btn-hero-attendance-text">Take Attendance</span>
                 </button>
+                <button type="button" id="btn-hero-collapse" class="btn-hero-collapse" title="Collapse Up Next card" aria-label="Collapse Up Next card" aria-expanded="true">
+                  <svg class="icon-svg hero-collapse-icon-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="17 11 12 6 7 11"></polyline>
+                    <polyline points="17 18 12 13 7 18"></polyline>
+                  </svg>
+                  <svg class="icon-svg hero-collapse-icon-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="7 13 12 18 17 13"></polyline>
+                    <polyline points="7 6 12 11 17 6"></polyline>
+                  </svg>
+                </button>
               </div>
             </div>
 
@@ -474,7 +508,7 @@
               <div class="att-daemon-row" id="att-daemon-row">
                 <div class="att-daemon-status-wrap">
                   <span class="att-daemon-dot" id="att-daemon-dot">●</span>
-                  <span class="att-daemon-label" id="att-daemon-label">Auto-Attendance: ACTIVE (15m)</span>
+                  <span class="att-daemon-label" id="att-daemon-label">Auto-Attendance</span>
                   <span class="att-daemon-time" id="att-daemon-time">· Initializing...</span>
                 </div>
                 <div style="display:flex;align-items:center;gap:6px;">
@@ -515,9 +549,10 @@
               </div>
               <div class="timetable-term-badge" id="tt-week-badge" hidden><span class="tt-term-label" id="tt-week-label">WEEK:</span><div class="tt-term-values"><span class="tt-term-sem" id="tt-header-week"></span></div></div>
               <span class="timetable-badge-pill" id="timetable-session-count">0 classes</span>
+              <button type="button" id="tt-source-pill" class="timetable-badge-pill tt-source-pill" hidden><span class="tt-source-dot"></span><span id="tt-source-text"></span><svg class="tt-source-refresh" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden><path d="M21 12a9 9 0 1 1-3-6.7"/><polyline points="21 3 21 9 15 9"/></svg></button>
             </div>
             <div class="timetable-toolbar-right">
-              <!-- Active ICS Capsule (shown only while a previously imported .ics schedule overrides the timetable) -->
+              <!-- Active ICS Capsule (shown while an imported .ics schedule overrides the timetable) -->
               <div id="ics-active-capsule" class="ics-active-capsule" style="display:none;" title="Imported .ics schedule is replacing your SPeCTRUM timetable. Use x to remove it.">
                 <svg class="icon-svg ics-capsule-file-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
                 <span class="ics-capsule-filename" id="ics-capsule-filename-text">schedule.ics</span>
@@ -525,6 +560,13 @@
                   <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
                 </button>
               </div>
+
+              <!-- Import .ics Calendar File -->
+              <button type="button" id="btn-import-timetable-ics" class="btn-timetable-export" title="Import classes from .ics calendar file (Google Calendar, Maya, Apple Calendar)">
+                <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                <span id="btn-import-timetable-ics-label">Import .ics</span>
+              </button>
+              <input type="file" id="input-import-timetable-ics" accept=".ics,text/calendar" style="display:none;">
 
               <!-- Fit / Expand: the label names what the next click does -->
               <button type="button" id="btn-tt-one-page" class="btn-timetable-export btn-tt-one-page" title="Fit the whole timetable on one screen" aria-label="Fit">
@@ -558,6 +600,8 @@
             </div>
           </div>
 
+          <div id="tt-timeedit-card" class="tt-timeedit-card" hidden></div>
+          <div id="tt-timeedit-note" class="tt-timeedit-note" hidden></div>
           <div id="tt-period-banner" class="tt-period-banner" role="status" hidden></div>
 
           <!-- Timetable Scroll Track & Grid Container -->
@@ -899,10 +943,10 @@
               <span class="pref-row-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="M22 4 12 14.01l-3-3"/></svg></span>
               <div class="pref-row-text">
                 <div class="pref-row-title" id="pref-auto-att-title">Auto-attendance</div>
-                <div class="pref-row-subtitle" id="pref-auto-att-sub">Wakes 4 minutes before each class, then checks every 2 minutes while check-in is open.</div>
+                <div class="pref-row-subtitle" id="pref-auto-att-sub">Marks you Present by itself when a class needs no PIN. Only use it for classes you are in.</div>
               </div>
               <label class="pref-switch">
-                <input type="checkbox" id="chk-auto-attendance" data-pref-autosave checked>
+                <input type="checkbox" id="chk-auto-attendance" data-pref-autosave>
                 <span class="pref-switch-slider"></span>
               </label>
             </div>
@@ -990,55 +1034,231 @@
         <div class="pref-section">
           <h3 class="pref-section-title" id="pref-sec-appearance">Appearance</h3>
           <div class="pref-card" id="group-custom-wallpaper">
-            <div class="pref-row pref-row-wallpaper" id="pref-wallpaper-row">
-              <span class="pref-row-icon pref-row-icon-top" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg></span>
+            <div class="pref-row" id="pref-wallpaper-row">
+              <span class="pref-row-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg></span>
               <div class="pref-row-text">
-                <div class="pref-row-title" id="pref-wallpaper-title">Wallpaper</div>
-                <div class="pref-row-subtitle" id="pref-wallpaper-sub">Pick one to turn on the glass look</div>
+                <div class="pref-row-title" id="pref-wallpaper-title">Personalization &amp; Background</div>
+                <div class="pref-row-subtitle" id="pref-wallpaper-sub">Pick a picture or slideshow to enable the Liquid Glass look</div>
               </div>
-              <div class="pref-wall-tiles">
-                <button type="button" id="btn-remove-custom-bg" class="pref-wall-tile is-selected" data-preset="none" aria-pressed="true"><span class="pref-wall-swatch"></span><span class="pref-wall-name">None</span></button>
-                <button type="button" class="pref-wall-tile pref-bg-preset-btn" data-preset="aurora" aria-pressed="false"><span class="pref-wall-swatch"></span><span class="pref-wall-name">Aurora</span></button>
-                <button type="button" class="pref-wall-tile pref-bg-preset-btn" data-preset="sunset" aria-pressed="false"><span class="pref-wall-swatch"></span><span class="pref-wall-name">Sunset</span></button>
-                <button type="button" class="pref-wall-tile pref-bg-preset-btn" data-preset="cyber" aria-pressed="false"><span class="pref-wall-swatch"></span><span class="pref-wall-name">Cyber</span></button>
-                <button type="button" class="pref-wall-tile pref-bg-preset-btn" data-preset="minimal" aria-pressed="false"><span class="pref-wall-swatch"></span><span class="pref-wall-name">Minimal</span></button>
-                <label for="input-custom-bg-file" class="pref-wall-tile"><span class="pref-wall-swatch pref-wall-swatch-add"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span><span class="pref-wall-name">Upload</span></label>
-                <input type="file" id="input-custom-bg-file" data-pref-autosave accept="image/*" hidden>
-              </div>
-              <div class="pref-wall-link">
-                <input type="url" id="input-custom-bg-url" data-pref-autosave class="pref-select pref-wall-url" placeholder="Or paste an image link (https://…)">
-                <button type="button" id="btn-apply-bg-url" class="pref-btn-ghost">Use link</button>
-              </div>
+              <span class="pref-badge pref-badge-subtle" id="pref-wallpaper-badge">SOLID (OFF)</span>
             </div>
-            <div id="pref-glass-tuner-row" style="display:none;">
-              <div class="pref-row">
-                <div class="pref-row-text">
-                  <div class="pref-row-title" id="pref-glass-style-title">Glass style</div>
+
+            <div class="win11-personalize-body" style="padding: 8px 16px 14px;">
+              <!-- Windows 11 Desktop Monitor Live Preview -->
+              <div id="wallpaper-preview-wrap" class="win11-desktop-preview" style="display:none;">
+                <div class="win11-preview-screen" id="win11-preview-screen">
+                  <div class="win11-preview-window">
+                    <div class="win11-preview-win-header">
+                      <span class="win11-preview-win-dot"></span>
+                      <span class="win11-preview-win-dot"></span>
+                      <span class="win11-preview-win-dot"></span>
+                    </div>
+                    <div class="win11-preview-win-body">
+                      <div class="win11-preview-line line-lg"></div>
+                      <div class="win11-preview-line line-md"></div>
+                      <div class="win11-preview-line line-sm"></div>
+                      <div class="win11-preview-btn-pill"></div>
+                    </div>
+                  </div>
                 </div>
-                <div class="pref-row-control">
-                  <select id="sel-glass-effect-style" data-pref-autosave class="pref-select">
-                    <option value="liquid">Liquid Glass (Refractive)</option>
-                    <option value="frosted">Frosted Acrylic (Smooth)</option>
+              </div>
+
+              <!-- Rotate background image -->
+              <div id="win11-rotate-row" class="pref-row-box win11-setting-row win11-rotate-row" style="margin-top: 8px;">
+                <div class="win11-setting-col">
+                  <div class="win11-setting-title-wrap">
+                    <svg viewBox="0 0 24 24" class="icon-svg win11-setting-icon" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M21 12a9 9 0 1 1-3-6.7L21 8"></path>
+                      <polyline points="21 3 21 8 16 8"></polyline>
+                    </svg>
+                    <span class="win11-row-label" id="lbl-wallpaper-rotate">Rotate your desktop image</span>
+                  </div>
+                </div>
+                <div class="win11-rotate-controls">
+                  <button type="button" id="btn-bg-rotate-left" class="pref-wireframe-btn win11-rotate-btn" title="Rotate left 90°" aria-label="Rotate background left 90 degrees">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path>
+                      <polyline points="3 3 3 8 8 8"></polyline>
+                    </svg>
+                    <span>-90°</span>
+                  </button>
+                  <span id="bg-rotate-angle-badge" class="pref-badge win11-rotate-badge" title="Current rotation angle">0°</span>
+                  <button type="button" id="btn-bg-rotate-right" class="pref-wireframe-btn win11-rotate-btn" title="Rotate right 90°" aria-label="Rotate background right 90 degrees">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M21 12a9 9 0 1 1-3-6.7L21 8"></path>
+                      <polyline points="21 3 21 8 16 8"></polyline>
+                    </svg>
+                    <span>+90°</span>
+                  </button>
+                  <button type="button" id="btn-bg-rotate-reset" class="pref-wireframe-btn win11-rotate-btn win11-rotate-reset-btn" title="Reset rotation to 0°" style="display:none;">Reset</button>
+                </div>
+              </div>
+
+              <!-- Personalize your background (Mode Select) -->
+              <div class="pref-row-box win11-setting-row" style="margin-top: 8px;">
+                <div class="win11-setting-col">
+                  <div class="win11-setting-title-wrap">
+                    <svg viewBox="0 0 24 24" class="icon-svg win11-setting-icon" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                      <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                      <polyline points="21 15 16 10 5 21"></polyline>
+                    </svg>
+                    <span class="pref-row-title">Personalize your background</span>
+                  </div>
+                  <p class="win11-setting-subtext">A picture background applies to your current view. Slideshow backgrounds rotate through your photos.</p>
+                </div>
+                <select id="sel-bg-personalize-mode" data-pref-autosave class="pref-select win11-select" style="min-width: 120px; cursor: pointer;">
+                  <option value="picture" selected>Picture</option>
+                  <option value="slideshow">Slideshow</option>
+                </select>
+              </div>
+
+              <!-- Mode A: PICTURE SETTINGS -->
+              <div id="win11-picture-panel" class="win11-mode-panel">
+                <!-- Recent Images (Direct Photos, No Words/Icons) -->
+                <div class="win11-recent-section">
+                  <div class="win11-section-label">Recent images</div>
+                  <div id="recent-wallpapers-grid" class="win11-thumb-grid">
+                    <!-- Dynamically rendered photo tiles: 5 thumbnails with active ring -->
+                  </div>
+                </div>
+
+                <!-- Choose a photo -->
+                <div class="pref-row-box win11-setting-row" style="margin-top: 6px;">
+                  <span class="win11-row-label">Choose a photo</span>
+                  <div style="display:flex; gap: 8px; align-items: center;">
+                    <label for="input-custom-bg-file" class="pref-wireframe-btn win11-browse-btn" style="cursor:pointer;margin:0;">
+                      Browse photos
+                    </label>
+                    <input type="file" id="input-custom-bg-file" data-pref-autosave accept="image/*" style="display:none;">
+                    <button type="button" id="btn-remove-custom-bg" class="pref-wireframe-btn" style="display:none;color:#EF4444;">✕ Remove</button>
+                  </div>
+                </div>
+
+                <!-- Optional Image URL -->
+                <div class="win11-url-row" style="display:flex;gap:8px;align-items:center;margin-top:6px;">
+                  <input type="url" id="input-custom-bg-url" data-pref-autosave class="pref-select" placeholder="Or paste image URL (https://...)" style="flex:1;font-size:11px;">
+                  <button type="button" id="btn-apply-bg-url" class="pref-wireframe-btn" style="font-size:11px;">Apply</button>
+                </div>
+
+                <!-- Choose a fit -->
+                <div class="pref-row-box win11-setting-row" style="margin-top: 6px;">
+                  <span class="win11-row-label">Choose a fit for your desktop image</span>
+                  <select id="sel-wallpaper-fit" data-pref-autosave class="pref-select win11-select" style="min-width: 120px; cursor: pointer;">
+                    <option value="cover" selected>Fill</option>
+                    <option value="contain">Fit</option>
+                    <option value="100% 100%">Stretch</option>
+                    <option value="repeat">Tile</option>
+                    <option value="center no-repeat">Center</option>
                   </select>
                 </div>
               </div>
-              <div class="pref-row">
-                <div class="pref-row-text">
-                  <div class="pref-row-title" id="pref-glass-blur-title">Blur</div>
+
+              <!-- Mode B: SLIDESHOW SETTINGS -->
+              <div id="win11-slideshow-panel" class="win11-mode-panel" style="display: none;">
+                <!-- Choose picture album -->
+                <div class="pref-row-box win11-setting-row" style="margin-top: 6px;">
+                  <div class="win11-setting-col">
+                    <span class="win11-row-label">Choose a picture album for a slideshow</span>
+                    <div id="slideshow-album-status" class="win11-album-status" style="margin-top: 4px; display: flex; align-items: center; gap: 6px;">
+                      <span id="slideshow-album-icon" style="font-size: 14px;">📁</span>
+                      <span id="slideshow-album-name" style="font-size: 11px; color: var(--text-secondary); font-weight: 600;">No album selected</span>
+                    </div>
+                  </div>
+                  <div style="display: flex; gap: 6px; align-items: center;">
+                    <label for="input-slideshow-folder" class="pref-wireframe-btn win11-browse-btn" title="Choose a folder of photos" style="cursor:pointer;margin:0;">
+                      Browse Folder
+                    </label>
+                    <input type="file" id="input-slideshow-folder" data-pref-autosave webkitdirectory directory multiple accept="image/*" style="display:none;">
+                    <label for="input-slideshow-files" class="pref-wireframe-btn win11-browse-btn" title="Choose multiple photos" style="cursor:pointer;margin:0;">
+                      Browse Photos
+                    </label>
+                    <input type="file" id="input-slideshow-files" data-pref-autosave multiple accept="image/*" style="display:none;">
+                  </div>
                 </div>
-                <div class="pref-row-control">
-                  <input type="range" id="slider-glass-blur" data-pref-autosave min="4" max="36" value="18" step="2" class="pref-slider">
-                  <span id="val-glass-blur-label" class="pref-value-label">18px</span>
+
+                <!-- Slideshow album thumbnails strip -->
+                <div id="slideshow-thumbs-strip" class="win11-slideshow-strip" style="display: none;"></div>
+
+                <!-- Change picture every -->
+                <div class="pref-row-box win11-setting-row" style="margin-top: 6px;">
+                  <span class="win11-row-label">Change picture every</span>
+                  <select id="sel-slideshow-interval" data-pref-autosave class="pref-select win11-select" style="min-width: 120px; cursor: pointer;">
+                    <option value="1">1 minute</option>
+                    <option value="10">10 minutes</option>
+                    <option value="30" selected>30 minutes</option>
+                    <option value="60">1 hour</option>
+                    <option value="360">6 hours</option>
+                    <option value="1440">1 day</option>
+                  </select>
+                </div>
+
+                <!-- Shuffle the picture order -->
+                <div class="pref-row-box win11-setting-row" style="margin-top: 6px;">
+                  <span class="win11-row-label">Shuffle the picture order</span>
+                  <label class="pref-switch win11-switch" style="margin: 0;">
+                    <input type="checkbox" id="chk-slideshow-shuffle" data-pref-autosave checked>
+                    <span class="pref-switch-slider"></span>
+                  </label>
+                </div>
+
+                <!-- Choose a fit (Slideshow) -->
+                <div class="pref-row-box win11-setting-row" style="margin-top: 6px;">
+                  <span class="win11-row-label">Choose a fit for your desktop image</span>
+                  <select id="sel-wallpaper-fit-slideshow" data-pref-autosave class="pref-select win11-select" style="min-width: 120px; cursor: pointer;">
+                    <option value="cover" selected>Fill</option>
+                    <option value="contain">Fit</option>
+                    <option value="100% 100%">Stretch</option>
+                    <option value="center no-repeat">Center</option>
+                  </select>
+                </div>
+
+                <!-- Slideshow playback controls -->
+                <div style="display: flex; justify-content: flex-end; gap: 8px; margin-top: 6px;">
+                  <button type="button" id="btn-slideshow-prev" class="pref-wireframe-btn" style="font-size: 11px;">⏮ Prev Photo</button>
+                  <button type="button" id="btn-slideshow-next" class="pref-wireframe-btn" style="font-size: 11px;">⏭ Next Photo</button>
                 </div>
               </div>
-              <div class="pref-row">
-                <div class="pref-row-text">
-                  <div class="pref-row-title" id="pref-glass-tint-title">Shading</div>
+            </div>
+          </div>
+
+          <!-- Seasonal & Academic Period Monoline Skins -->
+          <div class="pref-card" id="group-seasonal-skins" style="margin-top: 10px;">
+            <div class="pref-row" id="pref-seasonal-row">
+              <span class="pref-row-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 4.2L18 9l-4.2 1.8L12 15l-1.8-4.2L6 9l4.2-1.8L12 3z"/><path d="M5 18l.9 2.1L8 21l-2.1.9L5 24l-.9-2.1L2 21l2.1-.9L5 18z"/></svg></span>
+              <div class="pref-row-text">
+                <div class="pref-row-title" id="pref-seasonal-title">Seasonal &amp; Academic Skins</div>
+                <div class="pref-row-subtitle" id="pref-seasonal-sub">Automatic monoline skins for UM 2026/2027 holidays &amp; semester periods (holidays take priority)</div>
+              </div>
+              <span class="pref-badge pref-badge-subtle" id="pref-seasonal-badge">AUTO</span>
+            </div>
+
+            <div class="win11-personalize-body" style="padding: 4px 16px 14px;">
+              <div class="pref-row-box win11-setting-row">
+                <span class="win11-row-label">Active Skin Mode</span>
+                <select id="sel-seasonal-skin-mode" class="pref-select win11-select" style="min-width: 195px; cursor: pointer;">
+                  <option value="auto" selected>Auto (UM 2026/2027 Calendar)</option>
+                  <option value="off">Off (Default Minimal)</option>
+                </select>
+              </div>
+
+              <div class="pref-row-box win11-setting-row" style="margin-top: 6px;">
+                <span class="win11-row-label">Line-Art Presence</span>
+                <div style="display:flex; align-items:center; gap:6px;">
+                  <select id="sel-seasonal-skin-intensity" class="pref-select win11-select" style="min-width: 130px; cursor: pointer;">
+                    <option value="subtle" selected>Subtle (Default)</option>
+                    <option value="expressive">Expressive</option>
+                  </select>
+                  <button type="button" id="btn-seasonal-shuffle" class="pref-wireframe-btn" title="Shuffle scattered line-art positions & angles" style="font-size: 11px; padding: 4px 8px;">🎲 Shuffle</button>
                 </div>
-                <div class="pref-row-control">
-                  <input type="range" id="slider-glass-tint" data-pref-autosave min="10" max="80" value="28" step="2" class="pref-slider">
-                  <span id="val-glass-tint-label" class="pref-value-label">28%</span>
-                </div>
+              </div>
+
+              <div class="seasonal-pref-preview">
+                <span id="pref-seasonal-status-text" class="seasonal-pref-status">Auto-matching UM 2026/2027 calendar...</span>
+                <span class="seasonal-pref-swatches" aria-hidden="true">
+                  <span class="seasonal-swatch-dot" style="background: var(--seasonal-c1);"></span>
+                  <span class="seasonal-swatch-dot" style="background: var(--seasonal-c2);"></span>
+                </span>
               </div>
             </div>
           </div>
@@ -1172,7 +1392,7 @@
         <div class="fulltab-daemon-widget" id="fulltab-daemon-widget" title="Background Attendance Monitor">
           <div class="fulltab-daemon-info">
             <span class="fulltab-daemon-dot" id="fulltab-daemon-dot">●</span>
-            <span class="fulltab-daemon-label" id="fulltab-daemon-label">Auto-Attendance: ACTIVE (15m)</span>
+            <span class="fulltab-daemon-label" id="fulltab-daemon-label">Auto-Attendance</span>
             <span class="fulltab-daemon-time" id="fulltab-daemon-time">· Initializing...</span>
           </div>
           <button type="button" id="btn-fulltab-quick-auto-take" class="btn-fulltab-quick-take" title="Check & auto-take open attendances right now">
@@ -1284,6 +1504,10 @@
             <svg class="icon-svg icon-notice" viewBox="0 0 24 24"><path d="M3 11l16-5v12L3 13v-2z"/><path d="M10 15v5"/></svg>
             <span class="rail-expand-label">Notices</span>
           </button>
+          <button id="rail-toggle-rem" class="rail-toggle-pill active" data-filter="reminder" aria-label="Toggle Reminders" title="Reminders">
+            <svg class="icon-svg icon-reminder" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+            <span class="rail-expand-label">Reminder</span>
+          </button>
         </div>
 
         <!-- Bottom Mode Switcher Stadium (Matching User Spec Image) -->
@@ -1337,12 +1561,14 @@
               <div id="cal-grid" class="cal-cells-grid"></div>
             </div>
 
-            <!-- Day panel, always open (Spec 4.1 Master-Detail) -->
+            <!-- Day panel: auto-opens on Today, toggles via same cell / X / Esc -->
             <aside class="cal-detail-sidebar" id="cal-detail-sidebar">
               <div class="cm-panel-head">
                 <div class="cm-pl" id="cal-sidebar-label">Selected day</div>
                 <div class="cm-ph" id="cal-sidebar-date-title">Date</div>
                 <div class="cm-ps" id="cal-sidebar-item-count"></div>
+                <button type="button" class="cm-panel-add" id="cm-panel-add-rem" aria-label="Add reminder" title="Add reminder">+</button>
+                <button type="button" class="cm-panel-close" id="cm-panel-close" aria-label="Close" title="Close">×</button>
               </div>
               <div class="cal-sidebar-content" id="cal-sidebar-cards-list"></div>
             </aside>
@@ -1533,7 +1759,13 @@
           <div class="privacy-disclosure-item">
             <div class="privacy-disclosure-icon">🔒</div>
             <div class="privacy-disclosure-content">
-              <strong>Direct &amp; Encrypted University HTTPS:</strong> All network requests connect directly and securely with Universiti Malaya (<code>https://spectrum.um.edu.my</code>) over encrypted TLS/HTTPS.
+              <strong>Direct &amp; Encrypted:</strong> The extension's own requests go to Universiti Malaya's SPeCTRUM (<code>https://spectrum.um.edu.my</code>) over HTTPS, and optionally to UM's TimeEdit portal (<code>cloud.timeedit.net</code> / <code>www.timeedit.net</code>) only if you connect it from the Timetable tab.
+            </div>
+          </div>
+          <div class="privacy-disclosure-item">
+            <div class="privacy-disclosure-icon">🔄</div>
+            <div class="privacy-disclosure-content">
+              <strong>Background activity:</strong> While Chrome is open, it keeps your SPeCTRUM session active and checks for new work. You can turn both off in Preferences. Auto-attendance starts off on new installs.
             </div>
           </div>
           <div class="privacy-disclosure-item">
@@ -1972,7 +2204,7 @@
           </div>
           <div>
             <h3 class="about-title">SPeCTRUM PRO</h3>
-            <span class="about-version-badge" id="about-version-badge">v1.0.5 · Production</span>
+            <span class="about-version-badge" id="about-version-badge">v1.0.9 · Production</span>
           </div>
         </div>
         <button type="button" id="btn-close-about-modal" class="modal-close-btn" title="Close" aria-label="Close">✕</button>
@@ -2081,6 +2313,7 @@
   <script src="../frontend/timetable/timetable-mode-and-modals.js"></script>
   <script src="../frontend/timetable/timetable-export.js"></script>
   <script src="../frontend/timetable/timetable-controls.js"></script>
+  <script src="../frontend/timetable/timeedit-source.js"></script>
   <script src="modules/timetable.js"></script>
   <script src="../backend/occ/occ-matcher.js"></script>
   <script src="../backend/occ/section-occ.js"></script>
@@ -2108,6 +2341,7 @@
   <script src="../frontend/core/state.js"></script>
   <script src="../frontend/core/i18n.js"></script>
   <script src="../frontend/core/theme-and-bindings.js"></script>
+  <script src="../frontend/core/seasonal-skins.js"></script>
   <script src="../frontend/core/helpers.js"></script>
   <script src="../frontend/core/popup-globals.js"></script>
   <script src="../frontend/core/diagnostics-and-rescan.js"></script>
@@ -2129,6 +2363,7 @@
   <script src="../frontend/activities/lists-and-timeline-2.js"></script>
   <script src="../frontend/calendar/calendar-and-full-list.js"></script>
   <script src="../frontend/calendar/calendar-month.js"></script>
+  <script src="../frontend/calendar/custom-reminders.js"></script>
   <script src="../backend/sync/login-helpers.js"></script>
   <script src="../backend/sync/login-watcher-and-progress.js"></script>
   <script src="../backend/sync/refresh.js"></script>
@@ -2141,6 +2376,7 @@
   <script src="../frontend/surfaces/auth-banners-and-tooltips.js"></script>
   <script src="../frontend/due-updates/shared-list.js"></script>
   <script src="../frontend/due-updates/due-view.js"></script>
+  <script src="../frontend/due-updates/submission-strings.js"></script>
   <script src="../frontend/due-updates/submission-panel.js"></script>
   <script src="../frontend/due-updates/updates-view.js"></script>
   <script src="../frontend/boot/popup-boot-1.js"></script>
@@ -2246,16 +2482,16 @@
           <span id="txt-glass-sec4-title">4. Base Tint & Blur</span>
         </div>
         <div class="glass-studio-row">
-          <span class="glass-studio-label" id="txt-glass-tint-op">Tint Darkness</span>
-          <span class="glass-studio-val" id="val-glass-tint-op">44%</span>
+          <span class="glass-studio-label" id="txt-glass-tint-op">Surface Darkness</span>
+          <span class="glass-studio-val" id="val-glass-tint-op">40%</span>
         </div>
-        <input type="range" id="slider-glass-tint-op" min="10" max="60" value="44" step="2" class="glass-studio-slider">
+        <input type="range" id="slider-glass-tint-op" min="0" max="70" value="40" step="1" class="glass-studio-slider">
 
         <div class="glass-studio-row">
           <span class="glass-studio-label" id="txt-glass-blur">Frosted Blur</span>
-          <span class="glass-studio-val" id="val-glass-blur">8px</span>
+          <span class="glass-studio-val" id="val-glass-blur">9px</span>
         </div>
-        <input type="range" id="slider-glass-blur-panel" min="0" max="32" value="8" step="1" class="glass-studio-slider">
+        <input type="range" id="slider-glass-blur-panel" min="0" max="36" value="9" step="1" class="glass-studio-slider">
       </div>
     </div>
 

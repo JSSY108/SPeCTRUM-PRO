@@ -39,7 +39,7 @@ function popupBoot2() {
     extensions: ['.pdf', '.pptx', '.ppt', '.docx', '.xlsx', '.zip'],
     defaultOcc: '',
     courseOccs: {},
-    autoAttendanceEnabled: true,
+    autoAttendanceEnabled: false,
     sessionKeepAliveEnabled: true,
     autoAttendanceInterval: 240,
     backgroundWorkCheckEnabled: true,

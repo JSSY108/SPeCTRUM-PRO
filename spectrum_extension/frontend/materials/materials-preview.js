@@ -74,6 +74,23 @@
     const zoomValEl = document.getElementById('insp-zoom-val');
     if (zoomValEl) zoomValEl.textContent = '100%';
     const contentArea = document.getElementById('insp-preview-content-area') || frame;
+    // Fast-path Login Pre-Check: If SPeCTRUM is known to be in not-logged-in / watcher state, prompt immediately!
+    if (typeof window !== 'undefined' && window.isWatchingForLogin) {
+      renderAuthPromptPlaceholder(frame, file);
+      return;
+    }
+
+    // Cookie Pre-Check: If MoodleSession cookie is verified absent, prompt immediately without misleading spinner
+    if (typeof chrome !== 'undefined' && chrome.cookies) {
+      try {
+        const sessionCookie = await chrome.cookies.get({ url: 'https://spectrum.um.edu.my', name: 'MoodleSession' });
+        if (!sessionCookie || !sessionCookie.value) {
+          renderAuthPromptPlaceholder(frame, file);
+          return;
+        }
+      } catch (e) {}
+    }
+
     contentArea.innerHTML = `
       <div class="insp-preview-loading">
         <div class="insp-loading-spinner"></div>
@@ -105,52 +122,82 @@
         let ct = '';
         let finalUrl = targetUrl;
         let isOversized = false;
+        let isAuthRequired = false;
+
         try {
-          const res = await fetch(targetUrl, { credentials: 'include', redirect: 'follow' });
+          const controller = new AbortController();
+          const tId = setTimeout(() => controller.abort(), 6000);
+          const res = await fetch(targetUrl, { credentials: 'include', redirect: 'follow', signal: controller.signal });
+          clearTimeout(tId);
+
           if (res.ok) {
-            ct = (res.headers.get('content-type') || '').toLowerCase();
             finalUrl = res.url || targetUrl;
-            const cl = parseInt(res.headers.get('content-length') || '0', 10);
-            if (cl > MAX_PREVIEW_BYTES) {
-              isOversized = true;
+            if (finalUrl.includes('/login/') || finalUrl.includes('login.microsoftonline.com')) {
+              isAuthRequired = true;
             } else {
-              const buf = await res.arrayBuffer();
-              if (buf.byteLength > MAX_PREVIEW_BYTES) {
+              ct = (res.headers.get('content-type') || '').toLowerCase();
+              const cl = parseInt(res.headers.get('content-length') || '0', 10);
+              if (cl > MAX_PREVIEW_BYTES) {
                 isOversized = true;
               } else {
-                ab = buf;
+                const buf = await res.arrayBuffer();
+                if (buf.byteLength > MAX_PREVIEW_BYTES) {
+                  isOversized = true;
+                } else {
+                  ab = buf;
+                }
               }
             }
+          } else if (res.status === 401 || res.status === 403) {
+            isAuthRequired = true;
           }
         } catch (directErr) {
           console.log('[SPeCTRUM Pro] Direct fetch failed, trying background worker:', directErr);
         }
 
-        if (!ab && !isOversized) {
-          const bgResp = await chrome.runtime.sendMessage({
-            type: 'FETCH_FILE_PREVIEW',
-            url: targetUrl
-          });
-          if (bgResp) {
-            if (bgResp.isOversized) {
-              isOversized = true;
-              ct = (bgResp.mimeType || '').toLowerCase();
-            } else if (bgResp.success && bgResp.dataBase64) {
-              ct = (bgResp.mimeType || '').toLowerCase();
-              const binaryString = atob(bgResp.dataBase64);
-              const len = binaryString.length;
-              const bytes = new Uint8Array(len);
-              for (let i = 0; i < len; i++) {
-                bytes[i] = binaryString.charCodeAt(i);
+        if (!ab && !isOversized && !isAuthRequired) {
+          try {
+            const bgResp = await chrome.runtime.sendMessage({
+              type: 'FETCH_FILE_PREVIEW',
+              url: targetUrl
+            });
+            if (bgResp) {
+              if (bgResp.isAuthRequired) {
+                isAuthRequired = true;
+              } else if (bgResp.isOversized) {
+                isOversized = true;
+                ct = (bgResp.mimeType || '').toLowerCase();
+              } else if (bgResp.success && bgResp.dataBase64) {
+                ct = (bgResp.mimeType || '').toLowerCase();
+                const binaryString = atob(bgResp.dataBase64);
+                const len = binaryString.length;
+                const bytes = new Uint8Array(len);
+                for (let i = 0; i < len; i++) {
+                  bytes[i] = binaryString.charCodeAt(i);
+                }
+                ab = bytes.buffer;
+              } else if (bgResp.error) {
+                const sessionCookie = (typeof chrome !== 'undefined' && chrome.cookies)
+                  ? await chrome.cookies.get({ url: 'https://spectrum.um.edu.my', name: 'MoodleSession' }).catch(() => null)
+                  : null;
+                if (!sessionCookie || !sessionCookie.value) {
+                  isAuthRequired = true;
+                }
               }
-              ab = bytes.buffer;
             }
+          } catch (bgErr) {
+            console.warn('[SPeCTRUM Pro] Background IPC failed:', bgErr);
           }
         }
-        return { arrayBuffer: ab, contentType: ct, finalUrl, isOversized };
+        return { arrayBuffer: ab, contentType: ct, finalUrl, isOversized, isAuthRequired };
       }
 
       let fetchResult = await doFetch(fetchUrl);
+      if (fetchResult.isAuthRequired) {
+        if (activePreviewFileId !== cacheKey) return;
+        renderAuthPromptPlaceholder(frame, file);
+        return;
+      }
       if (fetchResult.isOversized) {
         if (activePreviewFileId !== cacheKey) return;
         renderPlaceholder(frame, file, 'File is too large for inline preview (> 8MB). Please download or view on SPeCTRUM directly.');
@@ -437,6 +484,10 @@
     } catch (err) {
       console.warn('Mini preview failed:', err);
       if (activePreviewFileId === cacheKey) {
+        if (err && err.isAuthRequired) {
+          renderAuthPromptPlaceholder(frame, file);
+          return;
+        }
         if (ext === 'pptx' || ext === 'ppt') {
           renderPlaceholder(frame, file, 'Click Full Reader to view PowerPoint presentation');
           return;
@@ -723,7 +774,9 @@
     hostEl.style.cssText = 'width:100%;height:100%;min-height:280px;position:relative;overflow:hidden;display:flex;background:transparent;';
     contentArea.appendChild(hostEl);
 
-    const isDarkTheme = document.documentElement.getAttribute('data-theme') === 'dark';
+    const isDarkTheme = document.documentElement.getAttribute('data-theme') === 'dark' ||
+                        document.documentElement.getAttribute('data-theme') === 'glass' ||
+                        document.body.classList.contains('has-custom-bg');
 
     try {
       const viewer = createViewerFn(hostEl, {
@@ -1358,21 +1411,80 @@
     }
   }
 
+  function renderAuthPromptPlaceholder(frame, file) {
+    hidePageNavControls();
+    activeDocPreview = null;
+    const contentArea = document.getElementById('insp-preview-content-area') || frame;
+    const lang = (typeof currentLang !== 'undefined') ? currentLang : 'en';
+    const titleText = (lang === 'zh') ? '需要登录 SPeCTRUM' : ((lang === 'bm') ? 'Log Masuk SPeCTRUM Diperlukan' : 'SPeCTRUM Login Required');
+    const descText = (lang === 'zh') ? '请登录马来亚大学 SPeCTRUM 账户以在线预览与下载课件资料。' : ((lang === 'bm') ? 'Sila log masuk ke SPeCTRUM untuk pratonton dan muat turun bahan kursus.' : 'Please log in to UM SPeCTRUM to preview and download course materials.');
+    const btnText = (lang === 'zh') ? '🔑 立即登录 SPeCTRUM' : ((lang === 'bm') ? '🔑 Log Masuk SPeCTRUM' : '🔑 Log In to SPeCTRUM');
+
+    contentArea.innerHTML = `
+      <div class="insp-preview-placeholder insp-preview-auth-prompt" title="SPeCTRUM Login Required">
+        <div class="insp-placeholder-icon">🔐</div>
+        <div class="insp-placeholder-title">${titleText}</div>
+        <div class="insp-placeholder-desc">${descText}</div>
+        <button type="button" class="insp-auth-login-btn" id="btn-insp-auth-login">${btnText}</button>
+      </div>
+    `;
+
+    const btnLogin = contentArea.querySelector('#btn-insp-auth-login');
+    if (btnLogin) {
+      btnLogin.addEventListener('click', (e) => {
+        e.preventDefault();
+        if (typeof window.openSpectrumLogin === 'function') {
+          window.openSpectrumLogin();
+        } else {
+          window.open('https://spectrum.um.edu.my/login/index.php', '_blank');
+        }
+        if (typeof window.showLoginPrompt === 'function') {
+          window.showLoginPrompt({ reason: 'preview', showModal: true });
+        }
+      });
+    }
+
+    if (typeof window.startAutoLoginWatcher === 'function') {
+      window.startAutoLoginWatcher();
+    }
+  }
+
   function renderPlaceholder(frame, file, note) {
     hidePageNavControls();
     activeDocPreview = null;
     const contentArea = document.getElementById('insp-preview-content-area') || frame;
     const extMatch = (file.title || '').match(/\.([a-zA-Z0-9]+)$/);
     const ext = extMatch ? extMatch[1].toUpperCase() : 'FILE';
+    const isOversized = Boolean(note && (note.includes('8MB') || note.includes('large')));
+
     contentArea.innerHTML = `
-      <div class="insp-preview-placeholder" title="Document Preview">
+      <div class="insp-preview-placeholder ${isOversized ? 'is-oversized' : ''}" title="Document Preview">
         <span class="insp-placeholder-badge">${ext}</span>
-        <div style="font-size: 26px; margin-bottom: 6px;">📄</div>
-        <div style="font-size: 11.5px; font-weight: 700; color: var(--text-primary); margin-bottom: 3px;">Document Preview</div>
-        <div style="font-size: 10px; color: var(--text-muted); margin-bottom: 8px;">${note || 'Click Full Reader to view entire document'}</div>
+        <div class="insp-placeholder-icon">${isOversized ? '📦' : '📄'}</div>
+        <div class="insp-placeholder-title">Document Preview</div>
+        <div class="insp-placeholder-desc">${note || 'Click Full Reader to view entire document'}</div>
+        ${isOversized ? `
+          <button type="button" class="insp-placeholder-action-btn" id="btn-insp-placeholder-dl">
+            <svg class="icon-svg" viewBox="0 0 24 24" style="width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:2.2;"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span>Download Local Copy</span>
+          </button>
+        ` : ''}
       </div>
     `;
-    // No download on placeholder click
+
+    if (isOversized) {
+      const dlBtn = contentArea.querySelector('#btn-insp-placeholder-dl');
+      if (dlBtn) {
+        dlBtn.addEventListener('click', (e) => {
+          e.preventDefault();
+          if (materialsCurrentInspectedFile && typeof materialsDownloadSingleFile === 'function') {
+            materialsDownloadSingleFile(materialsCurrentInspectedFile.file, materialsCurrentInspectedFile.course);
+          } else if (file.realDownloadUrl || file.url) {
+            window.open(file.realDownloadUrl || file.url, '_blank');
+          }
+        });
+      }
+    }
   }
 
   function materialsOpenFileInspector(file, course) {

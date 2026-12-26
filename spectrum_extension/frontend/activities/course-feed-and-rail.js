@@ -27,7 +27,7 @@
 
     if (!cInfo) {
       if (scopeBar) scopeBar.style.display = 'none';
-      feedEl.innerHTML = `<div style="text-align:center;padding:30px 10px;color:var(--text-muted);font-size:12px;">No courses available</div>`;
+      feedEl.innerHTML = `<div class="popup-empty-card popup-empty-compact"><p class="popup-empty-sub">No courses available</p></div>`;
       feedEl.style.display = 'flex';
       return;
     }
@@ -207,9 +207,9 @@
 
     if (allEvents.length === 0) {
       feedEl.innerHTML = `
-        <div style="text-align:center;padding:36px 12px;color:var(--text-muted);">
-          <p style="font-size:13px;font-weight:600;margin-bottom:4px;">No activities matching this course</p>
-          <p style="font-size:11px;">Check your filter settings or sync SPeCTRUM.</p>
+        <div class="popup-empty-card">
+          <p class="popup-empty-title">No activities matching this course</p>
+          <p class="popup-empty-sub">Check your filter settings or sync SPeCTRUM.</p>
         </div>
       `;
       feedEl.style.display = 'flex';
@@ -415,22 +415,38 @@
         if (stream) scrollSpineToToday(stream, true);
       });
 
-      // Floating tooltip on hover (using #rail-tooltip-overlay)
+      // Floating tooltip on hover (always placed to the right of the monogram so full text is never clipped)
       btn.addEventListener('mouseenter', () => {
-        const overlay = document.getElementById('rail-tooltip-overlay');
-        const tooltipText = btn.dataset.tooltip || btn.title;
+        let overlay = document.getElementById('rail-tooltip-overlay');
+        if (!overlay) {
+          overlay = document.createElement('div');
+          overlay.id = 'rail-tooltip-overlay';
+          document.body.appendChild(overlay);
+        }
+        const tooltipText = btn.dataset.tooltip || btn.getAttribute('aria-label') || btn.title;
         if (overlay && tooltipText) {
           overlay.textContent = tooltipText;
           const rect = btn.getBoundingClientRect();
-          overlay.style.left = `${rect.right + 8}px`;
-          overlay.style.top = `${rect.top + (rect.height / 2) - 12}px`;
-          overlay.classList.add('visible');
+          const availW = Math.max(220, Math.floor(window.innerWidth - rect.right - 20));
+          overlay.style.maxWidth = availW + 'px';
+          overlay.style.whiteSpace = 'nowrap';
+          overlay.style.left = Math.round(rect.right + 10) + 'px';
+          overlay.style.top = Math.round(rect.top + (rect.height / 2)) + 'px';
+          overlay.style.transform = 'translateY(-50%) scale(0.95)';
+          requestAnimationFrame(() => {
+            overlay.classList.add('visible');
+            overlay.style.transform = 'translateY(-50%) scale(1)';
+          });
         }
       });
 
       btn.addEventListener('mouseleave', () => {
         const overlay = document.getElementById('rail-tooltip-overlay');
-        if (overlay) overlay.classList.remove('visible');
+        if (overlay) {
+          overlay.classList.remove('visible');
+          overlay.style.whiteSpace = '';
+          overlay.style.maxWidth = '';
+        }
       });
     });
   }
@@ -1381,13 +1397,13 @@
           ? `📅 No ${popupEscapeHtml(activeCourseName)} activities on this date`
           : '📅 No activities scheduled on this date';
         const subMsg = activeCourse
-          ? `<p style="font-size:11.5px;margin-top:6px;">Try another date or <button type="button" id="btn-date-show-all-courses" style="background:none;border:none;cursor:pointer;color:#2563EB;font-size:11.5px;font-weight:600;text-decoration:underline;">Show All Courses on this Date</button></p>`
-          : `<p style="font-size:11.5px;margin-top:6px;">Select another date on the calendar above.</p>`;
+          ? `<p class="popup-empty-sub">Try another date or <button type="button" id="btn-date-show-all-courses" class="popup-empty-reset-btn">Show All Courses on this Date</button></p>`
+          : `<p class="popup-empty-sub">Select another date on the calendar above.</p>`;
 
         filteredList.innerHTML = `
           ${renderMetaBarHtml(0)}
-          <div style="text-align:center;padding:36px 16px;color:var(--text-muted);background:var(--bg-surface);border:1px solid var(--border-hairline);border-radius:8px;">
-            <p style="font-size:13.5px;font-weight:700;color:var(--text-primary);margin-bottom:4px;">${emptyMsg}</p>
+          <div class="popup-empty-card">
+            <p class="popup-empty-title">${emptyMsg}</p>
             ${subMsg}
           </div>
         `;

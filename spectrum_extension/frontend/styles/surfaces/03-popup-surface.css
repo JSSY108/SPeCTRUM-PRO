@@ -350,7 +350,10 @@ html:not(.is-full-tab) body:not(.is-full-tab) .fulltab-only {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 10px 16px 8px;
+  gap: 8px;
+  flex-wrap: nowrap;
+  padding: 5px 12px;
+  min-height: 0;
   background: var(--bg-surface);
   border-bottom: 1px solid var(--border-hairline);
   flex-shrink: 0;
@@ -359,7 +362,10 @@ html:not(.is-full-tab) body:not(.is-full-tab) .fulltab-only {
 .popup-logo {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 5px;
+  min-width: 0;
+  flex-shrink: 1;
+  overflow: hidden;
 }
 
 .brand-logo-img {
@@ -373,22 +379,74 @@ html:not(.is-full-tab) body:not(.is-full-tab) .fulltab-only {
 }
 
 .popup-logo h1 {
-  font-size: 15px;
+  font-size: 9px;
   font-weight: 800;
-  letter-spacing: -0.3px;
+  letter-spacing: -0.2px;
+  line-height: 1.1;
+  white-space: nowrap;
+  flex-shrink: 0;
+  margin: 0;
   color: var(--text-primary);
 }
 
 .popup-logo .version-tag {
-  font-size: 10px;
+  font-size: 9px;
+  line-height: 1;
+  white-space: nowrap;
+  flex-shrink: 0;
   color: var(--text-muted);
   font-weight: 500;
+}
+
+.popup-logo .btn-info-circle-popup {
+  width: 16px;
+  height: 16px;
+  margin-left: 0;
+  flex-shrink: 0;
 }
 
 .popup-header-actions {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 5px;
+  flex-shrink: 0;
+  flex-wrap: nowrap;
+}
+
+.popup-header .btn-wireframe {
+  height: 22px;
+  padding: 0 7px;
+  font-size: 10.5px;
+  gap: 4px;
+  line-height: 1;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.popup-header .theme-mode-btn {
+  width: 20px;
+  height: 20px;
+}
+
+.popup-header .btn-glass-tune-trigger {
+  margin-left: 0;
+  height: 22px;
+  padding: 0 7px;
+  font-size: 10.5px;
+  gap: 4px;
+  white-space: nowrap;
+}
+
+/* Extension mode: remove header close (X) button; keep only for floating in-page iframe */
+.popup-header #btn-close-popup {
+  display: none;
+}
+
+body.is-floating-mode .popup-header #btn-close-popup {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
 }
 
 .btn-wireframe {
@@ -418,16 +476,25 @@ html:not(.is-full-tab) body:not(.is-full-tab) .fulltab-only {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 0 16px;
+  padding: 6px 16px;
   background: var(--bg-surface);
   border-bottom: 1px solid var(--border-hairline);
   flex-shrink: 0;
 }
 
 .primary-tabs-left {
-  display: flex;
-  gap: 16px;
+  display: inline-flex;
   align-items: center;
+  gap: 2px;
+  background: var(--bg-subtle, #F4F4F5);
+  border: 1px solid var(--border-hairline, #E4E4E7);
+  border-radius: 9999px;
+  padding: 2px;
+}
+
+[data-theme="dark"]:not(.has-custom-bg) .primary-tabs-left {
+  background: #27272A;
+  border-color: #3F3F46;
 }
 
 .primary-tabs-right {
@@ -438,17 +505,18 @@ html:not(.is-full-tab) body:not(.is-full-tab) .fulltab-only {
 
 .primary-tab-btn {
   background: transparent;
-  border: none;
-  border-bottom: 2px solid transparent;
-  padding: 9px 2px 8px;
-  font-size: 12px;
+  border: 1px solid transparent;
+  border-radius: 9999px;
+  padding: 3px 10px;
+  font-size: 11px;
   font-weight: 600;
   color: var(--text-secondary);
   cursor: pointer;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  transition: color 0.15s ease, border-color 0.15s ease;
+  gap: 5px;
+  line-height: 1.2;
+  transition: all 0.15s ease;
 }
 
 .primary-tab-btn:hover {
@@ -457,7 +525,17 @@ html:not(.is-full-tab) body:not(.is-full-tab) .fulltab-only {
 
 .primary-tab-btn.active {
   color: var(--text-primary);
-  border-bottom-color: var(--border-strong);
+  background: #FFFFFF;
+  border-color: transparent;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  font-weight: 700;
+}
+
+[data-theme="dark"]:not(.has-custom-bg) .primary-tab-btn.active {
+  background: #18181B;
+  border-color: transparent;
+  color: #FAFAFA;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
 }
 
 .tab-badge-pill {
@@ -565,19 +643,19 @@ html:not(.is-full-tab) body:not(.is-full-tab) .fulltab-only {
   color: var(--text-primary, #18181B);
 }
 
-.sidebar-mode-btn.active {
+body:not([data-theme="glass"]):not(.has-custom-bg) .sidebar-mode-btn.active {
   background: #FFFFFF !important;
   color: #111111 !important;
   font-weight: 700;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
 }
 
-[data-theme="dark"] .sidebar-mode-toggle {
+[data-theme="dark"]:not(.has-custom-bg) .sidebar-mode-toggle {
   background: #27272A;
   border-color: #3F3F46;
 }
 
-[data-theme="dark"] .sidebar-mode-btn.active {
+[data-theme="dark"]:not(.has-custom-bg) .sidebar-mode-btn.active {
   background: #18181B !important;
   color: #FAFAFA !important;
 }
@@ -962,8 +1040,8 @@ body:not(.is-full-tab) .rail-monograms-list {
 }
 
 /* Tactical First-Letter Course Monogram Icon Button */
-.rail-monogram-btn,
-body:not(.is-full-tab) .rail-monogram-btn {
+body:not(.is-full-tab):not(.has-custom-bg):not([data-theme="glass"]) .rail-monogram-btn,
+body:not([data-theme="dark"]):not(.has-custom-bg):not([data-theme="glass"]) .rail-monogram-btn {
   width: 40px !important;
   height: 40px !important;
   min-height: 40px !important;
@@ -987,8 +1065,8 @@ body:not(.is-full-tab) .rail-monogram-btn {
   padding: 0 !important;
 }
 
-.rail-monogram-btn:hover,
-body:not(.is-full-tab) .rail-monogram-btn:hover {
+body:not(.is-full-tab):not(.has-custom-bg):not([data-theme="glass"]) .rail-monogram-btn:hover,
+body:not([data-theme="dark"]):not(.has-custom-bg):not([data-theme="glass"]) .rail-monogram-btn:hover {
   background: #F4F4F5 !important;
   border-color: #A1A1AA !important;
   transform: translateY(-1px) !important;
@@ -996,8 +1074,8 @@ body:not(.is-full-tab) .rail-monogram-btn:hover {
 }
 
 /* Active Selected Course State */
-.rail-monogram-btn.active,
-body:not(.is-full-tab) .rail-monogram-btn.active {
+body:not(.is-full-tab):not(.has-custom-bg):not([data-theme="glass"]) .rail-monogram-btn.active,
+body:not([data-theme="dark"]):not(.has-custom-bg):not([data-theme="glass"]) .rail-monogram-btn.active {
   background: #111111 !important;
   color: #FFFFFF !important;
   border-color: #111111 !important;
@@ -1006,22 +1084,22 @@ body:not(.is-full-tab) .rail-monogram-btn.active {
 }
 
 /* Dark Theme Monograms */
-[data-theme="dark"] .rail-monogram-btn,
-body[data-theme="dark"]:not(.is-full-tab) .rail-monogram-btn {
+[data-theme="dark"]:not(.has-custom-bg) .rail-monogram-btn,
+body[data-theme="dark"]:not(.is-full-tab):not(.has-custom-bg) .rail-monogram-btn {
   background: #27272A !important;
   border-color: #3F3F46 !important;
   color: #FAFAFA !important;
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3) !important;
 }
 
-[data-theme="dark"] .rail-monogram-btn:hover,
-body[data-theme="dark"]:not(.is-full-tab) .rail-monogram-btn:hover {
+[data-theme="dark"]:not(.has-custom-bg) .rail-monogram-btn:hover,
+body[data-theme="dark"]:not(.is-full-tab):not(.has-custom-bg) .rail-monogram-btn:hover {
   background: #3F3F46 !important;
   border-color: #71717A !important;
 }
 
-[data-theme="dark"] .rail-monogram-btn.active,
-body[data-theme="dark"]:not(.is-full-tab) .rail-monogram-btn.active {
+[data-theme="dark"]:not(.has-custom-bg) .rail-monogram-btn.active,
+body[data-theme="dark"]:not(.is-full-tab):not(.has-custom-bg) .rail-monogram-btn.active {
   background: #FAFAFA !important;
   color: #111111 !important;
   border-color: #FAFAFA !important;

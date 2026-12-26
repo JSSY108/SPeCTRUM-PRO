@@ -98,6 +98,39 @@
   }
 
   /**
+   * Read live Glass Tuner CSS custom properties so PNG/PDF exports match the
+   * user's active tint, backlight opacity/size, and blur settings.
+   */
+  function getGlassTimetableExportOptics() {
+    const defaults = {
+      tintOp: 0.44,
+      backlightOp: 0.44,
+      backlightSize: 450,
+      blurRadius: 9
+    };
+    if (typeof document === 'undefined' || typeof getComputedStyle !== 'function') {
+      return defaults;
+    }
+    try {
+      const style = getComputedStyle(document.documentElement);
+      const parseNum = (prop, fallback, min, max) => {
+        const raw = style.getPropertyValue(prop);
+        const val = parseFloat(raw);
+        if (!Number.isFinite(val)) return fallback;
+        return Math.min(max, Math.max(min, val));
+      };
+      return {
+        tintOp: parseNum('--glass-tint-op', defaults.tintOp, 0.10, 0.85),
+        backlightOp: parseNum('--glass-backlight-op', defaults.backlightOp, 0.0, 0.85),
+        backlightSize: parseNum('--glass-backlight-size', defaults.backlightSize, 120, 800),
+        blurRadius: parseNum('--glass-blur', defaults.blurRadius, 0, 32)
+      };
+    } catch (e) {
+      return defaults;
+    }
+  }
+
+  /**
    * Draw linear gradient background for canvas.
    */
   function drawCanvasGradient(ctx, width, height, gradStr) {
@@ -300,6 +333,36 @@
     ctx.restore();
   }
 
+  /**
+   * Draws a minimalist location pin icon onto Canvas 2D for venue display.
+   */
+  function drawCanvasVenuePin(ctx, x, y, size, color) {
+    ctx.save();
+    ctx.strokeStyle = color || '#FFFFFF';
+    ctx.fillStyle = color || '#FFFFFF';
+    ctx.lineWidth = Math.max(1.2, size * 0.12);
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+
+    const r = size * 0.35;
+    const cx = x + size * 0.5;
+    const cy = y + r + size * 0.05;
+
+    // Pin contour: circle top, pointed bottom
+    ctx.beginPath();
+    ctx.arc(cx, cy, r, Math.PI * 0.85, Math.PI * 0.15, true);
+    ctx.lineTo(cx, y + size);
+    ctx.closePath();
+    ctx.stroke();
+
+    // Center dot
+    ctx.beginPath();
+    ctx.arc(cx, cy, r * 0.38, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.restore();
+  }
+
   async function timetableRenderTimetableToCanvas() {
     const themeMode = getActiveTimetableExportTheme();
     const theme = CANVAS_THEMES[themeMode] || CANVAS_THEMES.light;
@@ -349,6 +412,7 @@
     ctx.fillStyle = (theme.mode === 'glass') ? '#090D16' : theme.canvasBg;
     ctx.fillRect(0, 0, width, height);
 
+    let bgDrawBounds = null;
     if (theme.mode === 'glass') {
       if (bgData && bgData.type === 'image' && bgData.img) {
         const img = bgData.img;
@@ -359,9 +423,10 @@
         const drawH = imgH * scale;
         const drawX = (width - drawW) / 2;
         const drawY = (height - drawH) / 2;
+        bgDrawBounds = { x: drawX, y: drawY, w: drawW, h: drawH };
         ctx.drawImage(img, drawX, drawY, drawW, drawH);
-        // Ambient glass tint overlay
-        ctx.fillStyle = 'rgba(10, 15, 26, 0.42)';
+        // Subtle ambient glass tint overlay (preserves wallpaper clarity)
+        ctx.fillStyle = 'rgba(10, 15, 26, 0.16)';
         ctx.fillRect(0, 0, width, height);
       } else if (bgData && bgData.type === 'gradient') {
         drawCanvasGradient(ctx, width, height, bgData.value);
@@ -495,14 +560,16 @@
     }
 
     // Grid outer border & fill
-    ctx.fillStyle = theme.gridBg;
+    const glassOptics = (theme.mode === 'glass') ? getGlassTimetableExportOptics() : null;
+    const glassGridTintOp = glassOptics ? Math.min(0.44, Math.max(0.26, glassOptics.tintOp * 0.82)) : 0.42;
+    ctx.fillStyle = glassOptics ? `rgba(15, 23, 42, ${glassGridTintOp.toFixed(3)})` : theme.gridBg;
     ctx.fillRect(gridX, gridY, gridW, gridH);
     ctx.strokeStyle = theme.gridBorder;
     ctx.lineWidth = 2;
     ctx.strokeRect(gridX, gridY, gridW, gridH);
 
     // Header Row background
-    ctx.fillStyle = theme.headerBg;
+    ctx.fillStyle = glassOptics ? `rgba(15, 23, 42, ${Math.min(0.56, glassGridTintOp + 0.10).toFixed(3)})` : theme.headerBg;
     ctx.fillRect(gridX, gridY, gridW, headerH);
     ctx.beginPath();
     ctx.moveTo(gridX, gridY + headerH);
@@ -571,6 +638,25 @@
     }
     ctx.textAlign = 'left';
 
+    // Per-course glow hues matching 33-glass-timetable.css (.tt-color-0..7)
+    const GLASS_COURSE_GLOWS = [
+      '207, 95, 63',   // 0: Coral / Terracotta
+      '91, 167, 119',  // 1: Emerald / Sage
+      '158, 102, 198', // 2: Violet / Lavender
+      '224, 122, 138', // 3: Rose / Blush
+      '160, 174, 192', // 4: Cool Silver / Slate
+      '79, 146, 224',  // 5: Sky Blue
+      '224, 170, 56',  // 6: Amber / Gold
+      '56, 178, 172'   // 7: Teal / Cyan
+    ];
+    const uniqueCourseCodes = Array.from(new Set(
+      sessions.filter(Boolean).map(s => timetableCleanSingleCourseCode(s.courseCode))
+    )).sort();
+    const getGlassGlowRgb = code => {
+      const idx = Math.max(0, uniqueCourseCodes.indexOf(timetableCleanSingleCourseCode(code)));
+      return GLASS_COURSE_GLOWS[idx % GLASS_COURSE_GLOWS.length];
+    };
+
     // Day Columns Content
     dayCols.forEach(colInfo => {
       const { dIdx, x: colX, w: dayColW } = colInfo;
@@ -588,34 +674,99 @@
           const cardH = Math.max(40, endY - startY - 16);
           const isTall = cardH >= 140;
 
-          let cardX = colX + 10;
-          let cardW = dayColW - 20;
+          const isGlassTheme = (theme && theme.mode === 'glass');
+          const glassGlowRgb = isGlassTheme ? getGlassGlowRgb(s.courseCode) : null;
+          const vCardRadius = isGlassTheme ? 13 : 8;
+          const vCardMarginX = isGlassTheme ? 11 : 10;
+          let cardX = colX + vCardMarginX;
+          let cardW = dayColW - vCardMarginX * 2;
           if (s._totalCols > 1) {
-            const singleW = (dayColW - 20) / s._totalCols;
-            cardX = colX + 10 + s._colIndex * singleW;
+            const singleW = (dayColW - vCardMarginX * 2) / s._totalCols;
+            cardX = colX + vCardMarginX + s._colIndex * singleW;
             cardW = singleW - 8;
           }
 
           // Card Background & Border
-          if (theme.mode === 'glass') {
+          if (isGlassTheme) {
+            const blOp = glassOptics ? glassOptics.backlightOp : 0.44;
+            const blSize = glassOptics ? glassOptics.backlightSize : 450;
+            const tintOp = glassOptics ? glassOptics.tintOp : 0.44;
+            const blurRad = glassOptics ? glassOptics.blurRadius : 9;
+            const hasImageBg = Boolean(bgData && bgData.type === 'image' && bgData.img && bgDrawBounds && 'filter' in ctx);
+
             ctx.save();
             ctx.beginPath();
             if (typeof ctx.roundRect === 'function') {
-              ctx.roundRect(cardX, cardY, cardW, cardH, 8);
+              ctx.roundRect(cardX, cardY, cardW, cardH, vCardRadius);
             } else {
               ctx.rect(cardX, cardY, cardW, cardH);
             }
-            ctx.fillStyle = theme.cardBg;
+
+            // 1. Elevation shadow + soft per-course outer glow behind floating glass card
+            ctx.shadowColor = 'rgba(0, 0, 0, 0.34)';
+            ctx.shadowBlur = 18;
+            ctx.shadowOffsetY = 8;
+            ctx.fillStyle = 'rgba(15, 23, 42, 0.24)';
             ctx.fill();
-            const cardGrad = ctx.createLinearGradient(cardX, cardY, cardX, cardY + cardH);
-            cardGrad.addColorStop(0, 'rgba(255, 255, 255, 0.16)');
-            cardGrad.addColorStop(0.35, 'rgba(255, 255, 255, 0.05)');
-            cardGrad.addColorStop(1, 'rgba(255, 255, 255, 0.02)');
-            ctx.fillStyle = cardGrad;
+
+            if (blOp > 0.01) {
+              ctx.shadowColor = `rgba(${glassGlowRgb}, ${Math.min(0.60, blOp * 1.05).toFixed(3)})`;
+              ctx.shadowBlur = 22;
+              ctx.shadowOffsetY = 0;
+              ctx.fill();
+            }
+
+            // Clear shadow for clipped interior
+            ctx.shadowColor = 'transparent';
+            ctx.shadowBlur = 0;
+            ctx.shadowOffsetY = 0;
+
+            // 2. Backdrop blur of wallpaper (if custom image wallpaper)
+            ctx.clip();
+            const satBoost = (theme.saturateBoost !== undefined) ? theme.saturateBoost : 160;
+            if (hasImageBg) {
+              ctx.filter = `blur(${blurRad}px) saturate(${satBoost}%)`;
+              ctx.drawImage(bgData.img, bgDrawBounds.x, bgDrawBounds.y, bgDrawBounds.w, bgDrawBounds.h);
+              ctx.filter = 'none';
+            }
+
+            // 3. Dark frosted slate glass base (darker than empty grid cells for high legibility)
+            const cardBaseAlpha = hasImageBg
+              ? Math.min(0.84, Math.max(0.58, tintOp + 0.16))
+              : Math.min(0.60, Math.max(0.32, tintOp * 0.85));
+            ctx.fillStyle = `rgba(15, 23, 42, ${cardBaseAlpha.toFixed(3)})`;
             ctx.fill();
-            ctx.strokeStyle = theme.cardBorder;
-            ctx.lineWidth = 1.5;
+
+            // 4. Per-course top-left elliptical radial backlight (matches 33-glass-timetable.css)
+            if (blOp > 0.005) {
+              const rx = Math.max(cardW * 1.35, blSize * 1.45);
+              const ry = Math.max(cardH * 1.15, 310);
+              ctx.save();
+              ctx.translate(cardX, cardY);
+              ctx.scale(rx / ry, 1);
+              const blGrad = ctx.createRadialGradient(0, 0, 0, 0, 0, ry);
+              blGrad.addColorStop(0, `rgba(${glassGlowRgb}, ${Math.min(0.85, blOp).toFixed(3)})`);
+              blGrad.addColorStop(0.5, `rgba(${glassGlowRgb}, ${(blOp * 0.35).toFixed(3)})`);
+              blGrad.addColorStop(1, `rgba(${glassGlowRgb}, 0)`);
+              ctx.fillStyle = blGrad;
+              ctx.fillRect(0, 0, cardW * (ry / rx) + 2, cardH + 2);
+              ctx.restore();
+            }
+
+            // 5. Same-hue glass rim border
+            ctx.strokeStyle = `rgba(${glassGlowRgb}, 0.62)`;
+            ctx.lineWidth = 1.8;
             ctx.stroke();
+
+            // 6. Inset top specular highlight reflection
+            const sheen = (theme.specularSheen !== undefined) ? theme.specularSheen : 0.45;
+            ctx.beginPath();
+            ctx.moveTo(cardX + vCardRadius, cardY + 1.2);
+            ctx.lineTo(cardX + cardW - vCardRadius, cardY + 1.2);
+            ctx.strokeStyle = `rgba(255, 255, 255, ${sheen})`;
+            ctx.lineWidth = 1.4;
+            ctx.stroke();
+
             ctx.restore();
           } else {
             ctx.fillStyle = theme.cardBg;
@@ -625,16 +776,26 @@
             ctx.strokeRect(cardX, cardY, cardW, cardH);
           }
 
-          // Bold left accent stripe
-          let accentColor = theme.cardAccent;
-          if (theme.mode !== 'light') {
-            if (s.typeLabel === 'LEC') accentColor = '#34D399';
-            else if (s.typeLabel === 'TUT') accentColor = '#FBBF24';
-            else if (s.typeLabel === 'LAB') accentColor = '#C084FC';
-            else accentColor = '#38BDF8';
+          // Bold left accent stripe (Preserved for non-glass themes, removed for glass only)
+          if (theme.mode !== 'glass') {
+            let accentColor = theme.cardAccent;
+            if (theme.mode !== 'light') {
+              if (s.typeLabel === 'LEC') accentColor = '#34D399';
+              else if (s.typeLabel === 'TUT') accentColor = '#FBBF24';
+              else if (s.typeLabel === 'LAB') accentColor = '#C084FC';
+              else accentColor = '#38BDF8';
+            }
+            ctx.save();
+            ctx.beginPath();
+            if (typeof ctx.roundRect === 'function') {
+              ctx.roundRect(cardX, cardY, 6, cardH, [vCardRadius, 0, 0, vCardRadius]);
+            } else {
+              ctx.rect(cardX, cardY, 6, cardH);
+            }
+            ctx.fillStyle = accentColor;
+            ctx.fill();
+            ctx.restore();
           }
-          ctx.fillStyle = accentColor;
-          ctx.fillRect(cardX, cardY, 6, cardH);
 
           const isCompactCard = (s.durHours && s.durHours < 1.5) || cardH < 95;
 
@@ -677,28 +838,49 @@
           }
 
           const headerY = isTall ? (cardY + 30) : (cardY + 26);
+          if (isGlassTheme) {
+            ctx.save();
+            ctx.shadowColor = 'rgba(0, 0, 0, 0.60)';
+            ctx.shadowBlur = 3;
+            ctx.shadowOffsetY = 1;
+          }
           ctx.fillStyle = theme.codeText;
           ctx.fillText(displayCodeText, cardX + 16, headerY);
 
           // Type Tag Pill
           const tagY = isTall ? (cardY + 14) : (cardY + 11);
-          ctx.fillStyle = theme.tagBg;
+          if (isGlassTheme) {
+            ctx.shadowColor = 'transparent';
+            ctx.shadowBlur = 0;
+            ctx.shadowOffsetY = 0;
+          }
+          ctx.fillStyle = isGlassTheme ? `rgba(${glassGlowRgb}, 0.28)` : theme.tagBg;
           ctx.beginPath();
           if (typeof ctx.roundRect === 'function') {
-            ctx.roundRect(tagX, tagY, tagW, 22, 3);
+            ctx.roundRect(tagX, tagY, tagW, 22, 4);
           } else {
             ctx.rect(tagX, tagY, tagW, 22);
           }
           ctx.fill();
-          ctx.strokeStyle = theme.tagBorder;
+          ctx.strokeStyle = isGlassTheme ? `rgba(${glassGlowRgb}, 0.72)` : theme.tagBorder;
           ctx.lineWidth = 1;
           ctx.stroke();
 
+          if (isGlassTheme) {
+            ctx.shadowColor = 'rgba(0, 0, 0, 0.50)';
+            ctx.shadowBlur = 2;
+            ctx.shadowOffsetY = 1;
+          }
           ctx.fillStyle = theme.tagText;
           ctx.font = '700 12.5px "JetBrains Mono", monospace';
           ctx.textAlign = 'center';
           ctx.fillText(s.typeLabel, tagX + tagW / 2, tagY + 15.5);
           ctx.textAlign = 'left';
+          if (isGlassTheme) {
+            ctx.shadowColor = 'rgba(0, 0, 0, 0.60)';
+            ctx.shadowBlur = 3;
+            ctx.shadowOffsetY = 1;
+          }
 
           const footerY = isTall ? (cardY + cardH - 16) : (cardY + cardH - 14);
 
@@ -759,7 +941,9 @@
               ctx.font = '600 15px "JetBrains Mono", monospace';
               const vText = `${s.venue}`;
               const timeW = ctx.measureText(s.timeStr).width;
-              const maxVenueW = cardW - 32 - timeW - 14;
+              const pinSize = 13;
+              const pinGap = 5;
+              const maxVenueW = cardW - 32 - timeW - pinSize - pinGap - 14;
               let displayVenue = vText;
               if (ctx.measureText(displayVenue).width > maxVenueW) {
                 while (displayVenue.length > 4 && ctx.measureText(displayVenue + '…').width > maxVenueW) {
@@ -767,14 +951,26 @@
                 }
                 displayVenue += '…';
               }
-              ctx.fillText(displayVenue, cardX + 16, footerY);
+              const pinX = cardX + 16;
+              const pinY = footerY - 11;
+              drawCanvasVenuePin(ctx, pinX, pinY, pinSize, theme.venueText);
+              ctx.fillText(displayVenue, pinX + pinSize + pinGap, footerY);
             }
 
-            ctx.fillStyle = theme.durText;
+            ctx.fillStyle = theme.timeText || theme.durText;
             ctx.font = '600 15px "JetBrains Mono", monospace';
             ctx.textAlign = 'right';
             ctx.fillText(s.timeStr, cardX + cardW - 14, footerY);
             ctx.textAlign = 'left';
+          } else if (s.timeStr) {
+            ctx.fillStyle = theme.timeText || theme.durText;
+            ctx.font = '600 13px "JetBrains Mono", monospace';
+            ctx.textAlign = 'right';
+            ctx.fillText(s.timeStr, cardX + cardW - 14, headerY);
+            ctx.textAlign = 'left';
+          }
+          if (isGlassTheme) {
+            ctx.restore();
           }
         });
       }

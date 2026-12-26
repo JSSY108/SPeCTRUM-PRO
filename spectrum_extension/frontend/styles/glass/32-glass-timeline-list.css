@@ -9,7 +9,7 @@
 /* 5.1 TIMELINE MODE CARD HEADERS (For Date Text & Today Pill) */
 [data-theme="glass"] .kanban-day-column,
 body.has-custom-bg .kanban-day-column {
-  background: rgba(15, 23, 42, var(--glass-card-op, 0.28)) !important;
+  background: rgba(15, 23, 42, var(--glass-tint-op, 0.28)) !important;
   backdrop-filter: blur(var(--glass-blur, 18px)) saturate(160%) !important;
   -webkit-backdrop-filter: blur(var(--glass-blur, 18px)) saturate(160%) !important;
   border: 1px solid rgba(255, 255, 255, 0.18) !important;
@@ -364,7 +364,7 @@ body.has-custom-bg .spine-node-date {
 /* Focused Course Scope Bar in List View Feed */
 [data-theme="glass"] .popup-focused-scope-bar,
 body.has-custom-bg .popup-focused-scope-bar {
-  background: rgba(15, 23, 42, var(--glass-card-op, 0.28)) !important;
+  background: rgba(15, 23, 42, var(--glass-tint-op, 0.28)) !important;
   backdrop-filter: blur(var(--glass-blur, 16px)) saturate(160%) !important;
   -webkit-backdrop-filter: blur(var(--glass-blur, 16px)) saturate(160%) !important;
   border: 1px solid rgba(255, 255, 255, 0.20) !important;
@@ -474,25 +474,25 @@ body.has-custom-bg .du-page {
   --bg-canvas: rgb(15, 23, 42);
   --bg-panel: rgba(15, 23, 42, 0.35);
   --bg-surface: rgba(15, 23, 42, 0.45);
-  --text-primary: rgba(255, 255, 255, 0.96);
-  --text-secondary: rgba(255, 255, 255, 0.80);
-  --text-muted: rgba(255, 255, 255, 0.62);
-  --bg-selected: rgba(255, 255, 255, 0.18);
-  --bg-card-hover: rgba(255, 255, 255, 0.10);
-  --bg-interactive: rgba(255, 255, 255, 0.10);
-  --bg-primary-cta: rgba(255, 255, 255, 0.95);
+  --text-primary: rgba(255, 255, 255, 0.98);
+  --text-secondary: rgba(255, 255, 255, 0.88);
+  --text-muted: rgba(255, 255, 255, 0.72);
+  --bg-selected: rgba(255, 255, 255, 0.20);
+  --bg-card-hover: rgba(255, 255, 255, 0.11);
+  --bg-interactive: rgba(255, 255, 255, 0.12);
+  --bg-primary-cta: rgba(255, 255, 255, 0.96);
   --bg-cta-hover: rgb(255, 255, 255);
   --text-on-dark: rgb(15, 23, 42);
-  --border-subtle: rgba(255, 255, 255, 0.14);
-  --border-medium: rgba(255, 255, 255, 0.22);
-  --border-strong: rgba(255, 255, 255, 0.40);
-  --border-active: rgba(255, 255, 255, 0.65);
-  --due-week: rgb(250, 204, 21);
-  --due-later: rgb(167, 139, 250);
-  --due-star: rgb(250, 204, 21);
-  --signal-urgent: rgb(248, 113, 113);
-  --signal-notice: rgb(56, 189, 248);
-  --signal-verified: rgb(52, 211, 153);
+  --border-subtle: rgba(255, 255, 255, 0.16);
+  --border-medium: rgba(255, 255, 255, 0.24);
+  --border-strong: rgba(255, 255, 255, 0.42);
+  --border-active: rgba(255, 255, 255, 0.70);
+  --due-week: rgb(253, 224, 71);
+  --due-later: rgb(196, 181, 253);
+  --due-star: rgb(253, 224, 71);
+  --signal-urgent: #ff8e8e;
+  --signal-notice: rgb(125, 211, 252);
+  --signal-verified: rgb(110, 231, 183);
   background: transparent !important;
 }
 
@@ -515,16 +515,74 @@ body.has-custom-bg .du-page .du-detail,
 body.has-custom-bg .du-page .du-col,
 body.has-custom-bg .du-page .du-card,
 body.has-custom-bg .du-page .du-fact {
-  background: rgba(15, 23, 42, var(--glass-card-op, 0.28)) !important;
+  background: rgba(15, 23, 42, calc(var(--glass-tint-op, 0.28) * 0.65 + 0.36)) !important;
   backdrop-filter: blur(var(--glass-blur, 18px)) saturate(160%) !important;
   -webkit-backdrop-filter: blur(var(--glass-blur, 18px)) saturate(160%) !important;
-  border-color: rgba(255, 255, 255, 0.18) !important;
+  border-color: rgba(255, 255, 255, 0.20) !important;
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.22), 0 4px 16px rgba(0, 0, 0, 0.22) !important;
+}
+
+[data-theme="glass"] .du-page .du-pill,
+body.has-custom-bg .du-page .du-pill,
+[data-theme="glass"] .du-page .du-code,
+body.has-custom-bg .du-page .du-code {
+  border-color: rgba(255, 255, 255, 0.22);
+}
+
+[data-theme="glass"] .du-page .du-row.is-selected,
+body.has-custom-bg .du-page .du-row.is-selected {
+  background: rgba(255, 255, 255, 0.16) !important;
+  box-shadow: inset 3px 0 0 rgba(255, 255, 255, 0.85);
 }
 
 [data-theme="glass"] .du-page .du-cdrop-panel,
 body.has-custom-bg .du-page .du-cdrop-panel {
-  background: rgba(15, 23, 42, 0.92) !important;
-  border-color: rgba(255, 255, 255, 0.18) !important;
+  background: rgba(15, 23, 42, calc(var(--glass-tint-op, 0.28) * 1.15 + 0.45)) !important;
+  backdrop-filter: blur(var(--glass-blur, 18px)) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(var(--glass-blur, 18px)) saturate(180%) !important;
+  border-color: rgba(255, 255, 255, 0.22) !important;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.28) !important;
+}
+
+[data-theme="glass"] .du-page .du-maybe,
+body.has-custom-bg .du-page .du-maybe {
+  color: #FDE68A !important;
+  background: rgba(245, 158, 11, 0.22) !important;
+  border-color: rgba(252, 211, 77, 0.55) !important;
+  backdrop-filter: blur(8px) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
+}
+
+[data-theme="glass"] .du-page .du-maybe-callout,
+body.has-custom-bg .du-page .du-maybe-callout {
+  color: #FEF3C7 !important;
+  background: rgba(245, 158, 11, 0.16) !important;
+  border-color: rgba(252, 211, 77, 0.45) !important;
+  backdrop-filter: blur(var(--glass-blur, 12px)) saturate(150%) !important;
+  -webkit-backdrop-filter: blur(var(--glass-blur, 12px)) saturate(150%) !important;
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.22) !important;
+}
+
+[data-theme="glass"] .du-page .du-btn.du-btn-amber,
+body.has-custom-bg .du-page .du-btn.du-btn-amber {
+  color: #FDE68A !important;
+  background: rgba(245, 158, 11, 0.14) !important;
+  border-color: rgba(252, 211, 77, 0.55) !important;
+}
+
+[data-theme="glass"] .du-page .du-btn.du-btn-amber:hover,
+body.has-custom-bg .du-page .du-btn.du-btn-amber:hover {
+  background: rgba(245, 158, 11, 0.28) !important;
+  border-color: rgba(253, 224, 71, 0.85) !important;
+}
+
+[data-theme="glass"] .du-toast,
+body.has-custom-bg .du-toast {
+  background: rgba(15, 23, 42, calc(var(--glass-tint-op, 0.28) + 0.52)) !important;
+  border: 1px solid rgba(255, 255, 255, 0.24) !important;
+  backdrop-filter: blur(var(--glass-blur, 18px)) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(var(--glass-blur, 18px)) saturate(180%) !important;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.30) !important;
 }
 
 [data-theme="glass"] .du-page .du-title,
@@ -538,4 +596,80 @@ body.has-custom-bg .du-page .du-card .du-card-title,
 body.has-custom-bg .du-page .du-row .du-ti,
 body.has-custom-bg .du-page .du-detail h2 {
   color: var(--text-primary);
+}
+
+/* 5.5 EMPTY STATE CARDS (Popup Date/Course/List Empty States & Materials Empty State) */
+[data-theme="glass"] .popup-empty-card,
+[data-theme="glass"] .fulllist-empty-day-card,
+[data-theme="glass"] .course-tree-container .empty-state,
+body.has-custom-bg .popup-empty-card,
+body.has-custom-bg .fulllist-empty-day-card,
+body.has-custom-bg .course-tree-container .empty-state {
+  background: rgba(15, 23, 42, var(--glass-tint-op, 0.28)) !important;
+  backdrop-filter: blur(var(--glass-blur, 18px)) saturate(160%) !important;
+  -webkit-backdrop-filter: blur(var(--glass-blur, 18px)) saturate(160%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+  border-radius: 12px !important;
+  box-shadow: inset 0 1px 1.5px rgba(255, 255, 255, 0.35),
+              0 8px 28px rgba(0, 0, 0, 0.28) !important;
+  color: rgba(255, 255, 255, 0.80) !important;
+}
+
+[data-theme="glass"] .popup-empty-title,
+[data-theme="glass"] .empty-day-title,
+[data-theme="glass"] .course-tree-container .empty-state > div:nth-child(2),
+body.has-custom-bg .popup-empty-title,
+body.has-custom-bg .empty-day-title,
+body.has-custom-bg .course-tree-container .empty-state > div:nth-child(2) {
+  color: #FFFFFF !important;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.80) !important;
+}
+
+[data-theme="glass"] .popup-empty-sub,
+[data-theme="glass"] .empty-day-sub,
+[data-theme="glass"] .course-tree-container .empty-state p,
+body.has-custom-bg .popup-empty-sub,
+body.has-custom-bg .empty-day-sub,
+body.has-custom-bg .course-tree-container .empty-state p {
+  color: rgba(255, 255, 255, 0.78) !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.70) !important;
+}
+
+[data-theme="glass"] .popup-empty-reset-btn,
+body.has-custom-bg .popup-empty-reset-btn {
+  color: #93C5FD !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.75) !important;
+}
+
+[data-theme="glass"] .popup-empty-reset-btn:hover,
+body.has-custom-bg .popup-empty-reset-btn:hover {
+  color: #BFDBFE !important;
+}
+
+[data-theme="glass"] .empty-day-btn,
+body.has-custom-bg .empty-day-btn {
+  background: rgba(255, 255, 255, 0.12) !important;
+  border: 1px solid rgba(255, 255, 255, 0.28) !important;
+  color: #FFFFFF !important;
+  backdrop-filter: blur(10px) !important;
+  -webkit-backdrop-filter: blur(10px) !important;
+}
+
+[data-theme="glass"] .empty-day-btn:hover,
+body.has-custom-bg .empty-day-btn:hover {
+  background: rgba(255, 255, 255, 0.22) !important;
+  border-color: rgba(255, 255, 255, 0.50) !important;
+}
+
+[data-theme="glass"] .empty-day-btn.primary,
+body.has-custom-bg .empty-day-btn.primary {
+  background: rgba(59, 130, 246, 0.42) !important;
+  border-color: rgba(147, 197, 253, 0.65) !important;
+  color: #FFFFFF !important;
+}
+
+[data-theme="glass"] .empty-day-btn.primary:hover,
+body.has-custom-bg .empty-day-btn.primary:hover {
+  background: rgba(59, 130, 246, 0.60) !important;
+  border-color: rgba(191, 219, 254, 0.85) !important;
 }

@@ -23,7 +23,7 @@ const GLASS_TUNER_I18N = {
     backlightSize: 'Spread Size',
     groupGlobal: 'Glass Surface',
     sec4Title: '4. Base Tint & Blur',
-    tintOp: 'Tint Darkness',
+    tintOp: 'Surface Darkness',
     blur: 'Frosted Blur',
     btnReset: 'Reset to Default'
   },
@@ -121,10 +121,10 @@ function initGlassTuner() {
     iconOp: 0.24,
     iconBorderOp: 0.3,
     iconGlow: 0.22,
-    backlightOp: 0.24,
-    backlightSize: 330,
-    tintOp: 0.44,
-    blur: 8
+    backlightOp: 0.44,
+    backlightSize: 450,
+    tintOp: 0.40,
+    blur: 9
   };
 
   let currentVals = { ...DEFAULT_GLASS_VALS };
@@ -186,6 +186,7 @@ function initGlassTuner() {
     }
 
     // Sync UI elements in tuner panel
+
     const chkEdge = document.getElementById('chk-glass-show-edge');
     const slEdgeWidth = document.getElementById('slider-glass-edge-width');
     const valEdgeWidth = document.getElementById('val-glass-edge-width');
@@ -246,6 +247,24 @@ function initGlassTuner() {
   // Initial apply and translations
   applyGlassValues(currentVals, false);
   updateGlassTunerTranslations();
+
+  if (typeof chrome !== 'undefined' && chrome.storage && chrome.storage.onChanged) {
+    chrome.storage.onChanged.addListener((changes, areaName) => {
+      if (areaName !== 'local') return;
+      const incoming = (changes.glassTuneSettings_v2 && changes.glassTuneSettings_v2.newValue)
+        || (changes.glassTuneSettings && changes.glassTuneSettings.newValue);
+      if (incoming && typeof incoming === 'object') {
+        applyGlassValues(Object.assign({}, DEFAULT_GLASS_VALS, incoming), false);
+      }
+    });
+  }
+  window.addEventListener('storage', (e) => {
+    if (e.key === 'spectrum_glass_tune_v2' && e.newValue) {
+      try {
+        applyGlassValues(Object.assign({}, DEFAULT_GLASS_VALS, JSON.parse(e.newValue)), false);
+      } catch (err) {}
+    }
+  });
 
   // Toggle button handlers
   function toggleStudio() {

@@ -140,8 +140,8 @@
         return;
       }
 
-      // 2. General Simple Tooltips (Course title, etc.)
-      const target = e.target.closest('[data-tooltip]:not(.has-rail-tooltip):not(.matrix-monogram-btn):not(.att-rate-badge):not(.course-att-rate-badge)');
+      // 2. General Simple Tooltips (Course title, etc.) — exclude rail monograms handled cleanly to their right
+      const target = e.target.closest('[data-tooltip]:not(.has-rail-tooltip):not(.rail-monogram-btn):not(.matrix-monogram-btn):not(.att-rate-badge):not(.course-att-rate-badge)');
       if (!target) return;
       if (activeGeneralTarget === target) return;
 

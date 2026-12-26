@@ -41,25 +41,44 @@ function setAppTheme(theme, broadcast = true) {
       savedBg = localStorage.getItem('spectrum_custom_bg');
     } catch (e) {}
 
-    if (!savedBg && typeof chrome !== 'undefined' && chrome.storage && chrome.storage.local) {
-      chrome.storage.local.get(['customBgImage'], (res) => {
-        if (res && res.customBgImage) {
-          savedBg = res.customBgImage;
-        }
-        if (!savedBg && window.LiquidGlass && typeof window.LiquidGlass.applyCustomWallpaper === 'function') {
+    const applyBgPreview = (bgVal) => {
+      if (!bgVal) return;
+      const thumbVal = bgVal.startsWith('linear-gradient') || bgVal.startsWith('radial-gradient') ? bgVal : `url("${bgVal}")`;
+      document.documentElement.style.setProperty('--glass-thumb-bg', thumbVal);
+      document.documentElement.style.setProperty('--custom-bg-image', thumbVal);
+      if (bgLayer) {
+        bgLayer.style.display = '';
+      }
+      try {
+        localStorage.setItem('spectrum_custom_bg', bgVal);
+        localStorage.setItem('spectrum_glass_enabled', 'true');
+      } catch (e) {}
+    };
+
+    if (savedBg) {
+      applyBgPreview(savedBg);
+    }
+
+    if (typeof chrome !== 'undefined' && chrome.storage && chrome.storage.local) {
+      chrome.storage.local.get(['customBgImage', 'customBgFit', 'customBgRotate'], (res) => {
+        if (currentTheme !== 'glass') return;
+        const storageBg = res && res.customBgImage;
+        if (storageBg) {
+          if (storageBg !== savedBg) {
+            applyBgPreview(storageBg);
+          }
+          if (window.LiquidGlass && typeof window.LiquidGlass.applyWallpaperFit === 'function' && res.customBgFit) {
+            window.LiquidGlass.applyWallpaperFit(res.customBgFit, false);
+          }
+          if (window.LiquidGlass && typeof window.LiquidGlass.applyWallpaperRotation === 'function' && res.customBgRotate !== undefined) {
+            window.LiquidGlass.applyWallpaperRotation(res.customBgRotate, false);
+          }
+        } else if (!savedBg && window.LiquidGlass && typeof window.LiquidGlass.applyCustomWallpaper === 'function') {
           window.LiquidGlass.applyCustomWallpaper('linear-gradient(135deg, #090d16 0%, #1e1b4b 35%, #064e3b 70%, #090d16 100%)', { save: true, activateTheme: false });
-        } else if (savedBg) {
-          const thumbVal = savedBg.startsWith('linear-gradient') || savedBg.startsWith('radial-gradient') ? savedBg : `url("${savedBg}")`;
-          document.documentElement.style.setProperty('--glass-thumb-bg', thumbVal);
-          if (bgLayer) bgLayer.style.backgroundImage = thumbVal;
         }
       });
     } else if (!savedBg && window.LiquidGlass && typeof window.LiquidGlass.applyCustomWallpaper === 'function') {
       window.LiquidGlass.applyCustomWallpaper('linear-gradient(135deg, #090d16 0%, #1e1b4b 35%, #064e3b 70%, #090d16 100%)', { save: true, activateTheme: false });
-    } else if (savedBg) {
-      const thumbVal = savedBg.startsWith('linear-gradient') || savedBg.startsWith('radial-gradient') ? savedBg : `url("${savedBg}")`;
-      document.documentElement.style.setProperty('--glass-thumb-bg', thumbVal);
-      if (bgLayer) bgLayer.style.backgroundImage = thumbVal;
     }
   } else {
     document.documentElement.classList.remove('has-custom-bg');
@@ -104,6 +123,11 @@ function setAppTheme(theme, broadcast = true) {
       window.onThemeChange(theme);
     } catch (e) {}
   }
+  if (typeof updateTimetableTranslations === 'function') {
+    try {
+      updateTimetableTranslations();
+    } catch (e) {}
+  }
 }
 
 if (typeof chrome !== 'undefined' && chrome.runtime && chrome.runtime.onMessage) {
@@ -113,6 +137,12 @@ if (typeof chrome !== 'undefined' && chrome.runtime && chrome.runtime.onMessage)
     }
   });
 }
+
+window.addEventListener('storage', (e) => {
+  if (e.key === 'spectrum_theme' && e.newValue && e.newValue !== currentTheme) {
+    setAppTheme(e.newValue, false);
+  }
+});
 
 
 

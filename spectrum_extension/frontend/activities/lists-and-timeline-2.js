@@ -8,9 +8,9 @@
 
     if (attendancesData.length === 0) {
       attendanceListEl.innerHTML = `
-        <div style="text-align:center;padding:32px 16px;color:var(--text-muted);">
-          <p style="font-size:14px;margin-bottom:6px;font-weight:600;color:var(--text-primary);">📅 No attendance records loaded</p>
-          <p style="font-size:11.5px;max-width:330px;margin:0 auto 14px;line-height:1.4;">If you are enrolled in courses with attendance, inspect the diagnostic trace to see which step is failing or clear the local cache.</p>
+        <div class="popup-empty-card">
+          <p class="popup-empty-title">📅 No attendance records loaded</p>
+          <p class="popup-empty-sub" style="max-width:330px;margin:0 auto 14px;line-height:1.4;">If you are enrolled in courses with attendance, inspect the diagnostic trace to see which step is failing or clear the local cache.</p>
           <div style="display:flex;justify-content:center;gap:8px;">
             <button type="button" id="btn-empty-diag" class="btn-secondary" style="font-size:11px;padding:6px 12px;cursor:pointer;">🔍 Open Diagnostic Log</button>
             <button type="button" id="btn-empty-hard-sync" class="btn-primary" style="font-size:11px;padding:6px 12px;cursor:pointer;">🧹 Clear Cache & Rescan</button>
@@ -75,9 +75,9 @@
     if (filteredAtt.length === 0) {
       const hasActiveFilters = (currentAttCourseFilter !== 'all') || (currentAttDateFilter !== 'all') || (currentAttStatusFilter !== 'all');
       attendanceListEl.innerHTML = `
-        <div style="text-align:center;padding:32px 16px;color:var(--text-muted);">
-          <p style="font-size:14px;margin-bottom:6px;font-weight:600;color:var(--text-primary);">${hasActiveFilters ? '🔍 No matching attendance records' : '📅 No Active or Upcoming Attendance Sessions'}</p>
-          <p style="font-size:11.5px;max-width:330px;margin:0 auto 12px;line-height:1.4;">${hasActiveFilters ? 'No attendance sessions match the current course, date, or status filter.' : 'There are currently no open attendance submission links or scheduled upcoming classes found across your courses.'}</p>
+        <div class="popup-empty-card">
+          <p class="popup-empty-title">${hasActiveFilters ? '🔍 No matching attendance records' : '📅 No Active or Upcoming Attendance Sessions'}</p>
+          <p class="popup-empty-sub" style="max-width:330px;margin:0 auto 12px;line-height:1.4;">${hasActiveFilters ? 'No attendance sessions match the current course, date, or status filter.' : 'There are currently no open attendance submission links or scheduled upcoming classes found across your courses.'}</p>
           ${hasActiveFilters ? `<button type="button" id="btn-reset-att-filters" class="btn-wireframe" style="font-size:11px;padding:4px 10px;margin:0 auto;cursor:pointer;">Reset Filters</button>` : ''}
         </div>
       `;

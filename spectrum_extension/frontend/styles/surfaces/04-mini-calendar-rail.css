@@ -596,32 +596,30 @@
   height: 5px;
   border-radius: 50%;
   pointer-events: none;
-  background: #111111 !important;
+  background: #111111;
   transition: background 0.15s ease;
 }
 
 .matrix-btn-dot.has-urgent,
 .matrix-btn-dot.has-normal {
-  background: #111111 !important;
+  background: #111111;
 }
 
-/* When selected and turns black, dot turns white */
+/* On dark theme, glass theme, custom wallpaper or when button is selected, dot is crisp white */
 .matrix-monogram-btn.active .matrix-btn-dot,
 .matrix-monogram-btn.active .matrix-btn-dot.has-urgent,
-.matrix-monogram-btn.active .matrix-btn-dot.has-normal {
-  background: #FFFFFF !important;
-}
-
+.matrix-monogram-btn.active .matrix-btn-dot.has-normal,
 [data-theme="dark"] .matrix-btn-dot,
 [data-theme="dark"] .matrix-btn-dot.has-urgent,
-[data-theme="dark"] .matrix-btn-dot.has-normal {
+[data-theme="dark"] .matrix-btn-dot.has-normal,
+[data-theme="glass"] .matrix-btn-dot,
+[data-theme="glass"] .matrix-btn-dot.has-urgent,
+[data-theme="glass"] .matrix-btn-dot.has-normal,
+body.has-custom-bg .matrix-btn-dot,
+body.has-custom-bg .matrix-btn-dot.has-urgent,
+body.has-custom-bg .matrix-btn-dot.has-normal {
   background: #FFFFFF !important;
-}
-
-[data-theme="dark"] .matrix-monogram-btn.active .matrix-btn-dot,
-[data-theme="dark"] .matrix-monogram-btn.active .matrix-btn-dot.has-urgent,
-[data-theme="dark"] .matrix-monogram-btn.active .matrix-btn-dot.has-normal {
-  background: #111111 !important;
+  box-shadow: 0 0 3px rgba(255, 255, 255, 0.90) !important;
 }
 
 /* Floating Course Monogram Popover Overlay */

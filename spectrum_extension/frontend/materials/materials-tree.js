@@ -953,9 +953,6 @@
           fileItem.dataset.fileId = file.id;
 
           const newBadgeHtml = meta.isNew ? `<span class="file-new-badge">${materialsT('materials', 'newBadge')}</span>` : '';
-          const statusHtml = meta.isSynced
-            ? `<span class="status-synced-pill"><svg class="icon-svg" viewBox="0 0 24 24" style="width:12px;height:12px;stroke:#16A34A;fill:none;stroke-width:2.5;"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg> ${materialsT('materials', 'synced')}</span>`
-            : `<button type="button" class="btn-sync-now" data-file-id="${file.id}">⚡ ${materialsT('materials', 'syncNow')}</button>`;
 
           fileItem.innerHTML = `
             <label class="mat-chk-wrap">
@@ -964,7 +961,6 @@
             <span class="file-format-badge ${badge.cls}">${badge.label}</span>
             <span class="file-title-text" title="${materialsEscapeHtml(file.title)}">${materialsEscapeHtml(file.title)}</span>
             ${newBadgeHtml}
-            <div class="file-status-col">${statusHtml}</div>
             <div class="file-actions-col">
               <button type="button" class="btn-mat-action btn-inspect-file" data-file-id="${file.id}" title="${materialsT('materials', 'inspectDoc')}">
                 <svg class="icon-svg" viewBox="0 0 24 24" style="width:13px;height:13px;"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
@@ -1005,20 +1001,6 @@
             e.stopPropagation();
             materialsDownloadSingleFile(file, course);
           });
-
-          // Sync Now button
-          const syncNowBtn = fileItem.querySelector('.btn-sync-now');
-          if (syncNowBtn) {
-            syncNowBtn.addEventListener('click', (e) => {
-              e.stopPropagation();
-              file.isSynced = true;
-              file.isNew = false;
-              syncNowBtn.outerHTML = `<span class="status-synced-pill"><svg class="icon-svg" viewBox="0 0 24 24" style="width:12px;height:12px;stroke:#16A34A;fill:none;stroke-width:2.5;"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg> ${materialsT('materials', 'synced')}</span>`;
-              const badgeEl = fileItem.querySelector('.file-new-badge');
-              if (badgeEl) badgeEl.remove();
-              materialsDebounceSaveCache();
-            });
-          }
 
           filesRowsWrap.appendChild(fileItem);
         });

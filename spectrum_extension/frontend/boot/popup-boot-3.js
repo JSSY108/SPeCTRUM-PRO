@@ -15,7 +15,7 @@ function popupBoot3() {
   if (defaultOccInput) defaultOccInput.value = defaultOcc || '4';
   courseOccs = stored.courseOccs || {};
   if (chkAutoAttendance) {
-    chkAutoAttendance.checked = stored.autoAttendanceEnabled !== false;
+    chkAutoAttendance.checked = stored.autoAttendanceEnabled === true;
     chkAutoAttendance.addEventListener('change', async () => {
       syncAutoAttBadge();
       const enabled = chkAutoAttendance.checked;
@@ -171,7 +171,7 @@ function popupBoot3() {
       }
     });
 
-    const autoAtt = chkAutoAttendance ? chkAutoAttendance.checked : true;
+    const autoAtt = chkAutoAttendance ? chkAutoAttendance.checked : false;
     const autoInt = selAttendanceInterval ? parseInt(selAttendanceInterval.value, 10) : 240;
 
     const semStartVal = prefSemStartInput ? (prefSemStartInput.value || '').trim() : customSem1StartDate;
@@ -182,7 +182,6 @@ function popupBoot3() {
       extensions: selectedExts,
       defaultOcc: defaultOcc,
       courseOccs: courseOccs,
-      autoAttendanceEnabled: autoAtt,
       autoAttendanceInterval: autoInt,
       hiddenAttendanceIds: hiddenAttendanceIds,
       hiddenAttendanceDetails: hiddenAttendanceDetails,

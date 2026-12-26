@@ -105,73 +105,26 @@
   color: var(--text-muted);
 }
 
-#calendar-section .cm-cats {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin-left: auto;
-}
-
-#calendar-section .cm-cat {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  height: 28px;
-  padding: 0 12px 0 8px;
-  border: 1px solid var(--border-subtle);
-  border-radius: 99px;
-  background: var(--bg-panel);
-  color: var(--text-secondary);
-  font: inherit;
-  font-size: 12.5px;
-  font-weight: 600;
-  white-space: nowrap;
-  cursor: pointer;
-}
-
-#calendar-section .cm-cat[aria-pressed="true"] {
-  background: var(--bg-interactive);
-  color: var(--text-primary);
-}
-
-#calendar-section .cm-cb {
-  display: grid;
-  place-items: center;
-  flex: none;
-  width: 14px;
-  height: 14px;
-  box-sizing: border-box;
-  border: 1.5px solid var(--cm-sig);
-  border-radius: 5px;
-  color: transparent;
-}
-
-#calendar-section .cm-cat[aria-pressed="true"] .cm-cb {
-  background: var(--cm-sig);
-  color: var(--text-on-dark);
-}
-
-#calendar-section .cm-cb .cm-ic {
-  width: 10px;
-  height: 10px;
-  stroke-width: 3.2;
-}
-
 /* ---- Event colour per type ---- */
+#calendar-section .cm-t-rem { --cm-sig: #facc15; }
 #calendar-section .cm-t-test { --cm-sig: var(--signal-test); }
 #calendar-section .cm-t-task { --cm-sig: var(--signal-assignment); }
 #calendar-section .cm-t-att { --cm-sig: var(--signal-attendance); }
 #calendar-section .cm-t-ann { --cm-sig: var(--signal-notice); }
 
-/* ---- Body: grid panel + day panel ---- */
+/* ---- Body: full-width grid when closed, 42% / 58% split when a day is open ---- */
 #calendar-section .cm-body {
   flex: 1;
   min-height: 0;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 340px;
+  grid-template-columns: minmax(0, 1fr);
   gap: 14px;
   padding: 0 16px 16px;
   box-sizing: border-box;
+}
+
+#calendar-section.cm-panel-open .cm-body {
+  grid-template-columns: minmax(340px, 42%) minmax(0, 1fr);
 }
 
 #calendar-section .cm-body > .cal-main-pane {
@@ -209,10 +162,121 @@
 }
 
 #calendar-section .cm-body > .cal-detail-sidebar {
+  display: none;
   min-width: 0;
   background: var(--bg-panel);
   border: 1px solid var(--border-subtle);
   border-radius: 16px;
+}
+
+#calendar-section.cm-panel-open .cm-body > .cal-detail-sidebar {
+  display: flex;
+}
+
+/* ---- Compact count-badge mode (split view) when day panel is open on desktop ---- */
+#calendar-section .cm-dots {
+  display: none;
+}
+
+#calendar-section .cm-dots > .cm-dot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  box-sizing: border-box;
+  border-radius: 99px;
+  background: color-mix(in srgb, var(--cm-sig) 20%, transparent);
+  border: 1px solid color-mix(in srgb, var(--cm-sig) 58%, transparent);
+  color: var(--cm-sig);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  flex: none;
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+
+#calendar-section .cm-dots > .cm-dot.is-done {
+  background: color-mix(in srgb, var(--cm-sig) 8%, transparent);
+  border-color: color-mix(in srgb, var(--cm-sig) 26%, transparent);
+  opacity: 0.58;
+}
+
+#calendar-section .cm-dots > .cm-dot.is-live {
+  animation: cmDotLivePulse 1.8s ease-in-out infinite;
+}
+
+@keyframes cmDotLivePulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.75); }
+  50% { box-shadow: 0 0 0 5px rgba(52, 211, 153, 0); }
+}
+
+body.has-custom-bg #calendar-section .cm-dots > .cm-dot {
+  background: color-mix(in srgb, var(--cm-sig) 24%, rgba(15, 23, 42, 0.25));
+  border-color: color-mix(in srgb, var(--cm-sig) 62%, rgba(255, 255, 255, 0.18));
+  color: color-mix(in srgb, var(--cm-sig) 68%, #fff);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+body.has-custom-bg #calendar-section .cm-dots > .cm-dot.cm-t-test {
+  --cm-sig: #c084fc;
+}
+
+body.has-custom-bg #calendar-section .cm-dots > .cm-dot.is-done {
+  background: color-mix(in srgb, var(--cm-sig) 8%, transparent);
+  border-color: color-mix(in srgb, var(--cm-sig) 26%, transparent);
+  box-shadow: none;
+  opacity: 0.58;
+}
+
+[data-theme="light"] body.has-custom-bg #calendar-section .cm-dots > .cm-dot {
+  background: color-mix(in srgb, var(--cm-sig) 18%, rgba(255, 255, 255, 0.65));
+  border-color: color-mix(in srgb, var(--cm-sig) 50%, transparent);
+  color: color-mix(in srgb, var(--cm-sig) 82%, #0f172a);
+}
+
+@media (min-width: 1001px) {
+  #calendar-section.cm-panel-open .cm-cell {
+    align-items: center;
+    justify-content: flex-start;
+    gap: 10px;
+    padding: 16px 6px 8px;
+  }
+
+  #calendar-section.cm-panel-open .cm-ch {
+    justify-content: center;
+    width: 100%;
+    flex: none;
+  }
+
+  #calendar-section.cm-panel-open .cm-dn {
+    min-width: 28px;
+    height: 28px;
+    font-size: 16px;
+    font-weight: 700;
+  }
+
+  #calendar-section.cm-panel-open .cm-ct {
+    display: none;
+  }
+
+  #calendar-section.cm-panel-open .cm-chips {
+    display: none;
+  }
+
+  #calendar-section.cm-panel-open .cm-dots {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    align-content: flex-start;
+    flex-wrap: wrap;
+    max-width: 48px;
+    gap: 5px;
+    min-height: 20px;
+  }
 }
 
 #calendar-section .cal-sidebar-content {
@@ -447,9 +511,456 @@
 }
 
 /* ---- Day panel (#cal-detail-sidebar): header + grouped rows ---- */
+/* ---- Toolbar + Reminder button ---- */
+#calendar-section .cm-add-rem {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  height: 28px;
+  padding: 0 13px;
+  border: 1px solid color-mix(in srgb, #facc15 60%, transparent);
+  border-radius: 99px;
+  background: color-mix(in srgb, #facc15 18%, transparent);
+  color: #fef08a;
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.12s ease, border-color 0.12s ease;
+}
+
+#calendar-section .cm-add-rem:hover {
+  background: color-mix(in srgb, #facc15 30%, transparent);
+  border-color: #facc15;
+}
+
+[data-theme="light"] #calendar-section .cm-add-rem {
+  color: #854d0e;
+  background: color-mix(in srgb, #facc15 18%, #fff);
+  border-color: color-mix(in srgb, #ca8a04 55%, transparent);
+}
+
 #cal-detail-sidebar .cm-panel-head {
+  position: relative;
   flex: none;
-  padding: 18px 16px 12px;
+  padding: 18px 82px 12px 16px;
+}
+
+#cal-detail-sidebar .cm-panel-add {
+  position: absolute;
+  top: 14px;
+  right: 48px;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 1px solid color-mix(in srgb, #facc15 55%, transparent);
+  border-radius: 9px;
+  background: color-mix(in srgb, #facc15 16%, transparent);
+  color: #fef08a;
+  font: inherit;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 0.12s ease, border-color 0.12s ease;
+}
+
+#cal-detail-sidebar .cm-panel-add:hover {
+  background: color-mix(in srgb, #facc15 28%, transparent);
+  border-color: #facc15;
+}
+
+[data-theme="light"] #cal-detail-sidebar .cm-panel-add {
+  color: #854d0e;
+  background: color-mix(in srgb, #facc15 16%, #fff);
+  border-color: color-mix(in srgb, #ca8a04 50%, transparent);
+}
+
+/* ---- Reminder chip (month grid) ---- */
+#calendar-section .cm-rem-chip .cm-rem-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 99px;
+  background: #facc15;
+  flex: none;
+}
+
+#calendar-section .cm-rem-chip.is-done {
+  opacity: 0.5;
+  text-decoration: line-through;
+}
+
+/* ---- Reminder row (right day panel) ---- */
+#cal-detail-sidebar .cm-row.cm-rem-row {
+  grid-template-columns: 3px 20px 44px minmax(0, 1fr) auto;
+  align-items: center;
+}
+
+#cal-detail-sidebar .cm-row.cm-rem-row.cm-nt {
+  grid-template-columns: 3px 20px minmax(0, 1fr) auto;
+}
+
+#cal-detail-sidebar .cm-rem-check {
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  border: 1.5px solid #facc15;
+  border-radius: 6px;
+  background: transparent;
+  color: transparent;
+  cursor: pointer;
+  transition: background 0.12s ease, color 0.12s ease;
+}
+
+#cal-detail-sidebar .cm-rem-check .cm-ic {
+  width: 12px;
+  height: 12px;
+  stroke-width: 3;
+}
+
+#cal-detail-sidebar .cm-rem-row.is-done .cm-rem-check {
+  background: #facc15;
+  color: #0f172a;
+}
+
+#cal-detail-sidebar .cm-rem-row.is-done .cm-rti {
+  text-decoration: line-through;
+  opacity: 0.6;
+}
+
+#cal-detail-sidebar .cm-rem-row .cm-rm {
+  cursor: pointer;
+}
+
+/* ---- Reminder create/edit modal ---- */
+.cm-rem-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: rgba(2, 6, 23, 0.72);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.cm-rem-dialog {
+  width: min(420px, 100%);
+  background: #0f172a;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 16px;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.58);
+  color: #f8fafc;
+  overflow: hidden;
+}
+
+[data-theme="light"] .cm-rem-dialog {
+  background: #fff;
+  border-color: rgba(15, 23, 42, 0.16);
+  color: #0f172a;
+}
+
+.cm-rem-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px;
+  background: rgba(255, 255, 255, 0.04);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+[data-theme="light"] .cm-rem-head {
+  background: #f8fafc;
+  border-bottom-color: rgba(15, 23, 42, 0.1);
+}
+
+.cm-rem-head h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  color: inherit;
+}
+
+.cm-rem-x {
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: inherit;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.cm-rem-x:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.cm-rem-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+}
+
+.cm-rem-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.cm-rem-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #e2e8f0;
+}
+
+[data-theme="light"] .cm-rem-field {
+  color: #334155;
+}
+
+.cm-rem-checkline {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13.5px;
+  color: #f1f5f9;
+  cursor: pointer;
+}
+
+[data-theme="light"] .cm-rem-checkline {
+  color: #0f172a;
+}
+
+.cm-rem-input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 9px 11px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 10px;
+  background: #1e293b;
+  color: #f8fafc;
+  font: inherit;
+  font-size: 13.5px;
+  color-scheme: dark;
+}
+
+.cm-rem-input::placeholder {
+  color: #94a3b8;
+}
+
+.cm-rem-input:focus {
+  outline: none;
+  border-color: #facc15;
+  box-shadow: 0 0 0 2px rgba(250, 204, 21, 0.22);
+}
+
+.cm-rem-input option {
+  background: #0f172a;
+  color: #f8fafc;
+}
+
+[data-theme="light"] .cm-rem-input {
+  border-color: rgba(15, 23, 42, 0.2);
+  background: #f8fafc;
+  color: #0f172a;
+  color-scheme: light;
+}
+
+[data-theme="light"] .cm-rem-input option {
+  background: #fff;
+  color: #0f172a;
+}
+
+.cm-rem-title-in {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.cm-rem-note {
+  resize: vertical;
+  min-height: 58px;
+}
+
+.cm-rem-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px 14px;
+  background: rgba(255, 255, 255, 0.03);
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+[data-theme="light"] .cm-rem-foot {
+  background: #f8fafc;
+  border-top-color: rgba(15, 23, 42, 0.1);
+}
+
+.cm-rem-foot-r {
+  display: flex;
+  gap: 8px;
+}
+
+.cm-rem-btn {
+  height: 33px;
+  padding: 0 15px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 10px;
+  background: #1e293b;
+  color: #f8fafc;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.cm-rem-btn:hover {
+  background: #334155;
+}
+
+[data-theme="light"] .cm-rem-btn {
+  background: #f1f5f9;
+  border-color: rgba(15, 23, 42, 0.18);
+  color: #0f172a;
+}
+
+.cm-rem-save {
+  background: #facc15;
+  border-color: #facc15;
+  color: #0f172a;
+}
+
+.cm-rem-save:hover {
+  background: #fde047;
+}
+
+.cm-rem-del {
+  color: #fca5a5;
+  border-color: rgba(248, 113, 113, 0.45);
+  background: rgba(248, 113, 113, 0.14);
+}
+
+#cal-detail-sidebar .cm-panel-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 1px solid var(--border-subtle);
+  border-radius: 9px;
+  background: var(--bg-interactive);
+  color: var(--text-secondary);
+  font: inherit;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 0.12s, color 0.12s;
+}
+
+#cal-detail-sidebar .cm-panel-close:hover {
+  background: var(--bg-card-hover);
+  color: var(--text-primary);
+}
+
+/* ---- Inline announcement detail drill-in (reuses Updates .du-page styling) ---- */
+#cal-detail-sidebar.cm-showing-notice .cm-panel-head {
+  display: none;
+}
+
+#cal-detail-sidebar.cm-showing-notice .cal-sidebar-content {
+  padding: 14px 18px 22px;
+}
+
+#cal-detail-sidebar .cm-notice-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+#cal-detail-sidebar .cm-notice-back,
+#cal-detail-sidebar .cm-notice-pop {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 28px;
+  padding: 0 11px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 99px;
+  background: var(--bg-interactive);
+  color: var(--text-primary);
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.12s ease;
+}
+
+#cal-detail-sidebar .cm-notice-back:hover,
+#cal-detail-sidebar .cm-notice-pop:hover {
+  background: var(--bg-card-hover);
+}
+
+#cal-detail-sidebar .cm-notice-back .cm-ic {
+  width: 14px;
+  height: 14px;
+}
+
+#cal-detail-sidebar .cm-notice-pop {
+  color: var(--text-secondary);
+  font-size: 11.5px;
+}
+
+#cal-detail-sidebar .cm-notice-detail {
+  min-width: 0;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  display: block;
+  height: auto;
+  overflow: visible;
+}
+
+#cal-detail-sidebar .cm-notice-detail .du-body-text img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 10px;
+}
+
+#cal-detail-sidebar .cm-rows > .spectrum-card.card-attendance {
+  margin: 0;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+#cal-detail-sidebar .att-rate-badge {
+  font-size: 15px;
+  gap: 5px;
+  padding: 2px 8px;
+}
+
+#cal-detail-sidebar .att-rate-badge .att-rate-secondary {
+  font-size: 14.25px;
+}
+
+#cal-detail-sidebar .att-rate-badge .att-rate-sep,
+#cal-detail-sidebar .att-rate-badge .att-rate-link-icon {
+  font-size: 13.5px;
 }
 
 #cal-detail-sidebar .cm-pl {
@@ -695,7 +1206,8 @@
     overflow-y: auto;
   }
 
-  #calendar-section .cm-body {
+  #calendar-section .cm-body,
+  #calendar-section.cm-panel-open .cm-body {
     flex: none;
     grid-template-columns: minmax(0, 1fr);
   }
@@ -722,10 +1234,6 @@
 
   #calendar-section .cm-title {
     font-size: 24px;
-  }
-
-  #calendar-section .cm-cats {
-    margin-left: 0;
   }
 
   #calendar-section .cm-body {
@@ -825,26 +1333,69 @@ body.has-custom-bg #calendar-section {
   --cx-chip-mix: 26%;
 }
 
-/* The toolbar sits on the wallpaper itself. */
-body.has-custom-bg #calendar-section .cm-title {
-  color: #fff;
-  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
-}
-
-body.has-custom-bg #calendar-section .cm-count {
-  color: rgba(255, 255, 255, 0.88);
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.7);
-}
-
-body.has-custom-bg #calendar-section .cm-nav-btn,
-body.has-custom-bg #calendar-section .cm-pill,
-body.has-custom-bg #calendar-section .cm-cat {
+/* The toolbar sits inside a matching glass bar for reliable contrast on any wallpaper. */
+body.has-custom-bg #calendar-section .cm-toolbar {
+  margin: 12px 16px 10px;
+  padding: 10px 14px;
+  background: var(--glass-tint-dark);
+  border: 1px solid var(--glass-border-dark);
+  border-radius: 14px;
+  box-shadow: var(--glass-shadow-dark);
   backdrop-filter: blur(var(--glass-blur, 18px)) saturate(180%);
   -webkit-backdrop-filter: blur(var(--glass-blur, 18px)) saturate(180%);
 }
 
-body.has-custom-bg #calendar-section .cm-cat:not([aria-pressed="true"]) {
-  background: var(--cx-cat);
+[data-theme="light"] body.has-custom-bg #calendar-section .cm-toolbar {
+  background: var(--glass-tint-light);
+  border-color: var(--glass-border-light);
+  box-shadow: var(--glass-shadow-light);
+}
+
+body.has-custom-bg #calendar-section .cm-title {
+  color: #fff;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+}
+
+[data-theme="light"] body.has-custom-bg #calendar-section .cm-title {
+  color: var(--text-primary);
+  text-shadow: none;
+}
+
+body.has-custom-bg #calendar-section .cm-count {
+  color: rgba(255, 255, 255, 0.88);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+}
+
+[data-theme="light"] body.has-custom-bg #calendar-section .cm-count {
+  color: var(--text-secondary);
+  text-shadow: none;
+}
+
+body.has-custom-bg #calendar-section .cm-nav-btn,
+body.has-custom-bg #calendar-section .cm-pill {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.18);
+}
+
+body.has-custom-bg #calendar-section .cm-pill-wk {
+  color: rgba(241, 245, 249, 0.92);
+}
+
+[data-theme="light"] body.has-custom-bg #calendar-section .cm-nav-btn,
+[data-theme="light"] body.has-custom-bg #calendar-section .cm-pill {
+  background: var(--bg-interactive);
+  border-color: var(--border-subtle);
+}
+
+[data-theme="light"] body.has-custom-bg #calendar-section .cm-pill-wk {
+  color: var(--text-secondary);
+}
+
+@media (max-width: 600px) {
+  body.has-custom-bg #calendar-section .cm-toolbar {
+    margin: 10px 8px 8px;
+    padding: 8px 10px;
+  }
 }
 
 /* Month grid panel: the glass surface tokens. */
@@ -894,6 +1445,18 @@ body.has-custom-bg #calendar-section .cm-cell.is-selected,
 body.has-custom-bg #calendar-section .cm-cell.other-month.is-selected {
   background: var(--cx-sel);
   border-color: var(--cx-sel-border);
+}
+
+body.has-custom-bg #calendar-section .cm-cell.is-today .cm-dn {
+  background: rgba(255, 255, 255, 0.92);
+  color: #0f172a;
+  box-shadow: 0 2px 10px rgba(255, 255, 255, 0.25);
+}
+
+[data-theme="light"] body.has-custom-bg #calendar-section .cm-cell.is-today .cm-dn {
+  background: rgba(15, 23, 42, 0.9);
+  color: #fff;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.2);
 }
 
 /* Chips: a stronger tint over a glass base so the label stays readable on any wallpaper. */

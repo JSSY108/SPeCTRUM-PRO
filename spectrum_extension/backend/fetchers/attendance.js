@@ -1,3 +1,20 @@
+// Attendance pages are only opened, and forms only posted, on SPeCTRUM.
+// Keep in sync with workerAttendanceUrl in backend/background/background.js.
+const SPECTRUM_ATT_PAGES = ['attendance', 'take', 'view'];
+const SPECTRUM_ATT_FORM_PAGES = ['attendance', 'take'];
+
+// Returns the absolute URL if raw is one of the listed attendance pages, else ''.
+function spectrumAttendanceUrl(raw, pages) {
+  try {
+    const value = String(raw || '').trim().replace(/&amp;/g, '&');
+    const url = new URL(value, 'https://spectrum.um.edu.my/mod/attendance/');
+    if (url.origin !== 'https://spectrum.um.edu.my' || url.username || url.password) return '';
+    const page = url.pathname.match(/^\/mod\/attendance\/(attendance|take|view)\.php$/);
+    return page && pages.includes(page[1]) ? url.href : '';
+  } catch (e) {
+    return '';
+  }
+}
 
 // 4b. Parse official summary stats table (from view=5 "All" view)
 function parseAttendanceSummaryStats(doc, html = '', sessions = []) {
@@ -206,7 +223,8 @@ async function fetchCourseAttendance(courseId, courseCode, courseName, userOcc, 
         u = u.replace(/\/mod\/attendance\/\.\//, '/mod/attendance/').split('#')[0];
       }
 
-      if (!u.includes('/mod/attendance/') && !u.includes('attendance/view.php')) return;
+      u = spectrumAttendanceUrl(u, SPECTRUM_ATT_PAGES);
+      if (!u) return;
       if (!/(?:view|take)\.php\?.*id=\d+/i.test(u)) return;
 
       // Early Network-Level OCC Pruning!
@@ -469,7 +487,7 @@ async function fetchCourseAttendance(courseId, courseCode, courseName, userOcc, 
       try {
         let res = await fetchWithTimeout(targetAttUrl, { credentials: 'include' }, 12000);
         logDiag('Attendance:Fetch', `[${courseId}] HTTP ${res.status} ("${initialLabel}") from ${res.url}`);
-        if (res.ok && !res.url.includes('/login/')) {
+        if (res.ok && !res.url.includes('/login/') && spectrumAttendanceUrl(res.url, SPECTRUM_ATT_PAGES)) {
           attHtml = await res.text();
         }
         // Fallback to base URL if view=5 was rejected or returned permission restriction
@@ -477,7 +495,7 @@ async function fetchCourseAttendance(courseId, courseCode, courseName, userOcc, 
           if (targetAttUrl !== fullAttUrl) {
             logDiag('Attendance:Fetch', `[${courseId}] Falling back to base URL: ${fullAttUrl}`);
             const baseRes = await fetchWithTimeout(fullAttUrl, { credentials: 'include' }, 12000);
-            if (baseRes.ok && !baseRes.url.includes('/login/')) {
+            if (baseRes.ok && !baseRes.url.includes('/login/') && spectrumAttendanceUrl(baseRes.url, SPECTRUM_ATT_PAGES)) {
               const baseHtml = await baseRes.text();
               if (!/you do not have permission|tiada kebenaran|not available unless|access denied|tidak dibenarkan/i.test(baseHtml)) {
                 attHtml = baseHtml;
@@ -514,10 +532,10 @@ async function fetchCourseAttendance(courseId, courseCode, courseName, userOcc, 
 
         if (allTabLink) {
           let rawHref = allTabLink.getAttribute('href') || allTabLink.href || '';
-          let probeAllUrl = rawHref.startsWith('/') ? `${origin}${rawHref}` : (rawHref.startsWith('http') ? rawHref : `${origin}/mod/attendance/${rawHref}`);
-          try {
+          const probeAllUrl = spectrumAttendanceUrl(rawHref, SPECTRUM_ATT_PAGES);
+          if (probeAllUrl) try {
             const probeRes = await fetchWithTimeout(probeAllUrl, { credentials: 'include' }, 12000);
-            if (probeRes.ok && !probeRes.url.includes('/login/')) {
+            if (probeRes.ok && !probeRes.url.includes('/login/') && spectrumAttendanceUrl(probeRes.url, SPECTRUM_ATT_PAGES)) {
               const probeHtml = await probeRes.text();
               if (!/you do not have permission|tiada kebenaran|not available unless|access denied|tidak dibenarkan/i.test(probeHtml)) {
                 attHtml = probeHtml;
@@ -567,17 +585,11 @@ async function fetchCourseAttendance(courseId, courseCode, courseName, userOcc, 
         const isTakeHref = /(?:attendance|take)\.php\?.*sessid=\d+/i.test(href) && !/view\.php/i.test(href);
         const hasTakeText = /submit attendance|hantar kehadiran|rekod kehadiran|take attendance/i.test(text);
         const hasTakeClass = a.classList.contains('takeattendance');
-        return isTakeHref && (hasTakeText || hasTakeClass);
+        return isTakeHref && (hasTakeText || hasTakeClass) && Boolean(spectrumAttendanceUrl(href, SPECTRUM_ATT_FORM_PAGES));
       });
 
       if (takeEl) {
-        let rawTakeUrl = (takeEl.getAttribute('href') || takeEl.href || '').replace(/&amp;/g, '&');
-        let fullTakeUrl = rawTakeUrl;
-        if (fullTakeUrl.startsWith('attendance.php') || fullTakeUrl.startsWith('take.php')) {
-          fullTakeUrl = `${origin}/mod/attendance/${fullTakeUrl}`;
-        } else if (fullTakeUrl.startsWith('/')) {
-          fullTakeUrl = `${origin}${fullTakeUrl}`;
-        }
+        const fullTakeUrl = spectrumAttendanceUrl(takeEl.getAttribute('href') || takeEl.href, SPECTRUM_ATT_FORM_PAGES);
 
         const sessidMatch = fullTakeUrl.match(/sessid=(\d+)/);
         const sessid = sessidMatch ? sessidMatch[1] : '';
@@ -611,7 +623,7 @@ async function fetchCourseAttendance(courseId, courseCode, courseName, userOcc, 
 
           try {
             const formRes = await fetchWithTimeout(fullTakeUrl, { credentials: 'include' }, 12000);
-            if (formRes.ok) {
+            if (formRes.ok && spectrumAttendanceUrl(formRes.url, SPECTRUM_ATT_PAGES)) {
               const formHtml = await formRes.text();
               const formDoc = parser.parseFromString(formHtml, 'text/html');
 
@@ -908,7 +920,9 @@ async function fetchCourseAttendance(courseId, courseCode, courseName, userOcc, 
 async function submitAttendanceDirect(takeUrl, statusId, sesskey, password = '') {
   try {
     if (!takeUrl) return false;
-    const postUrl = takeUrl.split('?')[0];
+    const okUrl = spectrumAttendanceUrl(takeUrl, SPECTRUM_ATT_FORM_PAGES);
+    if (!okUrl) return false;
+    const postUrl = okUrl.split('?')[0];
     const sessidMatch = takeUrl.match(/sessid=(\d+)/);
     const sessid = sessidMatch ? sessidMatch[1] : '';
 

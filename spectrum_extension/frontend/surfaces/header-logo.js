@@ -128,10 +128,204 @@
           if (r3) r3.setAttribute('points', calcBeam(savedData.sExitTop.x + 1.5, savedData.sExitTop.y + 8.0, savedData.ray3Tip.x, savedData.ray3Tip.y, savedData.r3W1 || 3.0, savedData.r3W2 || 0.9));
         }
       });
+      if (typeof updateHeaderLogoCutouts === 'function') {
+        requestAnimationFrame(updateHeaderLogoCutouts);
+      }
     }
+
+    function updateHeaderLogoCutouts() {
+      const isGlass =
+        document.documentElement.getAttribute('data-theme') === 'glass' ||
+        (document.body && document.body.classList.contains('has-custom-bg'));
+
+      const pairs = [
+        { headerSelector: 'header.popup-header', svgSelector: '#popup-header-brand-svg' },
+        { headerSelector: 'header.fulltab-top-header', svgSelector: '#fulltab-header-brand-svg' },
+        { headerSelector: '#sync-cinematic-overlay', svgSelector: '#sync-hud-prism-svg' },
+        { headerSelector: '#sync-cinematic-overlay .sync-cinematic-card', svgSelector: '#sync-hud-prism-svg' }
+      ];
+
+      pairs.forEach(({ headerSelector, svgSelector }) => {
+        const header = document.querySelector(headerSelector);
+        if (!header) return;
+        if (!isGlass) {
+          header.style.removeProperty('--logo-tri-cutout');
+          header.style.removeProperty('--logo-s-cutout');
+          return;
+        }
+
+        const svg = document.querySelector(svgSelector);
+        const tri = svg ? svg.querySelector('.art-tri') : null;
+        if (!svg || !tri || typeof tri.getScreenCTM !== 'function') return;
+
+        const headerRect = header.getBoundingClientRect();
+        if (headerRect.width <= 0 || headerRect.height <= 0) return;
+
+        const ctm = tri.getScreenCTM();
+        if (!ctm) return;
+
+        const offsetX = headerRect.left + (header.clientLeft || 0);
+        const offsetY = headerRect.top + (header.clientTop || 0);
+
+        const mapPts = (polyEl, fallbackPts) => {
+          const ptsAttr = ((polyEl && polyEl.getAttribute('points')) || fallbackPts).trim();
+          const coords = ptsAttr
+            .split(/\s+/)
+            .map(p => p.split(',').map(Number))
+            .filter(pair => pair.length === 2 && !isNaN(pair[0]) && !isNaN(pair[1]));
+          if (coords.length < 3) return [];
+          return coords.map(([x, y]) => {
+            const pt = new DOMPoint(x, y).matrixTransform(ctm);
+            return [
+              +(pt.x - offsetX).toFixed(2),
+              +(pt.y - offsetY).toFixed(2)
+            ];
+          });
+        };
+
+        const triPts = mapPts(tri, '100,36.4 32.7,149.5 167.3,149.5');
+        if (triPts.length < 3) return;
+        const [T, L, R] = triPts;
+
+        const sPoly = svg.querySelector('.art-score-poly');
+        const sPts = mapPts(sPoly, '50.1,120.7 100.7,105.4 75.6,87.4 122.4,71.1 123.7,78.2 98.6,91.1 129.9,111.6 50.1,123.9');
+
+        const w = +(headerRect.width + 2).toFixed(2);
+        const h = +(headerRect.height + 2).toFixed(2);
+        // Single simple polygon with zero-width vertical bridge at apex T[0] (avoids Chromium path(evenodd) + backdrop-filter seam artifacts)
+        const triCutoutVal = 'polygon(-2px -2px, ' + T[0] + 'px -2px, ' + T[0] + 'px ' + T[1] + 'px, ' + L[0] + 'px ' + L[1] + 'px, ' + R[0] + 'px ' + R[1] + 'px, ' + T[0] + 'px ' + T[1] + 'px, ' + T[0] + 'px -2px, ' + w + 'px -2px, ' + w + 'px ' + h + 'px, -2px ' + h + 'px)';
+        header.style.setProperty('--logo-tri-cutout', triCutoutVal);
+        if (sPts.length >= 3) {
+          const sCutoutVal = 'polygon(' + sPts.map(p => p[0] + 'px ' + p[1] + 'px').join(', ') + ')';
+          header.style.setProperty('--logo-s-cutout', sCutoutVal);
+        }
+      });
+    }
+
+    if (typeof window !== 'undefined') {
+      window.updateHeaderLogoCutouts = updateHeaderLogoCutouts;
+    }
+
+    // Recompute triangle cutout when headers or sync HUD resize/show or theme toggles
+    if (typeof ResizeObserver !== 'undefined') {
+      const ro = new ResizeObserver(() => updateHeaderLogoCutouts());
+      document.querySelectorAll('header.popup-header, header.fulltab-top-header, #sync-cinematic-overlay, #sync-cinematic-overlay .sync-cinematic-card').forEach(h => ro.observe(h));
+    }
+    if (typeof MutationObserver !== 'undefined') {
+      const mo = new MutationObserver(() => requestAnimationFrame(updateHeaderLogoCutouts));
+      mo.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'class'] });
+      if (document.body) {
+        mo.observe(document.body, { attributes: true, attributeFilter: ['data-theme', 'class'] });
+      }
+      const syncHudOverlay = document.getElementById('sync-cinematic-overlay');
+      if (syncHudOverlay) {
+        mo.observe(syncHudOverlay, { attributes: true, attributeFilter: ['style', 'class'] });
+      }
+    }
+    window.addEventListener('resize', updateHeaderLogoCutouts);
+
+    // Travelling Gaussian Light Wave Driver for Glass Mode (.brand-logo-container.anim-fetching)
+    (function initLogoLightPropagation() {
+      const STOP_MAP = [
+        { sel: '#incident-conduction-grad .inc-stop-0', pos: 0.00, base: () => parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--logo-inc-start')) || 0.12 },
+        { sel: '#incident-conduction-grad .inc-stop-50', pos: 0.12, base: () => 0.42 },
+        { sel: '#incident-conduction-grad .inc-stop-100', pos: 0.24, base: () => parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--logo-inc-end')) || 0.85 },
+        { sel: '#s-backlight-conduction .s-stop-0', pos: 0.26, base: () => parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--logo-s-start')) || 0.90 },
+        { sel: '#s-backlight-conduction .s-stop-25', pos: 0.35, base: () => 0.62 },
+        { sel: '#s-backlight-conduction .s-stop-50', pos: 0.44, base: () => parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--logo-s-mid')) || 0.42 },
+        { sel: '#s-backlight-conduction .s-stop-75', pos: 0.53, base: () => 0.24 },
+        { sel: '#s-backlight-conduction .s-stop-100', pos: 0.62, base: () => parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--logo-s-end')) || 0.10 },
+        { sel: '#rays-conduction-grad .ray-stop-0', pos: 0.64, base: () => parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--logo-rays-start')) || 0.78 },
+        { sel: '#rays-conduction-grad .ray-stop-33', pos: 0.75, base: () => 0.52 },
+        { sel: '#rays-conduction-grad .ray-stop-66', pos: 0.86, base: () => parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--logo-rays-mid')) || 0.38 },
+        { sel: '#rays-conduction-grad .ray-stop-100', pos: 0.96, base: () => parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--logo-rays-end')) || 0.06 }
+      ];
+
+      let rafId = null;
+      let startTime = 0;
+
+      function clearInlineStops() {
+        STOP_MAP.forEach(item => {
+          const el = document.querySelector(item.sel);
+          if (el) el.style.removeProperty('stop-opacity');
+        });
+      }
+
+      function isHudVisible() {
+        const overlay = document.getElementById('sync-cinematic-overlay');
+        return Boolean(overlay && overlay.style.display !== 'none' && overlay.classList.contains('active'));
+      }
+
+      function step(now) {
+        const isFetching = Boolean(document.querySelector('.brand-logo-container.anim-fetching')) || isHudVisible();
+        const isGlass =
+          document.documentElement.getAttribute('data-theme') === 'glass' ||
+          (document.body && document.body.classList.contains('has-custom-bg'));
+
+        if (!isFetching || !isGlass) {
+          rafId = null;
+          clearInlineStops();
+          return;
+        }
+
+        if (!startTime) startTime = now;
+        const durSec = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--logo-anim-duration')) || 1.8;
+        const durMs = Math.max(400, durSec * 1000);
+        const t = ((now - startTime) % durMs) / durMs;
+        // Sweep center smoothly from -0.18 to 1.18 so at t=0s S & rays start with 0 backlight for max contrast
+        const waveCenter = -0.18 + t * 1.36;
+        const sigma = 0.11;
+
+        STOP_MAP.forEach(item => {
+          const el = document.querySelector(item.sel);
+          if (!el) return;
+          const d = (item.pos - waveCenter) / sigma;
+          const pulse = Math.exp(-d * d);
+          // Zero baseline during propagation wave so light arrives from 0 -> 1.00 cleanly
+          const val = Math.min(1, pulse);
+          el.style.stopOpacity = val.toFixed(3);
+        });
+
+        rafId = requestAnimationFrame(step);
+      }
+
+      function checkFetchingState() {
+        const isFetching = Boolean(document.querySelector('.brand-logo-container.anim-fetching')) || isHudVisible();
+        const isGlass =
+          document.documentElement.getAttribute('data-theme') === 'glass' ||
+          (document.body && document.body.classList.contains('has-custom-bg'));
+        if (isFetching && isGlass) {
+          if (!rafId) {
+            startTime = 0;
+            rafId = requestAnimationFrame(step);
+          }
+        } else if (rafId) {
+          cancelAnimationFrame(rafId);
+          rafId = null;
+          clearInlineStops();
+        }
+      }
+
+      if (typeof MutationObserver !== 'undefined') {
+        const logoObs = new MutationObserver(checkFetchingState);
+        document.querySelectorAll('.brand-logo-container').forEach(c => {
+          logoObs.observe(c, { attributes: true, attributeFilter: ['class'] });
+        });
+        logoObs.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'class'] });
+        if (document.body) {
+          logoObs.observe(document.body, { attributes: true, attributeFilter: ['data-theme', 'class'] });
+        }
+        const syncHudOverlay = document.getElementById('sync-cinematic-overlay');
+        if (syncHudOverlay) {
+          logoObs.observe(syncHudOverlay, { attributes: true, attributeFilter: ['style', 'class'] });
+        }
+      }
+      checkFetchingState();
+    })();
 
     // Apply tuned geometry by default immediately
     applySyncedLogoGeometry(DEFAULT_LOGO_GEOMETRY);
+    requestAnimationFrame(updateHeaderLogoCutouts);
 
     function isLegacyOldGeometry(obj) {
       if (!obj) return false;

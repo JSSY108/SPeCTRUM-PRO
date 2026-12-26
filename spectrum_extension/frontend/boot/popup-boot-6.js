@@ -311,11 +311,17 @@ function popupBoot6() {
       }
     }
     if (changes.lastAttendanceCheckTime || changes.autoAttendanceEnabled || changes.autoAttendanceInterval) {
+      if (changes.autoAttendanceEnabled && chkAutoAttendance) {
+        chkAutoAttendance.checked = changes.autoAttendanceEnabled.newValue === true;
+      }
       if (typeof updateAttendanceDaemonStatus === 'function') updateAttendanceDaemonStatus();
       renderNextCheckLabel();
     }
     if (changes.nextAttendanceCheckAt || changes.nextAttendanceCheckReason) {
       renderNextCheckLabel();
+    }
+    if (changes.appTheme && changes.appTheme.newValue && changes.appTheme.newValue !== currentTheme) {
+      setAppTheme(changes.appTheme.newValue, false);
     }
     if (changes.workCheckState || changes.backgroundWorkCheckEnabled || changes.backgroundWorkCheckInterval) {
       if (changes.backgroundWorkCheckEnabled && chkWorkCheck) {
@@ -352,6 +358,15 @@ function popupBoot6() {
       }
     }
   });
+
+  // The worker may have filled the setting in before the listener above existed.
+  chrome.storage.local.get('autoAttendanceEnabled').then((res) => {
+    const value = res.autoAttendanceEnabled;
+    if (typeof value !== 'boolean' || !chkAutoAttendance || chkAutoAttendance.checked === value) return;
+    chkAutoAttendance.checked = value;
+    if (typeof updateAttendanceDaemonStatus === 'function') updateAttendanceDaemonStatus();
+    renderNextCheckLabel();
+  }).catch(() => {});
 
   chrome.runtime.onMessage.addListener((message) => {
     if (message.type === 'DATA_UPDATED') {
@@ -593,6 +608,40 @@ function popupBoot6() {
   btnFulltabQuickAutoTake = document.getElementById('btn-fulltab-quick-auto-take');
   if (btnFulltabQuickAutoTake) {
     btnFulltabQuickAutoTake.addEventListener('click', () => executeQuickAutoTake(btnFulltabQuickAutoTake));
+  }
+
+  // Collapse / Expand state for Up Next hero card
+  function syncHeroCardCollapseState(explicitCollapsed) {
+    const heroCard = document.getElementById('hero-next-class-card');
+    const collapseBtn = document.getElementById('btn-hero-collapse');
+    if (!heroCard || !collapseBtn) return;
+    let isCollapsed;
+    if (typeof explicitCollapsed === 'boolean') {
+      isCollapsed = explicitCollapsed;
+      try { localStorage.setItem('spectrum_hero_card_collapsed', isCollapsed ? '1' : '0'); } catch (_) {}
+    } else {
+      try { isCollapsed = localStorage.getItem('spectrum_hero_card_collapsed') === '1'; } catch (_) { isCollapsed = false; }
+    }
+    heroCard.classList.toggle('is-collapsed', isCollapsed);
+    collapseBtn.setAttribute('aria-expanded', isCollapsed ? 'false' : 'true');
+    const label = isCollapsed ? 'Expand Up Next card' : 'Collapse Up Next card';
+    collapseBtn.setAttribute('title', label);
+    collapseBtn.setAttribute('aria-label', label);
+  }
+  if (typeof window !== 'undefined') {
+    window.syncHeroCardCollapseState = syncHeroCardCollapseState;
+  }
+
+  const btnHeroCollapse = document.getElementById('btn-hero-collapse');
+  if (btnHeroCollapse && !btnHeroCollapse._hasCollapseListener) {
+    btnHeroCollapse._hasCollapseListener = true;
+    btnHeroCollapse.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const heroCard = document.getElementById('hero-next-class-card');
+      const next = !(heroCard && heroCard.classList.contains('is-collapsed'));
+      syncHeroCardCollapseState(next);
+    });
+    syncHeroCardCollapseState();
   }
 
   // Hook Hero attendance button click
@@ -1061,4 +1110,189 @@ function popupBoot6() {
 
   initHeaderBrandLogo();
   popupInitCardTooltips();
+  initPreferencesGlassSelects();
+}
+
+// ==========================================================================
+// CUSTOM GLASSMORPHIC DROPDOWNS FOR PREFERENCES
+// ==========================================================================
+function initPreferencesGlassSelects() {
+  const selects = document.querySelectorAll('#tab-settings select, .preferences-pane select');
+  if (!selects.length) return;
+
+  const valueDescriptor = Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, 'value');
+  let activeMenu = null;
+  let activeTrigger = null;
+
+  function closeActiveMenu() {
+    if (activeMenu && activeMenu.parentNode) {
+      activeMenu.parentNode.removeChild(activeMenu);
+    }
+    if (activeTrigger) {
+      activeTrigger.classList.remove('is-open');
+      activeTrigger.setAttribute('aria-expanded', 'false');
+    }
+    activeMenu = null;
+    activeTrigger = null;
+  }
+
+  document.addEventListener('click', (e) => {
+    if (!activeMenu) return;
+    if (activeMenu.contains(e.target) || (activeTrigger && activeTrigger.contains(e.target))) return;
+    closeActiveMenu();
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && activeMenu) closeActiveMenu();
+  });
+
+  window.addEventListener('resize', closeActiveMenu);
+  document.querySelectorAll('.preferences-pane, .tab-content').forEach(el => {
+    el.addEventListener('scroll', closeActiveMenu, { passive: true });
+  });
+
+  const updaters = [];
+
+  selects.forEach(sel => {
+    if (sel.hidden || sel.dataset.glassEnhanced === '1') return;
+    sel.dataset.glassEnhanced = '1';
+
+    const wrap = document.createElement('div');
+    wrap.className = 'glass-select-wrap';
+    if (sel.style.minWidth) wrap.style.minWidth = sel.style.minWidth;
+
+    const trigger = document.createElement('button');
+    trigger.type = 'button';
+    trigger.className = 'glass-select-trigger';
+    trigger.setAttribute('aria-haspopup', 'listbox');
+    trigger.setAttribute('aria-expanded', 'false');
+
+    const labelSpan = document.createElement('span');
+    labelSpan.className = 'glass-select-label';
+    labelSpan.style.overflow = 'hidden';
+    labelSpan.style.textOverflow = 'ellipsis';
+    labelSpan.style.whiteSpace = 'nowrap';
+
+    const chevron = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    chevron.setAttribute('viewBox', '0 0 24 24');
+    chevron.setAttribute('fill', 'none');
+    chevron.setAttribute('stroke', 'currentColor');
+    chevron.setAttribute('stroke-width', '2.4');
+    chevron.setAttribute('stroke-linecap', 'round');
+    chevron.setAttribute('stroke-linejoin', 'round');
+    chevron.classList.add('glass-select-chevron');
+    chevron.innerHTML = '<polyline points="6 9 12 15 18 9"></polyline>';
+
+    trigger.appendChild(labelSpan);
+    trigger.appendChild(chevron);
+
+    sel.parentNode.insertBefore(wrap, sel);
+    wrap.appendChild(sel);
+    wrap.appendChild(trigger);
+    sel.classList.add('glass-select-native');
+    sel.tabIndex = -1;
+
+    function syncLabel() {
+      const opt = sel.options[sel.selectedIndex] || sel.options[0];
+      labelSpan.textContent = opt ? opt.textContent.trim() : '';
+    }
+    updaters.push(syncLabel);
+
+    // Keep custom trigger synced whenever JS assigns select.value programmatically
+    if (valueDescriptor && valueDescriptor.get && valueDescriptor.set) {
+      Object.defineProperty(sel, 'value', {
+        configurable: true,
+        get() {
+          return valueDescriptor.get.call(this);
+        },
+        set(val) {
+          valueDescriptor.set.call(this, val);
+          syncLabel();
+        }
+      });
+    }
+
+    sel.addEventListener('change', syncLabel);
+
+    if (typeof MutationObserver !== 'undefined') {
+      const mo = new MutationObserver(syncLabel);
+      mo.observe(sel, { childList: true, characterData: true, subtree: true });
+    }
+
+    trigger.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const wasOpen = activeTrigger === trigger;
+      closeActiveMenu();
+      if (wasOpen) return;
+
+      const menu = document.createElement('div');
+      menu.className = 'glass-select-menu';
+      menu.setAttribute('role', 'listbox');
+
+      Array.from(sel.options).forEach((opt) => {
+        const item = document.createElement('button');
+        item.type = 'button';
+        item.className = 'glass-select-option' + (opt.value === sel.value ? ' is-selected' : '');
+        item.setAttribute('role', 'option');
+        item.setAttribute('aria-selected', opt.value === sel.value ? 'true' : 'false');
+
+        const textSpan = document.createElement('span');
+        textSpan.textContent = opt.textContent.trim();
+        item.appendChild(textSpan);
+
+        if (opt.value === sel.value) {
+          const chk = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+          chk.setAttribute('viewBox', '0 0 24 24');
+          chk.setAttribute('width', '12');
+          chk.setAttribute('height', '12');
+          chk.setAttribute('fill', 'none');
+          chk.setAttribute('stroke', 'currentColor');
+          chk.setAttribute('stroke-width', '2.6');
+          chk.setAttribute('stroke-linecap', 'round');
+          chk.setAttribute('stroke-linejoin', 'round');
+          chk.innerHTML = '<polyline points="20 6 9 17 4 12"></polyline>';
+          item.appendChild(chk);
+        }
+
+        item.addEventListener('click', (ev) => {
+          ev.stopPropagation();
+          const changed = sel.value !== opt.value;
+          sel.value = opt.value;
+          syncLabel();
+          closeActiveMenu();
+          if (changed) {
+            sel.dispatchEvent(new Event('change', { bubbles: true }));
+          }
+        });
+
+        menu.appendChild(item);
+      });
+
+      document.body.appendChild(menu);
+      const tRect = trigger.getBoundingClientRect();
+      menu.style.minWidth = Math.max(tRect.width, 130) + 'px';
+      menu.style.left = Math.round(tRect.left) + 'px';
+
+      const menuRect = menu.getBoundingClientRect();
+      const spaceBelow = window.innerHeight - tRect.bottom - 8;
+      if (spaceBelow < menuRect.height && tRect.top > menuRect.height + 12) {
+        menu.style.top = Math.round(tRect.top - menuRect.height - 4) + 'px';
+      } else {
+        menu.style.top = Math.round(tRect.bottom + 4) + 'px';
+      }
+
+      if (tRect.left + menuRect.width > window.innerWidth - 8) {
+        menu.style.left = Math.max(8, Math.round(window.innerWidth - menuRect.width - 8)) + 'px';
+      }
+
+      trigger.classList.add('is-open');
+      trigger.setAttribute('aria-expanded', 'true');
+      activeMenu = menu;
+      activeTrigger = trigger;
+    });
+
+    syncLabel();
+  });
+
+  window.refreshPreferencesGlassSelects = () => updaters.forEach(fn => fn());
 }

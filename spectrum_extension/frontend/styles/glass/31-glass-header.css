@@ -6,18 +6,76 @@
            clean frosted hover highlights with glowing micro-interactions.
    ========================================================================== */
 
-/* 4.1 FULL-TAB & POPUP HEADERS (Frosted Glass Slab, Pure White Logo & Nav) */
+/* 4.1 FULL-TAB & POPUP HEADERS (Single-Polygon Triangle Cutout on ::before, S-Channel Glass on ::after) */
 [data-theme="glass"] header.fulltab-top-header,
 [data-theme="glass"] header.popup-header,
 [data-theme="glass"] header.fulltab-header,
 body.has-custom-bg header.fulltab-top-header,
 body.has-custom-bg header.popup-header,
 body.has-custom-bg header.fulltab-header {
-  background: rgba(15, 23, 42, var(--glass-tint-op, 0.28)) !important;
-  backdrop-filter: blur(var(--glass-blur, 18px)) saturate(160%) !important;
-  -webkit-backdrop-filter: blur(var(--glass-blur, 18px)) saturate(160%) !important;
+  position: relative !important;
+  z-index: 10 !important;
+  isolation: isolate !important;
+  background: transparent !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
   border-bottom: 1px solid rgba(255, 255, 255, 0.18) !important;
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25) !important;
+}
+
+[data-theme="glass"] header.fulltab-top-header > *,
+[data-theme="glass"] header.popup-header > *,
+[data-theme="glass"] header.fulltab-header > *,
+body.has-custom-bg header.fulltab-top-header > *,
+body.has-custom-bg header.popup-header > *,
+body.has-custom-bg header.fulltab-header > * {
+  position: relative;
+  z-index: 1;
+}
+
+[data-theme="glass"] header.fulltab-top-header::before,
+[data-theme="glass"] header.popup-header::before,
+[data-theme="glass"] header.fulltab-header::before,
+body.has-custom-bg header.fulltab-top-header::before,
+body.has-custom-bg header.popup-header::before,
+body.has-custom-bg header.fulltab-header::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: rgba(15, 23, 42, var(--glass-tint-op, 0.40));
+  backdrop-filter: blur(var(--glass-blur, 9px)) saturate(160%);
+  -webkit-backdrop-filter: blur(var(--glass-blur, 9px)) saturate(160%);
+  clip-path: var(--logo-tri-cutout, none);
+  -webkit-clip-path: var(--logo-tri-cutout, none);
+}
+
+[data-theme="glass"] header.fulltab-top-header::after,
+[data-theme="glass"] header.popup-header::after,
+[data-theme="glass"] header.fulltab-header::after,
+body.has-custom-bg header.fulltab-top-header::after,
+body.has-custom-bg header.popup-header::after,
+body.has-custom-bg header.fulltab-header::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: rgba(15, 23, 42, var(--glass-tint-op, 0.40));
+  backdrop-filter: blur(var(--glass-blur, 9px)) saturate(160%);
+  -webkit-backdrop-filter: blur(var(--glass-blur, 9px)) saturate(160%);
+  clip-path: var(--logo-s-cutout, polygon(0px 0px, 0px 0px, 0px 0px));
+  -webkit-clip-path: var(--logo-s-cutout, polygon(0px 0px, 0px 0px, 0px 0px));
+}
+
+[data-theme="light"] body.has-custom-bg header.fulltab-top-header::before,
+[data-theme="light"] body.has-custom-bg header.popup-header::before,
+[data-theme="light"] body.has-custom-bg header.fulltab-header::before,
+[data-theme="light"] body.has-custom-bg header.fulltab-top-header::after,
+[data-theme="light"] body.has-custom-bg header.popup-header::after,
+[data-theme="light"] body.has-custom-bg header.fulltab-header::after {
+  background: rgba(255, 255, 255, 0.50);
 }
 
 /* SPeCTRUM PRO Logo & App Title */
@@ -50,38 +108,200 @@ body.has-custom-bg .version-tag {
    PRISM LOGO VECTORS: OPTICAL CRYSTAL GLASS MATERIAL WITH SPECULAR REFRACTION
    ========================================================================== */
 
-/* Refractive Glass Badge Container Tile */
+/* Header Brand Logo Container: Remove base tile in glass mode so prism opens cleanly to raw wallpaper */
 [data-theme="glass"] .brand-logo-container,
 body.has-custom-bg .brand-logo-container {
-  background: rgba(255, 255, 255, 0.12) !important;
-  backdrop-filter: blur(14px) saturate(160%) !important;
-  -webkit-backdrop-filter: blur(14px) saturate(160%) !important;
-  border: 1px solid rgba(255, 255, 255, 0.36) !important;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25), inset 0 1px 1.5px rgba(255, 255, 255, 0.5) !important;
+  position: relative !important;
+  background: transparent !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  overflow: visible !important;
+}
+
+[data-theme="glass"] .brand-logo-container::before,
+body.has-custom-bg .brand-logo-container::before {
+  content: none !important;
+  display: none !important;
+}
+
+[data-theme="glass"] .timetable-brand-icon,
+body.has-custom-bg .timetable-brand-icon {
+  position: relative !important;
+  background: rgba(255, 255, 255, 0.14) !important;
+  backdrop-filter: blur(8px) saturate(160%) !important;
+  -webkit-backdrop-filter: blur(8px) saturate(160%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.40) !important;
   border-radius: 8px !important;
-  transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease !important;
+  overflow: visible !important;
+}
+
+[data-theme="glass"] .brand-logo-container svg,
+[data-theme="glass"] .timetable-brand-icon svg,
+body.has-custom-bg .brand-logo-container svg,
+body.has-custom-bg .timetable-brand-icon svg {
+  position: relative !important;
+  z-index: 2 !important;
 }
 
 [data-theme="glass"] .brand-logo-container:hover,
 body.has-custom-bg .brand-logo-container:hover {
-  background: rgba(255, 255, 255, 0.20) !important;
-  border-color: rgba(255, 255, 255, 0.55) !important;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3), 0 0 12px rgba(255, 255, 255, 0.4), inset 0 1px 2px rgba(255, 255, 255, 0.65) !important;
-  transform: scale(1.06) !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  transform: none !important;
 }
 
-/* Translucent Optical Crystal Prism Body */
+[data-theme="glass"] .brand-logo-container:hover .header-brand-logo-svg .art-tri,
+body.has-custom-bg .brand-logo-container:hover .header-brand-logo-svg .art-tri {
+  stroke: rgba(255, 255, 255, calc(var(--logo-tri-stroke-op, 0.58) + 0.18)) !important;
+}
+
+/* Logo-Only Directional Backlight Conduction & Wave Propagation (Left of S -> Right of S & 3 Exit Rays) */
+[data-theme="glass"],
+body.has-custom-bg {
+  --logo-tri-stroke-op: 0.48;
+  --logo-tri-fill-op: 0.00;
+  --logo-poly-stroke-op: 0.22;
+  --logo-s-start: 0.90;
+  --logo-s-mid: 0.42;
+  --logo-s-end: 0.10;
+  --logo-s-peak-mid: 0.74;
+  --logo-s-peak-end: 0.30;
+  --logo-rays-start: 0.78;
+  --logo-rays-mid: 0.38;
+  --logo-rays-end: 0.06;
+  --logo-rays-peak-start: 0.98;
+  --logo-rays-peak-mid: 0.62;
+  --logo-inc-start: 0.12;
+  --logo-inc-end: 0.85;
+  --logo-backlight-op: 0.72;
+  --logo-backlight-spread: 6px;
+  --logo-backlight-outer-op: 0.38;
+  --logo-backlight-outer-spread: 14px;
+  --logo-backlight-peak-op: 1.00;
+  --logo-backlight-peak-spread: 14px;
+  --logo-backlight-peak-outer-spread: 26px;
+  --logo-anim-duration: 1.8s;
+}
+
+/* Resting / Settled gradient stops */
+#s-backlight-conduction .s-stop-0   { stop-opacity: var(--logo-s-start, 0.90); transition: stop-opacity 0.28s ease; }
+#s-backlight-conduction .s-stop-25  { stop-opacity: calc(var(--logo-s-start, 0.90) * 0.72); transition: stop-opacity 0.28s ease; }
+#s-backlight-conduction .s-stop-50  { stop-opacity: var(--logo-s-mid, 0.42);   transition: stop-opacity 0.28s ease; }
+#s-backlight-conduction .s-stop-75  { stop-opacity: calc((var(--logo-s-mid, 0.42) + var(--logo-s-end, 0.10)) * 0.5); transition: stop-opacity 0.28s ease; }
+#s-backlight-conduction .s-stop-100 { stop-opacity: var(--logo-s-end, 0.10);   transition: stop-opacity 0.28s ease; }
+
+#rays-conduction-grad .ray-stop-0   { stop-opacity: var(--logo-rays-start, 0.78); transition: stop-opacity 0.28s ease; }
+#rays-conduction-grad .ray-stop-33  { stop-opacity: calc(var(--logo-rays-start, 0.78) * 0.68); transition: stop-opacity 0.28s ease; }
+#rays-conduction-grad .ray-stop-66  { stop-opacity: var(--logo-rays-mid, 0.38);   transition: stop-opacity 0.28s ease; }
+#rays-conduction-grad .ray-stop-100 { stop-opacity: var(--logo-rays-end, 0.06);   transition: stop-opacity 0.28s ease; }
+
+#incident-conduction-grad .inc-stop-0   { stop-opacity: var(--logo-inc-start, 0.12); transition: stop-opacity 0.28s ease; }
+#incident-conduction-grad .inc-stop-50  { stop-opacity: calc((var(--logo-inc-start, 0.12) + var(--logo-inc-end, 0.85)) * 0.45); transition: stop-opacity 0.28s ease; }
+#incident-conduction-grad .inc-stop-100 { stop-opacity: var(--logo-inc-end, 0.85);   transition: stop-opacity 0.28s ease; }
+
+/* Hover Boost */
+body:has(.brand-logo-container:hover) #s-backlight-conduction .s-stop-0   { stop-opacity: 1.00; }
+body:has(.brand-logo-container:hover) #s-backlight-conduction .s-stop-25  { stop-opacity: 0.88; }
+body:has(.brand-logo-container:hover) #s-backlight-conduction .s-stop-50  { stop-opacity: var(--logo-s-peak-mid, 0.74); }
+body:has(.brand-logo-container:hover) #s-backlight-conduction .s-stop-75  { stop-opacity: calc((var(--logo-s-peak-mid, 0.74) + var(--logo-s-peak-end, 0.30)) * 0.5); }
+body:has(.brand-logo-container:hover) #s-backlight-conduction .s-stop-100 { stop-opacity: var(--logo-s-peak-end, 0.30); }
+body:has(.brand-logo-container:hover) #rays-conduction-grad .ray-stop-0   { stop-opacity: var(--logo-rays-peak-start, 0.98); }
+body:has(.brand-logo-container:hover) #rays-conduction-grad .ray-stop-33  { stop-opacity: 0.82; }
+body:has(.brand-logo-container:hover) #rays-conduction-grad .ray-stop-66  { stop-opacity: var(--logo-rays-peak-mid, 0.62); }
+
+[data-theme="glass"] .brand-logo-container .header-brand-logo-svg,
+body.has-custom-bg .brand-logo-container .header-brand-logo-svg {
+  filter:
+    drop-shadow(0 0 var(--logo-backlight-spread, 6px) rgba(255, 255, 255, var(--logo-backlight-op, 0.72)))
+    drop-shadow(0 0 var(--logo-backlight-outer-spread, 14px) rgba(255, 255, 255, var(--logo-backlight-outer-op, 0.38)));
+  transition: filter 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+[data-theme="glass"] .brand-logo-container:hover .header-brand-logo-svg,
+body.has-custom-bg .brand-logo-container:hover .header-brand-logo-svg {
+  filter:
+    drop-shadow(0 0 var(--logo-backlight-peak-spread, 14px) rgba(255, 255, 255, var(--logo-backlight-peak-op, 1.00)))
+    drop-shadow(0 0 var(--logo-backlight-peak-outer-spread, 26px) rgba(255, 255, 255, 0.72));
+}
+
+@keyframes logoWhiteBacklightSurge {
+  0%, 14%, 88%, 100% {
+    filter: drop-shadow(0 0 0px rgba(255, 255, 255, 0)) drop-shadow(0 0 0px rgba(255, 255, 255, 0));
+  }
+  30%, 62% {
+    filter:
+      drop-shadow(0 0 var(--logo-backlight-peak-spread, 14px) rgba(255, 255, 255, var(--logo-backlight-peak-op, 1.00)))
+      drop-shadow(0 0 var(--logo-backlight-peak-outer-spread, 26px) rgba(255, 255, 255, 0.78));
+  }
+}
+
+[data-theme="glass"] .brand-logo-container.anim-fetching .header-brand-logo-svg,
+[data-theme="glass"] .brand-logo-container.anim-fetching .header-brand-logo-svg.stage-fetching,
+[data-theme="glass"] .brand-logo-container.anim-fetching .header-brand-logo-svg .art-score-poly,
+[data-theme="glass"] .brand-logo-container.anim-fetching .header-brand-logo-svg .art-beam-incident,
+[data-theme="glass"] .brand-logo-container.anim-fetching .header-brand-logo-svg .art-beam-ray1,
+[data-theme="glass"] .brand-logo-container.anim-fetching .header-brand-logo-svg .art-beam-ray2,
+[data-theme="glass"] .brand-logo-container.anim-fetching .header-brand-logo-svg .art-beam-ray3,
+body.has-custom-bg .brand-logo-container.anim-fetching .header-brand-logo-svg,
+body.has-custom-bg .brand-logo-container.anim-fetching .header-brand-logo-svg.stage-fetching,
+body.has-custom-bg .brand-logo-container.anim-fetching .header-brand-logo-svg .art-score-poly,
+body.has-custom-bg .brand-logo-container.anim-fetching .header-brand-logo-svg .art-beam-incident,
+body.has-custom-bg .brand-logo-container.anim-fetching .header-brand-logo-svg .art-beam-ray1,
+body.has-custom-bg .brand-logo-container.anim-fetching .header-brand-logo-svg .art-beam-ray2,
+body.has-custom-bg .brand-logo-container.anim-fetching .header-brand-logo-svg .art-beam-ray3 {
+  animation: logoWhiteBacklightSurge var(--logo-anim-duration, 1.8s) linear infinite !important;
+}
+
+/* Keep S-channel visible and disable hard clip-path slices during glass fetching so light propagates continuously */
+[data-theme="glass"] .brand-logo-container .header-brand-logo-svg.stage-fetching .art-score-poly,
+body.has-custom-bg .brand-logo-container .header-brand-logo-svg.stage-fetching .art-score-poly {
+  display: inline !important;
+}
+[data-theme="glass"] .brand-logo-container .header-brand-logo-svg.stage-fetching .art-score-track,
+[data-theme="glass"] .brand-logo-container .header-brand-logo-svg.stage-fetching .art-score-cap,
+[data-theme="glass"] .brand-logo-container .header-brand-logo-svg.stage-fetching .flash-spark,
+body.has-custom-bg .brand-logo-container .header-brand-logo-svg.stage-fetching .art-score-track,
+body.has-custom-bg .brand-logo-container .header-brand-logo-svg.stage-fetching .art-score-cap,
+body.has-custom-bg .brand-logo-container .header-brand-logo-svg.stage-fetching .flash-spark {
+  display: none !important;
+}
+[data-theme="glass"] .brand-logo-container .header-brand-logo-svg.stage-fetching .art-beam-incident,
+[data-theme="glass"] .brand-logo-container .header-brand-logo-svg.stage-fetching .art-beam-ray1,
+[data-theme="glass"] .brand-logo-container .header-brand-logo-svg.stage-fetching .art-beam-ray2,
+[data-theme="glass"] .brand-logo-container .header-brand-logo-svg.stage-fetching .art-beam-ray3,
+body.has-custom-bg .brand-logo-container .header-brand-logo-svg.stage-fetching .art-beam-incident,
+body.has-custom-bg .brand-logo-container .header-brand-logo-svg.stage-fetching .art-beam-ray1,
+body.has-custom-bg .brand-logo-container .header-brand-logo-svg.stage-fetching .art-beam-ray2,
+body.has-custom-bg .brand-logo-container .header-brand-logo-svg.stage-fetching .art-beam-ray3 {
+  animation: logoWhiteBacklightSurge var(--logo-anim-duration, 1.8s) linear infinite !important;
+  clip-path: none !important;
+  opacity: 1 !important;
+}
+
+/* Crystal-Clear Prism Triangle (Frosted Blur = 0 direct pass-through via header cutout) */
 [data-theme="glass"] .header-brand-logo-svg .art-tri,
+body.has-custom-bg .header-brand-logo-svg .art-tri {
+  fill: rgba(255, 255, 255, var(--logo-tri-fill-op, 0)) !important;
+  stroke: rgba(255, 255, 255, var(--logo-tri-stroke-op, 0.48)) !important;
+  stroke-width: 2.3px !important;
+  stroke-linejoin: round !important;
+  filter: none !important;
+  transition: stroke 0.28s ease !important;
+}
+
 [data-theme="glass"] .tt-prism-svg .art-tri,
 [data-theme="glass"] .tt-prism-svg polygon:first-of-type,
-body.has-custom-bg .header-brand-logo-svg .art-tri,
 body.has-custom-bg .tt-prism-svg .art-tri,
 body.has-custom-bg .tt-prism-svg polygon:first-of-type {
-  fill: rgba(255, 255, 255, 0.22) !important;
-  stroke: rgba(255, 255, 255, 0.95) !important;
+  fill: rgba(255, 255, 255, 0.14) !important;
+  stroke: rgba(255, 255, 255, 0.65) !important;
   stroke-width: 2.2px !important;
   stroke-linejoin: round !important;
-  filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.35)) drop-shadow(0 0 6px rgba(255, 255, 255, 0.7)) !important;
+  filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.6)) !important;
 }
 
 /* Internal Baseline Reflection Facet */
@@ -91,71 +311,92 @@ body.has-custom-bg .tt-prism-svg polygon:first-of-type {
 body.has-custom-bg .header-brand-logo-svg .art-subline,
 body.has-custom-bg .tt-prism-svg .art-subline,
 body.has-custom-bg .tt-prism-svg line {
-  stroke: rgba(255, 255, 255, 0.75) !important;
+  stroke: rgba(255, 255, 255, 0.45) !important;
   stroke-width: 1.8px !important;
-  filter: drop-shadow(0 0 3px rgba(255, 255, 255, 0.5)) !important;
+  filter: none !important;
 }
 
 /* Incident Laser Beam & Spark */
 [data-theme="glass"] .header-brand-logo-svg .art-beam-incident,
+[data-theme="glass"] .header-brand-logo-svg.stage-settled .art-beam-incident,
+body.has-custom-bg .header-brand-logo-svg .art-beam-incident,
+body.has-custom-bg .header-brand-logo-svg.stage-settled .art-beam-incident {
+  fill: url(#incident-conduction-grad) !important;
+  filter: drop-shadow(0 0 var(--logo-backlight-spread, 6px) rgba(255, 255, 255, var(--logo-backlight-op, 0.72))) !important;
+}
+
 [data-theme="glass"] .header-brand-logo-svg .flash-spark,
 [data-theme="glass"] .tt-prism-svg .art-beam-incident,
-body.has-custom-bg .header-brand-logo-svg .art-beam-incident,
 body.has-custom-bg .header-brand-logo-svg .flash-spark,
 body.has-custom-bg .tt-prism-svg .art-beam-incident {
-  fill: rgba(255, 255, 255, 0.96) !important;
-  filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.85)) !important;
+  fill: rgba(255, 255, 255, 0.85) !important;
 }
 
-/* Internal Laser Score Track (Animated / Fetching States) */
-[data-theme="glass"] .header-brand-logo-svg .art-score-track,
-[data-theme="glass"] .header-brand-logo-svg .art-score-cap,
-[data-theme="glass"] .header-brand-logo-svg .cap-score-exit,
-body.has-custom-bg .header-brand-logo-svg .art-score-track,
-body.has-custom-bg .header-brand-logo-svg .art-score-cap,
-body.has-custom-bg .header-brand-logo-svg .cap-score-exit {
-  stroke: #FFFFFF !important;
-  stroke-width: 2.3px !important;
-  fill: none !important;
-  filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.85)) !important;
-}
-
-/* Internal Refraction Channel */
+/* Internal S Refraction Channel: Directional Light Propagation from Left of S -> Right of S */
 [data-theme="glass"] .header-brand-logo-svg .art-poly,
 [data-theme="glass"] .header-brand-logo-svg .art-score-poly,
-[data-theme="glass"] .tt-prism-svg .art-poly,
-[data-theme="glass"] .tt-prism-svg .art-score-poly,
+[data-theme="glass"] .header-brand-logo-svg.stage-settled .art-score-poly,
 body.has-custom-bg .header-brand-logo-svg .art-poly,
 body.has-custom-bg .header-brand-logo-svg .art-score-poly,
-body.has-custom-bg .tt-prism-svg .art-poly,
-body.has-custom-bg .tt-prism-svg .art-score-poly {
-  fill: rgba(255, 255, 255, 0.36) !important;
-  stroke: rgba(255, 255, 255, 0.95) !important;
-  stroke-width: 1.8px !important;
+body.has-custom-bg .header-brand-logo-svg.stage-settled .art-score-poly {
+  fill: url(#s-backlight-conduction) !important;
+  stroke: rgba(255, 255, 255, var(--logo-poly-stroke-op, 0.22)) !important;
+  stroke-width: 0.85px !important;
   stroke-linejoin: round !important;
-  filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.85)) !important;
+  filter:
+    drop-shadow(0 0 2px rgba(255, 255, 255, 0.75))
+    drop-shadow(0 0 var(--logo-backlight-spread, 6px) rgba(255, 255, 255, var(--logo-backlight-op, 0.72)))
+    drop-shadow(0 0 var(--logo-backlight-outer-spread, 14px) rgba(255, 255, 255, var(--logo-backlight-outer-op, 0.38))) !important;
+  transition: filter 0.28s cubic-bezier(0.16, 1, 0.3, 1), stroke 0.28s ease !important;
 }
 
-/* Output Spectral Dispersion Rays */
-[data-theme="glass"] .header-brand-logo-svg .art-beam,
+[data-theme="glass"] .brand-logo-container:hover .header-brand-logo-svg .art-score-poly,
+body.has-custom-bg .brand-logo-container:hover .header-brand-logo-svg .art-score-poly {
+  stroke: rgba(255, 255, 255, calc(var(--logo-poly-stroke-op, 0.22) + 0.16)) !important;
+  filter:
+    drop-shadow(0 0 3px rgba(255, 255, 255, 1.0))
+    drop-shadow(0 0 var(--logo-backlight-peak-spread, 14px) rgba(255, 255, 255, var(--logo-backlight-peak-op, 1.00)))
+    drop-shadow(0 0 var(--logo-backlight-peak-outer-spread, 26px) rgba(255, 255, 255, 0.75)) !important;
+}
+
+[data-theme="glass"] .tt-prism-svg .art-poly,
+[data-theme="glass"] .tt-prism-svg .art-score-poly,
+body.has-custom-bg .tt-prism-svg .art-poly,
+body.has-custom-bg .tt-prism-svg .art-score-poly {
+  fill: rgba(255, 255, 255, 0.20) !important;
+  stroke: rgba(255, 255, 255, 0.65) !important;
+  stroke-width: 1.4px !important;
+  stroke-linejoin: round !important;
+}
+
+/* 3 Dispersion Rays exiting right side of triangle */
 [data-theme="glass"] .header-brand-logo-svg .art-beam-ray1,
 [data-theme="glass"] .header-brand-logo-svg .art-beam-ray2,
 [data-theme="glass"] .header-brand-logo-svg .art-beam-ray3,
+[data-theme="glass"] .header-brand-logo-svg.stage-settled .art-beam-ray1,
+[data-theme="glass"] .header-brand-logo-svg.stage-settled .art-beam-ray2,
+[data-theme="glass"] .header-brand-logo-svg.stage-settled .art-beam-ray3,
+body.has-custom-bg .header-brand-logo-svg .art-beam-ray1,
+body.has-custom-bg .header-brand-logo-svg .art-beam-ray2,
+body.has-custom-bg .header-brand-logo-svg .art-beam-ray3,
+body.has-custom-bg .header-brand-logo-svg.stage-settled .art-beam-ray1,
+body.has-custom-bg .header-brand-logo-svg.stage-settled .art-beam-ray2,
+body.has-custom-bg .header-brand-logo-svg.stage-settled .art-beam-ray3 {
+  fill: url(#rays-conduction-grad) !important;
+  opacity: 1 !important;
+  filter: drop-shadow(0 0 var(--logo-backlight-spread, 6px) rgba(255, 255, 255, var(--logo-backlight-op, 0.72))) !important;
+}
+
 [data-theme="glass"] .tt-prism-svg .art-beam,
 [data-theme="glass"] .tt-prism-svg .art-beam-ray1,
 [data-theme="glass"] .tt-prism-svg .art-beam-ray2,
 [data-theme="glass"] .tt-prism-svg .art-beam-ray3,
-body.has-custom-bg .header-brand-logo-svg .art-beam,
-body.has-custom-bg .header-brand-logo-svg .art-beam-ray1,
-body.has-custom-bg .header-brand-logo-svg .art-beam-ray2,
-body.has-custom-bg .header-brand-logo-svg .art-beam-ray3,
 body.has-custom-bg .tt-prism-svg .art-beam,
 body.has-custom-bg .tt-prism-svg .art-beam-ray1,
 body.has-custom-bg .tt-prism-svg .art-beam-ray2,
 body.has-custom-bg .tt-prism-svg .art-beam-ray3 {
-  fill: rgba(255, 255, 255, 0.92) !important;
-  opacity: 0.95 !important;
-  filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.85)) drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3)) !important;
+  fill: rgba(255, 255, 255, 0.65) !important;
+  opacity: 1 !important;
 }
 
 /* About / Info Button (i) */
@@ -598,17 +839,45 @@ body.has-custom-bg #rail-toggle-notice.active .icon-svg {
   filter: drop-shadow(0 0 5px rgba(56, 189, 248, 0.9)) !important;
 }
 
-/* Bottom View Mode Switcher Stadium (STRICT NO CAPSULE) */
+[data-theme="glass"] #rail-toggle-rem.active,
+body.has-custom-bg #rail-toggle-rem.active {
+  background: rgba(250, 204, 21, 0.24) !important;
+  border: 1.5px solid rgba(250, 204, 21, 0.78) !important;
+  border-radius: 10px !important;
+  opacity: 1 !important;
+  box-shadow: 0 0 14px rgba(250, 204, 21, 0.42) !important;
+}
+
+[data-theme="glass"] #rail-toggle-rem.active .icon-svg,
+body.has-custom-bg #rail-toggle-rem.active .icon-svg {
+  stroke: #FFFFFF !important;
+  fill: none !important;
+  filter: drop-shadow(0 0 5px rgba(250, 204, 21, 0.88)) !important;
+}
+
+/* Bottom View Mode Switcher Stadium & Top Calendar/Courses Toggle */
 [data-theme="glass"] .rail-mode-switcher,
 [data-theme="glass"] .rail-mode-menu,
-[data-theme="glass"] .sidebar-mode-toggle,
 body.has-custom-bg .rail-mode-switcher,
-body.has-custom-bg .rail-mode-menu,
-body.has-custom-bg .sidebar-mode-toggle {
+body.has-custom-bg .rail-mode-menu {
   background: transparent !important;
   border: none !important;
   box-shadow: none !important;
   padding: 4px 0 !important;
+}
+
+[data-theme="glass"] .sidebar-mode-toggle,
+body.has-custom-bg .sidebar-mode-toggle {
+  display: inline-flex !important;
+  align-items: center !important;
+  background: rgba(255, 255, 255, 0.08) !important;
+  border: 1px solid rgba(255, 255, 255, 0.20) !important;
+  border-radius: 9999px !important;
+  padding: 2px 3px !important;
+  gap: 2px !important;
+  backdrop-filter: blur(10px) !important;
+  -webkit-backdrop-filter: blur(10px) !important;
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.15), 0 2px 6px rgba(0, 0, 0, 0.20) !important;
 }
 
 [data-theme="glass"] .rail-mode-item,
@@ -640,38 +909,60 @@ body.has-custom-bg .sidebar-mode-btn span {
   font-weight: 700 !important;
 }
 
-/* View Mode Hover State */
-[data-theme="glass"] .rail-mode-item:hover,
-[data-theme="glass"] .sidebar-mode-btn:hover,
-body.has-custom-bg .rail-mode-item:hover,
-body.has-custom-bg .sidebar-mode-btn:hover {
-  background: rgba(255, 255, 255, 0.20) !important;
-  border: 1px solid rgba(255, 255, 255, 0.35) !important;
-  border-radius: 8px !important;
-  transform: scale(1.15) !important;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3) !important;
+/* View Mode Inactive & Hover State (NO capsule on hover, preserve capsule strictly for clicked mode) */
+[data-theme="glass"] .rail-mode-item:not(.active),
+[data-theme="glass"] .sidebar-mode-btn:not(.active),
+body.has-custom-bg .rail-mode-item:not(.active),
+body.has-custom-bg .sidebar-mode-btn:not(.active) {
+  background: transparent !important;
+  border: 1px solid transparent !important;
+  box-shadow: none !important;
+  border-radius: 9999px !important;
+  color: rgba(255, 255, 255, 0.70) !important;
+}
+
+[data-theme="glass"] .rail-mode-item:hover:not(.active),
+[data-theme="glass"] .sidebar-mode-btn:hover:not(.active),
+body.has-custom-bg .rail-mode-item:hover:not(.active),
+body.has-custom-bg .sidebar-mode-btn:hover:not(.active) {
+  background: transparent !important;
+  border: 1px solid transparent !important;
+  box-shadow: none !important;
+  border-radius: 9999px !important;
+  transform: none !important;
   color: #FFFFFF !important;
-}
-
-[data-theme="glass"] .rail-mode-item:hover .icon-svg,
-[data-theme="glass"] .sidebar-mode-btn:hover .icon-svg,
-body.has-custom-bg .rail-mode-item:hover .icon-svg,
-body.has-custom-bg .sidebar-mode-btn:hover .icon-svg {
   opacity: 1 !important;
-  filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.85)) !important;
 }
 
-/* View Mode Active State (Frosted Glass Highlight, Pure White Icon) */
+[data-theme="glass"] .rail-mode-item:hover:not(.active) .icon-svg,
+[data-theme="glass"] .sidebar-mode-btn:hover:not(.active) .icon-svg,
+body.has-custom-bg .rail-mode-item:hover:not(.active) .icon-svg,
+body.has-custom-bg .sidebar-mode-btn:hover:not(.active) .icon-svg {
+  opacity: 1 !important;
+  stroke: #FFFFFF !important;
+  color: #FFFFFF !important;
+  filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.90)) !important;
+}
+
+/* View Mode Active State (STRICTLY PRESERVED FROSTED GLASS CAPSULE) */
 [data-theme="glass"] .rail-mode-item.active,
 [data-theme="glass"] .sidebar-mode-btn.active,
 body.has-custom-bg .rail-mode-item.active,
 body.has-custom-bg .sidebar-mode-btn.active {
   background: rgba(255, 255, 255, 0.25) !important;
-  border: 1px solid rgba(255, 255, 255, 0.5) !important;
-  border-radius: 8px !important;
+  border: 1px solid rgba(255, 255, 255, 0.50) !important;
+  border-radius: 9999px !important;
   color: #FFFFFF !important;
-  box-shadow: inset 0 1px 1.5px rgba(255, 255, 255, 0.6), 0 2px 8px rgba(0, 0, 0, 0.3) !important;
-  transform: scale(1.06) !important;
+  box-shadow: inset 0 1px 1.5px rgba(255, 255, 255, 0.60), 0 2px 8px rgba(0, 0, 0, 0.25) !important;
+  transform: none !important;
+}
+
+[data-theme="glass"] .rail-mode-item.active:hover,
+[data-theme="glass"] .sidebar-mode-btn.active:hover,
+body.has-custom-bg .rail-mode-item.active:hover,
+body.has-custom-bg .sidebar-mode-btn.active:hover {
+  background: rgba(255, 255, 255, 0.32) !important;
+  border-color: rgba(255, 255, 255, 0.65) !important;
 }
 
 [data-theme="glass"] .rail-mode-item.active .icon-svg,
@@ -724,37 +1015,114 @@ body.has-custom-bg .rail-toggle-pill[data-filter="notice"] .rail-expand-label {
               0 0 16px -2px rgba(14, 165, 233, 0.45) !important;
 }
 
-/* 4.3 POPUP PRIMARY TABS NAV */
+/* 4.3 POPUP PRIMARY TABS NAV (Tinted Glass Bar & Segmented Pill Capsules) */
 [data-theme="glass"] .primary-tabs-nav,
 body.has-custom-bg .primary-tabs-nav {
-  background: transparent !important;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.18) !important;
+  position: relative;
+  z-index: 5;
+  isolation: isolate;
+  background: rgba(15, 23, 42, var(--glass-tint-op, 0.28)) !important;
+  backdrop-filter: blur(var(--glass-blur, 18px)) saturate(160%) !important;
+  -webkit-backdrop-filter: blur(var(--glass-blur, 18px)) saturate(160%) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15) !important;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25) !important;
+  padding: 6px 16px !important;
+}
+
+[data-theme="light"][data-theme="glass"] .primary-tabs-nav,
+[data-theme="light"] body.has-custom-bg .primary-tabs-nav {
+  background: rgba(255, 255, 255, 0.55) !important;
+  border-color: rgba(255, 255, 255, 0.45) !important;
+}
+
+[data-theme="glass"] .primary-tabs-left,
+body.has-custom-bg .primary-tabs-left {
+  display: inline-flex !important;
+  align-items: center !important;
+  background: rgba(255, 255, 255, 0.08) !important;
+  border: 1px solid rgba(255, 255, 255, 0.20) !important;
+  border-radius: 9999px !important;
+  padding: 2px 3px !important;
+  gap: 2px !important;
+  backdrop-filter: blur(10px) !important;
+  -webkit-backdrop-filter: blur(10px) !important;
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.15), 0 2px 6px rgba(0, 0, 0, 0.20) !important;
 }
 
 [data-theme="glass"] .primary-tab-btn,
 body.has-custom-bg .primary-tab-btn {
-  color: rgba(255, 255, 255, 0.65) !important;
+  color: rgba(255, 255, 255, 0.70) !important;
   background: transparent !important;
-  border: none !important;
-  font-weight: 700 !important;
+  border: 1px solid transparent !important;
+  border-radius: 9999px !important;
+  padding: 3px 10px !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85) !important;
-  transition: all 0.18s ease !important;
+  transition: all 0.15s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+  line-height: 1.2 !important;
+  cursor: pointer !important;
+  box-shadow: none !important;
 }
 
-[data-theme="glass"] .primary-tab-btn:hover,
-body.has-custom-bg .primary-tab-btn:hover {
+/* Inactive Hover State: STRICTLY NO CAPSULE ON HOVER, glowing white text */
+[data-theme="glass"] .primary-tab-btn:not(.active),
+body.has-custom-bg .primary-tab-btn:not(.active) {
+  background: transparent !important;
+  border: 1px solid transparent !important;
+  box-shadow: none !important;
+  border-radius: 9999px !important;
+  color: rgba(255, 255, 255, 0.70) !important;
+}
+
+[data-theme="glass"] .primary-tab-btn:hover:not(.active),
+body.has-custom-bg .primary-tab-btn:hover:not(.active) {
   color: #FFFFFF !important;
-  background: rgba(255, 255, 255, 0.16) !important;
-  border-radius: 6px !important;
+  background: transparent !important;
+  border: 1px solid transparent !important;
+  box-shadow: none !important;
+  border-radius: 9999px !important;
+  transform: none !important;
+  text-shadow: 0 0 8px rgba(255, 255, 255, 0.90) !important;
+  opacity: 1 !important;
 }
 
+/* Active State: Strictly matching sidebar-mode-btn frosted glass capsule */
 [data-theme="glass"] .primary-tab-btn.active,
 body.has-custom-bg .primary-tab-btn.active {
-  color: #FFFFFF !important;
   background: rgba(255, 255, 255, 0.25) !important;
-  border-radius: 6px !important;
-  font-weight: 800 !important;
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25) !important;
+  border: 1px solid rgba(255, 255, 255, 0.50) !important;
+  border-radius: 9999px !important;
+  color: #FFFFFF !important;
+  font-weight: 700 !important;
+  box-shadow: inset 0 1px 1.5px rgba(255, 255, 255, 0.60), 0 2px 8px rgba(0, 0, 0, 0.25) !important;
+  transform: none !important;
+}
+
+[data-theme="glass"] .primary-tab-btn.active:hover,
+body.has-custom-bg .primary-tab-btn.active:hover {
+  background: rgba(255, 255, 255, 0.32) !important;
+  border-color: rgba(255, 255, 255, 0.65) !important;
+}
+
+[data-theme="light"][data-theme="glass"] .primary-tab-btn,
+[data-theme="light"] body.has-custom-bg .primary-tab-btn {
+  color: rgba(15, 23, 42, 0.7) !important;
+  text-shadow: none !important;
+}
+
+[data-theme="light"][data-theme="glass"] .primary-tab-btn:hover:not(.active),
+[data-theme="light"] body.has-custom-bg .primary-tab-btn:hover:not(.active) {
+  color: #0f172a !important;
+  text-shadow: none !important;
+}
+
+[data-theme="light"][data-theme="glass"] .primary-tab-btn.active,
+[data-theme="light"] body.has-custom-bg .primary-tab-btn.active {
+  background: rgba(255, 255, 255, 0.8) !important;
+  border-color: rgba(0, 0, 0, 0.12) !important;
+  color: #0f172a !important;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1) !important;
 }
 
 

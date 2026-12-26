@@ -21,12 +21,12 @@
   transition: transform 0.2s ease, border-color 0.2s ease;
 }
 
-/* Extension Popup Header Logo (Enlarged from 26px to 32px) */
+/* Extension Popup Header Logo (Compact height to match slim header) */
 .popup-logo .brand-logo-container,
 #popup-logo-container {
-  width: 32px !important;
-  height: 32px !important;
-  border-radius: 7px !important;
+  width: 24px !important;
+  height: 24px !important;
+  border-radius: 6px !important;
 }
 
 /* Workstation Full Tab Top Header Logo (Enlarged from 26px to 36px) */
