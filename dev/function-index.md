@@ -1223,11 +1223,11 @@ Lines: 512
 
 ### frontend/timetable/timetable-export.js
 
-Lines: 1094
+Lines: 1115
 
 | name | line | where |
 |---|---|---|
-| buildPdfFromJpegBytes | 1003 | top-level |
+| buildPdfFromJpegBytes | 1024 | top-level |
 | drawCanvasGradient | 136 | top-level |
 | drawCanvasPrismLogo | 238 | top-level |
 | drawCanvasVenuePin | 339 | top-level |
@@ -1238,27 +1238,27 @@ Lines: 1094
 | renderVerticalTimetableToCanvas | 376 | top-level |
 | timetableDownloadBlobFile | 4 | top-level |
 | timetableExportTimetableCSV | 48 | top-level |
-| timetableExportTimetablePDF | 1067 | top-level |
-| timetableExportTimetablePNG | 987 | top-level |
+| timetableExportTimetablePDF | 1088 | top-level |
+| timetableExportTimetablePNG | 1008 | top-level |
 | timetableRenderTimetableToCanvas | 366 | top-level |
 
 ### frontend/timetable/timetable-grid.js
 
-Lines: 636
+Lines: 637
 
 | name | line | where |
 |---|---|---|
-| isSessionLiveNow | 575 | top-level |
+| isSessionLiveNow | 576 | top-level |
 | renderVerticalGrid | 241 | top-level |
-| startLiveTimeTracker | 625 | top-level |
+| startLiveTimeTracker | 626 | top-level |
 | timetableApplyOnePageScaling | 31 | top-level |
 | timetableFitCardHeaders | 172 | top-level |
-| timetableRenderPeriodBanner | 522 | top-level |
+| timetableRenderPeriodBanner | 523 | top-level |
 | timetableToggleOnePageMode | 22 | top-level |
 | timetableUpdateGlassCutouts | 210 | top-level |
-| timetableUpdateLiveTimeTracker | 619 | top-level |
+| timetableUpdateLiveTimeTracker | 620 | top-level |
 | updateOnePageButtonUI | 4 | top-level |
-| updateVerticalTracker | 584 | top-level |
+| updateVerticalTracker | 585 | top-level |
 
 ### frontend/timetable/timetable-mode-and-modals.js
 
@@ -1502,7 +1502,7 @@ marker, because duplicate names across files matter here.
 | bindRailToggle | frontend/surfaces/modes-and-windows.js:153 |  |
 | broadcastWallpaperEvent | popup/modules/liquid-glass.js:72 |  |
 | buildFormattedSessionSlot | backend/timetable/timetable-data.js:515 |  |
-| buildPdfFromJpegBytes | frontend/timetable/timetable-export.js:1003 |  |
+| buildPdfFromJpegBytes | frontend/timetable/timetable-export.js:1024 |  |
 | buildTestMetaGridHtml | frontend/modals/announcements-and-tests.js:194 |  |
 | bumpRetryState | backend/background/background.js:283 |  |
 | calculateAssignmentTiming | backend/fetchers/date-parsing.js:476 | dup |
@@ -1860,7 +1860,7 @@ marker, because duplicate names across files matter here.
 | isScanningMaterials | frontend/materials/materials-tree.js:181 |  |
 | isScanningMaterials | frontend/materials/materials-tree.js:405 |  |
 | isSessionDone | backend/background/background.js:122 |  |
-| isSessionLiveNow | frontend/timetable/timetable-grid.js:575 |  |
+| isSessionLiveNow | frontend/timetable/timetable-grid.js:576 |  |
 | isSessionWindowActive | backend/background/background.js:970 | dup |
 | isSessionWindowActive | popup/modules/utils.js:334 | dup |
 | isSessionWindowActive | popup/modules/utils.js:727 | dup |
@@ -2126,7 +2126,7 @@ marker, because duplicate names across files matter here.
 | spectrumAttendanceUrl | backend/fetchers/attendance.js:7 |  |
 | spectrumPageUrl | backend/attendance/live-probe.js:19 |  |
 | startAutoLoginWatcher | frontend/boot/popup-boot-6.js:440 |  |
-| startLiveTimeTracker | frontend/timetable/timetable-grid.js:625 |  |
+| startLiveTimeTracker | frontend/timetable/timetable-grid.js:626 |  |
 | startOfDayMs | backend/background/background.js:105 |  |
 | startSlideshow | popup/modules/liquid-glass.js:522 |  |
 | startSyncProgressTicker | backend/sync/login-watcher-and-progress.js:206 |  |
@@ -2199,19 +2199,19 @@ marker, because duplicate names across files matter here.
 | timetableComputeSessionColumns | backend/timetable/timetable-data.js:1021 |  |
 | timetableDownloadBlobFile | frontend/timetable/timetable-export.js:4 |  |
 | timetableExportTimetableCSV | frontend/timetable/timetable-export.js:48 |  |
-| timetableExportTimetablePDF | frontend/timetable/timetable-export.js:1067 |  |
-| timetableExportTimetablePNG | frontend/timetable/timetable-export.js:987 |  |
+| timetableExportTimetablePDF | frontend/timetable/timetable-export.js:1088 |  |
+| timetableExportTimetablePNG | frontend/timetable/timetable-export.js:1008 |  |
 | timetableExtractWeeklyTimetableSessions | backend/timetable/timetable-data.js:556 |  |
 | timetableFitCardHeaders | frontend/timetable/timetable-grid.js:172 |  |
 | timetableInitTimetableControls | frontend/timetable/timetable-controls.js:4 |  |
 | timetableOpenManualSessionModal | frontend/timetable/timetable-mode-and-modals.js:256 |  |
-| timetableRenderPeriodBanner | frontend/timetable/timetable-grid.js:522 |  |
+| timetableRenderPeriodBanner | frontend/timetable/timetable-grid.js:523 |  |
 | timetableRenderTimeEditSource | frontend/timetable/timeedit-source.js:214 |  |
 | timetableRenderTimetableMode | frontend/timetable/timetable-mode-and-modals.js:4 |  |
 | timetableRenderTimetableToCanvas | frontend/timetable/timetable-export.js:366 |  |
 | timetableToggleOnePageMode | frontend/timetable/timetable-grid.js:22 |  |
 | timetableUpdateGlassCutouts | frontend/timetable/timetable-grid.js:210 |  |
-| timetableUpdateLiveTimeTracker | frontend/timetable/timetable-grid.js:619 |  |
+| timetableUpdateLiveTimeTracker | frontend/timetable/timetable-grid.js:620 |  |
 | toggleExpandAllMaterials | popup/modules/materials.js:201 |  |
 | toggleFloatingPanel | frontend/content/content.js:14 |  |
 | toggleInspectorExpand | frontend/materials/materials-preview.js:1253 |  |
@@ -2256,7 +2256,7 @@ marker, because duplicate names across files matter here.
 | updateTimelineHeaderFromScroll | frontend/activities/lists-and-timeline.js:964 |  |
 | updateTimetableTranslations | frontend/core/i18n.js:1391 |  |
 | updateTimetableTranslations | frontend/core/i18n.js:1495 |  |
-| updateVerticalTracker | frontend/timetable/timetable-grid.js:584 |  |
+| updateVerticalTracker | frontend/timetable/timetable-grid.js:585 |  |
 | updateWallpaperPrefUi | popup/modules/liquid-glass.js:775 |  |
 | workCheckClearPendingFlag | backend/background/work-check-runner.js:132 |  |
 | workCheckFetchViaOffscreen | backend/background/work-check-runner.js:164 |  |

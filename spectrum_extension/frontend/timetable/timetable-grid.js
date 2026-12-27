@@ -241,9 +241,10 @@
   function renderVerticalGrid(gridEl, sessions) {
     const esc = getSafeEscapeHtml();
     const DAY_NAMES = getTimetableDayNames();
-    // Always include Monday to Saturday (days 1..6); Sunday only when it has sessions
-    const activeDayIndices = [1, 2, 3, 4, 5, 6];
-    if (sessions.some(s => s.dayIndex === 0)) activeDayIndices.push(0);
+    // Always include Monday to Friday (days 1..5); Saturday and Sunday only when they have sessions
+    const activeDayIndices = [1, 2, 3, 4, 5];
+    if (sessions.some(s => s && s.dayIndex === 6)) activeDayIndices.push(6);
+    if (sessions.some(s => s && s.dayIndex === 0)) activeDayIndices.push(0);
 
     const todayDayIndex = new Date().getDay();
 

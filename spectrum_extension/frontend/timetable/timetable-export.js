@@ -381,9 +381,10 @@
 
     const sessions = timetableExtractWeeklyTimetableSessions();
     const DAY_NAMES = getTimetableDayNames();
-    // Always include Monday to Saturday (days 1..6)
-    const activeDayIndices = [1, 2, 3, 4, 5, 6];
-    if (sessions.some(s => s.dayIndex === 0)) activeDayIndices.push(0);
+    // Always include Monday to Friday (days 1..5); Saturday and Sunday only when they have sessions
+    const activeDayIndices = [1, 2, 3, 4, 5];
+    if (sessions.some(s => s && s.dayIndex === 6)) activeDayIndices.push(6);
+    if (sessions.some(s => s && s.dayIndex === 0)) activeDayIndices.push(0);
 
     const todayDayIndex = new Date().getDay();
 
@@ -797,178 +798,198 @@
             ctx.restore();
           }
 
-          const isCompactCard = (s.durHours && s.durHours < 1.5) || cardH < 95;
-
-          // Header: Code + Tag Badge
+          const isCompactCard = (s.durHours && s.durHours < 1.5) || cardH < 130;
+          const isShortCard = cardH < 58;
           const isCompactCol = cardW < 240;
-          ctx.font = isCompactCol
-            ? '800 16px "JetBrains Mono", monospace'
-            : '800 18px "JetBrains Mono", monospace';
 
+          // Centered vertical stack matching live UI (.tt-session-card)
+          const padX = isCompactCol ? 10 : 14;
+          const maxContentW = Math.max(40, cardW - padX * 2);
+          const centerX = cardX + cardW / 2;
+
+          const codeFontSize = isTall ? (isCompactCol ? 15 : 17.5) : (isCompactCol ? 13.5 : 15);
+          const codeFont = `800 ${codeFontSize}px "JetBrains Mono", monospace`;
+          const tagFontSize = isTall ? 12 : 11;
+          const tagFont = `700 ${tagFontSize}px "JetBrains Mono", monospace`;
+          const tagH = isTall ? 21 : 18;
+          const titleFontSize = isTall ? (isCompactCol ? 15.5 : 17.5) : (isCompactCol ? 13.5 : 14.5);
+          const titleFont = `800 ${titleFontSize}px "Hanken Grotesk", sans-serif`;
+          const metaFontSize = isTall ? (isCompactCol ? 13.5 : 14.5) : (isCompactCol ? 12 : 12.5);
+          const metaFont = `600 ${metaFontSize}px "JetBrains Mono", monospace`;
+
+          const truncateToWidth = (text, maxW) => {
+            if (!text || ctx.measureText(text).width <= maxW) return text || '';
+            let out = text;
+            while (out.length > 3 && ctx.measureText(out + '…').width > maxW) {
+              out = out.slice(0, -1);
+            }
+            return out + '…';
+          };
+
+          // Build header metrics: "CODE · ACRONYM" + [TYPE] pill centered on one line
+          const cleanCode = timetableCleanSingleCourseCode(s.courseCode);
           const sessAcronym = getSessionAcronym(s.courseName, s.courseCode);
-          let rawDisplayCode = sessAcronym
-            ? `${timetableCleanSingleCourseCode(s.courseCode)} · ${sessAcronym}`
-            : timetableCleanSingleCourseCode(s.courseCode);
+          const fullCodeText = sessAcronym ? `${cleanCode} · ${sessAcronym}` : cleanCode;
 
-          if (isCompactCard && s.occ) {
-            rawDisplayCode += ` · ${s.occ}`;
-          }
+          ctx.font = tagFont;
+          const hasTag = Boolean(s.typeLabel);
+          const tagW = hasTag ? Math.max(isTall ? 40 : 34, ctx.measureText(s.typeLabel).width + (isTall ? 14 : 10)) : 0;
+          const headerGap = hasTag ? (isTall ? 8 : 6) : 0;
 
-          ctx.font = '700 12.5px "JetBrains Mono", monospace';
-          const tagW = Math.max(40, ctx.measureText(s.typeLabel).width + 14);
-          let tagX = cardX + cardW - tagW - 14;
-
-          ctx.font = isCompactCol
-            ? '800 16px "JetBrains Mono", monospace'
-            : '800 18px "JetBrains Mono", monospace';
-          let displayCodeText = rawDisplayCode;
-          const maxCodeW = tagX - cardX - 22;
-          if (ctx.measureText(displayCodeText).width > maxCodeW) {
-            const bareCode = (isCompactCard && s.occ)
-              ? `${timetableCleanSingleCourseCode(s.courseCode)} · ${s.occ}`
-              : timetableCleanSingleCourseCode(s.courseCode);
-            if (ctx.measureText(bareCode).width <= maxCodeW) {
-              displayCodeText = bareCode;
+          ctx.font = codeFont;
+          let displayCodeText = fullCodeText;
+          let showTag = hasTag;
+          if (ctx.measureText(displayCodeText).width + headerGap + tagW > maxContentW) {
+            if (ctx.measureText(cleanCode).width + headerGap + tagW <= maxContentW) {
+              displayCodeText = cleanCode;
+            } else if (ctx.measureText(cleanCode).width <= maxContentW) {
+              displayCodeText = cleanCode;
+              showTag = false;
             } else {
-              while (displayCodeText.length > 4 && ctx.measureText(displayCodeText + '…').width > maxCodeW) {
-                displayCodeText = displayCodeText.slice(0, -1);
+              showTag = false;
+              displayCodeText = truncateToWidth(cleanCode, maxContentW);
+            }
+          }
+          const codeW = ctx.measureText(displayCodeText).width;
+          const headerRowH = Math.max(codeFontSize + 3, showTag ? tagH : 0);
+
+          // Build body lines to measure total stack height for vertical centering
+          const stackGap = isTall ? 5 : 2;
+          const items = [{ kind: 'header', h: headerRowH }];
+
+          if (!isShortCard) {
+            ctx.font = titleFont;
+            const maxTitleLines = isTall ? 2 : 1;
+            const titleLines = wrapCanvasTitle(str => ctx.measureText(str).width, s.courseName, maxContentW, maxTitleLines);
+            const titleLineH = isTall ? 22 : 17;
+            if (titleLines.length > 0) {
+              items.push({ kind: 'title', lines: titleLines, lineH: titleLineH, h: titleLines.length * titleLineH });
+            }
+
+            const metaLineH = isTall ? 19 : 15;
+            if (isCompactCard && cardH < 88) {
+              // Tight card: combine time · venue · occ on one line
+              ctx.font = metaFont;
+              const combined = [s.timeStr, s.venue, s.occ].filter(Boolean).join(' · ');
+              if (combined) {
+                items.push({ kind: 'meta', text: truncateToWidth(combined, maxContentW), color: theme.timeText || theme.durText, h: metaLineH });
               }
-              displayCodeText += '…';
+            } else {
+              if (s.timeStr) {
+                items.push({ kind: 'meta', text: s.timeStr, color: theme.timeText || theme.durText, h: metaLineH });
+              }
+              if (s.venue) {
+                items.push({ kind: 'venue', text: s.venue, h: metaLineH });
+              }
+              if (s.occ) {
+                ctx.font = metaFont;
+                items.push({ kind: 'meta', text: truncateToWidth(s.occ, maxContentW), color: theme.occText, h: metaLineH });
+              }
             }
           }
 
-          const headerY = isTall ? (cardY + 30) : (cardY + 26);
+          // Drop trailing items if the stack would exceed card height
+          const padY = isTall ? 10 : 4;
+          const calcTotalH = arr => arr.reduce((sum, it) => sum + it.h, 0) + Math.max(0, arr.length - 1) * stackGap;
+          while (items.length > 1 && calcTotalH(items) > cardH - padY * 2) {
+            items.pop();
+          }
+
+          const totalStackH = calcTotalH(items);
+          let curY = cardY + Math.max(padY, (cardH - totalStackH) / 2);
+
           if (isGlassTheme) {
             ctx.save();
             ctx.shadowColor = 'rgba(0, 0, 0, 0.60)';
             ctx.shadowBlur = 3;
             ctx.shadowOffsetY = 1;
           }
-          ctx.fillStyle = theme.codeText;
-          ctx.fillText(displayCodeText, cardX + 16, headerY);
 
-          // Type Tag Pill
-          const tagY = isTall ? (cardY + 14) : (cardY + 11);
-          if (isGlassTheme) {
-            ctx.shadowColor = 'transparent';
-            ctx.shadowBlur = 0;
-            ctx.shadowOffsetY = 0;
-          }
-          ctx.fillStyle = isGlassTheme ? `rgba(${glassGlowRgb}, 0.28)` : theme.tagBg;
-          ctx.beginPath();
-          if (typeof ctx.roundRect === 'function') {
-            ctx.roundRect(tagX, tagY, tagW, 22, 4);
-          } else {
-            ctx.rect(tagX, tagY, tagW, 22);
-          }
-          ctx.fill();
-          ctx.strokeStyle = isGlassTheme ? `rgba(${glassGlowRgb}, 0.72)` : theme.tagBorder;
-          ctx.lineWidth = 1;
-          ctx.stroke();
+          items.forEach(item => {
+            if (item.kind === 'header') {
+              const totalHdrW = codeW + (showTag ? headerGap + tagW : 0);
+              const hdrLeftX = centerX - totalHdrW / 2;
+              const midY = curY + item.h / 2;
 
-          if (isGlassTheme) {
-            ctx.shadowColor = 'rgba(0, 0, 0, 0.50)';
-            ctx.shadowBlur = 2;
-            ctx.shadowOffsetY = 1;
-          }
-          ctx.fillStyle = theme.tagText;
-          ctx.font = '700 12.5px "JetBrains Mono", monospace';
-          ctx.textAlign = 'center';
-          ctx.fillText(s.typeLabel, tagX + tagW / 2, tagY + 15.5);
-          ctx.textAlign = 'left';
-          if (isGlassTheme) {
-            ctx.shadowColor = 'rgba(0, 0, 0, 0.60)';
-            ctx.shadowBlur = 3;
-            ctx.shadowOffsetY = 1;
-          }
+              ctx.font = codeFont;
+              ctx.fillStyle = theme.codeText;
+              ctx.textAlign = 'left';
+              ctx.textBaseline = 'middle';
+              ctx.fillText(displayCodeText, hdrLeftX, midY);
 
-          const footerY = isTall ? (cardY + cardH - 16) : (cardY + cardH - 14);
-
-          // If NOT compact card (>= 2 hours), draw Title and OCC
-          if (!isCompactCard) {
-            ctx.fillStyle = theme.titleText;
-            ctx.font = '800 18px "Hanken Grotesk", sans-serif';
-            const maxTitleW = cardW - 28;
-            let maxTitleLines = (cardH >= 120) ? 2 : 1;
-            const titleLines = wrapCanvasTitle(str => ctx.measureText(str).width, s.courseName, maxTitleW, maxTitleLines);
-            const titleLineH = isTall ? 26 : 22;
-            let startTitleY = isTall
-              ? (titleLines.length > 1 ? cardY + 62 : cardY + 68)
-              : (titleLines.length > 1 ? cardY + 50 : cardY + 54);
-
-            if (startTitleY + (titleLines.length - 1) * titleLineH > footerY - 45) {
-              startTitleY = Math.min(startTitleY, footerY - 50);
-            }
-
-            titleLines.forEach((tLine, tIdx) => {
-              ctx.fillText(tLine, cardX + 16, startTitleY + tIdx * titleLineH);
-            });
-
-            // Subtitle: OCC
-            if (cardH >= 95) {
-              ctx.fillStyle = theme.occText;
-              ctx.font = '600 15px "JetBrains Mono", monospace';
-              let sub = s.occ || '';
-              if (ctx.measureText(sub).width > cardW - 28) {
-                while (sub.length > 4 && ctx.measureText(sub + '…').width > cardW - 28) {
-                  sub = sub.slice(0, -1);
+              if (showTag) {
+                const tagX = hdrLeftX + codeW + headerGap;
+                const tagY = midY - tagH / 2;
+                if (isGlassTheme) {
+                  ctx.shadowColor = 'transparent';
+                  ctx.shadowBlur = 0;
+                  ctx.shadowOffsetY = 0;
                 }
-                sub += '…';
-              }
-              const subY = isTall
-                ? (titleLines.length > 1 ? startTitleY + titleLineH + 28 : startTitleY + 34)
-                : (titleLines.length > 1 ? (cardY + 92) : (cardY + 80));
-              if (subY < footerY - 14) {
-                ctx.fillText(sub, cardX + 16, subY);
-              }
-            }
-          } else {
-            // Compact 1-hour Card
-            ctx.fillStyle = theme.titleText;
-            ctx.font = '800 15px "Hanken Grotesk", sans-serif';
-            const maxTitleW = cardW - 28;
-            const titleLines = wrapCanvasTitle(str => ctx.measureText(str).width, s.courseName, maxTitleW, 1);
-            const titleY = cardY + 48;
-            if (titleLines.length > 0 && titleY < footerY - 14) {
-              ctx.fillText(titleLines[0], cardX + 16, titleY);
-            }
-          }
+                ctx.fillStyle = isGlassTheme ? `rgba(${glassGlowRgb}, 0.28)` : theme.tagBg;
+                ctx.beginPath();
+                if (typeof ctx.roundRect === 'function') {
+                  ctx.roundRect(tagX, tagY, tagW, tagH, 4);
+                } else {
+                  ctx.rect(tagX, tagY, tagW, tagH);
+                }
+                ctx.fill();
+                ctx.strokeStyle = isGlassTheme ? `rgba(${glassGlowRgb}, 0.72)` : theme.tagBorder;
+                ctx.lineWidth = 1;
+                ctx.stroke();
 
-          // Footer (Venue left, Time right)
-          if (cardH >= 55) {
-            if (s.venue) {
+                if (isGlassTheme) {
+                  ctx.shadowColor = 'rgba(0, 0, 0, 0.50)';
+                  ctx.shadowBlur = 2;
+                  ctx.shadowOffsetY = 1;
+                }
+                ctx.fillStyle = theme.tagText;
+                ctx.font = tagFont;
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText(s.typeLabel, tagX + tagW / 2, midY + 0.5);
+
+                if (isGlassTheme) {
+                  ctx.shadowColor = 'rgba(0, 0, 0, 0.60)';
+                  ctx.shadowBlur = 3;
+                  ctx.shadowOffsetY = 1;
+                }
+              }
+            } else if (item.kind === 'title') {
+              ctx.font = titleFont;
+              ctx.fillStyle = theme.titleText;
+              ctx.textAlign = 'center';
+              ctx.textBaseline = 'middle';
+              item.lines.forEach((tLine, idx) => {
+                ctx.fillText(tLine, centerX, curY + idx * item.lineH + item.lineH / 2);
+              });
+            } else if (item.kind === 'venue') {
+              ctx.font = metaFont;
               ctx.fillStyle = theme.venueText;
-              ctx.font = '600 15px "JetBrains Mono", monospace';
-              const vText = `${s.venue}`;
-              const timeW = ctx.measureText(s.timeStr).width;
-              const pinSize = 13;
+              const pinSize = isTall ? 13 : 11;
               const pinGap = 5;
-              const maxVenueW = cardW - 32 - timeW - pinSize - pinGap - 14;
-              let displayVenue = vText;
-              if (ctx.measureText(displayVenue).width > maxVenueW) {
-                while (displayVenue.length > 4 && ctx.measureText(displayVenue + '…').width > maxVenueW) {
-                  displayVenue = displayVenue.slice(0, -1);
-                }
-                displayVenue += '…';
-              }
-              const pinX = cardX + 16;
-              const pinY = footerY - 11;
-              drawCanvasVenuePin(ctx, pinX, pinY, pinSize, theme.venueText);
-              ctx.fillText(displayVenue, pinX + pinSize + pinGap, footerY);
+              const displayVenue = truncateToWidth(item.text, Math.max(24, maxContentW - pinSize - pinGap));
+              const vW = ctx.measureText(displayVenue).width;
+              const totalVW = pinSize + pinGap + vW;
+              const vStartX = centerX - totalVW / 2;
+              const midY = curY + item.h / 2;
+
+              drawCanvasVenuePin(ctx, vStartX, midY - pinSize / 2, pinSize, theme.venueText);
+              ctx.textAlign = 'left';
+              ctx.textBaseline = 'middle';
+              ctx.fillText(displayVenue, vStartX + pinSize + pinGap, midY);
+            } else if (item.kind === 'meta') {
+              ctx.font = metaFont;
+              ctx.fillStyle = item.color;
+              ctx.textAlign = 'center';
+              ctx.textBaseline = 'middle';
+              ctx.fillText(item.text, centerX, curY + item.h / 2);
             }
 
-            ctx.fillStyle = theme.timeText || theme.durText;
-            ctx.font = '600 15px "JetBrains Mono", monospace';
-            ctx.textAlign = 'right';
-            ctx.fillText(s.timeStr, cardX + cardW - 14, footerY);
-            ctx.textAlign = 'left';
-          } else if (s.timeStr) {
-            ctx.fillStyle = theme.timeText || theme.durText;
-            ctx.font = '600 13px "JetBrains Mono", monospace';
-            ctx.textAlign = 'right';
-            ctx.fillText(s.timeStr, cardX + cardW - 14, headerY);
-            ctx.textAlign = 'left';
-          }
+            curY += item.h + stackGap;
+          });
+
+          ctx.textAlign = 'left';
+          ctx.textBaseline = 'alphabetic';
           if (isGlassTheme) {
             ctx.restore();
           }
