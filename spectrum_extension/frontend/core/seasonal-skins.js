@@ -3,8 +3,10 @@
 const SeasonalSkins = (() => {
   const STORAGE_MODE_KEY = 'seasonalSkinMode';
   const STORAGE_INTENSITY_KEY = 'seasonalSkinIntensity';
+  const STORAGE_CAL_CELLS_KEY = 'seasonalCalendarCells';
   const LS_MODE_KEY = 'spectrum_seasonal_skin_mode';
   const LS_INTENSITY_KEY = 'spectrum_seasonal_skin_intensity';
+  const LS_CAL_CELLS_KEY = 'spectrum_seasonal_cal_cells';
 
   // Priority 1: All 18 Public & Festive Holidays from UM Academic Calendar 2026/2027
   // Format: YYYY-MM-DD (local date, inclusive)
@@ -99,7 +101,7 @@ const SeasonalSkins = (() => {
       name: 'Labour Day',
       short: 'LABOUR DAY',
       group: 'holiday',
-      art: null
+      art: { header1: 'gear', header2: 'wheat', pill: 'gear', bgHero: 'handshake', bgSub: 'wrench', sway: false }
     },
     'eid-adha': {
       name: 'Eidul Adha',
@@ -123,37 +125,37 @@ const SeasonalSkins = (() => {
       name: 'Gawai Day',
       short: 'GAWAI',
       group: 'holiday',
-      art: null
+      art: { header1: 'paddy', header2: 'jar', pill: 'hornbill', bgHero: 'hornbill', bgSub: 'shield', sway: false }
     },
     'awal-muharram': {
       name: 'Awal Muharram',
       short: 'MAAL HIJRAH',
       group: 'holiday',
-      art: null
+      art: { header1: 'lantern', header2: 'star', pill: 'crescent', bgHero: 'crescent', bgSub: 'arch', sway: true }
     },
     'king-birthday': {
       name: "King's Birthday",
       short: 'AGONG DAY',
       group: 'holiday',
-      art: null
+      art: { header1: 'hibiscus', header2: 'crest', pill: 'crown', bgHero: 'crown', bgSub: 'keris', sway: false }
     },
     'maulidur-rasul': {
       name: 'Maulidur Rasul',
       short: 'MAULIDUR RASUL',
       group: 'holiday',
-      art: null
+      art: { header1: 'lantern', header2: 'crescent', pill: 'dome', bgHero: 'dome', bgSub: 'geometric', sway: true }
     },
     'national-day': {
       name: 'National Day',
       short: 'MERDEKA',
       group: 'holiday',
-      art: null
+      art: { header1: 'star', header2: 'ribbon', pill: 'hibiscus', bgHero: 'hibiscus', bgSub: 'towers', sway: false }
     },
     'malaysia-day': {
       name: 'Malaysia Day',
       short: 'MALAYSIA DAY',
       group: 'holiday',
-      art: null
+      art: { header1: 'crescent-star', header2: 'hibiscus', pill: 'hibiscus', bgHero: 'skyline', bgSub: 'hornbill', sway: false }
     },
     'exams': {
       name: 'Final Examination',
@@ -165,36 +167,37 @@ const SeasonalSkins = (() => {
       name: 'Revision Week',
       short: 'REVISION',
       group: 'academic',
-      art: null
+      art: { header1: 'timer', header2: 'tea', pill: 'books', bgHero: 'books', bgSub: 'notebook', sway: false }
     },
     'mid-break': {
       name: 'Mid-Semester Break',
       short: 'MID-SEM BREAK',
       group: 'academic',
-      art: null
+      art: { header1: 'coffee', header2: 'plant', pill: 'coffee', bgHero: 'book', bgSub: 'headphones', sway: false }
     },
     'semester-break': {
       name: 'Semester Break',
       short: 'SEM BREAK',
       group: 'academic',
-      art: null
+      art: { header1: 'palm', header2: 'sunglasses', pill: 'suitcase', bgHero: 'suitcase', bgSub: 'camera', sway: false }
     },
     'academia-day': {
       name: 'Academia Day',
       short: 'ACADEMIA DAY',
       group: 'academic',
-      art: null
+      art: { header1: 'scroll', header2: 'laurel', pill: 'cap', bgHero: 'cap', bgSub: 'torch', sway: false }
     },
     'international-week': {
       name: 'International Week',
       short: 'INTL WEEK',
       group: 'academic',
-      art: null
+      art: { header1: 'plane', header2: 'compass', pill: 'globe', bgHero: 'globe', bgSub: 'bridge', sway: false }
     }
   };
 
   let currentMode = 'auto';
   let currentIntensity = 'subtle';
+  let calendarCellsEnabled = true;
   let layoutSeed = 1;
   const LS_SEED_KEY = 'spectrum_seasonal_skin_seed';
 
@@ -243,14 +246,26 @@ const SeasonalSkins = (() => {
     return `${y}-${m}-${day}`;
   }
 
-  function resolveForDate(date) {
-    const key = formatDateKey(date);
+  function parseDateKey(dateOrKey) {
+    if (typeof dateOrKey === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(dateOrKey)) {
+      const p = dateOrKey.split('-').map(Number);
+      return { key: dateOrKey, date: new Date(p[0], p[1] - 1, p[2]) };
+    }
+    const d = (dateOrKey instanceof Date && !isNaN(dateOrKey.getTime())) ? dateOrKey : new Date();
+    return { key: formatDateKey(d), date: new Date(d.getFullYear(), d.getMonth(), d.getDate()) };
+  }
 
+  function shiftDateKey(dateObj, deltaDays) {
+    const d = new Date(dateObj.getFullYear(), dateObj.getMonth(), dateObj.getDate() + deltaDays);
+    return formatDateKey(d);
+  }
+
+  function resolveRawEntry(key, dateObj) {
     // Priority 1: Public & Festive Holidays always win on overlap
     for (let i = 0; i < HOLIDAY_SCHEDULE.length; i++) {
       const h = HOLIDAY_SCHEDULE[i];
       if (key >= h.start && key <= h.end) {
-        return { id: h.id, label: h.label, source: 'holiday' };
+        return { id: h.id, label: h.label, source: 'holiday', start: h.start, end: h.end };
       }
     }
 
@@ -258,19 +273,109 @@ const SeasonalSkins = (() => {
     for (let i = 0; i < ACADEMIC_SCHEDULE.length; i++) {
       const a = ACADEMIC_SCHEDULE[i];
       if (key >= a.start && key <= a.end) {
-        return { id: a.id, label: a.label, source: 'academic' };
+        return { id: a.id, label: a.label, source: 'academic', start: a.start, end: a.end };
       }
     }
 
     // Fallback to UmAcademicCalendar if date falls into a non-teaching period
     if (typeof UmAcademicCalendar !== 'undefined' && typeof UmAcademicCalendar.on === 'function') {
-      const cal = UmAcademicCalendar.on(date || new Date());
+      const cal = UmAcademicCalendar.on(dateObj || new Date());
       if (cal && cal.kind && CATALOG[cal.kind]) {
-        return { id: cal.kind, label: cal.label || CATALOG[cal.kind].name, source: 'academic' };
+        return { id: cal.kind, label: cal.label || CATALOG[cal.kind].name, source: 'academic', start: key, end: key };
       }
     }
 
     return null;
+  }
+
+  function resolveForDate(date) {
+    const parsed = parseDateKey(date);
+    const entry = resolveRawEntry(parsed.key, parsed.date);
+    if (!entry) return null;
+    return { id: entry.id, label: entry.label, source: entry.source };
+  }
+
+  function resolveCellForDate(dateOrKey) {
+    const parsed = parseDateKey(dateOrKey);
+    const entry = resolveRawEntry(parsed.key, parsed.date);
+    if (!entry || !CATALOG[entry.id]) return null;
+
+    const prevKey = shiftDateKey(parsed.date, -1);
+    const nextKey = shiftDateKey(parsed.date, 1);
+    const prevDate = new Date(parsed.date.getFullYear(), parsed.date.getMonth(), parsed.date.getDate() - 1);
+    const nextDate = new Date(parsed.date.getFullYear(), parsed.date.getMonth(), parsed.date.getDate() + 1);
+    const prevEntry = resolveRawEntry(prevKey, prevDate);
+    const nextEntry = resolveRawEntry(nextKey, nextDate);
+
+    const isStart = !prevEntry || prevEntry.id !== entry.id;
+    const isEnd = !nextEntry || nextEntry.id !== entry.id;
+    const span = (isStart && isEnd) ? 'single' : (isStart ? 'start' : (isEnd ? 'end' : 'mid'));
+
+    // Day offset inside the schedule entry (for cycling through the 4 monoline motifs)
+    let dayIndex = 0;
+    if (entry.start && /^\d{4}-\d{2}-\d{2}$/.test(entry.start)) {
+      const sp = entry.start.split('-').map(Number);
+      const startDt = new Date(sp[0], sp[1] - 1, sp[2]);
+      dayIndex = Math.max(0, Math.round((parsed.date - startDt) / 86400000));
+    }
+
+    const meta = CATALOG[entry.id];
+    const art = meta.art || null;
+    let motifKey = null;
+    let p1Url = null;
+    let p2Url = null;
+    if (art) {
+      const pool = Array.from(new Set([art.bgHero, art.header1, art.header2, art.bgSub].filter(Boolean)));
+      motifKey = pool[dayIndex % pool.length] || art.bgHero;
+      p1Url = assetUrl(entry.id, motifKey, 'p1');
+      p2Url = assetUrl(entry.id, motifKey, 'p2');
+    }
+
+    return {
+      id: entry.id,
+      label: entry.label,
+      short: meta.short,
+      source: entry.source,
+      isStart,
+      isEnd,
+      span,
+      dayIndex,
+      isMonday: parsed.date.getDay() === 1,
+      hasArt: !!art,
+      motifKey,
+      p1Url,
+      p2Url
+    };
+  }
+
+  function escapeAttr(str) {
+    return String(str || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+
+  function renderCellMotifHtml(cellInfo, variant) {
+    if (!cellInfo || !cellInfo.hasArt || !cellInfo.p1Url || !cellInfo.p2Url) return '';
+    const m1 = `-webkit-mask-image:url(&quot;${escapeAttr(cellInfo.p1Url)}&quot;);mask-image:url(&quot;${escapeAttr(cellInfo.p1Url)}&quot;);`;
+    const m2 = `-webkit-mask-image:url(&quot;${escapeAttr(cellInfo.p2Url)}&quot;);mask-image:url(&quot;${escapeAttr(cellInfo.p2Url)}&quot;);`;
+    const inner = `<span class="seasonal-motif"><span class="seasonal-motif-layer seasonal-motif-p1" style="${m1}"></span><span class="seasonal-motif-layer seasonal-motif-p2" style="${m2}"></span></span>`;
+    if (variant === 'mini') {
+      return `<span class="mini-cal-seasonal-art" aria-hidden="true">${inner}</span>`;
+    }
+    if (variant === 'panel') {
+      return `<span class="cm-panel-seasonal-icon" aria-hidden="true">${inner}</span>`;
+    }
+    return `<div class="cm-seasonal-art" aria-hidden="true">${inner}</div>`;
+  }
+
+  function renderDayPanelBannerHtml(dateOrKey) {
+    if (!calendarCellsEnabled) return '';
+    const info = resolveCellForDate(dateOrKey);
+    if (!info) return '';
+    const iconHtml = renderCellMotifHtml(info, 'panel');
+    const kindText = info.source === 'holiday' ? 'Public Holiday' : 'Academic Period';
+    return `<div class="cm-panel-seasonal-banner" data-seasonal-cell="${escapeAttr(info.id)}" data-seasonal-group="${escapeAttr(info.source)}">` +
+      iconHtml +
+      `<div class="cm-panel-seasonal-text"><span class="cm-panel-seasonal-title">${escapeAttr(info.label)}</span>` +
+      `<span class="cm-panel-seasonal-kind">${kindText}</span></div></div>`;
   }
 
   function assetUrl(skinId, motifKey, channel) {
@@ -615,6 +720,41 @@ const SeasonalSkins = (() => {
     sel.appendChild(grpAcademic);
   }
 
+  function applyCalendarCellsState(enabled, broadcast) {
+    calendarCellsEnabled = enabled !== false;
+    const root = document.documentElement;
+    if (root) {
+      root.setAttribute('data-seasonal-cal-cells', calendarCellsEnabled ? 'on' : 'off');
+    }
+    const chk = document.getElementById('chk-seasonal-cal-cells');
+    if (chk && chk.checked !== calendarCellsEnabled) {
+      chk.checked = calendarCellsEnabled;
+    }
+    const calBtn = document.getElementById('cm-seasonal-toggle');
+    if (calBtn) {
+      calBtn.setAttribute('aria-pressed', calendarCellsEnabled ? 'true' : 'false');
+      calBtn.classList.toggle('is-active', calendarCellsEnabled);
+    }
+    try {
+      localStorage.setItem(LS_CAL_CELLS_KEY, calendarCellsEnabled ? '1' : '0');
+    } catch (e) {}
+    if (typeof chrome !== 'undefined' && chrome.storage && chrome.storage.local) {
+      const payload = {};
+      payload[STORAGE_CAL_CELLS_KEY] = calendarCellsEnabled;
+      chrome.storage.local.set(payload);
+      if (broadcast && chrome.runtime && chrome.runtime.sendMessage) {
+        try {
+          chrome.runtime.sendMessage({
+            type: 'SEASONAL_SKIN_CHANGED',
+            mode: currentMode,
+            intensity: currentIntensity,
+            calCells: calendarCellsEnabled
+          });
+        } catch (e) {}
+      }
+    }
+  }
+
   function bindUi() {
     populateSelectOptions();
     const sel = document.getElementById('sel-seasonal-skin-mode');
@@ -640,6 +780,13 @@ const SeasonalSkins = (() => {
         apply(currentMode, currentIntensity, false);
       });
     }
+    const chkCal = document.getElementById('chk-seasonal-cal-cells');
+    if (chkCal && !chkCal.dataset.bound) {
+      chkCal.dataset.bound = '1';
+      chkCal.addEventListener('change', () => {
+        applyCalendarCellsState(chkCal.checked, true);
+      });
+    }
   }
 
   function init() {
@@ -647,20 +794,27 @@ const SeasonalSkins = (() => {
 
     let savedMode = 'auto';
     let savedIntensity = 'subtle';
+    let savedCalCells = true;
     try {
       savedMode = localStorage.getItem(LS_MODE_KEY) || 'auto';
       savedIntensity = localStorage.getItem(LS_INTENSITY_KEY) || 'subtle';
+      const rawCal = localStorage.getItem(LS_CAL_CELLS_KEY);
+      if (rawCal === '0') savedCalCells = false;
       const s = parseInt(localStorage.getItem(LS_SEED_KEY) || '1', 10);
       if (isFinite(s) && s > 0) layoutSeed = s;
     } catch (e) {}
 
+    applyCalendarCellsState(savedCalCells, false);
     apply(savedMode, savedIntensity, false);
 
     if (typeof chrome !== 'undefined' && chrome.storage && chrome.storage.local) {
-      chrome.storage.local.get([STORAGE_MODE_KEY, STORAGE_INTENSITY_KEY], (res) => {
+      chrome.storage.local.get([STORAGE_MODE_KEY, STORAGE_INTENSITY_KEY, STORAGE_CAL_CELLS_KEY], (res) => {
         if (!res) return;
         const m = res[STORAGE_MODE_KEY] || savedMode;
         const i = res[STORAGE_INTENSITY_KEY] || savedIntensity;
+        if (typeof res[STORAGE_CAL_CELLS_KEY] === 'boolean' && res[STORAGE_CAL_CELLS_KEY] !== calendarCellsEnabled) {
+          applyCalendarCellsState(res[STORAGE_CAL_CELLS_KEY], false);
+        }
         if (m !== currentMode || i !== currentIntensity) {
           apply(m, i, false);
         }
@@ -670,6 +824,9 @@ const SeasonalSkins = (() => {
     if (typeof chrome !== 'undefined' && chrome.runtime && chrome.runtime.onMessage) {
       chrome.runtime.onMessage.addListener((msg) => {
         if (msg && msg.type === 'SEASONAL_SKIN_CHANGED') {
+          if (typeof msg.calCells === 'boolean' && msg.calCells !== calendarCellsEnabled) {
+            applyCalendarCellsState(msg.calCells, false);
+          }
           if (msg.mode !== currentMode || msg.intensity !== currentIntensity) {
             apply(msg.mode, msg.intensity, false);
           }
@@ -682,6 +839,11 @@ const SeasonalSkins = (() => {
     init,
     apply,
     resolveForDate,
+    resolveCellForDate,
+    renderCellMotifHtml,
+    renderDayPanelBannerHtml,
+    isCalendarCellsEnabled: () => calendarCellsEnabled,
+    setCalendarCellsEnabled: applyCalendarCellsState,
     getCatalog: () => CATALOG
   };
 })();

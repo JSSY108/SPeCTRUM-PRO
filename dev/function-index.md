@@ -18,7 +18,7 @@ Output is deterministic (sorted, no timestamps).
 | metric | count |
 |---|---|
 | files indexed | 90 |
-| functions listed | 667 |
+| functions listed | 670 |
 | window.* exports listed | 146 |
 | parse errors | 0 |
 
@@ -460,11 +460,11 @@ Lines: 739
 
 ### frontend/activities/course-feed-and-rail.js
 
-Lines: 1598
+Lines: 1612
 
 | name | line | where |
 |---|---|---|
-| applyMiniCalDateFilter | 1255 | top-level |
+| applyMiniCalDateFilter | 1269 | top-level |
 | getMiniCalEvents | 998 | top-level |
 | initSidebarRail | 783 | top-level |
 | renderByCourseScopedFeed | 3 | top-level |
@@ -474,9 +474,9 @@ Lines: 1598
 | renderPopupMonograms | 348 | top-level |
 | setPopupSidebarMode | 700 | top-level |
 | syncPopupActivityStreams | 747 | top-level |
-| syncRailCounts | 1498 | top-level |
+| syncRailCounts | 1512 | top-level |
 | toggleSidebarCalendar | 975 | top-level |
-| updateMiniCalSummaryChip | 1229 | top-level |
+| updateMiniCalSummaryChip | 1243 | top-level |
 
 ### frontend/activities/deadlines-and-hidden.js
 
@@ -693,50 +693,53 @@ Lines: 1563
 
 ### frontend/calendar/calendar-month.js
 
-Lines: 832
+Lines: 936
 
 | name | line | where |
 |---|---|---|
-| calMonthAttCardHtml | 764 | top-level |
-| calMonthAttr | 36 | top-level |
-| calMonthAttRowHtml | 669 | top-level |
-| calMonthBindGrid | 490 | top-level |
-| calMonthBindPanelClose | 413 | top-level |
-| calMonthBuildUpdItem | 326 | top-level |
-| calMonthChipHtml | 215 | top-level |
-| calMonthClassHtml | 237 | top-level |
-| calMonthCloseNoticeInPanel | 383 | top-level |
-| calMonthClosePanel | 282 | top-level |
-| calMonthCode | 192 | top-level |
-| calMonthDateLabel | 255 | top-level |
-| calMonthDayDiff | 655 | top-level |
-| calMonthDedupeDay | 150 | top-level |
-| calMonthDotsHtml | 288 | top-level |
-| calMonthEnsureObserver | 534 | top-level |
-| calMonthEnsureToolbar | 40 | top-level |
-| calMonthFit | 507 | top-level |
-| calMonthGroupOf | 633 | top-level |
-| calMonthJoin | 629 | top-level |
-| calMonthLineHtml | 250 | top-level |
-| calMonthNoticeRowHtml | 753 | top-level |
-| calMonthOpenNoticeInPanel | 349 | top-level |
-| calMonthPad | 625 | top-level |
-| calMonthRangeText | 80 | top-level |
-| calMonthRender | 545 | top-level |
-| calMonthRenderDayPanel | 781 | top-level |
-| calMonthRowHtml | 661 | top-level |
-| calMonthSelectCell | 394 | top-level |
-| calMonthShortDate | 643 | top-level |
-| calMonthSortDay | 177 | top-level |
-| calMonthStartText | 210 | top-level |
-| calMonthSvg | 27 | top-level |
-| calMonthSyncPanelState | 261 | top-level |
-| calMonthTaskRowHtml | 717 | top-level |
-| calMonthText | 31 | top-level |
-| calMonthTimeRange | 205 | top-level |
-| calMonthTitleText | 199 | top-level |
-| calMonthUpdateToolbar | 128 | top-level |
-| calMonthWeekText | 117 | top-level |
+| calMonthAttCardHtml | 856 | top-level |
+| calMonthAttr | 79 | top-level |
+| calMonthAttRowHtml | 761 | top-level |
+| calMonthBindGrid | 569 | top-level |
+| calMonthBindPanelClose | 482 | top-level |
+| calMonthBuildUpdItem | 395 | top-level |
+| calMonthChipHtml | 284 | top-level |
+| calMonthClassHtml | 306 | top-level |
+| calMonthCloseNoticeInPanel | 452 | top-level |
+| calMonthClosePanel | 351 | top-level |
+| calMonthCode | 261 | top-level |
+| calMonthDateLabel | 324 | top-level |
+| calMonthDayDiff | 747 | top-level |
+| calMonthDedupeDay | 219 | top-level |
+| calMonthDotsHtml | 357 | top-level |
+| calMonthEnsureObserver | 613 | top-level |
+| calMonthEnsureToolbar | 83 | top-level |
+| calMonthFit | 586 | top-level |
+| calMonthGroupOf | 725 | top-level |
+| calMonthJoin | 721 | top-level |
+| calMonthLineHtml | 319 | top-level |
+| calMonthLoadDensity | 14 | top-level |
+| calMonthNoticeRowHtml | 845 | top-level |
+| calMonthOpenNoticeInPanel | 418 | top-level |
+| calMonthPad | 717 | top-level |
+| calMonthRangeText | 132 | top-level |
+| calMonthRender | 624 | top-level |
+| calMonthRenderDayPanel | 873 | top-level |
+| calMonthRowHtml | 753 | top-level |
+| calMonthSelectCell | 463 | top-level |
+| calMonthSetDensity | 39 | top-level |
+| calMonthShortDate | 735 | top-level |
+| calMonthSortDay | 246 | top-level |
+| calMonthStartText | 279 | top-level |
+| calMonthSvg | 70 | top-level |
+| calMonthSyncDensityUi | 22 | top-level |
+| calMonthSyncPanelState | 330 | top-level |
+| calMonthTaskRowHtml | 809 | top-level |
+| calMonthText | 74 | top-level |
+| calMonthTimeRange | 274 | top-level |
+| calMonthTitleText | 268 | top-level |
+| calMonthUpdateToolbar | 191 | top-level |
+| calMonthWeekText | 180 | top-level |
 
 ### frontend/calendar/custom-reminders.js
 
@@ -813,25 +816,25 @@ Lines: 190
 
 ### frontend/core/i18n.js
 
-Lines: 1960
+Lines: 1972
 
 | name | line | where |
 |---|---|---|
-| currentLang | 1917 | window.* export |
-| formatMonthYearHeading | 1357 | top-level |
-| formatMonthYearHeading | 1484 | window.* export |
-| formatTimetableSemValue | 1370 | top-level |
-| I18N | 1908 | window.* export |
-| setAppLanguage | 1909 | window.* export |
-| setAppLanguage | 1920 | top-level |
-| t | 1348 | top-level |
-| t | 1907 | window.* export |
-| updateHeaderTranslations | 1741 | top-level |
-| updateMaterialsTranslations | 1640 | top-level |
-| updatePreferencesTranslations | 1521 | top-level |
-| updateSidebarLabels | 1486 | top-level |
-| updateTimetableTranslations | 1379 | top-level |
-| updateTimetableTranslations | 1483 | window.* export |
+| currentLang | 1929 | window.* export |
+| formatMonthYearHeading | 1369 | top-level |
+| formatMonthYearHeading | 1496 | window.* export |
+| formatTimetableSemValue | 1382 | top-level |
+| I18N | 1920 | window.* export |
+| setAppLanguage | 1921 | window.* export |
+| setAppLanguage | 1932 | top-level |
+| t | 1360 | top-level |
+| t | 1919 | window.* export |
+| updateHeaderTranslations | 1753 | top-level |
+| updateMaterialsTranslations | 1652 | top-level |
+| updatePreferencesTranslations | 1533 | top-level |
+| updateSidebarLabels | 1498 | top-level |
+| updateTimetableTranslations | 1391 | top-level |
+| updateTimetableTranslations | 1495 | window.* export |
 
 ### frontend/core/materials-globals.js
 
@@ -851,11 +854,11 @@ Lines: 272
 
 ### frontend/core/seasonal-skins.js
 
-Lines: 693
+Lines: 855
 
 | name | line | where |
 |---|---|---|
-| initSeasonalSkins | 689 | top-level |
+| initSeasonalSkins | 851 | top-level |
 
 ### frontend/core/state.js
 
@@ -1508,7 +1511,7 @@ marker, because duplicate names across files matter here.
 | applyExternalWallpaperState | popup/modules/liquid-glass.js:1174 |  |
 | applyLanguageUiRefresh | frontend/surfaces/auth-banners-and-tooltips.js:4 |  |
 | applyMaterialsFilters | popup/modules/materials.js:215 |  |
-| applyMiniCalDateFilter | frontend/activities/course-feed-and-rail.js:1255 |  |
+| applyMiniCalDateFilter | frontend/activities/course-feed-and-rail.js:1269 |  |
 | applyOnePageScaling | popup/modules/timetable.js:180 |  |
 | applyPreviewZoom | frontend/materials/materials-preview.js:960 |  |
 | applyQuickDuration | frontend/timetable/timetable-mode-and-modals.js:172 |  |
@@ -1532,46 +1535,49 @@ marker, because duplicate names across files matter here.
 | calculateAssignmentTiming | backend/fetchers/date-parsing.js:476 | dup |
 | calculateAssignmentTiming | backend/fetchers/exports.js:10 | dup |
 | calculateRefractionProfile | popup/modules/liquid-glass.js:107 |  |
-| calMonthAttCardHtml | frontend/calendar/calendar-month.js:764 |  |
-| calMonthAttr | frontend/calendar/calendar-month.js:36 |  |
-| calMonthAttRowHtml | frontend/calendar/calendar-month.js:669 |  |
-| calMonthBindGrid | frontend/calendar/calendar-month.js:490 |  |
-| calMonthBindPanelClose | frontend/calendar/calendar-month.js:413 |  |
-| calMonthBuildUpdItem | frontend/calendar/calendar-month.js:326 |  |
-| calMonthChipHtml | frontend/calendar/calendar-month.js:215 |  |
-| calMonthClassHtml | frontend/calendar/calendar-month.js:237 |  |
-| calMonthCloseNoticeInPanel | frontend/calendar/calendar-month.js:383 |  |
-| calMonthClosePanel | frontend/calendar/calendar-month.js:282 |  |
-| calMonthCode | frontend/calendar/calendar-month.js:192 |  |
-| calMonthDateLabel | frontend/calendar/calendar-month.js:255 |  |
-| calMonthDayDiff | frontend/calendar/calendar-month.js:655 |  |
-| calMonthDedupeDay | frontend/calendar/calendar-month.js:150 |  |
-| calMonthDotsHtml | frontend/calendar/calendar-month.js:288 |  |
-| calMonthEnsureObserver | frontend/calendar/calendar-month.js:534 |  |
-| calMonthEnsureToolbar | frontend/calendar/calendar-month.js:40 |  |
-| calMonthFit | frontend/calendar/calendar-month.js:507 |  |
-| calMonthGroupOf | frontend/calendar/calendar-month.js:633 |  |
-| calMonthJoin | frontend/calendar/calendar-month.js:629 |  |
-| calMonthLineHtml | frontend/calendar/calendar-month.js:250 |  |
-| calMonthNoticeRowHtml | frontend/calendar/calendar-month.js:753 |  |
-| calMonthOpenNoticeInPanel | frontend/calendar/calendar-month.js:349 |  |
-| calMonthPad | frontend/calendar/calendar-month.js:625 |  |
-| calMonthRangeText | frontend/calendar/calendar-month.js:80 |  |
-| calMonthRender | frontend/calendar/calendar-month.js:545 |  |
-| calMonthRenderDayPanel | frontend/calendar/calendar-month.js:781 |  |
-| calMonthRowHtml | frontend/calendar/calendar-month.js:661 |  |
-| calMonthSelectCell | frontend/calendar/calendar-month.js:394 |  |
-| calMonthShortDate | frontend/calendar/calendar-month.js:643 |  |
-| calMonthSortDay | frontend/calendar/calendar-month.js:177 |  |
-| calMonthStartText | frontend/calendar/calendar-month.js:210 |  |
-| calMonthSvg | frontend/calendar/calendar-month.js:27 |  |
-| calMonthSyncPanelState | frontend/calendar/calendar-month.js:261 |  |
-| calMonthTaskRowHtml | frontend/calendar/calendar-month.js:717 |  |
-| calMonthText | frontend/calendar/calendar-month.js:31 |  |
-| calMonthTimeRange | frontend/calendar/calendar-month.js:205 |  |
-| calMonthTitleText | frontend/calendar/calendar-month.js:199 |  |
-| calMonthUpdateToolbar | frontend/calendar/calendar-month.js:128 |  |
-| calMonthWeekText | frontend/calendar/calendar-month.js:117 |  |
+| calMonthAttCardHtml | frontend/calendar/calendar-month.js:856 |  |
+| calMonthAttr | frontend/calendar/calendar-month.js:79 |  |
+| calMonthAttRowHtml | frontend/calendar/calendar-month.js:761 |  |
+| calMonthBindGrid | frontend/calendar/calendar-month.js:569 |  |
+| calMonthBindPanelClose | frontend/calendar/calendar-month.js:482 |  |
+| calMonthBuildUpdItem | frontend/calendar/calendar-month.js:395 |  |
+| calMonthChipHtml | frontend/calendar/calendar-month.js:284 |  |
+| calMonthClassHtml | frontend/calendar/calendar-month.js:306 |  |
+| calMonthCloseNoticeInPanel | frontend/calendar/calendar-month.js:452 |  |
+| calMonthClosePanel | frontend/calendar/calendar-month.js:351 |  |
+| calMonthCode | frontend/calendar/calendar-month.js:261 |  |
+| calMonthDateLabel | frontend/calendar/calendar-month.js:324 |  |
+| calMonthDayDiff | frontend/calendar/calendar-month.js:747 |  |
+| calMonthDedupeDay | frontend/calendar/calendar-month.js:219 |  |
+| calMonthDotsHtml | frontend/calendar/calendar-month.js:357 |  |
+| calMonthEnsureObserver | frontend/calendar/calendar-month.js:613 |  |
+| calMonthEnsureToolbar | frontend/calendar/calendar-month.js:83 |  |
+| calMonthFit | frontend/calendar/calendar-month.js:586 |  |
+| calMonthGroupOf | frontend/calendar/calendar-month.js:725 |  |
+| calMonthJoin | frontend/calendar/calendar-month.js:721 |  |
+| calMonthLineHtml | frontend/calendar/calendar-month.js:319 |  |
+| calMonthLoadDensity | frontend/calendar/calendar-month.js:14 |  |
+| calMonthNoticeRowHtml | frontend/calendar/calendar-month.js:845 |  |
+| calMonthOpenNoticeInPanel | frontend/calendar/calendar-month.js:418 |  |
+| calMonthPad | frontend/calendar/calendar-month.js:717 |  |
+| calMonthRangeText | frontend/calendar/calendar-month.js:132 |  |
+| calMonthRender | frontend/calendar/calendar-month.js:624 |  |
+| calMonthRenderDayPanel | frontend/calendar/calendar-month.js:873 |  |
+| calMonthRowHtml | frontend/calendar/calendar-month.js:753 |  |
+| calMonthSelectCell | frontend/calendar/calendar-month.js:463 |  |
+| calMonthSetDensity | frontend/calendar/calendar-month.js:39 |  |
+| calMonthShortDate | frontend/calendar/calendar-month.js:735 |  |
+| calMonthSortDay | frontend/calendar/calendar-month.js:246 |  |
+| calMonthStartText | frontend/calendar/calendar-month.js:279 |  |
+| calMonthSvg | frontend/calendar/calendar-month.js:70 |  |
+| calMonthSyncDensityUi | frontend/calendar/calendar-month.js:22 |  |
+| calMonthSyncPanelState | frontend/calendar/calendar-month.js:330 |  |
+| calMonthTaskRowHtml | frontend/calendar/calendar-month.js:809 |  |
+| calMonthText | frontend/calendar/calendar-month.js:74 |  |
+| calMonthTimeRange | frontend/calendar/calendar-month.js:274 |  |
+| calMonthTitleText | frontend/calendar/calendar-month.js:268 |  |
+| calMonthUpdateToolbar | frontend/calendar/calendar-month.js:191 |  |
+| calMonthWeekText | frontend/calendar/calendar-month.js:180 |  |
 | calRemBindRailToggle | frontend/calendar/custom-reminders.js:393 |  |
 | calRemChipHtml | frontend/calendar/custom-reminders.js:212 |  |
 | calRemCloseModal | frontend/calendar/custom-reminders.js:254 |  |
@@ -1623,7 +1629,7 @@ marker, because duplicate names across files matter here.
 | coursesData | frontend/materials/materials-tree.js:286 | dup |
 | coursesData | frontend/materials/materials-tree.js:707 | dup |
 | createCourseTreeShell | backend/sync/login-helpers.js:6 |  |
-| currentLang | frontend/core/i18n.js:1917 |  |
+| currentLang | frontend/core/i18n.js:1929 |  |
 | currentTheme | frontend/core/theme-and-bindings.js:12 |  |
 | debounceSaveCache | frontend/boot/popup-boot-1.js:198 |  |
 | deleteAssignmentActivity | frontend/boot/popup-boot-6.js:1099 |  |
@@ -1775,15 +1781,15 @@ marker, because duplicate names across files matter here.
 | formatDateKeyToShort | popup/modules/utils.js:716 |  |
 | formatDurationMinutes | frontend/timetable/timetable-mode-and-modals.js:141 |  |
 | formatIcsCapsuleName | backend/timetable/timetable-data.js:474 |  |
-| formatMonthYearHeading | frontend/core/i18n.js:1357 |  |
-| formatMonthYearHeading | frontend/core/i18n.js:1484 |  |
+| formatMonthYearHeading | frontend/core/i18n.js:1369 |  |
+| formatMonthYearHeading | frontend/core/i18n.js:1496 |  |
 | formatOccTag | frontend/core/helpers.js:42 | dup |
 | formatOccTag | popup/modules/utils.js:97 | dup |
 | formatOccTag | popup/modules/utils.js:718 | dup |
 | formatRelativeCadence | frontend/activities/card-views.js:187 |  |
 | formatResyncLabel | frontend/preferences/auto-attendance-ui.js:21 |  |
 | formatTimeAgo | frontend/preferences/preferences-and-consent.js:94 |  |
-| formatTimetableSemValue | frontend/core/i18n.js:1370 |  |
+| formatTimetableSemValue | frontend/core/i18n.js:1382 |  |
 | formatWorkCheckPastTime | frontend/preferences/work-check-ui.js:12 |  |
 | generateCourseAcronym | popup/modules/utils.js:208 |  |
 | generateCourseAcronym | popup/modules/utils.js:724 |  |
@@ -1842,7 +1848,7 @@ marker, because duplicate names across files matter here.
 | hidePageNavControls | frontend/materials/materials-preview.js:898 |  |
 | hidePrivacyConsent | backend/sync/cache-boot.js:14 |  |
 | highlightActiveSlideshowThumb | popup/modules/liquid-glass.js:600 |  |
-| I18N | frontend/core/i18n.js:1908 |  |
+| I18N | frontend/core/i18n.js:1920 |  |
 | initAboutModal | frontend/modals/about-search-misc.js:7 |  |
 | initAllGlassSliders | frontend/core/diagnostics-and-rescan.js:177 |  |
 | initCardTooltips | frontend/boot/popup-boot-6.js:1108 |  |
@@ -1856,7 +1862,7 @@ marker, because duplicate names across files matter here.
 | initPageNavControls | frontend/materials/materials-preview.js:906 |  |
 | initPreferencesGlassSelects | frontend/boot/popup-boot-6.js:1119 |  |
 | initPreviewZoomControls | frontend/materials/materials-preview.js:1047 |  |
-| initSeasonalSkins | frontend/core/seasonal-skins.js:689 |  |
+| initSeasonalSkins | frontend/core/seasonal-skins.js:851 |  |
 | initSidebarRail | frontend/activities/course-feed-and-rail.js:783 |  |
 | initSpineFocalControls | frontend/activities/timeline-spine.js:91 |  |
 | initStickyDateObserver | frontend/activities/card-views.js:4 |  |
@@ -2121,8 +2127,8 @@ marker, because duplicate names across files matter here.
 | scrollSpineToToday | frontend/activities/timeline-spine.js:196 |  |
 | scrollToToday | frontend/activities/lists-and-timeline.js:1110 |  |
 | sessionSlotKey | backend/background/background.js:118 |  |
-| setAppLanguage | frontend/core/i18n.js:1920 |  |
-| setAppLanguage | frontend/core/i18n.js:1909 |  |
+| setAppLanguage | frontend/core/i18n.js:1932 |  |
+| setAppLanguage | frontend/core/i18n.js:1921 |  |
 | setAppTheme | frontend/core/theme-and-bindings.js:15 |  |
 | setDiagBadge | frontend/core/diagnostics-and-rescan.js:183 |  |
 | setFullTabMode | frontend/surfaces/modes-and-windows.js:227 |  |
@@ -2176,12 +2182,12 @@ marker, because duplicate names across files matter here.
 | syncLocalBgStorage | popup/modules/liquid-glass.js:92 |  |
 | syncMimePills | frontend/preferences/auto-attendance-ui.js:68 |  |
 | syncPopupActivityStreams | frontend/activities/course-feed-and-rail.js:747 |  |
-| syncRailCounts | frontend/activities/course-feed-and-rail.js:1498 |  |
+| syncRailCounts | frontend/activities/course-feed-and-rail.js:1512 |  |
 | syncSingleCourseAttendance | backend/attendance/live-probe.js:265 |  |
 | syncSpineFocalUI | frontend/activities/timeline-spine.js:76 |  |
 | syncWallpaperFromStorage | popup/modules/liquid-glass.js:1267 |  |
-| t | frontend/core/i18n.js:1348 |  |
-| t | frontend/core/i18n.js:1907 |  |
+| t | frontend/core/i18n.js:1360 |  |
+| t | frontend/core/i18n.js:1919 |  |
 | timeeditRcCheckOff | backend/background/timeedit-reconnect.js:304 |  |
 | timeeditRcClearAlarms | backend/background/timeedit-reconnect.js:57 |  |
 | timeeditRcClickInPage | backend/background/timeedit-reconnect.js:221 |  |
@@ -2253,24 +2259,24 @@ marker, because duplicate names across files matter here.
 | updateFullTabHeader | frontend/calendar/academic-semester.js:193 |  |
 | updateGlassTunerTranslations | frontend/preferences/glass-tuner.js:72 |  |
 | updateHeaderLogoCutouts | frontend/surfaces/header-logo.js:206 |  |
-| updateHeaderTranslations | frontend/core/i18n.js:1741 |  |
+| updateHeaderTranslations | frontend/core/i18n.js:1753 |  |
 | updateIcsCapsuleUI | backend/timetable/timetable-data.js:492 |  |
 | updateInspectorExpandUI | frontend/materials/materials-preview.js:1254 |  |
 | updateKpiCards | backend/sync/refresh.js:405 |  |
 | updateLiveTimeTracker | popup/modules/timetable.js:186 |  |
-| updateMaterialsTranslations | frontend/core/i18n.js:1640 |  |
-| updateMiniCalSummaryChip | frontend/activities/course-feed-and-rail.js:1229 |  |
+| updateMaterialsTranslations | frontend/core/i18n.js:1652 |  |
+| updateMiniCalSummaryChip | frontend/activities/course-feed-and-rail.js:1243 |  |
 | updateNavigationUI | popup/pptx_viewer.js:75 |  |
 | updateOnePageButtonUI | frontend/timetable/timetable-grid.js:4 |  |
 | updatePageNavControls | frontend/materials/materials-preview.js:871 |  |
 | updateParentCourseCheckbox | popup/modules/materials.js:213 |  |
 | updateParentSectionCheckbox | popup/modules/materials.js:212 |  |
 | updatePreferencesStorageStats | frontend/preferences/preferences-and-consent.js:4 |  |
-| updatePreferencesTranslations | frontend/core/i18n.js:1521 |  |
+| updatePreferencesTranslations | frontend/core/i18n.js:1533 |  |
 | updateRotatedBgDimensions | popup/modules/liquid-glass.js:375 |  |
 | updateSelectAllButtonState | popup/modules/materials.js:199 |  |
 | updateSidebarFileBadge | backend/materials/moodle-files.js:163 |  |
-| updateSidebarLabels | frontend/core/i18n.js:1486 |  |
+| updateSidebarLabels | frontend/core/i18n.js:1498 |  |
 | updateSliderFillPct | frontend/core/diagnostics-and-rescan.js:168 |  |
 | updateSvgLiquidGlassFilter | popup/modules/liquid-glass.js:225 |  |
 | updateSyncButtonProgress | frontend/core/diagnostics-and-rescan.js:60 |  |
@@ -2278,8 +2284,8 @@ marker, because duplicate names across files matter here.
 | updateTimeDurationPreview | frontend/timetable/timetable-mode-and-modals.js:154 |  |
 | updateTimelineFloatingNavButtons | frontend/activities/lists-and-timeline.js:1095 |  |
 | updateTimelineHeaderFromScroll | frontend/activities/lists-and-timeline.js:964 |  |
-| updateTimetableTranslations | frontend/core/i18n.js:1379 |  |
-| updateTimetableTranslations | frontend/core/i18n.js:1483 |  |
+| updateTimetableTranslations | frontend/core/i18n.js:1391 |  |
+| updateTimetableTranslations | frontend/core/i18n.js:1495 |  |
 | updateVerticalTracker | frontend/timetable/timetable-grid.js:584 |  |
 | updateWallpaperPrefUi | popup/modules/liquid-glass.js:775 |  |
 | workCheckClearPendingFlag | backend/background/work-check-runner.js:132 |  |

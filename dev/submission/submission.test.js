@@ -266,17 +266,23 @@ describe('submitting from the Due page', { concurrency: 4 }, () => {
     assert.equal(await tab.evaluate(() => duDueSelectedId), A);
   });
 
-  test('C3 calendar row: Submit opens the Due card, the arrow goes to SPeCTRUM', async (t) => {
-    const { page, moodle } = await open(t, { query: '?mode=full&view=calendar' });
-    // Today's panel is open on load; clicking the selected day would close it.
-    const line = page.locator(`#cal-detail-sidebar .cm-row[data-assign-id="${A}"]`);
-    const ext = line.locator('a.cm-ext');
-    assert.equal(await ext.getAttribute('href'), A_PAGE);
-    assert.equal(await ext.getAttribute('target'), '_blank');
-    await line.locator('button[data-open-due-item]').click();
-    await waitCard(page, (c) => c.state === NOTHING && loaded(moodle), 'the card');
-    assert.deepEqual(await page.evaluate(() => [currentFullTabMode, duDueSelectedId]), ['due', A]);
-  });
+  for (const [density, rowSel, extSel] of [
+    ['cards', '.spectrum-card', 'a.btn-assign-ext'],
+    ['compact', '.cm-row', 'a.cm-ext']
+  ]) {
+    test(`C3 calendar ${density}: Submit opens the Due card, the arrow goes to SPeCTRUM`, async (t) => {
+      const { page, moodle } = await open(t, { query: '?mode=full&view=calendar' });
+      // Today's panel is open on load; clicking the selected day would close it.
+      if (density === 'compact') await page.click('#cm-panel-density-toggle [data-cm-density="compact"]');
+      const line = page.locator(`#cal-detail-sidebar ${rowSel}[data-assign-id="${A}"]`);
+      const ext = line.locator(extSel);
+      assert.equal(await ext.getAttribute('href'), A_PAGE);
+      assert.equal(await ext.getAttribute('target'), '_blank');
+      await line.locator('button[data-open-due-item]').click();
+      await waitCard(page, (c) => c.state === NOTHING && loaded(moodle), 'the card');
+      assert.deepEqual(await page.evaluate(() => [currentFullTabMode, duDueSelectedId]), ['due', A]);
+    });
+  }
 
   test('C3 board card: opens List + detail on the item; the arrow goes to SPeCTRUM', async (t) => {
     const data = fixture();

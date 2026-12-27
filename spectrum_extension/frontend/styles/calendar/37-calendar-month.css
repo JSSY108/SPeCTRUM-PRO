@@ -456,8 +456,11 @@ body.has-custom-bg #calendar-section .cm-dots > .cm-dot.is-done {
   gap: 5px;
   min-width: 0;
   height: var(--cm-row-h);
-  padding: 0 2px;
+  padding: 0 5px;
   box-sizing: border-box;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--signal-attendance) 12%, var(--bg-surface));
+  border: 1px solid color-mix(in srgb, var(--signal-attendance) 26%, transparent);
   font-size: 11.5px;
   line-height: 1;
   white-space: nowrap;
@@ -465,7 +468,8 @@ body.has-custom-bg #calendar-section .cm-dots > .cm-dot.is-done {
 }
 
 #calendar-section .cm-line .cm-lb {
-  color: var(--text-secondary);
+  color: var(--text-primary);
+  font-weight: 500;
 }
 
 #calendar-section .cm-dot {
@@ -544,7 +548,75 @@ body.has-custom-bg #calendar-section .cm-dots > .cm-dot.is-done {
 #cal-detail-sidebar .cm-panel-head {
   position: relative;
   flex: none;
-  padding: 18px 82px 12px 16px;
+  padding: 18px 232px 12px 16px;
+}
+
+#cal-detail-sidebar .cm-density-toggle {
+  position: absolute;
+  top: 14px;
+  right: 82px;
+  display: inline-flex;
+  align-items: center;
+  height: 28px;
+  padding: 2px;
+  box-sizing: border-box;
+  border: 1px solid var(--border-subtle);
+  border-radius: 9px;
+  background: var(--bg-interactive);
+  gap: 2px;
+}
+
+#cal-detail-sidebar .cm-density-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 22px;
+  padding: 0 7px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-muted);
+  font: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.12s ease, color 0.12s ease;
+}
+
+#cal-detail-sidebar .cm-density-btn .cm-ic {
+  width: 12px;
+  height: 12px;
+  stroke-width: 2;
+}
+
+#cal-detail-sidebar .cm-density-btn:hover {
+  color: var(--text-primary);
+}
+
+#cal-detail-sidebar .cm-density-btn.is-active {
+  background: color-mix(in srgb, var(--text-primary) 14%, transparent);
+  color: var(--text-primary);
+}
+
+[data-theme="light"] #cal-detail-sidebar .cm-density-btn.is-active {
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.12);
+}
+
+@media (max-width: 1200px) {
+  #cal-detail-sidebar .cm-panel-head {
+    padding-right: 152px;
+  }
+
+  #cal-detail-sidebar .cm-density-btn {
+    padding: 0 6px;
+  }
+
+  #cal-detail-sidebar .cm-density-btn span {
+    display: none;
+  }
 }
 
 #cal-detail-sidebar .cm-panel-add {
@@ -640,29 +712,49 @@ body.has-custom-bg #calendar-section .cm-dots > .cm-dot.is-done {
 .cm-rem-backdrop {
   position: fixed;
   inset: 0;
-  z-index: 9999;
+  z-index: 100000;
   display: grid;
   place-items: center;
   padding: 16px;
-  background: rgba(2, 6, 23, 0.72);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  background: rgba(2, 6, 23, 0.56);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
 }
 
 .cm-rem-dialog {
   width: min(420px, 100%);
-  background: #0f172a;
-  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(15, 23, 42, 0.92);
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.18);
   border-radius: 16px;
-  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.58);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.54), inset 0 1px 0 rgba(255, 255, 255, 0.16);
   color: #f8fafc;
   overflow: hidden;
 }
 
+[data-theme="glass"] .cm-rem-dialog,
+body.has-custom-bg .cm-rem-dialog {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.12) 0%, rgba(15, 23, 42, 0.52) 100%) !important;
+  backdrop-filter: blur(var(--glass-blur, 22px)) saturate(180%) brightness(105%) !important;
+  -webkit-backdrop-filter: blur(var(--glass-blur, 22px)) saturate(180%) brightness(105%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.28) !important;
+  box-shadow: 0 24px 56px rgba(0, 0, 0, 0.52), inset 0 1.5px 2px rgba(255, 255, 255, 0.36) !important;
+  color: #ffffff !important;
+}
+
 [data-theme="light"] .cm-rem-dialog {
-  background: #fff;
-  border-color: rgba(15, 23, 42, 0.16);
+  background: rgba(255, 255, 255, 0.96);
+  border-color: rgba(15, 23, 42, 0.14);
+  box-shadow: 0 20px 50px rgba(15, 23, 42, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.9);
   color: #0f172a;
+}
+
+[data-theme="light"] body.has-custom-bg .cm-rem-dialog {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.84) 0%, rgba(248, 250, 252, 0.72) 100%) !important;
+  border-color: rgba(255, 255, 255, 0.72) !important;
+  box-shadow: 0 20px 50px rgba(15, 23, 42, 0.2), inset 0 1.5px 2px rgba(255, 255, 255, 0.85) !important;
+  color: #0f172a !important;
 }
 
 .cm-rem-head {
@@ -670,12 +762,12 @@ body.has-custom-bg #calendar-section .cm-dots > .cm-dot.is-done {
   align-items: center;
   justify-content: space-between;
   padding: 14px 16px;
-  background: rgba(255, 255, 255, 0.04);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.05);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
 }
 
 [data-theme="light"] .cm-rem-head {
-  background: #f8fafc;
+  background: rgba(248, 250, 252, 0.65);
   border-bottom-color: rgba(15, 23, 42, 0.1);
 }
 
@@ -683,23 +775,47 @@ body.has-custom-bg #calendar-section .cm-dots > .cm-dot.is-done {
   margin: 0;
   font-size: 16px;
   font-weight: 700;
+  letter-spacing: -0.01em;
   color: inherit;
+}
+
+[data-theme="glass"] .cm-rem-head h3,
+body.has-custom-bg .cm-rem-head h3 {
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.55);
+}
+
+[data-theme="light"] body.has-custom-bg .cm-rem-head h3 {
+  text-shadow: none;
 }
 
 .cm-rem-x {
+  display: grid;
+  place-items: center;
   width: 28px;
   height: 28px;
-  border: 0;
+  border: 1px solid rgba(255, 255, 255, 0.18);
   border-radius: 8px;
-  background: transparent;
+  background: rgba(255, 255, 255, 0.08);
   color: inherit;
-  font-size: 20px;
+  font-size: 18px;
   line-height: 1;
   cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
 }
 
 .cm-rem-x:hover {
-  background: rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.22);
+  border-color: rgba(255, 255, 255, 0.42);
+  transform: scale(1.04);
+}
+
+[data-theme="light"] .cm-rem-x {
+  border-color: rgba(15, 23, 42, 0.12);
+  background: rgba(15, 23, 42, 0.05);
+}
+
+[data-theme="light"] .cm-rem-x:hover {
+  background: rgba(15, 23, 42, 0.1);
 }
 
 .cm-rem-body {
@@ -718,77 +834,126 @@ body.has-custom-bg #calendar-section .cm-dots > .cm-dot.is-done {
 .cm-rem-field {
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  font-size: 12.5px;
+  gap: 5px;
+  font-size: 12px;
   font-weight: 600;
-  color: #e2e8f0;
+  color: rgba(226, 232, 240, 0.88);
 }
 
-[data-theme="light"] .cm-rem-field {
+[data-theme="glass"] .cm-rem-field,
+body.has-custom-bg .cm-rem-field {
+  color: rgba(255, 255, 255, 0.88);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+}
+
+[data-theme="light"] .cm-rem-field,
+[data-theme="light"] body.has-custom-bg .cm-rem-field {
   color: #334155;
+  text-shadow: none;
 }
 
 .cm-rem-checkline {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  font-size: 13.5px;
-  color: #f1f5f9;
+  font-size: 13px;
+  font-weight: 500;
+  color: rgba(241, 245, 249, 0.92);
+  cursor: pointer;
+  user-select: none;
+}
+
+.cm-rem-checkline input[type="checkbox"] {
+  width: 15px;
+  height: 15px;
+  margin: 0;
+  accent-color: #facc15;
   cursor: pointer;
 }
 
-[data-theme="light"] .cm-rem-checkline {
+[data-theme="light"] .cm-rem-checkline,
+[data-theme="light"] body.has-custom-bg .cm-rem-checkline {
   color: #0f172a;
 }
 
-.cm-rem-input {
+/* Uniform glass-ready inputs — high specificity beats 10-modals-base.css input[type="text/date"] */
+.cm-rem-dialog .cm-rem-input,
+.cm-rem-dialog input[type="text"].cm-rem-input,
+.cm-rem-dialog input[type="date"].cm-rem-input,
+.cm-rem-dialog input[type="time"].cm-rem-input,
+.cm-rem-dialog select.cm-rem-input,
+.cm-rem-dialog textarea.cm-rem-input {
   width: 100%;
   box-sizing: border-box;
   padding: 9px 11px;
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  border-radius: 10px;
-  background: #1e293b;
-  color: #f8fafc;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+  border-radius: 10px !important;
+  background: rgba(255, 255, 255, 0.07) !important;
+  color: #f8fafc !important;
   font: inherit;
   font-size: 13.5px;
   color-scheme: dark;
+  transition: border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
 }
 
-.cm-rem-input::placeholder {
-  color: #94a3b8;
+[data-theme="glass"] .cm-rem-dialog .cm-rem-input,
+[data-theme="glass"] .cm-rem-dialog input.cm-rem-input,
+body.has-custom-bg .cm-rem-dialog .cm-rem-input {
+  background: rgba(15, 23, 42, 0.34) !important;
+  border-color: rgba(255, 255, 255, 0.22) !important;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.22);
+  color: #ffffff !important;
 }
 
-.cm-rem-input:focus {
-  outline: none;
-  border-color: #facc15;
-  box-shadow: 0 0 0 2px rgba(250, 204, 21, 0.22);
+.cm-rem-dialog .cm-rem-input::placeholder {
+  color: rgba(203, 213, 225, 0.62) !important;
 }
 
-.cm-rem-input option {
+.cm-rem-dialog .cm-rem-input:focus {
+  outline: none !important;
+  border-color: rgba(250, 204, 21, 0.78) !important;
+  background: rgba(15, 23, 42, 0.48) !important;
+  box-shadow: 0 0 0 3px rgba(250, 204, 21, 0.18), inset 0 1px 2px rgba(0, 0, 0, 0.2) !important;
+}
+
+.cm-rem-dialog .cm-rem-input option {
   background: #0f172a;
   color: #f8fafc;
 }
 
-[data-theme="light"] .cm-rem-input {
-  border-color: rgba(15, 23, 42, 0.2);
-  background: #f8fafc;
-  color: #0f172a;
+[data-theme="light"] .cm-rem-dialog .cm-rem-input,
+[data-theme="light"] .cm-rem-dialog input.cm-rem-input,
+[data-theme="light"] body.has-custom-bg .cm-rem-dialog .cm-rem-input {
+  border-color: rgba(15, 23, 42, 0.16) !important;
+  background: rgba(255, 255, 255, 0.76) !important;
+  box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.05);
+  color: #0f172a !important;
   color-scheme: light;
 }
 
-[data-theme="light"] .cm-rem-input option {
-  background: #fff;
+[data-theme="light"] .cm-rem-dialog .cm-rem-input::placeholder {
+  color: #64748b !important;
+}
+
+[data-theme="light"] .cm-rem-dialog .cm-rem-input:focus {
+  border-color: #d97706 !important;
+  background: #ffffff !important;
+  box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.16) !important;
+}
+
+[data-theme="light"] .cm-rem-dialog .cm-rem-input option {
+  background: #ffffff;
   color: #0f172a;
 }
 
 .cm-rem-title-in {
-  font-size: 15px;
+  font-size: 14.5px !important;
   font-weight: 600;
 }
 
 .cm-rem-note {
   resize: vertical;
-  min-height: 58px;
+  min-height: 60px;
 }
 
 .cm-rem-foot {
@@ -796,12 +961,12 @@ body.has-custom-bg #calendar-section .cm-dots > .cm-dot.is-done {
   align-items: center;
   justify-content: space-between;
   padding: 12px 16px 14px;
-  background: rgba(255, 255, 255, 0.03);
+  background: rgba(255, 255, 255, 0.04);
   border-top: 1px solid rgba(255, 255, 255, 0.12);
 }
 
 [data-theme="light"] .cm-rem-foot {
-  background: #f8fafc;
+  background: rgba(248, 250, 252, 0.65);
   border-top-color: rgba(15, 23, 42, 0.1);
 }
 
@@ -811,42 +976,55 @@ body.has-custom-bg #calendar-section .cm-dots > .cm-dot.is-done {
 }
 
 .cm-rem-btn {
-  height: 33px;
-  padding: 0 15px;
+  height: 34px;
+  padding: 0 16px;
   border: 1px solid rgba(255, 255, 255, 0.22);
   border-radius: 10px;
-  background: #1e293b;
-  color: #f8fafc;
+  background: rgba(255, 255, 255, 0.09);
+  color: rgba(255, 255, 255, 0.94);
   font: inherit;
   font-size: 13px;
   font-weight: 600;
   cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, transform 0.12s ease, box-shadow 0.15s ease;
 }
 
 .cm-rem-btn:hover {
-  background: #334155;
+  background: rgba(255, 255, 255, 0.18);
+  border-color: rgba(255, 255, 255, 0.38);
 }
 
 [data-theme="light"] .cm-rem-btn {
-  background: #f1f5f9;
-  border-color: rgba(15, 23, 42, 0.18);
+  background: rgba(15, 23, 42, 0.06);
+  border-color: rgba(15, 23, 42, 0.16);
   color: #0f172a;
+}
+
+[data-theme="light"] .cm-rem-btn:hover {
+  background: rgba(15, 23, 42, 0.12);
 }
 
 .cm-rem-save {
-  background: #facc15;
-  border-color: #facc15;
-  color: #0f172a;
+  background: linear-gradient(135deg, rgba(250, 204, 21, 0.94) 0%, rgba(245, 158, 11, 0.94) 100%) !important;
+  border-color: rgba(254, 240, 138, 0.65) !important;
+  color: #0f172a !important;
+  box-shadow: 0 4px 14px rgba(250, 204, 21, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.45);
 }
 
 .cm-rem-save:hover {
-  background: #fde047;
+  background: linear-gradient(135deg, #fde047 0%, #fbbf24 100%) !important;
+  box-shadow: 0 6px 18px rgba(250, 204, 21, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+  transform: translateY(-0.5px);
 }
 
 .cm-rem-del {
-  color: #fca5a5;
-  border-color: rgba(248, 113, 113, 0.45);
-  background: rgba(248, 113, 113, 0.14);
+  color: #fca5a5 !important;
+  border-color: rgba(248, 113, 113, 0.45) !important;
+  background: rgba(248, 113, 113, 0.14) !important;
+}
+
+.cm-rem-del:hover {
+  background: rgba(248, 113, 113, 0.24) !important;
 }
 
 #cal-detail-sidebar .cm-panel-close {
@@ -942,10 +1120,39 @@ body.has-custom-bg #calendar-section .cm-dots > .cm-dot.is-done {
   border-radius: 10px;
 }
 
-#cal-detail-sidebar .cm-rows > .spectrum-card.card-attendance {
+#cal-detail-sidebar .cm-rows > .spectrum-card {
   margin: 0;
   width: 100%;
   box-sizing: border-box;
+}
+
+#cal-detail-sidebar:not(.cm-density-compact) .cm-rows {
+  gap: 10px;
+}
+
+#cal-detail-sidebar:not(.cm-density-compact) .cm-row.cm-rem-row {
+  padding: 10px 12px;
+  border: 1px solid color-mix(in srgb, #facc15 32%, var(--border-subtle));
+  border-radius: 12px;
+  background: color-mix(in srgb, #facc15 8%, var(--bg-card));
+}
+
+[data-theme="glass"] #cal-detail-sidebar:not(.cm-density-compact) .cm-row.cm-rem-row,
+body.has-custom-bg #cal-detail-sidebar:not(.cm-density-compact) .cm-row.cm-rem-row {
+  background: radial-gradient(ellipse var(--glass-backlight-size, 340px) 220px at 0% 0%, rgba(250, 204, 21, var(--glass-backlight-op, 0.18)) 0%, rgba(250, 204, 21, calc(var(--glass-backlight-op, 0.18) * 0.35)) 50%, transparent 100%),
+              rgba(15, 23, 42, var(--glass-tint-op, 0.28));
+  border-color: rgba(250, 204, 21, 0.36);
+  box-shadow: inset 0 1px 1.5px rgba(255, 255, 255, 0.35),
+              0 8px 24px rgba(0, 0, 0, 0.24),
+              0 0 18px -4px rgba(250, 204, 21, calc(var(--glass-backlight-op, 0.18) * 1.0));
+  backdrop-filter: blur(var(--glass-blur, 18px)) saturate(180%);
+  -webkit-backdrop-filter: blur(var(--glass-blur, 18px)) saturate(180%);
+}
+
+[data-theme="light"] body.has-custom-bg #cal-detail-sidebar:not(.cm-density-compact) .cm-row.cm-rem-row {
+  background: color-mix(in srgb, #facc15 12%, rgba(255, 255, 255, 0.72));
+  border-color: rgba(202, 138, 4, 0.35);
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
 }
 
 #cal-detail-sidebar .att-rate-badge {
@@ -1467,6 +1674,32 @@ body.has-custom-bg #calendar-section .cm-chip {
 body.has-custom-bg #calendar-section .cm-cell.other-month .cm-chip {
   background: color-mix(in srgb, var(--cm-fill) 60%, transparent);
   color: var(--text-secondary);
+}
+
+body.has-custom-bg #calendar-section .cm-line {
+  background: color-mix(in srgb, var(--signal-attendance) 22%, var(--cx-chip-base, rgba(15, 23, 42, 0.72)));
+  border-color: color-mix(in srgb, var(--signal-attendance) 45%, rgba(255, 255, 255, 0.14));
+}
+
+body.has-custom-bg #calendar-section .cm-line .cm-lb {
+  color: rgba(255, 255, 255, 0.94);
+}
+
+body.has-custom-bg #calendar-section .cm-line .cm-tm {
+  color: rgba(255, 255, 255, 0.76);
+}
+
+[data-theme="light"] body.has-custom-bg #calendar-section .cm-line {
+  background: color-mix(in srgb, var(--signal-attendance) 18%, rgba(255, 255, 255, 0.86));
+  border-color: color-mix(in srgb, var(--signal-attendance) 42%, transparent);
+}
+
+[data-theme="light"] body.has-custom-bg #calendar-section .cm-line .cm-lb {
+  color: #0f172a;
+}
+
+[data-theme="light"] body.has-custom-bg #calendar-section .cm-line .cm-tm {
+  color: rgba(15, 23, 42, 0.72);
 }
 
 body.has-custom-bg #calendar-section .cm-cell.other-month .cm-line {

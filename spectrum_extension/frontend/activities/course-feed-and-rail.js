@@ -1209,6 +1209,17 @@
     if (isToday) cellClass += ' is-today';
     if (isSelected) cellClass += ' selected-day';
 
+    const seasonal = (typeof SeasonalSkins !== 'undefined' && typeof SeasonalSkins.resolveCellForDate === 'function')
+      ? SeasonalSkins.resolveCellForDate(dateKey)
+      : null;
+    if (seasonal) cellClass += ' has-seasonal';
+    const seasonalAttrs = seasonal
+      ? ` data-seasonal-cell="${seasonal.id}" data-seasonal-group="${seasonal.source}" data-seasonal-span="${seasonal.span}"`
+      : '';
+    const seasonalArtHtml = (seasonal && (seasonal.source === 'holiday' || seasonal.isStart || seasonal.isMonday))
+      ? SeasonalSkins.renderCellMotifHtml(seasonal, 'mini')
+      : '';
+
     let indicatorHtml = '';
     if (hasEvents) {
       if (miniCalIndicatorMode === 'dots') {
@@ -1223,7 +1234,10 @@
       }
     }
 
-    return `<div class="${cellClass}" data-date-key="${dateKey}" title="${dateKey}: ${totalCount} activities">${day}${indicatorHtml}</div>`;
+    const titleText = seasonal
+      ? `${dateKey} · ${seasonal.label} (${totalCount} activities)`
+      : `${dateKey}: ${totalCount} activities`;
+    return `<div class="${cellClass}" data-date-key="${dateKey}"${seasonalAttrs} title="${titleText.replace(/"/g, '&quot;')}">${seasonalArtHtml}<span class="mini-cal-day-num">${day}</span>${indicatorHtml}</div>`;
   }
 
   function updateMiniCalSummaryChip() {

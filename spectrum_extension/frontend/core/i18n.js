@@ -64,7 +64,11 @@ const I18N = {
       open: 'Open',
       present: 'Present',
       scheduled: 'Scheduled',
-      ended: 'Ended'
+      ended: 'Ended',
+      densityCards: 'Cards',
+      densityCompact: 'Compact',
+      densityCardsTitle: 'Card view',
+      densityCompactTitle: 'Compact view'
     },
     tooltips: {
       pref: 'Preferences',
@@ -510,7 +514,11 @@ const I18N = {
       open: 'Buka',
       present: 'Hadir',
       scheduled: 'Dijadualkan',
-      ended: 'Tamat'
+      ended: 'Tamat',
+      densityCards: 'Kad',
+      densityCompact: 'Padat',
+      densityCardsTitle: 'Paparan kad',
+      densityCompactTitle: 'Paparan padat'
     },
     tooltips: {
       pref: 'Tetapan',
@@ -956,7 +964,11 @@ const I18N = {
       open: '打开',
       present: '已出勤',
       scheduled: '已安排',
-      ended: '已结束'
+      ended: '已结束',
+      densityCards: '卡片',
+      densityCompact: '精简',
+      densityCardsTitle: '大卡片视图',
+      densityCompactTitle: '精简列表视图'
     },
     tooltips: {
       pref: '设置',
