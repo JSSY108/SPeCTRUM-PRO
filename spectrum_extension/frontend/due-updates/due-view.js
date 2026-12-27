@@ -6,6 +6,53 @@ let duDueItemsById = new Map();
 let duDueLatestDetailEl = null;
 let duToastTimer = null;
 const duDueDescCache = new Map();
+// The item openDueItem or the ?item= URL asked for, until a Due render with data takes it.
+let duPendingItemId = '';
+
+// In the full tab: show the item in Due. In the popup or floating panel: open a tab, since a file
+// chooser can close a popup.
+function openDueItem(id) {
+  const itemId = String(id || '');
+  if (!itemId) return;
+  if (isFullTab) {
+    duPendingItemId = itemId;
+    setFullTabMode('due');
+    return;
+  }
+  const query = `?mode=full&view=due&item=${encodeURIComponent(itemId)}`;
+  if (chrome.tabs && chrome.tabs.create) {
+    chrome.tabs.create({ url: chrome.runtime.getURL(`popup/popup.html${query}`) });
+  } else {
+    window.open(location.pathname + query, '_blank');
+  }
+}
+
+// Selects the pending item in List + detail (without saving that layout) and opens its section.
+// Returns its id, or '' when there is nothing to take.
+function duTakePendingItem(boardEl) {
+  const id = duPendingItemId;
+  if (!id || !Array.isArray(assignmentsData) || assignmentsData.length === 0) return '';
+  duPendingItemId = '';
+  const item = duDueItemsById.get(id);
+  if (!item) {
+    duShowToast(t('dueUpdates', 'notInList'));
+    return '';
+  }
+
+  duState.layout = 'split';
+  const splitEl = document.getElementById('due-split');
+  if (boardEl) boardEl.style.display = 'none';
+  if (splitEl) splitEl.style.display = '';
+  document.querySelectorAll('#due-layout-switch button[data-layout]').forEach((btn) => {
+    btn.classList.toggle('on', btn.getAttribute('data-layout') === 'split');
+  });
+
+  const secId = `due:${item.bucket}`;
+  if (DU_DEFAULT_COLLAPSED.has(secId)) duState.collapsed.add(`${secId}:open`);
+  else duState.collapsed.delete(secId);
+  duDueSelectedId = id;
+  return id;
+}
 
 const DU_MAYBE_ICON = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M8 1.8 15 14H1z"/><path d="M8 6.5v3.2M8 11.7v.1"/></svg>';
 
@@ -191,10 +238,23 @@ function duDueCardHtml(item) {
   const stCls = item.submitted ? 'du-st done' : 'du-st todo';
   const stPrefix = item.submitted ? '✓ ' : '';
 
+  const opensCard = !item.isQuiz && duHasRealId(item.src) && Boolean(SubmissionClient.cmidOf(item.src));
+  // A <button> takes phrasing content only.
+  const tag = opensCard ? 'span' : 'div';
   const inner =
-    `<div class="du-card-top">${codeHtml}<span class="${kindCls}">${duEsc(kindLabel)}</span>${leftHtml}${item.maybeOcc ? duMaybePillHtml() : ''}</div>` +
-    `<div class="du-card-title">${duEsc(item.title)}</div>` +
-    `<div class="du-card-bottom">${whenHtml}<span class="${stCls}">${stPrefix}${duEsc(item.statusText)}</span></div>`;
+    `<${tag} class="du-card-top">${codeHtml}<span class="${kindCls}">${duEsc(kindLabel)}</span>${leftHtml}${item.maybeOcc ? duMaybePillHtml() : ''}</${tag}>` +
+    `<${tag} class="du-card-title">${duEsc(item.title)}</${tag}>` +
+    `<${tag} class="du-card-bottom">${whenHtml}<span class="${stCls}">${stPrefix}${duEsc(item.statusText)}</span></${tag}>`;
+
+  if (opensCard) {
+    const extLabel = duEsc(t('dueUpdates', 'openOnSpectrum'));
+    return (
+      `<div class="du-card du-card-open${item.submitted ? ' is-done' : ''}">` +
+      `<button type="button" class="du-card-main" data-open-due-item="${duEsc(item.id)}">${inner}</button>` +
+      `<a class="du-card-ext" href="${duEsc(href)}" target="_blank" rel="noopener noreferrer" title="${extLabel}" aria-label="${extLabel}">↗</a>` +
+      `</div>`
+    );
+  }
 
   if (href) {
     return (
@@ -355,14 +415,31 @@ function duDueMaybeCalloutHtml(item) {
 }
 function duDueActionsInnerHtml(item) {
   const actionUrl = duResolveDueUrl(item.src);
-  const primaryLabel = item.isQuiz ? t('dueUpdates', 'openQuiz') : t('dueUpdates', 'submitOnSpectrum');
+  // An assignment is submitted on the card above, so its link is only the way to SPeCTRUM.
+  const hasCard = !item.isQuiz && Boolean(SubmissionClient.cmidOf(item.src));
+  const labelKey = item.isQuiz ? 'openQuiz' : (hasCard ? 'openOnSpectrum' : 'submitOnSpectrum');
+  const primaryLabel = t('dueUpdates', labelKey);
   const primaryHtml = actionUrl
-    ? `<a class="du-btn du-btn-primary" target="_blank" rel="noopener noreferrer" href="${duEsc(actionUrl)}">${duEsc(primaryLabel)} ↗</a>`
+    ? `<a class="du-btn ${hasCard ? 'du-submit-open' : 'du-btn-primary'}" target="_blank" rel="noopener noreferrer" href="${duEsc(actionUrl)}">${duEsc(primaryLabel)} ↗</a>`
     : '';
   const hideHtml = duHasRealId(item.src)
     ? `<button type="button" class="du-btn" data-du-hide="${duEsc(item.id)}">${duEsc(t('dueUpdates', 'hideFromDue'))}</button>`
     : '';
   return primaryHtml + hideHtml;
+}
+
+// The submission card sits between the description's files and the action row.
+function duMountSubmission(detailEl, item) {
+  if (item.isQuiz || !SubmissionClient.cmidOf(item.src)) return;
+  let slot = detailEl.querySelector('.du-submit-slot');
+  if (!slot) {
+    const actionsEl = detailEl.querySelector('.du-actions');
+    if (!actionsEl) return;
+    slot = document.createElement('div');
+    slot.className = 'du-submit-slot';
+    actionsEl.before(slot);
+  }
+  SubmissionPanel.mount(slot, item);
 }
 
 function duUpdateDueDetailInPlace(detailEl, item) {
@@ -390,6 +467,8 @@ function duUpdateDueDetailInPlace(detailEl, item) {
       maybeEl.innerHTML = nextMaybeHtml;
     }
   }
+
+  duMountSubmission(detailEl, item);
 
   const msgEl = detailEl.querySelector('.du-body-text [data-du-msg-key]');
   if (msgEl) {
@@ -446,6 +525,7 @@ function duRenderDueDetail(detailEl, item, nowMs) {
   }
 
   detailEl.dataset.duHasBody = hasBody ? '1' : '0';
+  SubmissionPanel.captureFocus();
   detailEl.innerHTML =
     `<div class="du-crumbs">${duDueCrumbsInnerHtml(item)}</div>` +
     `<h2 class="du-detail-title">${duEsc(item.title)}</h2>` +
@@ -454,6 +534,7 @@ function duRenderDueDetail(detailEl, item, nowMs) {
     `<div class="du-body-text">${bodyInnerHtml}</div>` +
     filesBlockHtml +
     `<div class="du-actions">${duDueActionsInnerHtml(item)}</div>`;
+  duMountSubmission(detailEl, item);
 
   if (!needsAsyncFetch) return;
 
@@ -522,6 +603,7 @@ function duRenderDueDetail(detailEl, item, nowMs) {
           actionsEl.innerHTML = nextActionsHtml;
         }
       }
+      duMountSubmission(detailEl, item);
     }
   });
 }
@@ -660,6 +742,7 @@ function duBindDueDetailEvents(detailEl) {
   });
 }
 
+// Without onUndo the toast is a plain message.
 function duShowToast(message, onUndo) {
   const host = document.getElementById('due-section') || document.body;
   if (!host) return;
@@ -679,7 +762,7 @@ function duShowToast(message, onUndo) {
   undoBtn.className = 'du-toast-undo';
   undoBtn.textContent = t('dueUpdates', 'undo');
   toastEl.appendChild(msgEl);
-  toastEl.appendChild(undoBtn);
+  if (onUndo) toastEl.appendChild(undoBtn);
   if (duToastTimer) {
     clearTimeout(duToastTimer);
     duToastTimer = null;
@@ -734,6 +817,8 @@ function duCaptureDueFocus(listEl, detailEl) {
   }
 
   if (detailEl && detailEl.contains(active)) {
+    if (active.closest('.du-submit')) return null;
+    if (active.closest('.du-submit-open')) return { area: 'detail', kind: 'open' };
     if (active.closest('[data-du-maybe-keep],[data-du-maybe-hide]')) {
       return { area: 'detail', kind: 'primary' };
     }
@@ -771,8 +856,11 @@ function duRestoreDueFocus(listEl, detailEl, saved) {
       target = Array.from(detailEl.querySelectorAll('[data-du-hide]')).find(
         (el) => el.getAttribute('data-du-hide') === saved.id
       ) || null;
+    } else if (saved.kind === 'open') {
+      target = detailEl.querySelector('.du-submit-open');
     } else if (saved.kind === 'primary') {
-      target = detailEl.querySelector('.du-btn-primary') || detailEl.querySelector('[data-du-hide]') || detailEl.querySelector('[data-du-maybe-keep]');
+      target = Array.from(detailEl.querySelectorAll('.du-btn-primary')).find((el) => !el.closest('.du-submit')) ||
+        detailEl.querySelector('.du-submit-open') || detailEl.querySelector('[data-du-hide]') || detailEl.querySelector('[data-du-maybe-keep]');
     }
   }
 
@@ -793,11 +881,14 @@ function duRenderDueBody({ listEl, detailEl, boardEl, nowMs } = {}) {
   if (listEl) duBindDueListEvents(listEl);
   if (detailEl) duBindDueDetailEvents(detailEl);
 
+  SubmissionPanel.reapply();
   const items = duDueItems(now);
   duDueItemsById = new Map();
   for (let i = 0; i < items.length; i++) {
     duDueItemsById.set(items[i].id, items[i]);
   }
+
+  const openedId = duTakePendingItem(boardEl);
 
   if (items.length === 0) {
     duDueSelectedId = null;
@@ -835,7 +926,9 @@ function duRenderDueBody({ listEl, detailEl, boardEl, nowMs } = {}) {
     }
   }
 
-  if (expandedItems.length > 0) {
+  if (duDueSelectedId && duDueItemsById.has(duDueSelectedId) && SubmissionPanel.holds(duDueSelectedId)) {
+    // Keep it selected: its submission card is showing what happened.
+  } else if (expandedItems.length > 0) {
     if (!duDueSelectedId || !expandedItems.some((it) => it.id === duDueSelectedId)) {
       duDueSelectedId = expandedItems[0].id;
     }
@@ -879,4 +972,9 @@ function duRenderDueBody({ listEl, detailEl, boardEl, nowMs } = {}) {
   }
 
   duRestoreDueFocus(listEl, detailEl, savedFocus);
+
+  if (openedId && listEl) {
+    const row = Array.from(listEl.querySelectorAll('.du-row')).find((el) => el.getAttribute('data-du-id') === openedId);
+    if (row) row.scrollIntoView({ block: 'nearest' });
+  }
 }

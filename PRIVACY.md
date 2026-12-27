@@ -41,6 +41,7 @@ All accessed and collected data is handled **strictly locally on the user's devi
 - **Deadlines & Timetable Visualizer:** Aggregating assignment due dates, forum announcements, and weekly class schedules into unified, accessible calendar views.
 - **Course Material Downloads:** Previewing local course documents (PDF, PPTX, DOCX) and saving selected lecture materials directly into your local Downloads folder via `chrome.downloads`.
 - **Attendance Monitoring:** Detecting open check-in windows, sending optional local desktop notifications (`notifications`), and submitting attendance check-ins when you ask for one or while Auto-attendance is on.
+- **Assignment Submission:** When you choose to submit an assignment, the files you pick and any online text you type go straight from your browser to SPeCTRUM. The extension does not store them or send them anywhere else.
 - **Auto-attendance:** Off by default when you first install version 1.0.19 or later. In earlier versions it was on by default, and updating does not change your setting, so it may still be on. You can check it or turn it off under Preferences > Attendance. While it is on, the extension marks you Present in open sessions that need no PIN and notifies you about sessions that do. You are responsible for using it only for classes you attend.
 - **Background Activity:** While your browser is running, the extension contacts SPeCTRUM without you opening it for the jobs below. On a new install they start only after you accept the in-product disclosure. Each has its own switch in Preferences:
 
@@ -72,8 +73,9 @@ All accessed and collected data is handled **strictly locally on the user's devi
 ## 4. User Data Sharing and List of All Third Parties
 
 - **Zero Third-Party Sharing:** SPeCTRUM Pro **does not share, sell, rent, license, or disclose user data to any third party**.
+- **Files and Text You Submit:** Assignment files and online text that you choose to submit are sent directly from your browser to SPeCTRUM. They are not stored by the extension or sent anywhere else.
 - **Comprehensive List of All Communicated Parties:**
-  - **Universiti Malaya SPeCTRUM Portal (`https://spectrum.um.edu.my`):** The primary site the extension sends requests to on its own, directly over HTTPS, to synchronize course content and attendance and to keep your session active. No intermediary, proxy, or third-party API is involved. If your session has expired, SPeCTRUM may redirect a request to Universiti Malaya's Microsoft sign-in page.
+  - **Universiti Malaya SPeCTRUM Portal (`https://spectrum.um.edu.my`):** The primary site the extension sends requests to on its own, directly over HTTPS, to synchronize course content and attendance, to keep your session active, and to submit the assignments you choose to submit. No intermediary, proxy, or third-party API is involved. If your session has expired, SPeCTRUM may redirect a request to Universiti Malaya's Microsoft sign-in page.
   - **Universiti Malaya TimeEdit Portal (`https://cloud.timeedit.net` & `https://www.timeedit.net`, optional):** Contacted only if you explicitly connect TimeEdit from the Timetable tab and grant the optional host permissions, to fetch exact class times and venues for your course codes (and at most once every 6 hours to reconnect an expired TimeEdit session).
   - **Wallpaper links you add:** If you paste an image link as your wallpaper, your browser loads that image from the website you chose, and that website can see the request as it would for any image. No academic data is included. Built-in and uploaded wallpapers do not contact any website.
   - **Third Parties / Vendors / Advertisers / Cloud Hosts:** **None.** No user data is transmitted to any third party.

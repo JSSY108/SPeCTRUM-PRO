@@ -1,0 +1,70 @@
+// Strings for the submission card on the Due page. Loaded after core/i18n.js, which defines I18N.
+
+Object.assign(I18N.en.dueUpdates, {
+    notInList: "That assignment isn't in your Due list right now.",
+    subTitle: 'Your submission', subChecking: 'Checking SPeCTRUM…', subNothing: 'Nothing submitted yet', subDraft: 'Draft, not submitted', subDone: '✓ Submitted for grading', subUnsure: 'Not confirmed', subReopened: 'Reopened',
+    subDrop: 'Drop files here or', subChoose: 'choose files', subRemove: 'Remove', subUndo: 'Undo', subNew: 'New', subOn: 'On SPeCTRUM', subGoing: 'Will be removed',
+    subMaxFiles: 'Up to {n} files', subPerFile: '{s} per file', subTotal: '{s} in total', subTypes: 'Accepts {list}', subText: 'Online text',
+    subSubmit: 'Submit', subSaveDraft: 'Save draft', subFinish: 'Submit for grading', subYes: 'Yes, submit', subBack: 'Go back',
+    subAskFiles: 'Submit {n} files to {title}?', subAskFile: 'Submit 1 file to {title}?', subAskText: 'Submit your text to {title}?',
+    subAskNote: 'Your lecturer will see these files. SPeCTRUM decides whether you can change them afterwards.',
+    subAskNoteText: 'Your lecturer will see this text. SPeCTRUM decides whether you can change it afterwards.',
+    subLate: 'This is after the deadline.', subGroup: 'This changes it for your whole group.',
+    subUploading: 'Uploading {i} of {n}…', subRemoving: 'Removing…', subSaving: 'Saving…', subConfirming: 'Submitting…',
+    subClosed: "SPeCTRUM isn't accepting changes to this one.", subUnsupported: 'This one has to be submitted on SPeCTRUM.', subSignedOut: "You're signed out of SPeCTRUM.",
+    subSignIn: 'Sign in to SPeCTRUM', subRetry: 'Try again', subNet: 'No connection to SPeCTRUM.', subSlow: 'SPeCTRUM took too long to answer.', subError: 'SPeCTRUM returned an error.',
+    subNotSent: 'Nothing was submitted. {reason}', subDraftOnly: 'Your draft is saved but not submitted. {reason}', subDraftSaved: 'Draft saved. It is not submitted yet.',
+    subUnconfirmed: "SPeCTRUM hasn't confirmed this. Submit stays off until we know whether it arrived. Check again, or look on SPeCTRUM.",
+    subCheckAgain: 'Check again', subNeedsCheck: 'Check on SPeCTRUM', subNotThere: "This didn't reach SPeCTRUM. You can submit it again.", subDiffers: "What's on SPeCTRUM may not be what you sent. Check it before you submit again.",
+    subChangedFiles: 'Files that changed there: {names}.', subChangedText: 'The text there now: {text}', subAskReplace: 'This replaces the text that is on SPeCTRUM now.', subWaiting: 'Waiting for your group', subWaitingNote: 'Your part is submitted. SPeCTRUM is waiting for the rest of your group.',
+    subChanged: 'This changed on SPeCTRUM since you opened it. Check it, then submit again.',
+    subStatement: 'Tick the statement first.', subNeedFile: 'Add a file to submit.', subNoFiles: "This one doesn't take files.", subFolder: "Folders can't be added. Choose the files inside.",
+    subTextKept: 'The online text has formatting, so it stays as it is. Edit it on SPeCTRUM.', subTextFixed: "The text on SPeCTRUM has formatting now, so it can't be replaced from here.",
+    subRefType: '{name}: this file type is not accepted ({list}).', subRefSize: '{name}: larger than {s}.', subRefCount: '{name}: only {n} files are allowed.', subRefTotal: '{name}: over the {s} total.'
+});
+
+Object.assign(I18N.bm.dueUpdates, {
+    notInList: 'Tugasan itu tiada dalam senarai Tarikh Akhir anda buat masa ini.',
+    subTitle: 'Serahan anda', subChecking: 'Menyemak SPeCTRUM…', subNothing: 'Belum ada serahan', subDraft: 'Draf, belum dihantar', subDone: '✓ Dihantar untuk penggredan', subUnsure: 'Belum disahkan', subReopened: 'Dibuka semula',
+    subDrop: 'Lepaskan fail di sini atau', subChoose: 'pilih fail', subRemove: 'Buang', subUndo: 'Buat asal', subNew: 'Baharu', subOn: 'Di SPeCTRUM', subGoing: 'Akan dibuang',
+    subMaxFiles: 'Sehingga {n} fail', subPerFile: '{s} setiap fail', subTotal: 'jumlah {s}', subTypes: 'Menerima {list}', subText: 'Teks dalam talian',
+    subSubmit: 'Hantar', subSaveDraft: 'Simpan draf', subFinish: 'Hantar untuk penggredan', subYes: 'Ya, hantar', subBack: 'Kembali',
+    subAskFiles: 'Hantar {n} fail ke {title}?', subAskFile: 'Hantar 1 fail ke {title}?', subAskText: 'Hantar teks anda ke {title}?',
+    subAskNote: 'Pensyarah anda akan melihat fail ini. SPeCTRUM menentukan sama ada anda boleh mengubahnya selepas ini.',
+    subAskNoteText: 'Pensyarah anda akan melihat teks ini. SPeCTRUM menentukan sama ada anda boleh mengubahnya selepas ini.',
+    subLate: 'Tarikh akhir sudah berlalu.', subGroup: 'Ini mengubah serahan seluruh kumpulan anda.',
+    subUploading: 'Memuat naik {i} daripada {n}…', subRemoving: 'Membuang…', subSaving: 'Menyimpan…', subConfirming: 'Menghantar…',
+    subClosed: 'SPeCTRUM tidak menerima perubahan untuk tugasan ini.', subUnsupported: 'Tugasan ini perlu dihantar di SPeCTRUM.', subSignedOut: 'Anda telah log keluar daripada SPeCTRUM.',
+    subSignIn: 'Log masuk ke SPeCTRUM', subRetry: 'Cuba lagi', subNet: 'Tiada sambungan ke SPeCTRUM.', subSlow: 'SPeCTRUM terlalu lambat menjawab.', subError: 'SPeCTRUM memulangkan ralat.',
+    subNotSent: 'Tiada apa-apa dihantar. {reason}', subDraftOnly: 'Draf anda disimpan tetapi belum dihantar. {reason}', subDraftSaved: 'Draf disimpan. Ia belum dihantar.',
+    subUnconfirmed: 'SPeCTRUM belum mengesahkan serahan ini. Butang Hantar dimatikan sehingga kita tahu sama ada ia sampai. Semak semula, atau lihat di SPeCTRUM.',
+    subCheckAgain: 'Semak semula', subNeedsCheck: 'Semak di SPeCTRUM', subNotThere: 'Ini tidak sampai ke SPeCTRUM. Anda boleh menghantarnya semula.', subDiffers: 'Kandungan di SPeCTRUM mungkin bukan yang anda hantar. Semak sebelum menghantar semula.',
+    subChangedFiles: 'Fail yang berubah di sana: {names}.', subChangedText: 'Teks di sana sekarang: {text}', subAskReplace: 'Ini menggantikan teks yang ada di SPeCTRUM sekarang.', subWaiting: 'Menunggu kumpulan anda', subWaitingNote: 'Bahagian anda sudah dihantar. SPeCTRUM menunggu ahli kumpulan yang lain.',
+    subChanged: 'Ini telah berubah di SPeCTRUM sejak anda membukanya. Semak, kemudian hantar semula.',
+    subStatement: 'Tandakan pernyataan dahulu.', subNeedFile: 'Tambah fail untuk dihantar.', subNoFiles: 'Tugasan ini tidak menerima fail.', subFolder: 'Folder tidak boleh ditambah. Pilih fail di dalamnya.',
+    subTextKept: 'Teks dalam talian mempunyai pemformatan, jadi ia dikekalkan. Sunting di SPeCTRUM.', subTextFixed: 'Teks di SPeCTRUM kini mempunyai pemformatan, jadi ia tidak boleh diganti dari sini.',
+    subRefType: '{name}: jenis fail ini tidak diterima ({list}).', subRefSize: '{name}: melebihi {s}.', subRefCount: '{name}: hanya {n} fail dibenarkan.', subRefTotal: '{name}: melebihi jumlah {s}.'
+});
+
+Object.assign(I18N.zh.dueUpdates, {
+    notInList: '该作业目前不在你的截止列表中。',
+    subTitle: '你的提交', subChecking: '正在查询 SPeCTRUM…', subNothing: '尚未提交', subDraft: '草稿，尚未提交', subDone: '✓ 已提交评分', subUnsure: '尚未确认', subReopened: '已重新开放',
+    subDrop: '将文件拖到这里，或', subChoose: '选择文件', subRemove: '移除', subUndo: '撤销', subNew: '新文件', subOn: '已在 SPeCTRUM', subGoing: '将被移除',
+    subMaxFiles: '最多 {n} 个文件', subPerFile: '每个文件 {s}', subTotal: '总计 {s}', subTypes: '接受 {list}', subText: '在线文本',
+    subSubmit: '提交', subSaveDraft: '保存草稿', subFinish: '提交评分', subYes: '确认提交', subBack: '返回',
+    subAskFiles: '将 {n} 个文件提交到 {title}？', subAskFile: '将 1 个文件提交到 {title}？', subAskText: '将你的文本提交到 {title}？',
+    subAskNote: '讲师将看到这些文件。提交后能否修改由 SPeCTRUM 决定。',
+    subAskNoteText: '讲师将看到这段文本。提交后能否修改由 SPeCTRUM 决定。',
+    subLate: '已过截止时间。', subGroup: '这会更改整个小组的提交。',
+    subUploading: '正在上传第 {i} 个，共 {n} 个…', subRemoving: '正在移除…', subSaving: '正在保存…', subConfirming: '正在提交…',
+    subClosed: 'SPeCTRUM 目前不接受对此作业的更改。', subUnsupported: '此作业需要在 SPeCTRUM 上提交。', subSignedOut: '你已退出 SPeCTRUM。',
+    subSignIn: '登录 SPeCTRUM', subRetry: '重试', subNet: '无法连接 SPeCTRUM。', subSlow: 'SPeCTRUM 响应超时。', subError: 'SPeCTRUM 返回了错误。',
+    subNotSent: '没有提交任何内容。{reason}', subDraftOnly: '草稿已保存，但尚未提交。{reason}', subDraftSaved: '草稿已保存，尚未提交。',
+    subUnconfirmed: 'SPeCTRUM 尚未确认此次提交。在确定是否送达之前，无法再次提交。请重新检查，或到 SPeCTRUM 查看。',
+    subCheckAgain: '重新检查', subNeedsCheck: '请到 SPeCTRUM 核对', subNotThere: '此次提交未送达 SPeCTRUM，可以重新提交。', subDiffers: 'SPeCTRUM 上的内容可能与你发送的不同。重新提交前请先核对。',
+    subChangedFiles: '那边有变化的文件：{names}。', subChangedText: '那边现在的文本：{text}', subAskReplace: '这会替换 SPeCTRUM 上现有的文本。', subWaiting: '等待小组成员', subWaitingNote: '你的部分已提交。SPeCTRUM 正在等待其他组员。',
+    subChanged: '打开后，SPeCTRUM 上的内容已有变化。请检查后重新提交。',
+    subStatement: '请先勾选声明。', subNeedFile: '请添加要提交的文件。', subNoFiles: '此作业不接受文件。', subFolder: '无法添加文件夹，请选择其中的文件。',
+    subTextKept: '在线文本带有格式，因此保持原样。请在 SPeCTRUM 上编辑。', subTextFixed: 'SPeCTRUM 上的文本现在带有格式，无法在此替换。',
+    subRefType: '{name}：不接受此文件类型（{list}）。', subRefSize: '{name}：超过 {s}。', subRefCount: '{name}：最多只能有 {n} 个文件。', subRefTotal: '{name}：总大小超过 {s}。'
+});

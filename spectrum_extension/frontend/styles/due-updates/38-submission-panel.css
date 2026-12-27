@@ -1,0 +1,34 @@
+/* "Your submission" card on the Due page (submission-panel.js). */
+.du-page .du-submit{max-width:760px;margin-top:26px;border:1px solid var(--border-medium);border-radius:12px;background:var(--bg-surface);overflow:hidden}
+.du-page .du-submit [hidden]{display:none!important}
+.du-page .du-submit-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;border-bottom:1px solid var(--border-subtle)}
+.du-page .du-submit-head h3{margin:0;font-size:15px;font-weight:800;color:var(--text-primary)}
+.du-page .du-submit-state{font-size:13px;font-weight:700;color:var(--text-secondary)}
+.du-page .du-submit-state.done{color:var(--signal-verified)}
+.du-page .du-submit-state.draft{color:var(--due-week)}
+.du-page .du-submit-body{padding:16px 18px;display:grid;gap:14px;position:relative}
+.du-page .du-submit-files{display:grid;gap:14px}
+.du-page .du-submit-row{display:flex;align-items:center;gap:12px;padding:10px 12px;border:1px solid var(--border-subtle);border-radius:9px;background:var(--bg-canvas);overflow-wrap:anywhere}
+.du-page .du-submit-row b{display:block;font-size:14px;color:var(--text-primary);font-weight:600}
+.du-page .du-submit-row b a{color:inherit;text-decoration:none}
+.du-page .du-submit-row b a:hover{text-decoration:underline}
+.du-page .du-submit-row small{color:var(--text-muted);font-size:12px}
+.du-page .du-submit-row.gone b{text-decoration:line-through;color:var(--text-muted)}
+.du-page .du-submit-row .x{margin-left:auto;font-size:13px;color:var(--text-secondary);text-decoration:underline}
+.du-page .du-submit-drop{border:1.5px dashed var(--border-medium);border-radius:9px;padding:18px;text-align:center;font-size:14px;color:var(--text-secondary)}
+.du-page .du-submit-choose{font-size:inherit;color:var(--text-primary);font-weight:700;text-decoration:underline;padding:0}
+.du-page .du-submit-hint{font-size:12.5px;color:var(--text-muted);margin-top:-6px}
+.du-page .du-submit-text{display:grid;gap:6px;font-size:13px;font-weight:700;color:var(--text-secondary)}
+.du-page .du-submit-text textarea{width:100%;box-sizing:border-box;resize:vertical;font:inherit;font-weight:400;font-size:14px;line-height:1.55;color:var(--text-primary);background:var(--bg-canvas);border:1px solid var(--border-medium);border-radius:9px;padding:10px 12px}
+.du-page .du-submit-text textarea[readonly]{color:var(--text-muted)}
+.du-page .du-submit-check{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--text-secondary);line-height:1.55}
+.du-page .du-submit-check input{margin-top:4px}
+.du-page .du-submit-foot{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.du-page .du-btn.du-submit-off,.du-page .du-btn.du-submit-off:hover{background:var(--bg-interactive);border-color:var(--border-medium);color:var(--text-muted);cursor:not-allowed}
+.du-page .du-submit-signin,.du-page .du-submit-retry{justify-self:start}
+.du-page .du-submit-notes{display:grid;gap:6px}
+.du-page .du-submit-notes:empty{position:absolute}
+.du-page .du-submit-note{font-size:13px;color:var(--text-secondary);line-height:1.55;margin:0}
+.du-page .du-submit-note a{color:var(--text-primary);font-weight:700}
+.du-page .du-submit-ask{border:1px solid var(--border-medium);border-radius:9px;padding:14px 16px;background:var(--bg-canvas);display:grid;gap:12px}
+.du-page .du-submit-ask b{font-size:14.5px;color:var(--text-primary)}

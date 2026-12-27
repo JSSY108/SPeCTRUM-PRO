@@ -539,6 +539,8 @@
       isTest,
       isNoticeLike,
       hasTestDetails,
+      // An assignment with a "Your submission" card on the Due page.
+      opensCard: !isTest && !isNoticeLike && Boolean(rawId) && !String(rawId).startsWith('quiz_') && SubmissionClient.cmidOf(assign) !== '',
       maybeOcc: (typeof isMaybeOtherOccAssignment === 'function') && isMaybeOtherOccAssignment(assign)
     };
   }
@@ -611,6 +613,11 @@
                 <button type="button" class="btn-assign-action btn-test-details ${vm.btnClass}" data-test-id="${popupEscapeHtml(vm.rawId)}" title="View test details in SPeCTRUM Pro">
                   ${popupEscapeHtml(vm.btnText)}
                 </button>
+              ` : vm.opensCard ? `
+                <button type="button" class="btn-assign-action ${vm.btnClass}" data-open-due-item="${popupEscapeHtml(vm.rawId)}">
+                  ${popupEscapeHtml(vm.btnText)}
+                </button>
+                <a href="${popupEscapeHtml(vm.submitUrl)}" target="_blank" rel="noopener noreferrer" class="btn-assign-action btn-assign-normal btn-assign-ext" title="${popupEscapeHtml(t('dueUpdates', 'openOnSpectrum'))}" aria-label="${popupEscapeHtml(t('dueUpdates', 'openOnSpectrum'))}">↗</a>
               ` : `
                 <a href="${popupEscapeHtml(vm.submitUrl)}" target="_blank" class="btn-assign-action ${vm.btnClass}" title="${isNoticeLike ? 'View details in SPeCTRUM' : 'Open in SPeCTRUM'}">
                   ${popupEscapeHtml(vm.btnText)}

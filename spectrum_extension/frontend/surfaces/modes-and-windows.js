@@ -166,7 +166,7 @@
     });
   }
 
-  function confirmUnsavedPreferences(onProceed) {
+  function confirmUnsavedPreferences(onProceed, onCancel) {
     const modal = document.getElementById('unsaved-pref-modal');
     if (!modal) {
       onProceed();
@@ -212,12 +212,14 @@
     if (btnClose) {
       btnClose.onclick = () => {
         cleanup();
+        if (onCancel) onCancel();
       };
     }
 
     modal.onclick = (e) => {
       if (e.target === modal) {
         cleanup();
+        if (onCancel) onCancel();
       }
     };
   }
@@ -231,7 +233,7 @@
       confirmUnsavedPreferences(() => {
         prefSetUnsaved(false);
         setFullTabMode(mode);
-      });
+      }, () => { duPendingItemId = ''; });
       return;
     }
 

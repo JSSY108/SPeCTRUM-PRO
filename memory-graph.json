@@ -209,6 +209,7 @@
     { "from": "spectrum_extension/frontend/materials/", "to": "spectrum_extension/popup/pptx_viewer.html", "type": "calls", "detail": "opens pptx_viewer.html?url=...&title=..." },
     { "from": "spectrum_extension/frontend/materials/", "to": "spectrum_extension/libs/", "type": "calls", "detail": "JSZip for office files and course packs; pdfjsLib for previews" },
     { "from": "spectrum_extension/popup/modules/materials.js", "to": "spectrum_extension/backend/fetchers/", "type": "calls", "detail": "resolves window.fetchCourseMaterialsDirectly / fetchEnrolledCoursesDirectly once, at script eval time" },
+    { "from": "spectrum_extension/frontend/due-updates/", "to": "spectrum_extension/backend/fetchers/", "type": "calls", "detail": "the submission card drives SubmissionClient to read and submit assignments" },
     { "from": "spectrum_extension/backend/sync/", "to": "spectrum_extension/backend/fetchers/", "type": "calls", "detail": "refreshActivities drives every fetcher" },
     { "from": "spectrum_extension/popup/modules/liquid-glass.js", "to": "spectrum_extension/frontend/core/", "type": "calls", "detail": "window.setAppTheme when glass is activated" },
     { "from": "spectrum_extension/backend/attendance/", "to": "spectrum_extension/backend/background/", "type": "message", "detail": "CHECK_ATTENDANCE_NOW, SUBMIT_ATTENDANCE_FORM" },
