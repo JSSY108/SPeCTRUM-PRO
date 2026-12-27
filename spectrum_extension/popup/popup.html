@@ -1252,6 +1252,14 @@
                 </div>
               </div>
 
+              <div class="pref-row-box win11-setting-row" style="margin-top: 6px;">
+                <span class="win11-row-label">Calendar Cell Art</span>
+                <label style="display:inline-flex; align-items:center; gap:8px; cursor:pointer; font-size:12px;">
+                  <input type="checkbox" id="chk-seasonal-cal-cells" checked style="cursor:pointer; width:15px; height:15px; accent-color: var(--seasonal-c1, #2563eb);" />
+                  <span>Show on holiday &amp; period dates</span>
+                </label>
+              </div>
+
               <div class="seasonal-pref-preview">
                 <span id="pref-seasonal-status-text" class="seasonal-pref-status">Auto-matching UM 2026/2027 calendar...</span>
                 <span class="seasonal-pref-swatches" aria-hidden="true">
@@ -1566,6 +1574,16 @@
                 <div class="cm-pl" id="cal-sidebar-label">Selected day</div>
                 <div class="cm-ph" id="cal-sidebar-date-title">Date</div>
                 <div class="cm-ps" id="cal-sidebar-item-count"></div>
+                <div class="cm-density-toggle" id="cm-panel-density-toggle" role="group" aria-label="Card layout">
+                  <button type="button" class="cm-density-btn is-active" data-cm-density="cards" aria-pressed="true" title="Card view">
+                    <svg class="cm-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/></svg>
+                    <span data-cm-density-label="cards">Cards</span>
+                  </button>
+                  <button type="button" class="cm-density-btn" data-cm-density="compact" aria-pressed="false" title="Compact view">
+                    <svg class="cm-ic" viewBox="0 0 24 24" aria-hidden="true"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg>
+                    <span data-cm-density-label="compact">Compact</span>
+                  </button>
+                </div>
                 <button type="button" class="cm-panel-add" id="cm-panel-add-rem" aria-label="Add reminder" title="Add reminder">+</button>
                 <button type="button" class="cm-panel-close" id="cm-panel-close" aria-label="Close" title="Close">×</button>
               </div>

@@ -13,13 +13,13 @@
   --seasonal-pill-border: var(--border-subtle, #e2e8f0);
   --seasonal-header-grad: none;
   --seasonal-vignette: none;
-  --seasonal-op-header: 0.85;
-  --seasonal-op-bg: 0.30;
+  --seasonal-op-header: 0.90;
+  --seasonal-op-bg: 0.24;
 }
 
 :root[data-seasonal-intensity="expressive"] {
   --seasonal-op-header: 1;
-  --seasonal-op-bg: 0.52;
+  --seasonal-op-bg: 0.34;
 }
 
 /* --------------------------------------------------------------------------
@@ -27,7 +27,8 @@
    -------------------------------------------------------------------------- */
 
 /* 1. Chinese New Year (朱红 + 暖金) */
-:root[data-seasonal-skin="cny"] {
+:root[data-seasonal-skin="cny"],
+[data-seasonal-cell="cny"] {
   --seasonal-c1: #c81e1e;
   --seasonal-c2: #d97706;
   --seasonal-glow: rgba(220, 38, 38, 0.35);
@@ -39,7 +40,9 @@
                        radial-gradient(circle at 8% 4%, rgba(220, 38, 38, 0.10) 0%, transparent 45%);
 }
 :root[data-theme="dark"][data-seasonal-skin="cny"],
-:root[data-theme="glass"][data-seasonal-skin="cny"] {
+:root[data-theme="dark"] [data-seasonal-cell="cny"],
+:root[data-theme="glass"][data-seasonal-skin="cny"],
+:root[data-theme="glass"] [data-seasonal-cell="cny"] {
   --seasonal-c1: #ff6b6b;
   --seasonal-c2: #fcd34d;
   --seasonal-glow: rgba(251, 113, 133, 0.55);
@@ -52,7 +55,8 @@
 }
 
 /* 2. Deepavali (绛紫 + 藏红金) */
-:root[data-seasonal-skin="deepavali"] {
+:root[data-seasonal-skin="deepavali"],
+[data-seasonal-cell="deepavali"] {
   --seasonal-c1: #7e22ce;
   --seasonal-c2: #d97706;
   --seasonal-glow: rgba(147, 51, 234, 0.35);
@@ -63,7 +67,9 @@
   --seasonal-vignette: radial-gradient(circle at 92% 92%, rgba(147, 51, 234, 0.16) 0%, rgba(217, 119, 6, 0.08) 32%, transparent 62%);
 }
 :root[data-theme="dark"][data-seasonal-skin="deepavali"],
-:root[data-theme="glass"][data-seasonal-skin="deepavali"] {
+:root[data-theme="dark"] [data-seasonal-cell="deepavali"],
+:root[data-theme="glass"][data-seasonal-skin="deepavali"],
+:root[data-theme="glass"] [data-seasonal-cell="deepavali"] {
   --seasonal-c1: #d8b4fe;
   --seasonal-c2: #fcd34d;
   --seasonal-glow: rgba(192, 132, 252, 0.55);
@@ -75,7 +81,8 @@
 }
 
 /* 3. Christmas Day (松绿 + 暖红) */
-:root[data-seasonal-skin="christmas"] {
+:root[data-seasonal-skin="christmas"],
+[data-seasonal-cell="christmas"] {
   --seasonal-c1: #15803d;
   --seasonal-c2: #dc2626;
   --seasonal-glow: rgba(22, 163, 74, 0.32);
@@ -86,7 +93,9 @@
   --seasonal-vignette: radial-gradient(circle at 92% 92%, rgba(21, 128, 61, 0.15) 0%, rgba(220, 38, 38, 0.06) 32%, transparent 62%);
 }
 :root[data-theme="dark"][data-seasonal-skin="christmas"],
-:root[data-theme="glass"][data-seasonal-skin="christmas"] {
+:root[data-theme="dark"] [data-seasonal-cell="christmas"],
+:root[data-theme="glass"][data-seasonal-skin="christmas"],
+:root[data-theme="glass"] [data-seasonal-cell="christmas"] {
   --seasonal-c1: #4ade80;
   --seasonal-c2: #ff6b6b;
   --seasonal-glow: rgba(74, 222, 128, 0.50);
@@ -98,7 +107,8 @@
 }
 
 /* 4. New Year (午夜蓝 + 香槟金) */
-:root[data-seasonal-skin="new-year"] {
+:root[data-seasonal-skin="new-year"],
+[data-seasonal-cell="new-year"] {
   --seasonal-c1: #1e3a8a;
   --seasonal-c2: #ca8a04;
   --seasonal-glow: rgba(37, 99, 235, 0.32);
@@ -109,7 +119,9 @@
   --seasonal-vignette: radial-gradient(circle at 92% 92%, rgba(30, 58, 138, 0.15) 0%, rgba(202, 138, 4, 0.07) 32%, transparent 62%);
 }
 :root[data-theme="dark"][data-seasonal-skin="new-year"],
-:root[data-theme="glass"][data-seasonal-skin="new-year"] {
+:root[data-theme="dark"] [data-seasonal-cell="new-year"],
+:root[data-theme="glass"][data-seasonal-skin="new-year"],
+:root[data-theme="glass"] [data-seasonal-cell="new-year"] {
   --seasonal-c1: #93c5fd;
   --seasonal-c2: #fde047;
   --seasonal-glow: rgba(147, 197, 253, 0.55);
@@ -121,7 +133,8 @@
 }
 
 /* 5. Thaipusam (庙宇琥珀 + 孔雀青) */
-:root[data-seasonal-skin="thaipusam"] {
+:root[data-seasonal-skin="thaipusam"],
+[data-seasonal-cell="thaipusam"] {
   --seasonal-c1: #b45309;
   --seasonal-c2: #0f766e;
   --seasonal-glow: rgba(217, 119, 6, 0.34);
@@ -132,7 +145,9 @@
   --seasonal-vignette: radial-gradient(circle at 92% 92%, rgba(217, 119, 6, 0.16) 0%, rgba(15, 118, 110, 0.08) 32%, transparent 62%);
 }
 :root[data-theme="dark"][data-seasonal-skin="thaipusam"],
-:root[data-theme="glass"][data-seasonal-skin="thaipusam"] {
+:root[data-theme="dark"] [data-seasonal-cell="thaipusam"],
+:root[data-theme="glass"][data-seasonal-skin="thaipusam"],
+:root[data-theme="glass"] [data-seasonal-cell="thaipusam"] {
   --seasonal-c1: #fcd34d;
   --seasonal-c2: #2dd4bf;
   --seasonal-glow: rgba(251, 191, 36, 0.55);
@@ -144,7 +159,8 @@
 }
 
 /* 6. Federal Territory Day (皇家蓝 + 金黄) */
-:root[data-seasonal-skin="federal-territory"] {
+:root[data-seasonal-skin="federal-territory"],
+[data-seasonal-cell="federal-territory"] {
   --seasonal-c1: #1d4ed8;
   --seasonal-c2: #ca8a04;
   --seasonal-glow: rgba(29, 78, 216, 0.32);
@@ -155,7 +171,9 @@
   --seasonal-vignette: radial-gradient(circle at 92% 92%, rgba(29, 78, 216, 0.15) 0%, rgba(202, 138, 4, 0.07) 32%, transparent 62%);
 }
 :root[data-theme="dark"][data-seasonal-skin="federal-territory"],
-:root[data-theme="glass"][data-seasonal-skin="federal-territory"] {
+:root[data-theme="dark"] [data-seasonal-cell="federal-territory"],
+:root[data-theme="glass"][data-seasonal-skin="federal-territory"],
+:root[data-theme="glass"] [data-seasonal-cell="federal-territory"] {
   --seasonal-c1: #60a5fa;
   --seasonal-c2: #fde047;
   --seasonal-glow: rgba(96, 165, 250, 0.52);
@@ -168,8 +186,11 @@
 
 /* 7. Nuzul Al-Quran / Awal Muharram / Maulidur Rasul */
 :root[data-seasonal-skin="nuzul-quran"],
+[data-seasonal-cell="nuzul-quran"],
 :root[data-seasonal-skin="awal-muharram"],
-:root[data-seasonal-skin="maulidur-rasul"] {
+[data-seasonal-cell="awal-muharram"],
+:root[data-seasonal-skin="maulidur-rasul"],
+[data-seasonal-cell="maulidur-rasul"] {
   --seasonal-c1: #0f766e;
   --seasonal-c2: #b45309;
   --seasonal-glow: rgba(15, 118, 110, 0.32);
@@ -180,11 +201,17 @@
   --seasonal-vignette: radial-gradient(circle at 92% 92%, rgba(15, 118, 110, 0.15) 0%, rgba(180, 83, 9, 0.07) 32%, transparent 62%);
 }
 :root[data-theme="dark"][data-seasonal-skin="nuzul-quran"],
+:root[data-theme="dark"] [data-seasonal-cell="nuzul-quran"],
 :root[data-theme="glass"][data-seasonal-skin="nuzul-quran"],
+:root[data-theme="glass"] [data-seasonal-cell="nuzul-quran"],
 :root[data-theme="dark"][data-seasonal-skin="awal-muharram"],
+:root[data-theme="dark"] [data-seasonal-cell="awal-muharram"],
 :root[data-theme="glass"][data-seasonal-skin="awal-muharram"],
+:root[data-theme="glass"] [data-seasonal-cell="awal-muharram"],
 :root[data-theme="dark"][data-seasonal-skin="maulidur-rasul"],
-:root[data-theme="glass"][data-seasonal-skin="maulidur-rasul"] {
+:root[data-theme="dark"] [data-seasonal-cell="maulidur-rasul"],
+:root[data-theme="glass"][data-seasonal-skin="maulidur-rasul"],
+:root[data-theme="glass"] [data-seasonal-cell="maulidur-rasul"] {
   --seasonal-c1: #2dd4bf;
   --seasonal-c2: #fcd34d;
   --seasonal-glow: rgba(45, 212, 191, 0.52);
@@ -197,7 +224,9 @@
 
 /* 8. Eidul Fitri & Eidul Adha (祖母绿 + 香槟金) */
 :root[data-seasonal-skin="eid-fitri"],
-:root[data-seasonal-skin="eid-adha"] {
+[data-seasonal-cell="eid-fitri"],
+:root[data-seasonal-skin="eid-adha"],
+[data-seasonal-cell="eid-adha"] {
   --seasonal-c1: #047857;
   --seasonal-c2: #ca8a04;
   --seasonal-glow: rgba(5, 150, 105, 0.34);
@@ -208,9 +237,13 @@
   --seasonal-vignette: radial-gradient(circle at 92% 92%, rgba(4, 120, 87, 0.16) 0%, rgba(202, 138, 4, 0.08) 32%, transparent 62%);
 }
 :root[data-theme="dark"][data-seasonal-skin="eid-fitri"],
+:root[data-theme="dark"] [data-seasonal-cell="eid-fitri"],
 :root[data-theme="glass"][data-seasonal-skin="eid-fitri"],
+:root[data-theme="glass"] [data-seasonal-cell="eid-fitri"],
 :root[data-theme="dark"][data-seasonal-skin="eid-adha"],
-:root[data-theme="glass"][data-seasonal-skin="eid-adha"] {
+:root[data-theme="dark"] [data-seasonal-cell="eid-adha"],
+:root[data-theme="glass"][data-seasonal-skin="eid-adha"],
+:root[data-theme="glass"] [data-seasonal-cell="eid-adha"] {
   --seasonal-c1: #34d399;
   --seasonal-c2: #fde047;
   --seasonal-glow: rgba(52, 211, 153, 0.55);
@@ -222,7 +255,8 @@
 }
 
 /* 9. Wesak Day */
-:root[data-seasonal-skin="wesak"] {
+:root[data-seasonal-skin="wesak"],
+[data-seasonal-cell="wesak"] {
   --seasonal-c1: #b45309;
   --seasonal-c2: #475569;
   --seasonal-glow: rgba(217, 119, 6, 0.30);
@@ -233,7 +267,9 @@
   --seasonal-vignette: radial-gradient(circle at 92% 92%, rgba(217, 119, 6, 0.14) 0%, transparent 60%);
 }
 :root[data-theme="dark"][data-seasonal-skin="wesak"],
-:root[data-theme="glass"][data-seasonal-skin="wesak"] {
+:root[data-theme="dark"] [data-seasonal-cell="wesak"],
+:root[data-theme="glass"][data-seasonal-skin="wesak"],
+:root[data-theme="glass"] [data-seasonal-cell="wesak"] {
   --seasonal-c1: #fde047;
   --seasonal-c2: #e2e8f0;
   --seasonal-glow: rgba(253, 224, 71, 0.50);
@@ -246,7 +282,9 @@
 
 /* 10. Kaamatan & Gawai */
 :root[data-seasonal-skin="kaamatan"],
-:root[data-seasonal-skin="gawai"] {
+[data-seasonal-cell="kaamatan"],
+:root[data-seasonal-skin="gawai"],
+[data-seasonal-cell="gawai"] {
   --seasonal-c1: #15803d;
   --seasonal-c2: #b45309;
   --seasonal-glow: rgba(21, 128, 61, 0.32);
@@ -257,9 +295,13 @@
   --seasonal-vignette: radial-gradient(circle at 92% 92%, rgba(21, 128, 61, 0.15) 0%, rgba(180, 83, 9, 0.08) 32%, transparent 62%);
 }
 :root[data-theme="dark"][data-seasonal-skin="kaamatan"],
+:root[data-theme="dark"] [data-seasonal-cell="kaamatan"],
 :root[data-theme="glass"][data-seasonal-skin="kaamatan"],
+:root[data-theme="glass"] [data-seasonal-cell="kaamatan"],
 :root[data-theme="dark"][data-seasonal-skin="gawai"],
-:root[data-theme="glass"][data-seasonal-skin="gawai"] {
+:root[data-theme="dark"] [data-seasonal-cell="gawai"],
+:root[data-theme="glass"][data-seasonal-skin="gawai"],
+:root[data-theme="glass"] [data-seasonal-cell="gawai"] {
   --seasonal-c1: #4ade80;
   --seasonal-c2: #fcd34d;
   --seasonal-glow: rgba(74, 222, 128, 0.50);
@@ -272,8 +314,11 @@
 
 /* 11. Labour Day / King's Birthday / National Day / Malaysia Day */
 :root[data-seasonal-skin="labour-day"],
+[data-seasonal-cell="labour-day"],
 :root[data-seasonal-skin="national-day"],
-:root[data-seasonal-skin="malaysia-day"] {
+[data-seasonal-cell="national-day"],
+:root[data-seasonal-skin="malaysia-day"],
+[data-seasonal-cell="malaysia-day"] {
   --seasonal-c1: #1d4ed8;
   --seasonal-c2: #dc2626;
   --seasonal-glow: rgba(29, 78, 216, 0.32);
@@ -283,7 +328,8 @@
   --seasonal-header-grad: linear-gradient(115deg, rgba(29, 78, 216, 0.12) 0%, rgba(220, 38, 38, 0.08) 55%, transparent 100%);
   --seasonal-vignette: radial-gradient(circle at 92% 92%, rgba(29, 78, 216, 0.15) 0%, rgba(220, 38, 38, 0.07) 32%, transparent 62%);
 }
-:root[data-seasonal-skin="king-birthday"] {
+:root[data-seasonal-skin="king-birthday"],
+[data-seasonal-cell="king-birthday"] {
   --seasonal-c1: #a16207;
   --seasonal-c2: #1e293b;
   --seasonal-glow: rgba(202, 138, 4, 0.34);
@@ -294,11 +340,17 @@
   --seasonal-vignette: radial-gradient(circle at 92% 92%, rgba(202, 138, 4, 0.16) 0%, transparent 60%);
 }
 :root[data-theme="dark"][data-seasonal-skin="labour-day"],
+:root[data-theme="dark"] [data-seasonal-cell="labour-day"],
 :root[data-theme="glass"][data-seasonal-skin="labour-day"],
+:root[data-theme="glass"] [data-seasonal-cell="labour-day"],
 :root[data-theme="dark"][data-seasonal-skin="national-day"],
+:root[data-theme="dark"] [data-seasonal-cell="national-day"],
 :root[data-theme="glass"][data-seasonal-skin="national-day"],
+:root[data-theme="glass"] [data-seasonal-cell="national-day"],
 :root[data-theme="dark"][data-seasonal-skin="malaysia-day"],
-:root[data-theme="glass"][data-seasonal-skin="malaysia-day"] {
+:root[data-theme="dark"] [data-seasonal-cell="malaysia-day"],
+:root[data-theme="glass"][data-seasonal-skin="malaysia-day"],
+:root[data-theme="glass"] [data-seasonal-cell="malaysia-day"] {
   --seasonal-c1: #60a5fa;
   --seasonal-c2: #ff6b6b;
   --seasonal-glow: rgba(96, 165, 250, 0.52);
@@ -309,7 +361,9 @@
   --seasonal-vignette: radial-gradient(circle at 92% 90%, rgba(37, 99, 235, 0.32) 0%, rgba(220, 38, 38, 0.14) 32%, transparent 60%);
 }
 :root[data-theme="dark"][data-seasonal-skin="king-birthday"],
-:root[data-theme="glass"][data-seasonal-skin="king-birthday"] {
+:root[data-theme="dark"] [data-seasonal-cell="king-birthday"],
+:root[data-theme="glass"][data-seasonal-skin="king-birthday"],
+:root[data-theme="glass"] [data-seasonal-cell="king-birthday"] {
   --seasonal-c1: #fde047;
   --seasonal-c2: #e2e8f0;
   --seasonal-glow: rgba(253, 224, 71, 0.55);
@@ -321,7 +375,8 @@
 }
 
 /* 12. Academic Periods */
-:root[data-seasonal-skin="exams"] {
+:root[data-seasonal-skin="exams"],
+[data-seasonal-cell="exams"] {
   --seasonal-c1: #4338ca;
   --seasonal-c2: #475569;
   --seasonal-glow: rgba(99, 102, 241, 0.34);
@@ -332,7 +387,9 @@
   --seasonal-vignette: radial-gradient(circle at 92% 92%, rgba(99, 102, 241, 0.16) 0%, transparent 60%);
 }
 :root[data-theme="dark"][data-seasonal-skin="exams"],
-:root[data-theme="glass"][data-seasonal-skin="exams"] {
+:root[data-theme="dark"] [data-seasonal-cell="exams"],
+:root[data-theme="glass"][data-seasonal-skin="exams"],
+:root[data-theme="glass"] [data-seasonal-cell="exams"] {
   --seasonal-c1: #a5b4fc;
   --seasonal-c2: #cbd5e1;
   --seasonal-glow: rgba(129, 140, 248, 0.55);
@@ -343,7 +400,8 @@
   --seasonal-vignette: radial-gradient(circle at 92% 90%, rgba(99, 102, 241, 0.32) 0%, transparent 60%);
 }
 
-:root[data-seasonal-skin="revision"] {
+:root[data-seasonal-skin="revision"],
+[data-seasonal-cell="revision"] {
   --seasonal-c1: #0f766e;
   --seasonal-c2: #b45309;
   --seasonal-glow: rgba(20, 184, 166, 0.32);
@@ -353,7 +411,8 @@
   --seasonal-header-grad: linear-gradient(115deg, rgba(15, 118, 110, 0.11) 0%, rgba(180, 83, 9, 0.06) 60%, transparent 100%);
   --seasonal-vignette: radial-gradient(circle at 92% 92%, rgba(15, 118, 110, 0.14) 0%, transparent 60%);
 }
-:root[data-seasonal-skin="mid-break"] {
+:root[data-seasonal-skin="mid-break"],
+[data-seasonal-cell="mid-break"] {
   --seasonal-c1: #c2410c;
   --seasonal-c2: #64748b;
   --seasonal-glow: rgba(234, 88, 12, 0.30);
@@ -363,7 +422,8 @@
   --seasonal-header-grad: linear-gradient(115deg, rgba(194, 65, 12, 0.11) 0%, rgba(100, 116, 139, 0.05) 60%, transparent 100%);
   --seasonal-vignette: radial-gradient(circle at 92% 92%, rgba(234, 88, 12, 0.14) 0%, transparent 60%);
 }
-:root[data-seasonal-skin="semester-break"] {
+:root[data-seasonal-skin="semester-break"],
+[data-seasonal-cell="semester-break"] {
   --seasonal-c1: #0284c7;
   --seasonal-c2: #d97706;
   --seasonal-glow: rgba(14, 165, 233, 0.32);
@@ -374,7 +434,9 @@
   --seasonal-vignette: radial-gradient(circle at 92% 92%, rgba(14, 165, 233, 0.14) 0%, transparent 60%);
 }
 :root[data-seasonal-skin="academia-day"],
-:root[data-seasonal-skin="international-week"] {
+[data-seasonal-cell="academia-day"],
+:root[data-seasonal-skin="international-week"],
+[data-seasonal-cell="international-week"] {
   --seasonal-c1: #1d4ed8;
   --seasonal-c2: #d97706;
   --seasonal-glow: rgba(59, 130, 246, 0.32);
@@ -385,7 +447,9 @@
   --seasonal-vignette: radial-gradient(circle at 92% 92%, rgba(59, 130, 246, 0.14) 0%, transparent 60%);
 }
 :root[data-theme="dark"][data-seasonal-skin="revision"],
-:root[data-theme="glass"][data-seasonal-skin="revision"] {
+:root[data-theme="dark"] [data-seasonal-cell="revision"],
+:root[data-theme="glass"][data-seasonal-skin="revision"],
+:root[data-theme="glass"] [data-seasonal-cell="revision"] {
   --seasonal-c1: #2dd4bf;
   --seasonal-c2: #fcd34d;
   --seasonal-glow: rgba(45, 212, 191, 0.50);
@@ -395,7 +459,9 @@
   --seasonal-vignette: radial-gradient(circle at 92% 90%, rgba(20, 184, 166, 0.28) 0%, transparent 60%);
 }
 :root[data-theme="dark"][data-seasonal-skin="mid-break"],
-:root[data-theme="glass"][data-seasonal-skin="mid-break"] {
+:root[data-theme="dark"] [data-seasonal-cell="mid-break"],
+:root[data-theme="glass"][data-seasonal-skin="mid-break"],
+:root[data-theme="glass"] [data-seasonal-cell="mid-break"] {
   --seasonal-c1: #fb923c;
   --seasonal-c2: #e2e8f0;
   --seasonal-glow: rgba(251, 146, 60, 0.50);
@@ -405,7 +471,9 @@
   --seasonal-vignette: radial-gradient(circle at 92% 90%, rgba(234, 88, 12, 0.28) 0%, transparent 60%);
 }
 :root[data-theme="dark"][data-seasonal-skin="semester-break"],
-:root[data-theme="glass"][data-seasonal-skin="semester-break"] {
+:root[data-theme="dark"] [data-seasonal-cell="semester-break"],
+:root[data-theme="glass"][data-seasonal-skin="semester-break"],
+:root[data-theme="glass"] [data-seasonal-cell="semester-break"] {
   --seasonal-c1: #38bdf8;
   --seasonal-c2: #fcd34d;
   --seasonal-glow: rgba(56, 189, 248, 0.50);
@@ -415,9 +483,13 @@
   --seasonal-vignette: radial-gradient(circle at 92% 90%, rgba(14, 165, 233, 0.28) 0%, transparent 60%);
 }
 :root[data-theme="dark"][data-seasonal-skin="academia-day"],
+:root[data-theme="dark"] [data-seasonal-cell="academia-day"],
 :root[data-theme="glass"][data-seasonal-skin="academia-day"],
+:root[data-theme="glass"] [data-seasonal-cell="academia-day"],
 :root[data-theme="dark"][data-seasonal-skin="international-week"],
-:root[data-theme="glass"][data-seasonal-skin="international-week"] {
+:root[data-theme="dark"] [data-seasonal-cell="international-week"],
+:root[data-theme="glass"][data-seasonal-skin="international-week"],
+:root[data-theme="glass"] [data-seasonal-cell="international-week"] {
   --seasonal-c1: #60a5fa;
   --seasonal-c2: #fcd34d;
   --seasonal-glow: rgba(96, 165, 250, 0.50);
@@ -688,21 +760,49 @@ html:not(.is-full-tab) .seasonal-bleed-companion {
 }
 
 .seasonal-pill-chip {
+  position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  padding: 2px 9px;
-  border-radius: 999px;
-  font-size: 10.5px;
-  font-weight: 700;
+  gap: 6px;
+  padding: 0 2px 0 11px;
+  margin-left: 2px;
+  border-radius: 0;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
   font-family: var(--font-mono);
-  background: var(--seasonal-pill-bg);
+  background: transparent;
   color: var(--seasonal-c1);
-  border: 1px solid var(--seasonal-pill-border);
+  border: none;
   white-space: nowrap;
   flex-shrink: 0;
   z-index: 4;
-  box-shadow: 0 0 10px var(--seasonal-soft);
+  box-shadow: none;
+  opacity: 0.94;
+}
+
+.seasonal-pill-chip::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 1.5px;
+  height: 13px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, var(--seasonal-c1), var(--seasonal-c2));
+  opacity: 0.85;
+}
+
+:root[data-theme="dark"] .seasonal-pill-chip,
+:root[data-theme="glass"] .seasonal-pill-chip {
+  color: color-mix(in srgb, var(--seasonal-c2) 76%, #ffffff);
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.55);
+}
+
+:root[data-theme="dark"] .seasonal-pill-chip::before,
+:root[data-theme="glass"] .seasonal-pill-chip::before {
+  box-shadow: 0 0 6px var(--seasonal-glow);
 }
 
 /* Dual-channel CSS Mask Renderer */
@@ -774,18 +874,18 @@ html:not(.is-full-tab) .seasonal-bleed-companion {
 }
 
 :root[data-theme="dark"] .seasonal-pref-status {
-  color: rgba(248, 250, 252, 0.92);
+  color: rgba(248, 250, 252, 0.94) !important;
 }
 
 :root[data-theme="glass"] .seasonal-pref-preview {
-  background: rgba(10, 14, 24, 0.56);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  background: rgba(10, 14, 24, 0.62) !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
 }
 
 :root[data-theme="glass"] .seasonal-pref-status {
-  color: rgba(255, 255, 255, 0.94);
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
+  color: rgba(255, 255, 255, 0.96) !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.55);
 }
 
 :root[data-theme="glass"] #btn-seasonal-shuffle {
@@ -811,4 +911,443 @@ html:not(.is-full-tab) .seasonal-bleed-companion {
   height: 12px;
   border-radius: 50%;
   border: 1px solid rgba(128, 128, 128, 0.35);
+}
+
+/* ==========================================================================
+   Calendar Cell Seasonal & Academic Elements (Per-Date, Independent of Today)
+   ========================================================================== */
+
+/* Master off switch for Calendar Cell Art */
+:root[data-seasonal-cal-cells="off"] .cm-seasonal-art,
+:root[data-seasonal-cal-cells="off"] .cm-seasonal-tag,
+:root[data-seasonal-cal-cells="off"] .mini-cal-seasonal-art,
+:root[data-seasonal-cal-cells="off"] .cm-panel-seasonal-banner {
+  display: none !important;
+}
+
+/* Second-header Calendar Toolbar Toggle Button (#cm-seasonal-toggle) */
+#calendar-section .cm-seasonal-toggle {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 11px;
+  border-radius: 99px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  background: var(--bg-interactive);
+  border: 1px solid var(--border-subtle);
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+}
+
+#calendar-section .cm-seasonal-toggle + .cm-add-rem {
+  margin-left: 0;
+}
+
+#calendar-section .cm-seasonal-toggle .cm-st-ic {
+  flex: none;
+  opacity: 0.72;
+  transition: opacity 0.15s ease, transform 0.2s ease;
+}
+
+#calendar-section .cm-seasonal-toggle.is-active {
+  color: var(--text-primary);
+  background: color-mix(in srgb, var(--seasonal-c1, #2563eb) 14%, var(--bg-interactive));
+  border-color: color-mix(in srgb, var(--seasonal-c1, #2563eb) 46%, var(--border-subtle));
+}
+
+#calendar-section .cm-seasonal-toggle.is-active .cm-st-ic {
+  color: var(--seasonal-c1, #2563eb);
+  opacity: 1;
+}
+
+:root[data-theme="dark"] #calendar-section .cm-seasonal-toggle.is-active,
+:root[data-theme="glass"] #calendar-section .cm-seasonal-toggle.is-active {
+  color: rgba(255, 255, 255, 0.94);
+  background: rgba(255, 255, 255, 0.11);
+  border-color: rgba(255, 255, 255, 0.28);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+:root[data-theme="dark"] #calendar-section .cm-seasonal-toggle.is-active .cm-st-ic,
+:root[data-theme="glass"] #calendar-section .cm-seasonal-toggle.is-active .cm-st-ic {
+  color: var(--seasonal-c2, #fcd34d);
+  filter: drop-shadow(0 0 5px var(--seasonal-glow, rgba(252, 211, 77, 0.45)));
+}
+
+:root[data-theme="dark"] #calendar-section .cm-seasonal-toggle:not(.is-active),
+:root[data-theme="glass"] #calendar-section .cm-seasonal-toggle:not(.is-active) {
+  color: rgba(255, 255, 255, 0.56);
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
+#calendar-section .cm-seasonal-toggle:hover {
+  border-color: rgba(255, 255, 255, 0.36);
+}
+
+/* ---- 1. Workstation Full-Month Calendar Cell (.cm-cell) ---- */
+:root:not([data-seasonal-cal-cells="off"]) #calendar-section .cm-cell.has-seasonal:not(.other-month) {
+  background-image: radial-gradient(circle at 92% 92%, var(--seasonal-soft) 0%, transparent 74%);
+  border-color: var(--seasonal-pill-border);
+}
+
+:root:not([data-seasonal-cal-cells="off"]) #calendar-section .cm-cell.has-seasonal[data-seasonal-group="holiday"]:not(.other-month) {
+  background-image:
+    radial-gradient(circle at 90% 90%, var(--seasonal-soft) 0%, transparent 72%),
+    linear-gradient(180deg, var(--seasonal-soft) 0%, transparent 38%);
+}
+
+:root:not([data-seasonal-cal-cells="off"]) #calendar-section .cm-cell.has-seasonal.other-month {
+  background-image: radial-gradient(circle at 92% 92%, var(--seasonal-soft) 0%, transparent 78%);
+}
+
+/* Top accent hairline (faded editorial rule) */
+:root:not([data-seasonal-cal-cells="off"]) #calendar-section .cm-cell.has-seasonal::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 8px;
+  right: 8px;
+  height: 1.5px;
+  background: linear-gradient(90deg, transparent 0%, var(--seasonal-c1) 18%, var(--seasonal-c2) 82%, transparent 100%);
+  opacity: 0.9;
+  pointer-events: none;
+  z-index: 3;
+}
+
+:root:not([data-seasonal-cal-cells="off"]) #calendar-section .cm-cell.has-seasonal[data-seasonal-group="academic"]::before {
+  height: 1px;
+  opacity: 0.55;
+}
+
+:root:not([data-seasonal-cal-cells="off"]) #calendar-section .cm-cell.has-seasonal.other-month::before {
+  opacity: 0.30;
+}
+
+/* Keep cell foreground content above monoline art */
+#calendar-section .cm-cell.has-seasonal > .cm-ch,
+#calendar-section .cm-cell.has-seasonal > .cm-dots,
+#calendar-section .cm-cell.has-seasonal > .cm-chips {
+  position: relative;
+  z-index: 2;
+}
+
+/* Editorial hairline typographic holiday / period label (no boxy capsule) */
+#calendar-section .cm-seasonal-tag {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: calc(100% - 44px);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  padding: 0 2px 0 8px;
+  margin-left: 2px;
+  margin-right: auto;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.11em;
+  line-height: 1.2;
+  color: var(--seasonal-c1);
+  opacity: 0.92;
+}
+
+#calendar-section .cm-seasonal-tag::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 1.5px;
+  height: 9px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, var(--seasonal-c1), var(--seasonal-c2));
+  opacity: 0.9;
+}
+
+#calendar-section .cm-cell.has-seasonal[data-seasonal-group="academic"] .cm-seasonal-tag {
+  font-weight: 500;
+  letter-spacing: 0.09em;
+  opacity: 0.78;
+}
+
+#calendar-section .cm-cell.other-month .cm-seasonal-tag {
+  opacity: 0.48;
+}
+
+:root[data-theme="dark"] #calendar-section .cm-seasonal-tag,
+:root[data-theme="glass"] #calendar-section .cm-seasonal-tag {
+  color: color-mix(in srgb, var(--seasonal-c2) 82%, #ffffff);
+  background: transparent;
+  border: none;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.55);
+}
+
+:root[data-theme="dark"] #calendar-section .cm-seasonal-tag::before,
+:root[data-theme="glass"] #calendar-section .cm-seasonal-tag::before {
+  box-shadow: 0 0 6px var(--seasonal-glow);
+}
+
+/* Dual-channel monoline artwork inside month cell (crisp & expressive by default) */
+#calendar-section .cm-seasonal-art {
+  position: absolute;
+  right: -4px;
+  bottom: -4px;
+  width: 72px;
+  height: 72px;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.78;
+  transform: rotate(-5deg);
+  transition: opacity 0.18s ease, transform 0.22s ease;
+}
+
+#calendar-section .cm-cell.has-seasonal[data-seasonal-group="academic"] .cm-seasonal-art {
+  opacity: 0.58;
+  width: 64px;
+  height: 64px;
+}
+
+#calendar-section .cm-cell.has-seasonal.other-month .cm-seasonal-art {
+  opacity: 0.36;
+}
+
+:root[data-seasonal-intensity="expressive"] #calendar-section .cm-cell.has-seasonal .cm-seasonal-art {
+  opacity: 0.88;
+  width: 76px;
+  height: 76px;
+}
+
+:root[data-seasonal-intensity="expressive"] #calendar-section .cm-cell.has-seasonal[data-seasonal-group="academic"] .cm-seasonal-art {
+  opacity: 0.68;
+  width: 68px;
+  height: 68px;
+}
+
+:root[data-seasonal-intensity="expressive"] #calendar-section .cm-cell.has-seasonal.other-month .cm-seasonal-art {
+  opacity: 0.44;
+}
+
+#calendar-section .cm-cell.has-seasonal:hover .cm-seasonal-art {
+  opacity: 0.95;
+  transform: rotate(-1deg) scale(1.05);
+}
+
+#calendar-section .cm-seasonal-art .seasonal-motif {
+  width: 100%;
+  height: 100%;
+}
+
+:root[data-theme="dark"] #calendar-section .cm-seasonal-art .seasonal-motif,
+:root[data-theme="glass"] #calendar-section .cm-seasonal-art .seasonal-motif {
+  filter: drop-shadow(0 0 8px var(--seasonal-glow)) brightness(1.14);
+}
+
+/* Split-view narrow square cells: hide text tag so day number & count dots stay centered, keep motif art prominent */
+@media (min-width: 1001px) {
+  #calendar-section.cm-panel-open .cm-seasonal-tag {
+    display: none;
+  }
+  #calendar-section.cm-panel-open .cm-seasonal-art {
+    width: 58px;
+    height: 58px;
+    right: -2px;
+    bottom: -2px;
+    opacity: 0.80;
+  }
+  #calendar-section.cm-panel-open .cm-cell.has-seasonal[data-seasonal-group="academic"] .cm-seasonal-art {
+    width: 54px;
+    height: 54px;
+    opacity: 0.62;
+  }
+  :root[data-seasonal-intensity="expressive"] #calendar-section.cm-panel-open .cm-seasonal-art {
+    width: 62px;
+    height: 62px;
+    opacity: 0.90;
+  }
+  :root[data-seasonal-intensity="expressive"] #calendar-section.cm-panel-open .cm-cell.has-seasonal[data-seasonal-group="academic"] .cm-seasonal-art {
+    width: 58px;
+    height: 58px;
+    opacity: 0.72;
+  }
+}
+
+/* ---- 2. Workstation Day Panel Seasonal Banner ---- */
+.cm-panel-seasonal-banner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 14px;
+  margin-bottom: 12px;
+  border-radius: 12px;
+  border: 1px solid var(--seasonal-pill-border);
+  border-left: 3.5px solid var(--seasonal-c1);
+  background: color-mix(in srgb, var(--seasonal-pill-bg) 82%, #ffffff);
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+}
+
+:root[data-theme="dark"] .cm-panel-seasonal-banner,
+:root[data-theme="glass"] .cm-panel-seasonal-banner {
+  background: linear-gradient(
+    115deg,
+    color-mix(in srgb, var(--seasonal-c1) 24%, rgba(12, 16, 28, 0.88)) 0%,
+    rgba(12, 16, 28, 0.86) 72%
+  ) !important;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-color: var(--seasonal-pill-border);
+  border-left: 3.5px solid var(--seasonal-c2);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.cm-panel-seasonal-icon {
+  flex: none;
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: color-mix(in srgb, var(--seasonal-soft) 90%, rgba(255, 255, 255, 0.7));
+  border: 1px solid var(--seasonal-pill-border);
+}
+
+:root[data-theme="dark"] .cm-panel-seasonal-icon,
+:root[data-theme="glass"] .cm-panel-seasonal-icon {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.16);
+}
+
+.cm-panel-seasonal-icon .seasonal-motif {
+  width: 34px;
+  height: 34px;
+}
+
+:root[data-theme="dark"] .cm-panel-seasonal-icon .seasonal-motif,
+:root[data-theme="glass"] .cm-panel-seasonal-icon .seasonal-motif {
+  filter: drop-shadow(0 0 8px var(--seasonal-glow)) brightness(1.16);
+}
+
+.cm-panel-seasonal-text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.cm-panel-seasonal-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: #0f172a;
+  line-height: 1.2;
+}
+
+.cm-panel-seasonal-kind {
+  display: inline-flex;
+  align-self: flex-start;
+  padding: 2px 7px;
+  border-radius: 99px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--seasonal-c1);
+  background: color-mix(in srgb, var(--seasonal-c1) 12%, transparent);
+  border: 1px solid var(--seasonal-pill-border);
+}
+
+:root[data-theme="dark"] .cm-panel-seasonal-title,
+:root[data-theme="glass"] .cm-panel-seasonal-title {
+  color: #ffffff !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+:root[data-theme="dark"] .cm-panel-seasonal-kind,
+:root[data-theme="glass"] .cm-panel-seasonal-kind {
+  color: rgba(255, 255, 255, 0.94) !important;
+  background: color-mix(in srgb, var(--seasonal-c2) 22%, rgba(255, 255, 255, 0.10));
+  border-color: var(--seasonal-pill-border);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+}
+
+/* ---- 3. Popup Mini-Calendar Cell (.mini-cal-day-cell) ---- */
+.mini-cal-day-cell.has-seasonal {
+  position: relative;
+  overflow: hidden;
+}
+
+.mini-cal-day-cell.has-seasonal > .mini-cal-day-num,
+.mini-cal-day-cell.has-seasonal > .cell-dots-wrap {
+  position: relative;
+  z-index: 2;
+}
+
+:root:not([data-seasonal-cal-cells="off"]) .mini-cal-day-cell.has-seasonal:not(.selected-day):not(.is-today) {
+  background: var(--seasonal-soft);
+  box-shadow: inset 0 0 0 1px var(--seasonal-pill-border);
+}
+
+:root:not([data-seasonal-cal-cells="off"]) .mini-cal-day-cell.has-seasonal[data-seasonal-group="academic"]:not(.selected-day):not(.is-today) {
+  box-shadow: inset 0 1.5px 0 var(--seasonal-c1);
+}
+
+:root:not([data-seasonal-cal-cells="off"]) .mini-cal-day-cell.has-seasonal[data-seasonal-group="holiday"]::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 2px;
+  right: 2px;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--seasonal-c1), var(--seasonal-c2));
+  opacity: 0.9;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.mini-cal-seasonal-art {
+  position: absolute;
+  right: -2px;
+  bottom: -2px;
+  width: 22px;
+  height: 22px;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.72;
+}
+
+.mini-cal-day-cell.has-seasonal[data-seasonal-group="academic"] .mini-cal-seasonal-art {
+  opacity: 0.54;
+}
+
+:root[data-seasonal-intensity="expressive"] .mini-cal-seasonal-art {
+  opacity: 0.80;
+}
+
+:root[data-seasonal-intensity="expressive"] .mini-cal-day-cell.has-seasonal[data-seasonal-group="academic"] .mini-cal-seasonal-art {
+  opacity: 0.62;
+}
+
+.mini-cal-day-cell.adjacent-month .mini-cal-seasonal-art {
+  opacity: 0.24;
+}
+
+.mini-cal-seasonal-art .seasonal-motif {
+  width: 100%;
+  height: 100%;
+}
+
+:root[data-theme="dark"] .mini-cal-seasonal-art .seasonal-motif,
+:root[data-theme="glass"] .mini-cal-seasonal-art .seasonal-motif {
+  filter: drop-shadow(0 0 5px var(--seasonal-glow)) brightness(1.14);
 }

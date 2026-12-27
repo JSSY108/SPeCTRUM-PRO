@@ -8,6 +8,49 @@ let calMonthPanelOpen = true;
 let calMonthActiveNotice = null;
 let calMonthViewYear = null;
 let calMonthViewMonth = null;
+const CAL_MONTH_DENSITY_KEY = 'sp_cal_panel_density';
+let calMonthPanelDensity = calMonthLoadDensity();
+
+function calMonthLoadDensity() {
+  try {
+    return localStorage.getItem(CAL_MONTH_DENSITY_KEY) === 'compact' ? 'compact' : 'cards';
+  } catch (_) {
+    return 'cards';
+  }
+}
+
+function calMonthSyncDensityUi() {
+  const isCompact = calMonthPanelDensity === 'compact';
+  const sidebar = document.getElementById('cal-detail-sidebar');
+  if (sidebar) sidebar.classList.toggle('cm-density-compact', isCompact);
+  const wrap = document.getElementById('cm-panel-density-toggle');
+  if (!wrap) return;
+  wrap.querySelectorAll('.cm-density-btn[data-cm-density]').forEach(btn => {
+    const mode = btn.dataset.cmDensity;
+    const active = (mode === 'compact') === isCompact;
+    btn.classList.toggle('is-active', active);
+    btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+    btn.title = t('calendarMonth', mode === 'compact' ? 'densityCompactTitle' : 'densityCardsTitle');
+    const lbl = btn.querySelector('[data-cm-density-label]');
+    if (lbl) lbl.textContent = t('calendarMonth', mode === 'compact' ? 'densityCompact' : 'densityCards');
+  });
+}
+
+function calMonthSetDensity(mode) {
+  const next = mode === 'compact' ? 'compact' : 'cards';
+  if (calMonthPanelDensity === next) {
+    calMonthSyncDensityUi();
+    return;
+  }
+  calMonthPanelDensity = next;
+  try {
+    localStorage.setItem(CAL_MONTH_DENSITY_KEY, next);
+  } catch (_) {}
+  calMonthSyncDensityUi();
+  if (calSelectedDateKey && typeof showDayAgenda === 'function') {
+    showDayAgenda(calSelectedDateKey, calMonthState.eventsByDate.get(calSelectedDateKey) || []);
+  }
+}
 
 // Per event type: sort rank (reminders, tests, tutorials, notices, then classes), colour class, icon, label key.
 const CAL_MONTH_TYPES = {
@@ -48,6 +91,10 @@ function calMonthEnsureToolbar() {
     '<button type="button" class="cm-pill" data-cm-act="today" id="cm-today"></button>' +
     '<span class="cm-pill cm-pill-wk" id="cm-week"></span>' +
     '<span class="cm-count" id="cm-count"></span>' +
+    '<button type="button" class="cm-pill cm-seasonal-toggle" data-cm-act="toggle-seasonal-cells" id="cm-seasonal-toggle" aria-pressed="true" title="Toggle UM 2026/2027 holiday &amp; period art on calendar cells">' +
+      '<svg class="cm-st-ic" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/></svg>' +
+      '<span class="cm-st-label">UM Calendar</span>' +
+    '</button>' +
     '<button type="button" class="cm-add-rem" data-cm-act="add-rem" id="cm-add-rem">+ Reminder</button>';
 
   // One state: the toolbar only clicks the controls that already own it.
@@ -68,6 +115,11 @@ function calMonthEnsureToolbar() {
       const sidebar = document.getElementById('cal-detail-sidebar');
       if (sidebar) sidebar.classList.remove('cm-showing-notice');
       target = document.getElementById('btn-cal-today');
+    } else if (act === 'toggle-seasonal-cells') {
+      if (typeof SeasonalSkins !== 'undefined' && typeof SeasonalSkins.setCalendarCellsEnabled === 'function') {
+        SeasonalSkins.setCalendarCellsEnabled(!SeasonalSkins.isCalendarCellsEnabled(), true);
+      }
+      return;
     } else if (act === 'add-rem') {
       if (typeof calRemOpenModal === 'function') calRemOpenModal({ dateKey: calSelectedDateKey || '' });
       return;
@@ -82,28 +134,39 @@ function calMonthRangeText(year, month) {
   const lastDate = new Date(year, month + 1, 0).getDate();
   const seen = new Set();
   const pills = [];
-  const sample = (day) => {
-    const info = popupGetUmAcademicInfo(new Date(year, month, day));
+  const wkMatches = [];
+  const wkRe = /^(.+?)\s*·\s*WK\s*(\d+)$/i;
+
+  for (let d = 1; d <= lastDate; d++) {
+    const info = popupGetUmAcademicInfo(new Date(year, month, d));
     const pill = (info && info.weekPill) ? String(info.weekPill).trim() : '';
-    if (pill && !seen.has(pill)) {
-      seen.add(pill);
-      pills.push(pill);
+    if (!pill || seen.has(pill)) continue;
+    seen.add(pill);
+    pills.push(pill);
+    const m = pill.match(wkRe);
+    if (m) wkMatches.push({ full: pill, sem: m[1].trim(), wk: m[2] });
+  }
+
+  // Prefer the month's teaching week span (WK X – Y) over break/period endpoints
+  if (wkMatches.length === 1) {
+    return `${wkMatches[0].sem} · WK ${wkMatches[0].wk}`;
+  }
+  if (wkMatches.length > 1) {
+    const firstWk = wkMatches[0];
+    const lastWk = wkMatches[wkMatches.length - 1];
+    if (firstWk.sem === lastWk.sem) {
+      return firstWk.wk === lastWk.wk
+        ? `${firstWk.sem} · WK ${firstWk.wk}`
+        : `${firstWk.sem} · WK ${firstWk.wk} – ${lastWk.wk}`;
     }
-  };
-  sample(1);
-  for (let d = 2; d < lastDate; d += 3) sample(d);
-  sample(lastDate);
+    return `${firstWk.full} – ${lastWk.full}`;
+  }
+
   if (!pills.length) return '';
   if (pills.length === 1) return pills[0];
 
   const first = pills[0];
   const last = pills[pills.length - 1];
-  const wkRe = /^(.+?)\s*·\s*WK\s*(\d+)$/i;
-  const m1 = first.match(wkRe);
-  const m2 = last.match(wkRe);
-  if (m1 && m2 && m1[1].trim() === m2[1].trim()) {
-    return `${m1[1].trim()} · WK ${m1[2]} – ${m2[2]}`;
-  }
   const semiRe = /^(.+?)\s*·\s*(.+)$/;
   const s1 = first.match(semiRe);
   const s2 = last.match(semiRe);
@@ -144,6 +207,12 @@ function calMonthUpdateToolbar(year, month, monthNames, monthCount) {
   if (count) count.textContent = t('calendarMonth', monthCount === 1 ? 'eventThisMonth' : 'eventsThisMonth', { n: monthCount });
   const addRemBtn = document.getElementById('cm-add-rem');
   if (addRemBtn && typeof calRemL === 'function') addRemBtn.textContent = calRemL('addBtn');
+  const seasonalBtn = document.getElementById('cm-seasonal-toggle');
+  if (seasonalBtn && typeof SeasonalSkins !== 'undefined' && typeof SeasonalSkins.isCalendarCellsEnabled === 'function') {
+    const on = SeasonalSkins.isCalendarCellsEnabled();
+    seasonalBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    seasonalBtn.classList.toggle('is-active', on);
+  }
 }
 
 // Same signature rules as showDayAgenda, so a cell and the day panel always agree on the count.
@@ -428,6 +497,16 @@ function calMonthBindPanelClose() {
       if (typeof calRemOpenModal === 'function') calRemOpenModal({ dateKey: calSelectedDateKey || '' });
     });
   }
+  const densityToggle = document.getElementById('cm-panel-density-toggle');
+  if (densityToggle && densityToggle.dataset.cmBound !== '1') {
+    densityToggle.dataset.cmBound = '1';
+    densityToggle.addEventListener('click', (ev) => {
+      const btn = ev.target.closest('.cm-density-btn[data-cm-density]');
+      if (!btn || !densityToggle.contains(btn)) return;
+      calMonthSetDensity(btn.dataset.cmDensity);
+    });
+  }
+  calMonthSyncDensityUi();
   const list = document.getElementById('cal-sidebar-cards-list');
   if (list && list.dataset.cmNoticeBound !== '1') {
     list.dataset.cmNoticeBound = '1';
@@ -572,11 +651,24 @@ function calMonthRender(eventsByDate, year, month, umInfo, monthNames) {
     cellLines.push(evs.map(calMonthLineHtml));
     const isToday = key === nowKey;
     const isSel = calMonthPanelOpen && key === selKey;
+    const seasonal = (typeof SeasonalSkins !== 'undefined' && typeof SeasonalSkins.resolveCellForDate === 'function')
+      ? SeasonalSkins.resolveCellForDate(date)
+      : null;
+    const seasonalAttrs = seasonal
+      ? ` data-seasonal-cell="${calMonthAttr(seasonal.id)}" data-seasonal-group="${calMonthAttr(seasonal.source)}" data-seasonal-span="${calMonthAttr(seasonal.span)}" title="${calMonthAttr(seasonal.label)}"`
+      : '';
+    const showSeasonalTag = !!(seasonal && (seasonal.source === 'holiday' || seasonal.isStart || seasonal.isMonday));
+    const seasonalTagHtml = showSeasonalTag
+      ? `<span class="cm-seasonal-tag" title="${calMonthAttr(seasonal.label)}">${calMonthText(seasonal.short)}</span>`
+      : '';
+    const seasonalArtHtml = seasonal ? SeasonalSkins.renderCellMotifHtml(seasonal, 'month') : '';
+    const ariaSuffix = seasonal ? ', ' + seasonal.label : '';
     const countLabel = evs.length === 0
       ? t('calendarMonth', 'noItems')
       : t('calendarMonth', evs.length === 1 ? 'itemsOne' : 'itemsN', { n: evs.length });
-    html += `<div class="cal-grid-cell cm-cell${isOther ? ' other-month' : ''}${isToday ? ' is-today' : ''}${isSel ? ' is-selected' : ''}${evs.length ? '' : ' cm-empty'}" data-date-key="${key}" role="button" tabindex="0" aria-pressed="${isSel ? 'true' : 'false'}" aria-label="${calMonthAttr(calMonthDateLabel(date) + ', ' + countLabel)}">` +
-      `<div class="cm-ch"><span class="cm-dn">${date.getDate()}</span>${evs.length ? `<span class="cm-ct">${evs.length}</span>` : ''}</div>` +
+    html += `<div class="cal-grid-cell cm-cell${isOther ? ' other-month' : ''}${isToday ? ' is-today' : ''}${isSel ? ' is-selected' : ''}${evs.length ? '' : ' cm-empty'}${seasonal ? ' has-seasonal' : ''}" data-date-key="${key}"${seasonalAttrs} role="button" tabindex="0" aria-pressed="${isSel ? 'true' : 'false'}" aria-label="${calMonthAttr(calMonthDateLabel(date) + ariaSuffix + ', ' + countLabel)}">` +
+      seasonalArtHtml +
+      `<div class="cm-ch"><span class="cm-dn">${date.getDate()}</span>${seasonalTagHtml}${evs.length ? `<span class="cm-ct">${evs.length}</span>` : ''}</div>` +
       `<div class="cm-dots" aria-hidden="true">${calMonthDotsHtml(evs)}</div>` +
       '<div class="cm-chips"></div></div>';
   }
@@ -796,26 +888,38 @@ function calMonthRenderDayPanel(dateKey, events) {
   if (subEl) subEl.textContent = sub;
 
   // Groups, empty ones left out.
-  let html = '';
+  calMonthSyncDensityUi();
+  const isCompact = calMonthPanelDensity === 'compact';
+  const seasonalBanner = (typeof SeasonalSkins !== 'undefined' && typeof SeasonalSkins.renderDayPanelBannerHtml === 'function')
+    ? SeasonalSkins.renderDayPanelBannerHtml(dateKey)
+    : '';
+  let groupsHtml = '';
   CAL_MONTH_GROUPS.forEach(g => {
     const rows = [];
     evs.forEach(ev => {
       if (calMonthGroupOf(ev) !== g.key) return;
       try {
-        if (g.key === 'reminder' && typeof calRemRowHtml === 'function') rows.push(calRemRowHtml(ev));
-        else if (g.key === 'att') rows.push(calMonthAttCardHtml(ev, dateKey));
-        else if (g.key === 'ann') rows.push(calMonthNoticeRowHtml(ev));
-        else rows.push(calMonthTaskRowHtml(ev, g.key));
+        if (g.key === 'reminder' && typeof calRemRowHtml === 'function') {
+          rows.push(calRemRowHtml(ev));
+        } else if (isCompact) {
+          if (g.key === 'att') rows.push(calMonthAttRowHtml(ev, dateKey));
+          else if (g.key === 'ann') rows.push(calMonthNoticeRowHtml(ev));
+          else rows.push(calMonthTaskRowHtml(ev, g.key));
+        } else {
+          if (g.key === 'att') rows.push(calMonthAttCardHtml(ev, dateKey));
+          else if (g.key === 'ann') rows.push(typeof renderAnnouncementCardHtml === 'function' ? renderAnnouncementCardHtml(ev.obj || ev) : calMonthNoticeRowHtml(ev));
+          else rows.push(typeof renderAssignmentCardHtml === 'function' ? renderAssignmentCardHtml(ev.obj || ev) : calMonthTaskRowHtml(ev, g.key));
+        }
       } catch (err) {
         console.warn('[SPeCTRUM Pro] day panel row skipped:', err);
       }
     });
     if (!rows.length) return;
     const gLabel = (g.key === 'reminder' && typeof calRemL === 'function') ? calRemL('reminders') : t('calendarMonth', g.label);
-    html += `<section class="cm-gsec"><div class="cm-gh">${calMonthText(gLabel)} <span>${rows.length}</span></div>` +
+    groupsHtml += `<section class="cm-gsec"><div class="cm-gh">${calMonthText(gLabel)} <span>${rows.length}</span></div>` +
       `<div class="cm-rows">${rows.join('')}</div></section>`;
   });
-  if (!html) html = `<div class="cm-empty-msg">${calMonthText(t('calendarMonth', 'nothingOnDay'))}</div>`;
+  const html = seasonalBanner + (groupsHtml || `<div class="cm-empty-msg">${calMonthText(t('calendarMonth', 'nothingOnDay'))}</div>`);
 
   // A sync re-render of the same day keeps the scroll position.
   const keep = (calMonthPanelKey === dateKey) ? list.scrollTop : 0;
